@@ -1,4 +1,4 @@
-# PHASE 1 ENGINEERING EVIDENCE - NOT FINAL SUBMISSION
+# PHASE 1 ENGINEERING EVIDENCE — NOT FINAL SUBMISSION
 
 DexCharge Phase 1B is an auditable MuJoCo physics spine for blind tactile EV connector mating. It uses a temporary development fixture, not a dexterous hand.
 
@@ -42,4 +42,4 @@ Current full evaluation:
 - Hard force violations: 0.
 - Validation: PASS.
 
-The final failed tactile seeds are 112, 115, and 116. This is a GO for Phase 2 hand integration, with those seeds retained as regression targets.
+The final failed tactile seeds are 112, 115, and 116. They are retained as regression targets for future work.

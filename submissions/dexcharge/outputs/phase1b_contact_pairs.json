@@ -1,0 +1,477 @@
+{
+  "seed_101": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 2.5680709462249327,
+      "connector_body :: socket_bottom_wall": 2.5680709462249327,
+      "connector_body :: socket_left_leadin": 0.6047219324670994,
+      "connector_body :: socket_left_wall": 0.6047219324671144,
+      "connector_body :: socket_right_leadin": 3.178232344848229,
+      "connector_body :: socket_right_wall": 2.3504070924385285,
+      "connector_body :: socket_top_leadin": 0.13678561560399827,
+      "connector_body :: socket_top_wall_left": 0.862836951346778,
+      "connector_nose :: socket_right_leadin": 1.6738426798474233,
+      "connector_nose :: socket_right_wall": 2.104751943876711,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 0.40744276933184054,
+      "connector_nose_top_chamfer :: socket_top_wall_left": 0.0,
+      "connector_shoulder :: socket_left_leadin": 0.4910543520889156
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 3.178232344848229,
+        "geom1": "socket_right_leadin",
+        "geom2": "connector_body",
+        "idx": 0,
+        "normal_force_n": 2.1918843757573994,
+        "normal_world": [
+          -0.4485130851524562,
+          0.8937601363899992,
+          -0.005369455014771455
+        ],
+        "pair": "connector_body :: socket_right_leadin",
+        "pos": [
+          0.06363848117340505,
+          -0.005245269149889787,
+          0.09793684592492764
+        ],
+        "tangent_force_norm_n": 2.3014785945452694,
+        "world_force": [
+          -2.992065404505364,
+          0.9479259214892105,
+          -0.5001418802404528
+        ]
+      },
+      {
+        "force_norm_n": 0.7032605137005513,
+        "geom1": "socket_bottom_leadin",
+        "geom2": "connector_body",
+        "idx": 1,
+        "normal_force_n": 0.5436492133916233,
+        "normal_world": [
+          -0.3865761176404928,
+          0.008179161686169521,
+          0.9222212351622118
+        ],
+        "pair": "connector_body :: socket_bottom_leadin",
+        "pos": [
+          0.06402376121357094,
+          0.005909554591145144,
+          0.08740545318709139
+        ],
+        "tangent_force_norm_n": 0.44611756624126847,
+        "world_force": [
+          0.12440673767976453,
+          -0.2539489973399094,
+          0.6439007846712849
+        ]
+      },
+      {
+        "force_norm_n": 0.6008282909735452,
+        "geom1": "socket_bottom_wall",
+        "geom2": "connector_body",
+        "idx": 2,
+        "normal_force_n": 0.5030728467540188,
+        "normal_world": [
+          -0.47989754428806897,
+          0.010232383173627893,
+          0.8772648661156269
+        ],
+        "pair": "connector_body :: socket_bottom_wall",
+        "pos": [
+          0.06401518235177127,
+          0.0059235269453589276,
+          0.08739591344255826
+        ],
+        "tangent_force_norm_n": 0.3285001462602393,
+        "world_force": [
+          -0.053732838307172466,
+          -0.2429251392265209,
+          0.5468955970323969
+        ]
+      }
+    ],
+    "peak_force_n": 3.178232344848229
+  },
+  "seed_105": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 9.571652093728044,
+      "connector_body :: socket_bottom_wall": 1.729411552617779,
+      "connector_body :: socket_right_leadin": 7.214853805133781,
+      "connector_body :: socket_right_wall": 1.6823083296699106,
+      "connector_nose :: socket_right_leadin": 5.4946215215378995,
+      "connector_nose :: socket_right_wall": 10.388074942827107,
+      "connector_nose_bottom_chamfer :: socket_bottom_leadin": 6.024715909953506,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 11.759645988712759
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 3.463326084882086,
+        "geom1": "socket_right_leadin",
+        "geom2": "connector_nose",
+        "idx": 0,
+        "normal_force_n": 2.388500748194542,
+        "normal_world": [
+          -0.026075210631036138,
+          0.9994313371051557,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_leadin",
+        "pos": [
+          0.06399099868781573,
+          -0.0062994455156674236,
+          0.10791997073026706
+        ],
+        "tangent_force_norm_n": 2.50792578560427,
+        "world_force": [
+          -2.0152778920633496,
+          2.369843780953686,
+          -1.5222099204316468
+        ]
+      },
+      {
+        "force_norm_n": 3.463326084882086,
+        "geom1": "socket_right_wall",
+        "geom2": "connector_nose",
+        "idx": 1,
+        "normal_force_n": 2.388500748194542,
+        "normal_world": [
+          -0.026075210631036138,
+          0.9994313371051557,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_wall",
+        "pos": [
+          0.06399099868781571,
+          -0.0062994455156674236,
+          0.10791997073026707
+        ],
+        "tangent_force_norm_n": 2.5079257856042694,
+        "world_force": [
+          -2.01527789206335,
+          2.369843780953686,
+          -1.522209920431646
+        ]
+      },
+      {
+        "force_norm_n": 3.350619539426961,
+        "geom1": "socket_right_wall",
+        "geom2": "connector_nose",
+        "idx": 2,
+        "normal_force_n": 2.3107720961565246,
+        "normal_world": [
+          -0.026075210631036135,
+          0.9994313371051556,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_wall",
+        "pos": [
+          0.06442737761786332,
+          -0.006312268055725178,
+          0.10792018107513551
+        ],
+        "tangent_force_norm_n": 2.426310700964351,
+        "world_force": [
+          -1.9425355740955446,
+          2.2930983628367994,
+          -1.4815217648479633
+        ]
+      },
+      {
+        "force_norm_n": 11.759645988712759,
+        "geom1": "socket_bottom_wall",
+        "geom2": "connector_nose_bottom_chamfer",
+        "idx": 3,
+        "normal_force_n": 8.110100681870868,
+        "normal_world": [
+          -0.0011111935914203078,
+          -0.021415801562953075,
+          0.9997700379048267
+        ],
+        "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+        "pos": [
+          0.06895193236501442,
+          0.0035277045358739533,
+          0.09759702778696983
+        ],
+        "tangent_force_norm_n": 8.515605715964412,
+        "world_force": [
+          -6.307707103373569,
+          -5.90300802420392,
+          7.978508704268165
+        ]
+      }
+    ],
+    "peak_force_n": 11.759645988712759
+  },
+  "seed_107": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 2.523546803043564,
+      "connector_body :: socket_bottom_wall": 2.0380463433665916,
+      "connector_body :: socket_left_leadin": 0.7160840494656799,
+      "connector_body :: socket_left_wall": 0.7160840494656799,
+      "connector_body :: socket_right_leadin": 2.5376738746972456,
+      "connector_body :: socket_right_wall": 2.0067796308074315,
+      "connector_nose_bottom_chamfer :: socket_bottom_leadin": 1.6190758072408076,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 2.49337242688962
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 2.5376738746972456,
+        "geom1": "socket_right_leadin",
+        "geom2": "connector_body",
+        "idx": 0,
+        "normal_force_n": 1.7501199135843073,
+        "normal_world": [
+          -0.3952328337549405,
+          0.9184998434395106,
+          -0.012208387429720097
+        ],
+        "pair": "connector_body :: socket_right_leadin",
+        "pos": [
+          0.0635110601659371,
+          -0.00834158935914192,
+          0.10012836688688978
+        ],
+        "tangent_force_norm_n": 1.8376259092635228,
+        "world_force": [
+          -2.3510950558542243,
+          0.8890930102816353,
+          -0.34878983891033055
+        ]
+      },
+      {
+        "force_norm_n": 1.0007288759303095,
+        "geom1": "socket_bottom_leadin",
+        "geom2": "connector_body",
+        "idx": 1,
+        "normal_force_n": 0.8831400826714353,
+        "normal_world": [
+          -0.3287886313252683,
+          0.016566261585049844,
+          0.9442582246866332
+        ],
+        "pair": "connector_body :: socket_bottom_leadin",
+        "pos": [
+          0.06409885243539884,
+          0.0023957064496068236,
+          0.08968242316169811
+        ],
+        "tangent_force_norm_n": 0.47066110684847434,
+        "world_force": [
+          -0.28265142859571774,
+          -0.45584035443339715,
+          0.8448526642578428
+        ]
+      },
+      {
+        "force_norm_n": 1.0007288759303636,
+        "geom1": "socket_bottom_wall",
+        "geom2": "connector_body",
+        "idx": 2,
+        "normal_force_n": 0.8831400826714961,
+        "normal_world": [
+          -0.32878863132526426,
+          0.016566261585049695,
+          0.9442582246866347
+        ],
+        "pair": "connector_body :: socket_bottom_wall",
+        "pos": [
+          0.06409885243539884,
+          0.002395706449606823,
+          0.08968242316169811
+        ],
+        "tangent_force_norm_n": 0.4706611068484751,
+        "world_force": [
+          -0.2826514285957303,
+          -0.45584035443339693,
+          0.8448526642579026
+        ]
+      }
+    ],
+    "peak_force_n": 2.5376738746972456
+  },
+  "worst_force_seed_105": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 9.571652093728044,
+      "connector_body :: socket_bottom_wall": 1.729411552617779,
+      "connector_body :: socket_right_leadin": 7.214853805133781,
+      "connector_body :: socket_right_wall": 1.6823083296699106,
+      "connector_nose :: socket_right_leadin": 5.4946215215378995,
+      "connector_nose :: socket_right_wall": 10.388074942827107,
+      "connector_nose_bottom_chamfer :: socket_bottom_leadin": 6.024715909953506,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 11.759645988712759
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 3.463326084882086,
+        "geom1": "socket_right_leadin",
+        "geom2": "connector_nose",
+        "idx": 0,
+        "normal_force_n": 2.388500748194542,
+        "normal_world": [
+          -0.026075210631036138,
+          0.9994313371051557,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_leadin",
+        "pos": [
+          0.06399099868781573,
+          -0.0062994455156674236,
+          0.10791997073026706
+        ],
+        "tangent_force_norm_n": 2.50792578560427,
+        "world_force": [
+          -2.0152778920633496,
+          2.369843780953686,
+          -1.5222099204316468
+        ]
+      },
+      {
+        "force_norm_n": 3.463326084882086,
+        "geom1": "socket_right_wall",
+        "geom2": "connector_nose",
+        "idx": 1,
+        "normal_force_n": 2.388500748194542,
+        "normal_world": [
+          -0.026075210631036138,
+          0.9994313371051557,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_wall",
+        "pos": [
+          0.06399099868781571,
+          -0.0062994455156674236,
+          0.10791997073026707
+        ],
+        "tangent_force_norm_n": 2.5079257856042694,
+        "world_force": [
+          -2.01527789206335,
+          2.369843780953686,
+          -1.522209920431646
+        ]
+      },
+      {
+        "force_norm_n": 3.350619539426961,
+        "geom1": "socket_right_wall",
+        "geom2": "connector_nose",
+        "idx": 2,
+        "normal_force_n": 2.3107720961565246,
+        "normal_world": [
+          -0.026075210631036135,
+          0.9994313371051556,
+          0.021379565073871006
+        ],
+        "pair": "connector_nose :: socket_right_wall",
+        "pos": [
+          0.06442737761786332,
+          -0.006312268055725178,
+          0.10792018107513551
+        ],
+        "tangent_force_norm_n": 2.426310700964351,
+        "world_force": [
+          -1.9425355740955446,
+          2.2930983628367994,
+          -1.4815217648479633
+        ]
+      },
+      {
+        "force_norm_n": 11.759645988712759,
+        "geom1": "socket_bottom_wall",
+        "geom2": "connector_nose_bottom_chamfer",
+        "idx": 3,
+        "normal_force_n": 8.110100681870868,
+        "normal_world": [
+          -0.0011111935914203078,
+          -0.021415801562953075,
+          0.9997700379048267
+        ],
+        "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+        "pos": [
+          0.06895193236501442,
+          0.0035277045358739533,
+          0.09759702778696983
+        ],
+        "tangent_force_norm_n": 8.515605715964412,
+        "world_force": [
+          -6.307707103373569,
+          -5.90300802420392,
+          7.978508704268165
+        ]
+      }
+    ],
+    "peak_force_n": 11.759645988712759
+  },
+  "wrong_key_negative_control": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 3.0703978145432975,
+      "connector_body :: socket_bottom_wall": 2.2703224643085216,
+      "connector_body :: socket_left_leadin": 0.9354973940656321,
+      "connector_body :: socket_left_wall": 0.9354973940656321,
+      "connector_nose_bottom_chamfer :: socket_bottom_leadin": 1.5350977079690098,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 2.3528865404653327
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 3.0703978145432975,
+        "geom1": "socket_bottom_leadin",
+        "geom2": "connector_body",
+        "idx": 0,
+        "normal_force_n": 2.1175157341677915,
+        "normal_world": [
+          -0.39438136287751796,
+          0.0,
+          0.9189468649573117
+        ],
+        "pair": "connector_body :: socket_bottom_leadin",
+        "pos": [
+          0.06364189087460906,
+          0.0,
+          0.08938388234706454
+        ],
+        "tangent_force_norm_n": 2.223391520876181,
+        "world_force": [
+          -2.8782874088375174,
+          0.0,
+          1.0690202671978064
+        ]
+      }
+    ],
+    "peak_force_n": 3.0703978145432975
+  },
+  "zero": {
+    "pair_max_force_n": {
+      "connector_body :: socket_bottom_leadin": 3.0703978145432975,
+      "connector_body :: socket_bottom_wall": 2.2703224643085216,
+      "connector_body :: socket_left_leadin": 0.9354973940656321,
+      "connector_body :: socket_left_wall": 0.9354973940656321,
+      "connector_nose_bottom_chamfer :: socket_bottom_leadin": 1.5350977079690098,
+      "connector_nose_bottom_chamfer :: socket_bottom_wall": 2.3528865404653327
+    },
+    "peak_contact_rows": [
+      {
+        "force_norm_n": 3.0703978145432975,
+        "geom1": "socket_bottom_leadin",
+        "geom2": "connector_body",
+        "idx": 0,
+        "normal_force_n": 2.1175157341677915,
+        "normal_world": [
+          -0.39438136287751796,
+          0.0,
+          0.9189468649573117
+        ],
+        "pair": "connector_body :: socket_bottom_leadin",
+        "pos": [
+          0.06364189087460906,
+          0.0,
+          0.08938388234706454
+        ],
+        "tangent_force_norm_n": 2.223391520876181,
+        "world_force": [
+          -2.8782874088375174,
+          0.0,
+          1.0690202671978064
+        ]
+      }
+    ],
+    "peak_force_n": 3.0703978145432975
+  }
+}

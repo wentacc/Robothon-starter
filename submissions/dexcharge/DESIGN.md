@@ -64,6 +64,18 @@ The controller performs a 25-point Y/Z raster over `{-8, -4, 0, +4, +8} mm`, add
 - Final full evaluation hard-threshold violations: `0`.
 - Worst recorded full-evaluation peak force: `22.11633815 N`.
 
+## Final Phase 1B Result
+
+- Open-loop baseline: `4/16`.
+- Blind tactile controller: `13/16`.
+- Paired improvement: `+9`.
+- Failed tactile seeds: `112`, `115`, `116`.
+- Sensor-active tactile episodes: `15/16`.
+- Finite-state pass count: `32/32`.
+- Deterministic replay: `PASS`.
+
+The temporary `dev_fixture` is a Phase 1 development fixture only. It is not a dexterous hand and is not presented as the final competition embodiment.
+
 ## Baseline Methodology
 
 `OpenLoopBaseline` uses the same scene, actuator limits, command-rate limits, and time budget. It performs a straight nominal insertion without tactile correction. It succeeds in 4/16 randomized paired seeds and passes nominal sanity.

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "quality_gate_failures": [],
+  "source_integrity_issues": [],
+  "unittest": {
+    "command": "./submissions/dexcharge/.venv/bin/python -m unittest discover -s ./submissions/dexcharge/tests",
+    "exit_code": 0,
+    "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 6.737s\n\nOK\n",
+    "stdout": ""
+  },
+  "video_status": {
+    "keyframes_exists": true,
+    "keyframes_nonblank": true,
+    "keyframes_size": [
+      768,
+      654
+    ],
+    "video_exists": true,
+    "video_size_bytes": 410569
+  }
+}

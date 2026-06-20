@@ -1,0 +1,58 @@
+{
+  "forced_cases": [
+    {
+      "case": "forced_left_rail_contact",
+      "controller": "BlindTactileController",
+      "failure_reason": "success",
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "recovery_count": 0,
+      "sensor_active": true,
+      "success": true,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "case": "forced_right_rail_contact",
+      "controller": "BlindTactileController",
+      "failure_reason": "success",
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "recovery_count": 0,
+      "sensor_active": true,
+      "success": true,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "case": "forced_top_rail_contact",
+      "controller": "BlindTactileController",
+      "failure_reason": "success",
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "recovery_count": 0,
+      "sensor_active": true,
+      "success": true,
+      "yaw_error_deg": 0.0
+    },
+    {
+      "case": "forced_bottom_rail_contact",
+      "controller": "BlindTactileController",
+      "failure_reason": "success",
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "recovery_count": 0,
+      "sensor_active": true,
+      "success": true,
+      "yaw_error_deg": 0.0
+    }
+  ],
+  "note": "Touch values are genuine MuJoCo touch sensors; forced-direction dominance is summarized from diagnostic rollouts.",
+  "status": "PASS"
+}

@@ -1,0 +1,3004 @@
+{
+  "answers": {
+    "10_control_frequency_hz": 100.0,
+    "11_simulation_frequency_hz": 500.0,
+    "12_touch_site_mapping": {
+      "bottom": "-Z site",
+      "left": "+Y site at connector side, intended to detect +Y/left-wall contact",
+      "right": "-Y site",
+      "top": "+Z site"
+    },
+    "13_directional_touch_response": [
+      {
+        "axis": "y",
+        "dominant": "top",
+        "last_contacts": [
+          {
+            "current_metric_norm_n": 3.9205214105061943,
+            "frame_x_normal_world": [
+              -2.447291468201887e-15,
+              -0.11249806381843493,
+              -0.9936519439104939
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 0,
+            "normal_force_n": 3.6290457459165797,
+            "pair": "connector_nose_top_chamfer :: socket_left_wall",
+            "pos": [
+              0.05554129090480319,
+              0.016889457664638386,
+              0.08325709950264935
+            ],
+            "tangent_force_norm_n": 1.483413328874409
+          },
+          {
+            "current_metric_norm_n": 1.9985394976049722,
+            "frame_x_normal_world": [
+              0.1518730051991309,
+              -0.09637143623121096,
+              -0.983690569524034
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 1,
+            "normal_force_n": 1.332699571564857,
+            "pair": "connector_nose_top_chamfer :: socket_left_wall",
+            "pos": [
+              0.0554230565010959,
+              0.016931548325101586,
+              0.08325983765213435
+            ],
+            "tangent_force_norm_n": 1.4893192993572535
+          }
+        ],
+        "max_touch": {
+          "bottom": 78.4583689898934,
+          "left": 47.729653893366844,
+          "right": 78.4583689898934,
+          "top": 1941.7374509223946
+        },
+        "sign": 1
+      },
+      {
+        "axis": "y",
+        "dominant": "left",
+        "last_contacts": [
+          {
+            "current_metric_norm_n": 0.36742895501221334,
+            "frame_x_normal_world": [
+              -0.685000600910946,
+              -0.03147720315787546,
+              -0.7278621864288601
+            ],
+            "geom1": "socket_right_wall",
+            "geom2": "connector_nose_bottom_chamfer",
+            "idx": 0,
+            "normal_force_n": 0.23522228498384098,
+            "pair": "connector_nose_bottom_chamfer :: socket_right_wall",
+            "pos": [
+              0.05308296249062571,
+              -0.01728809186307807,
+              0.0839630103810366
+            ],
+            "tangent_force_norm_n": 0.28226674198060914
+          }
+        ],
+        "max_touch": {
+          "bottom": 78.4583689898934,
+          "left": 78.4583689898934,
+          "right": 47.729653893366844,
+          "top": 45.62473429789808
+        },
+        "sign": -1
+      },
+      {
+        "axis": "z",
+        "dominant": "top",
+        "last_contacts": [
+          {
+            "current_metric_norm_n": 0.0,
+            "frame_x_normal_world": [
+              -0.9127064587964375,
+              -0.0022222882688927715,
+              -0.40860981572414157
+            ],
+            "geom1": "socket_top_wall_left",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 0,
+            "normal_force_n": 0.0,
+            "pair": "connector_nose_top_chamfer :: socket_top_wall_left",
+            "pos": [
+              0.052473434954019224,
+              -0.006006151765234231,
+              0.11606888137154785
+            ],
+            "tangent_force_norm_n": 0.0
+          }
+        ],
+        "max_touch": {
+          "bottom": 0.0,
+          "left": 254.2366454339397,
+          "right": 390.78949766666176,
+          "top": 645.0261431006014
+        },
+        "sign": 1
+      },
+      {
+        "axis": "z",
+        "dominant": "bottom",
+        "last_contacts": [
+          {
+            "current_metric_norm_n": 0.26616070380477647,
+            "frame_x_normal_world": [
+              -0.8654819053293008,
+              -0.026127140845228616,
+              -0.5002583772999878
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 0,
+            "normal_force_n": 0.2617969262236905,
+            "pair": "connector_nose_top_chamfer :: socket_bottom_wall",
+            "pos": [
+              0.052579137094095035,
+              -7.308093412479412e-05,
+              0.08140071372778968
+            ],
+            "tangent_force_norm_n": 0.04799885071208999
+          },
+          {
+            "current_metric_norm_n": 0.26616070380477647,
+            "frame_x_normal_world": [
+              -0.8654819053293008,
+              -0.026127140845228616,
+              -0.5002583772999878
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 1,
+            "normal_force_n": 0.2617969262236905,
+            "pair": "connector_nose_top_chamfer :: socket_bottom_wall",
+            "pos": [
+              0.052579137094095035,
+              -7.308093412479412e-05,
+              0.08140071372778968
+            ],
+            "tangent_force_norm_n": 0.04799885071208999
+          }
+        ],
+        "max_touch": {
+          "bottom": 1860.6805658458281,
+          "left": 0.0,
+          "right": 42.86803490744074,
+          "top": 42.86803490744074
+        },
+        "sign": -1
+      }
+    ],
+    "14_unwanted_fixture_or_housing_collisions": "dev_fixture_clamp and connector_shoulder have contype/conaffinity enabled and can collide; contact-pair audit needed to distinguish legitimate shoulder/fixture impacts from insertion-wall contacts.",
+    "15_evaluator_data_leakage_risk": "Controller does not receive raw sensordata, but current make_observation passes axial_contact_force_n from contact_summary, which computes axial force using socket_frame orientation. That is a controller-visible value derived from evaluator/socket frame geometry and should be refactored.",
+    "16_seating_stop_force_role": "Seed103 peak contact contacts are listed in high_force_pairs_seed103; seating stop involvement is true if socket_seating_stop_* appears in those pairs.",
+    "17_metrics_socket_local": "Yes for current implementation: depth, lateral, pitch, and yaw use socket_frame axes. The lateral reference point should be audited because tip-relative-to-socket-frame can differ from centerline seating error.",
+    "18_baseline_zero_perturbation": [
+      {
+        "completion_time_s": null,
+        "controller": "OpenLoopBaseline",
+        "failure_reason": "insufficient_insertion_depth",
+        "final_metrics": {
+          "insertion_depth_m": 0.0019928225046891568,
+          "lateral_error_m": 0.015610475874322072,
+          "lateral_y_m": 0.0,
+          "lateral_z_m": -0.015610475874322072,
+          "pitch_error_deg": 12.104693817639877,
+          "yaw_error_deg": 0.0
+        },
+        "finite_pass": true,
+        "force_threshold_violation": false,
+        "max_control_delta_per_tick": [
+          0.0004333333333333359,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak": {
+          "command_history": [
+            {
+              "ctrl": [
+                0.06660689655172,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.93
+            },
+            {
+              "ctrl": [
+                0.0668034482758579,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.94
+            },
+            {
+              "ctrl": [
+                0.06699999999999581,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.95
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.96
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.97
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.98
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.99
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.0
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.01
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.02
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.03
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.04
+            }
+          ],
+          "contacts": [
+            {
+              "current_metric_norm_n": 84.13738353654989,
+              "frame_x_normal_world": [
+                -0.5452692619938408,
+                0.0,
+                -0.8382609569368551
+              ],
+              "geom1": "socket_bottom_wall",
+              "geom2": "connector_nose_bottom_chamfer",
+              "idx": 0,
+              "normal_force_n": 53.863440368686284,
+              "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+              "pos": [
+                0.05354216573584833,
+                0.0,
+                0.08055882186930077
+              ],
+              "tangent_force_norm_n": 64.63612844242354
+            }
+          ],
+          "force": 84.13738353654989,
+          "metrics": {
+            "insertion_depth_m": 0.0010117418394147218,
+            "lateral_error_m": 0.014113966416015367,
+            "lateral_y_m": 0.0,
+            "lateral_z_m": -0.014113966416015367,
+            "pitch_error_deg": 12.98954314393945,
+            "yaw_error_deg": 0.0
+          },
+          "time_s": 4.043999999999777
+        },
+        "perturbation": {
+          "seed": 0,
+          "socket_pitch_deg": 0.0,
+          "socket_pitch_rad": 0.0,
+          "socket_y_m": 0.0,
+          "socket_yaw_deg": 0.0,
+          "socket_yaw_rad": 0.0,
+          "socket_z_m": 0.0
+        },
+        "seed": null,
+        "success": false
+      },
+      {
+        "completion_time_s": null,
+        "controller": "OpenLoopBaseline",
+        "failure_reason": "insufficient_insertion_depth",
+        "final_metrics": {
+          "insertion_depth_m": 0.0019928225046891568,
+          "lateral_error_m": 0.015610475874322072,
+          "lateral_y_m": 0.0,
+          "lateral_z_m": -0.015610475874322072,
+          "pitch_error_deg": 12.104693817639877,
+          "yaw_error_deg": 0.0
+        },
+        "finite_pass": true,
+        "force_threshold_violation": false,
+        "max_control_delta_per_tick": [
+          0.0004333333333333359,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak": {
+          "command_history": [
+            {
+              "ctrl": [
+                0.06660689655172,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.93
+            },
+            {
+              "ctrl": [
+                0.0668034482758579,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.94
+            },
+            {
+              "ctrl": [
+                0.06699999999999581,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.95
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.96
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.97
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.98
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.99
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.0
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.01
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.02
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.03
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.04
+            }
+          ],
+          "contacts": [
+            {
+              "current_metric_norm_n": 84.13738353654989,
+              "frame_x_normal_world": [
+                -0.5452692619938408,
+                0.0,
+                -0.8382609569368551
+              ],
+              "geom1": "socket_bottom_wall",
+              "geom2": "connector_nose_bottom_chamfer",
+              "idx": 0,
+              "normal_force_n": 53.863440368686284,
+              "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+              "pos": [
+                0.05354216573584833,
+                0.0,
+                0.08055882186930077
+              ],
+              "tangent_force_norm_n": 64.63612844242354
+            }
+          ],
+          "force": 84.13738353654989,
+          "metrics": {
+            "insertion_depth_m": 0.0010117418394147218,
+            "lateral_error_m": 0.014113966416015367,
+            "lateral_y_m": 0.0,
+            "lateral_z_m": -0.014113966416015367,
+            "pitch_error_deg": 12.98954314393945,
+            "yaw_error_deg": 0.0
+          },
+          "time_s": 4.043999999999777
+        },
+        "perturbation": {
+          "seed": 0,
+          "socket_pitch_deg": 0.0,
+          "socket_pitch_rad": 0.0,
+          "socket_y_m": 0.0,
+          "socket_yaw_deg": 0.0,
+          "socket_yaw_rad": 0.0,
+          "socket_z_m": 0.0
+        },
+        "seed": null,
+        "success": false
+      },
+      {
+        "completion_time_s": null,
+        "controller": "OpenLoopBaseline",
+        "failure_reason": "insufficient_insertion_depth",
+        "final_metrics": {
+          "insertion_depth_m": 0.0019928225046891568,
+          "lateral_error_m": 0.015610475874322072,
+          "lateral_y_m": 0.0,
+          "lateral_z_m": -0.015610475874322072,
+          "pitch_error_deg": 12.104693817639877,
+          "yaw_error_deg": 0.0
+        },
+        "finite_pass": true,
+        "force_threshold_violation": false,
+        "max_control_delta_per_tick": [
+          0.0004333333333333359,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak": {
+          "command_history": [
+            {
+              "ctrl": [
+                0.06660689655172,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.93
+            },
+            {
+              "ctrl": [
+                0.0668034482758579,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.94
+            },
+            {
+              "ctrl": [
+                0.06699999999999581,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "INSERT",
+              "time_s": 3.95
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.96
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.97
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.98
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 3.99
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.0
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.01
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.02
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.03
+            },
+            {
+              "ctrl": [
+                0.067,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "event": "",
+              "state": "SEAT_VERIFY",
+              "time_s": 4.04
+            }
+          ],
+          "contacts": [
+            {
+              "current_metric_norm_n": 84.13738353654989,
+              "frame_x_normal_world": [
+                -0.5452692619938408,
+                0.0,
+                -0.8382609569368551
+              ],
+              "geom1": "socket_bottom_wall",
+              "geom2": "connector_nose_bottom_chamfer",
+              "idx": 0,
+              "normal_force_n": 53.863440368686284,
+              "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+              "pos": [
+                0.05354216573584833,
+                0.0,
+                0.08055882186930077
+              ],
+              "tangent_force_norm_n": 64.63612844242354
+            }
+          ],
+          "force": 84.13738353654989,
+          "metrics": {
+            "insertion_depth_m": 0.0010117418394147218,
+            "lateral_error_m": 0.014113966416015367,
+            "lateral_y_m": 0.0,
+            "lateral_z_m": -0.014113966416015367,
+            "pitch_error_deg": 12.98954314393945,
+            "yaw_error_deg": 0.0
+          },
+          "time_s": 4.043999999999777
+        },
+        "perturbation": {
+          "seed": 0,
+          "socket_pitch_deg": 0.0,
+          "socket_pitch_rad": 0.0,
+          "socket_y_m": 0.0,
+          "socket_yaw_deg": 0.0,
+          "socket_yaw_rad": 0.0,
+          "socket_z_m": 0.0
+        },
+        "seed": null,
+        "success": false
+      }
+    ],
+    "1_insertion_depth_calculation": "sensors.insertion_metrics computes dot(connector_tip - socket_entrance, socket_frame_x_axis); current reference is connector_tip vs socket_entrance.",
+    "2_lateral_error_frame": "sensors.insertion_metrics projects connector_tip - socket_frame onto socket_frame Y/Z axes, then hypot.",
+    "3_pitch_yaw_error_calculation": "relative rotation rel = R_socket.T @ R_connector; yaw atan2(rel[1,0], rel[0,0]); pitch atan2(-rel[2,0], hypot(rel[2,1], rel[2,2])).",
+    "4_peak_contact_force_calculation": "sensors.contact_summary iterates all data.ncon contacts, calls mujoco.mj_contactForce, and records max(norm(force[:3])).",
+    "5_force_type": "The recorded force is the maximum Euclidean norm of the first three contact-frame force components over all contacts. total_force_n is the sum of those norms over all contacts. It is not filtered to connector/socket pairs.",
+    "6_high_force_pairs_seed103": [
+      {
+        "max_current_metric_norm_n": 687.0696563021078,
+        "pair": "connector_nose :: socket_bottom_wall"
+      },
+      {
+        "max_current_metric_norm_n": 546.2355712874584,
+        "pair": "connector_nose :: socket_right_wall"
+      },
+      {
+        "max_current_metric_norm_n": 298.41930485806785,
+        "pair": "connector_nose_top_chamfer :: socket_right_wall"
+      }
+    ],
+    "7_actuator_commands_preceding_seed103_peak": [
+      {
+        "ctrl": [
+          0.0193272727272717,
+          -0.006906252880092424,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.57
+      },
+      {
+        "ctrl": [
+          0.020363636363635224,
+          -0.0069813275050101,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.58
+      },
+      {
+        "ctrl": [
+          0.021399999999998743,
+          -0.0075232514409422835,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.59
+      },
+      {
+        "ctrl": [
+          0.02243636363636227,
+          -0.008172857366190361,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.6
+      },
+      {
+        "ctrl": [
+          0.02347272727272579,
+          -0.008475881467771057,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.61
+      },
+      {
+        "ctrl": [
+          0.024509090909089315,
+          -0.008422467310872268,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.62
+      },
+      {
+        "ctrl": [
+          0.025545454545452834,
+          -0.008003764976958169,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.63
+      },
+      {
+        "ctrl": [
+          0.026581818181816357,
+          -0.007609043971183778,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.64
+      },
+      {
+        "ctrl": [
+          0.027618181818179877,
+          -0.007522665122678931,
+          -0.011875,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "",
+        "state": "INSERT",
+        "time_s": 3.65
+      },
+      {
+        "ctrl": [
+          -0.016,
+          -0.004,
+          -0.004,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "blocked_insert:search_index=6",
+        "state": "SEARCH",
+        "time_s": 3.66
+      },
+      {
+        "ctrl": [
+          -0.016,
+          0.004,
+          -0.004,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "safe_force_backoff:search_index=7",
+        "state": "SEARCH",
+        "time_s": 3.67
+      },
+      {
+        "ctrl": [
+          -0.016,
+          -0.008,
+          -0.004,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event": "safe_force_backoff:search_index=8",
+        "state": "SEARCH",
+        "time_s": 3.68
+      }
+    ],
+    "8_actuator_and_joint_parameters": {
+      "actuators": {
+        "act_stage_pitch": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.16,
+            0.16
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -6.0,
+            6.0
+          ],
+          "kp_from_gainprm0": 20.0
+        },
+        "act_stage_roll": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.18,
+            0.18
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -6.0,
+            6.0
+          ],
+          "kp_from_gainprm0": 18.0
+        },
+        "act_stage_x": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.025,
+            0.075
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -70.0,
+            70.0
+          ],
+          "kp_from_gainprm0": 1150.0
+        },
+        "act_stage_y": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.014,
+            0.014
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -55.0,
+            55.0
+          ],
+          "kp_from_gainprm0": 980.0
+        },
+        "act_stage_yaw": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.22,
+            0.22
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -6.0,
+            6.0
+          ],
+          "kp_from_gainprm0": 20.0
+        },
+        "act_stage_z": {
+          "ctrl_limited": true,
+          "ctrlrange": [
+            -0.014,
+            0.014
+          ],
+          "force_limited": true,
+          "forcerange": [
+            -55.0,
+            55.0
+          ],
+          "kp_from_gainprm0": 980.0
+        }
+      },
+      "controller_config": {
+        "approach_x_m": -0.016,
+        "contact_x_m": 0.01,
+        "deflection_gain": 0.45,
+        "max_retries": 42,
+        "safe_axial_force_n": 62.0,
+        "search_radius_m": 0.009,
+        "search_step_m": 0.003,
+        "seat_x_m": 0.067,
+        "touch_gain": 0.0012
+      },
+      "joints": {
+        "compliance_pitch": {
+          "armature": 0.0004,
+          "damping": 0.026,
+          "range": [
+            -0.18,
+            0.18
+          ],
+          "stiffness": 0.08,
+          "type": 3
+        },
+        "compliance_roll": {
+          "armature": 0.0004,
+          "damping": 0.03,
+          "range": [
+            -0.16,
+            0.16
+          ],
+          "stiffness": 0.1,
+          "type": 3
+        },
+        "compliance_y": {
+          "armature": 0.001,
+          "damping": 1.4,
+          "range": [
+            -0.007,
+            0.007
+          ],
+          "stiffness": 55.0,
+          "type": 2
+        },
+        "compliance_yaw": {
+          "armature": 0.0004,
+          "damping": 0.026,
+          "range": [
+            -0.24,
+            0.24
+          ],
+          "stiffness": 0.08,
+          "type": 3
+        },
+        "compliance_z": {
+          "armature": 0.001,
+          "damping": 1.4,
+          "range": [
+            -0.007,
+            0.007
+          ],
+          "stiffness": 55.0,
+          "type": 2
+        },
+        "stage_pitch": {
+          "armature": 0.003,
+          "damping": 0.2,
+          "range": [
+            -0.16,
+            0.16
+          ],
+          "stiffness": 0.0,
+          "type": 3
+        },
+        "stage_roll": {
+          "armature": 0.003,
+          "damping": 0.2,
+          "range": [
+            -0.18,
+            0.18
+          ],
+          "stiffness": 0.0,
+          "type": 3
+        },
+        "stage_x": {
+          "armature": 0.01,
+          "damping": 1.0,
+          "range": [
+            -0.025,
+            0.075
+          ],
+          "stiffness": 0.0,
+          "type": 2
+        },
+        "stage_y": {
+          "armature": 0.008,
+          "damping": 0.9,
+          "range": [
+            -0.014,
+            0.014
+          ],
+          "stiffness": 0.0,
+          "type": 2
+        },
+        "stage_yaw": {
+          "armature": 0.003,
+          "damping": 0.2,
+          "range": [
+            -0.22,
+            0.22
+          ],
+          "stiffness": 0.0,
+          "type": 3
+        },
+        "stage_z": {
+          "armature": 0.008,
+          "damping": 0.9,
+          "range": [
+            -0.014,
+            0.014
+          ],
+          "stiffness": 0.0,
+          "type": 2
+        }
+      }
+    },
+    "9_discontinuous_target_jumps": {
+      "finding": "Search/backoff can jump X by approach/contact deltas and Y/Z by discrete search points; no explicit rate limiter exists.",
+      "seed103_tactile_max_control_delta_per_10ms_tick": [
+        0.083,
+        0.018484662789994846,
+        0.011875,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "code_references": {
+    "contact_summary": {
+      "file": "src/dexcharge/sensors.py",
+      "line_end": 115,
+      "line_start": 98,
+      "symbol": "contact_summary"
+    },
+    "controller_command_clamp": {
+      "file": "src/dexcharge/controller.py",
+      "line_end": 95,
+      "line_start": 76,
+      "symbol": "_command"
+    },
+    "controller_observation": {
+      "file": "src/dexcharge/controller.py",
+      "line_end": 47,
+      "line_start": 23,
+      "symbol": "ControllerObservation"
+    },
+    "initialize_episode_state": {
+      "file": "src/dexcharge/episode.py",
+      "line_end": 50,
+      "line_start": 39,
+      "symbol": "initialize_episode_state"
+    },
+    "insertion_metrics": {
+      "file": "src/dexcharge/sensors.py",
+      "line_end": 95,
+      "line_start": 71,
+      "symbol": "insertion_metrics"
+    },
+    "make_observation": {
+      "file": "src/dexcharge/episode.py",
+      "line_end": 82,
+      "line_start": 53,
+      "symbol": "make_observation"
+    },
+    "tactile_step": {
+      "file": "src/dexcharge/controller.py",
+      "line_end": 272,
+      "line_start": 174,
+      "symbol": "step"
+    }
+  },
+  "created_at_unix": 1781970631.964576,
+  "failed_instrumentation_attempts": [
+    {
+      "command": "submissions/dexcharge/.venv/bin/python - <<PY ... invalid conditional import ... PY",
+      "exit_code": 1,
+      "impact": "No repository file was changed; rerun with corrected instrumentation script.",
+      "stderr": "SyntaxError: invalid syntax at: from dexcharge.controller import CONTROLLER_TYPES if False else BaseException",
+      "stdout": "",
+      "timestamp_unix": 1781970631.23752
+    }
+  ],
+  "seed_103_tactile_peak_trace": {
+    "completion_time_s": null,
+    "controller": "BlindTactileController",
+    "failure_reason": "force_threshold_violation",
+    "final_metrics": {
+      "insertion_depth_m": -0.0022042294468384996,
+      "lateral_error_m": 0.023071162825346082,
+      "lateral_y_m": -0.01127911269019099,
+      "lateral_z_m": -0.020126106703374193,
+      "pitch_error_deg": -1.7700307803664683,
+      "yaw_error_deg": -11.421249860750956
+    },
+    "finite_pass": true,
+    "force_threshold_violation": true,
+    "max_control_delta_per_tick": [
+      0.083,
+      0.018484662789994846,
+      0.011875,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak": {
+      "command_history": [
+        {
+          "ctrl": [
+            0.0193272727272717,
+            -0.006906252880092424,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.57
+        },
+        {
+          "ctrl": [
+            0.020363636363635224,
+            -0.0069813275050101,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.58
+        },
+        {
+          "ctrl": [
+            0.021399999999998743,
+            -0.0075232514409422835,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.59
+        },
+        {
+          "ctrl": [
+            0.02243636363636227,
+            -0.008172857366190361,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.6
+        },
+        {
+          "ctrl": [
+            0.02347272727272579,
+            -0.008475881467771057,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.61
+        },
+        {
+          "ctrl": [
+            0.024509090909089315,
+            -0.008422467310872268,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.62
+        },
+        {
+          "ctrl": [
+            0.025545454545452834,
+            -0.008003764976958169,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.63
+        },
+        {
+          "ctrl": [
+            0.026581818181816357,
+            -0.007609043971183778,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.64
+        },
+        {
+          "ctrl": [
+            0.027618181818179877,
+            -0.007522665122678931,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 3.65
+        },
+        {
+          "ctrl": [
+            -0.016,
+            -0.004,
+            -0.004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "blocked_insert:search_index=6",
+          "state": "SEARCH",
+          "time_s": 3.66
+        },
+        {
+          "ctrl": [
+            -0.016,
+            0.004,
+            -0.004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "safe_force_backoff:search_index=7",
+          "state": "SEARCH",
+          "time_s": 3.67
+        },
+        {
+          "ctrl": [
+            -0.016,
+            -0.008,
+            -0.004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "safe_force_backoff:search_index=8",
+          "state": "SEARCH",
+          "time_s": 3.68
+        }
+      ],
+      "contacts": [
+        {
+          "current_metric_norm_n": 546.2355712874584,
+          "frame_x_normal_world": [
+            -0.11408442443474229,
+            0.9933747035603913,
+            -0.013836272174923048
+          ],
+          "geom1": "socket_right_wall",
+          "geom2": "connector_nose",
+          "idx": 0,
+          "normal_force_n": 523.7830800941633,
+          "pair": "connector_nose :: socket_right_wall",
+          "pos": [
+            0.05316823865872,
+            -0.016004906632548277,
+            0.0827409207415362
+          ],
+          "tangent_force_norm_n": 154.99865917745015
+        },
+        {
+          "current_metric_norm_n": 294.75687420702235,
+          "frame_x_normal_world": [
+            -0.11408442443474229,
+            0.9933747035603913,
+            -0.013836272174923048
+          ],
+          "geom1": "socket_right_wall",
+          "geom2": "connector_nose",
+          "idx": 1,
+          "normal_force_n": 286.754786040476,
+          "pair": "connector_nose :: socket_right_wall",
+          "pos": [
+            0.05529077133418868,
+            -0.015956458804114837,
+            0.08265732663304616
+          ],
+          "tangent_force_norm_n": 68.21515649161262
+        },
+        {
+          "current_metric_norm_n": 298.41930485806785,
+          "frame_x_normal_world": [
+            -0.11408442443474232,
+            0.9933747035603913,
+            -0.013836272174923048
+          ],
+          "geom1": "socket_right_wall",
+          "geom2": "connector_nose_top_chamfer",
+          "idx": 2,
+          "normal_force_n": 273.64322893897605,
+          "pair": "connector_nose_top_chamfer :: socket_right_wall",
+          "pos": [
+            0.05314542177383305,
+            -0.015806231691836196,
+            0.08273815348710122
+          ],
+          "tangent_force_norm_n": 119.05236145420872
+        },
+        {
+          "current_metric_norm_n": 267.2280822393276,
+          "frame_x_normal_world": [
+            -0.11408442443474232,
+            0.9933747035603913,
+            -0.013836272174923048
+          ],
+          "geom1": "socket_right_wall",
+          "geom2": "connector_nose_top_chamfer",
+          "idx": 3,
+          "normal_force_n": 246.91462940895045,
+          "pair": "connector_nose_top_chamfer :: socket_right_wall",
+          "pos": [
+            0.053268963244223505,
+            -0.01580341179839895,
+            0.08273328791344094
+          ],
+          "tangent_force_norm_n": 102.19595745991855
+        },
+        {
+          "current_metric_norm_n": 687.0696563021078,
+          "frame_x_normal_world": [
+            -0.5706496083603116,
+            -0.820916332953316,
+            0.02134007424316329
+          ],
+          "geom1": "socket_bottom_wall",
+          "geom2": "connector_nose",
+          "idx": 4,
+          "normal_force_n": 536.793266133555,
+          "pair": "connector_nose :: socket_bottom_wall",
+          "pos": [
+            0.05324786107154667,
+            -0.002714378461202432,
+            0.07957463521055375
+          ],
+          "tangent_force_norm_n": 428.8562720128586
+        },
+        {
+          "current_metric_norm_n": 687.0696563021078,
+          "frame_x_normal_world": [
+            -0.5706496083603116,
+            -0.820916332953316,
+            0.02134007424316329
+          ],
+          "geom1": "socket_bottom_wall",
+          "geom2": "connector_nose",
+          "idx": 5,
+          "normal_force_n": 536.793266133555,
+          "pair": "connector_nose :: socket_bottom_wall",
+          "pos": [
+            0.05324786107154667,
+            -0.002714378461202432,
+            0.07957463521055375
+          ],
+          "tangent_force_norm_n": 428.8562720128586
+        }
+      ],
+      "force": 687.0696563021078,
+      "metrics": {
+        "insertion_depth_m": 0.0045611577139382945,
+        "lateral_error_m": 0.019211907123096342,
+        "lateral_y_m": -0.007908286139111107,
+        "lateral_z_m": -0.017508751687325488,
+        "pitch_error_deg": -1.1970479036355082,
+        "yaw_error_deg": 10.354716194830257
+      },
+      "time_s": 3.681999999999816
+    },
+    "perturbation": {
+      "seed": 103,
+      "socket_pitch_deg": 2.1610718735605934,
+      "socket_pitch_rad": 0.03771781956587495,
+      "socket_y_m": -0.00299706827643284,
+      "socket_yaw_deg": -3.815883262868338,
+      "socket_yaw_rad": -0.06659972680879678,
+      "socket_z_m": -0.004410908437983238
+    },
+    "seed": 103,
+    "success": false
+  },
+  "seed_105_tactile_peak_trace": {
+    "completion_time_s": null,
+    "controller": "BlindTactileController",
+    "failure_reason": "lateral_error_too_high",
+    "final_metrics": {
+      "insertion_depth_m": 0.03474976618960739,
+      "lateral_error_m": 0.03151132031613114,
+      "lateral_y_m": -0.010687148181749824,
+      "lateral_z_m": -0.02964368687945446,
+      "pitch_error_deg": 5.2410969172887185,
+      "yaw_error_deg": 4.114994332410051
+    },
+    "finite_pass": true,
+    "force_threshold_violation": false,
+    "max_control_delta_per_tick": [
+      0.083,
+      0.003125,
+      0.011875,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak": {
+      "command_history": [
+        {
+          "ctrl": [
+            0.067,
+            -0.0008749999999999999,
+            -0.011875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "seat_depth_commanded",
+          "state": "SEAT_VERIFY",
+          "time_s": 1.69
+        },
+        {
+          "ctrl": [
+            -0.016,
+            -0.004,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "stalled_verify_progress:search_index=1",
+          "state": "SEARCH",
+          "time_s": 1.7
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.006500000000000001,
+            -0.0025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "SEARCH",
+          "time_s": 1.71
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.006500000000000001,
+            -0.0025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "SEARCH",
+          "time_s": 1.72
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.006500000000000001,
+            -0.0025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "SEARCH",
+          "time_s": 1.73
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.005915336733309208,
+            -0.0025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "SEARCH",
+          "time_s": 1.74
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.0055859426034045555,
+            -0.0025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "SEARCH",
+          "time_s": 1.75
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.005777477178277795,
+            -0.0023697161085337566,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "search_sample_ready",
+          "state": "ALIGN",
+          "time_s": 1.76
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.005907944699110304,
+            -0.0004496457594548641,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.77
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.007890418656183795,
+            0.0006721877006060879,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.78
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.009227609690401005,
+            0.0018029138315922345,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.79
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.009069747992117756,
+            0.0013884175614909996,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.8
+        }
+      ],
+      "contacts": [
+        {
+          "current_metric_norm_n": 112.46469869931838,
+          "frame_x_normal_world": [
+            -0.9411380302672172,
+            -0.12737641206613928,
+            0.31310454745004884
+          ],
+          "geom1": "socket_bottom_wall",
+          "geom2": "connector_nose_bottom_chamfer",
+          "idx": 0,
+          "normal_force_n": 110.19645143599777,
+          "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+          "pos": [
+            0.05324732843344832,
+            0.004491884985774218,
+            0.09129900164329981
+          ],
+          "tangent_force_norm_n": 22.47332962518567
+        },
+        {
+          "current_metric_norm_n": 0.0,
+          "frame_x_normal_world": [
+            -0.9411380302672183,
+            -0.12737641206613995,
+            0.31310454745004546
+          ],
+          "geom1": "socket_bottom_wall",
+          "geom2": "connector_nose_bottom_chamfer",
+          "idx": 1,
+          "normal_force_n": 0.0,
+          "pair": "connector_nose_bottom_chamfer :: socket_bottom_wall",
+          "pos": [
+            0.05342975866855195,
+            0.004445172783372966,
+            0.09134605546176978
+          ],
+          "tangent_force_norm_n": 0.0
+        }
+      ],
+      "force": 112.46469869931838,
+      "metrics": {
+        "insertion_depth_m": -0.0009283653327870047,
+        "lateral_error_m": 0.011746308477605221,
+        "lateral_y_m": -0.00605537849518637,
+        "lateral_z_m": -0.01006519518594124,
+        "pitch_error_deg": -1.6641834831412239,
+        "yaw_error_deg": 15.289658612076174
+      },
+      "time_s": 1.8040000000000014
+    },
+    "perturbation": {
+      "seed": 105,
+      "socket_pitch_deg": 0.040226050618526576,
+      "socket_pitch_rad": 0.0007020770283671903,
+      "socket_y_m": 0.0022111253376247133,
+      "socket_yaw_deg": -4.839246534640516,
+      "socket_yaw_rad": -0.08446078534520284,
+      "socket_z_m": 0.00786335640770013
+    },
+    "seed": 105,
+    "success": false
+  },
+  "seed_107_tactile_peak_trace": {
+    "completion_time_s": null,
+    "controller": "BlindTactileController",
+    "failure_reason": "insufficient_insertion_depth",
+    "final_metrics": {
+      "insertion_depth_m": -0.055135586100361504,
+      "lateral_error_m": 0.010483279581873471,
+      "lateral_y_m": -0.002460339953651878,
+      "lateral_z_m": -0.010190479777919658,
+      "pitch_error_deg": -8.826942085386827,
+      "yaw_error_deg": 14.578460222733492
+    },
+    "finite_pass": true,
+    "force_threshold_violation": false,
+    "max_control_delta_per_tick": [
+      0.083,
+      0.019875,
+      0.011875,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak": {
+      "command_history": [
+        {
+          "ctrl": [
+            0.01,
+            -0.00700513284850271,
+            -0.0029319405322890918,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.81
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.00461281603779394,
+            -0.005197385289705965,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.82
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.0034868540739088883,
+            -0.0072815944665294875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "ALIGN",
+          "time_s": 1.83
+        },
+        {
+          "ctrl": [
+            0.01,
+            -0.004570090245879295,
+            -0.007566407880683978,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "aligned_try_insert",
+          "state": "INSERT",
+          "time_s": 1.84
+        },
+        {
+          "ctrl": [
+            0.011036363636363638,
+            -0.005445090245879295,
+            -0.007689579496556106,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.85
+        },
+        {
+          "ctrl": [
+            0.012072727272727273,
+            -0.005445090245879295,
+            -0.008198233091662142,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.86
+        },
+        {
+          "ctrl": [
+            0.013109090909090912,
+            -0.0047635474608936565,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.87
+        },
+        {
+          "ctrl": [
+            0.01414545454545455,
+            -0.0038238869922805545,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.88
+        },
+        {
+          "ctrl": [
+            0.015181818181818187,
+            -0.003695090245879295,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.89
+        },
+        {
+          "ctrl": [
+            0.016218181818181823,
+            -0.003695090245879295,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.9
+        },
+        {
+          "ctrl": [
+            0.01725454545454546,
+            -0.0037788395404458556,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.91
+        },
+        {
+          "ctrl": [
+            0.0182909090909091,
+            -0.004297053985931655,
+            -0.008441407880683979,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "event": "",
+          "state": "INSERT",
+          "time_s": 1.92
+        }
+      ],
+      "contacts": [
+        {
+          "current_metric_norm_n": 106.79195414585571,
+          "frame_x_normal_world": [
+            -0.9807130639879894,
+            -0.1161938027589888,
+            -0.157165156201034
+          ],
+          "geom1": "socket_bottom_wall",
+          "geom2": "connector_nose",
+          "idx": 0,
+          "normal_force_n": 106.30604450402302,
+          "pair": "connector_nose :: socket_bottom_wall",
+          "pos": [
+            0.05202773795235205,
+            0.002056248613926903,
+            0.08277572315170775
+          ],
+          "tangent_force_norm_n": 10.175773788721227
+        }
+      ],
+      "force": 106.79195414585571,
+      "metrics": {
+        "insertion_depth_m": 0.001059144058972551,
+        "lateral_error_m": 0.016991437038303723,
+        "lateral_y_m": 0.0034524273529934744,
+        "lateral_z_m": -0.016636997265099915,
+        "pitch_error_deg": -10.441268641969408,
+        "yaw_error_deg": 6.7525104896700405
+      },
+      "time_s": 1.9260000000000015
+    },
+    "perturbation": {
+      "seed": 107,
+      "socket_pitch_deg": 1.408703312212974,
+      "socket_pitch_rad": 0.024586510981866042,
+      "socket_y_m": 0.0023765747104041246,
+      "socket_yaw_deg": 0.03284858303095861,
+      "socket_yaw_rad": 0.0005733159285049662,
+      "socket_z_m": -0.00035698289085017444
+    },
+    "seed": 107,
+    "success": false
+  },
+  "status": "pre-edit root cause report generated from unmodified Phase 1B starting implementation",
+  "zero_tactile_reference": [
+    {
+      "completion_time_s": null,
+      "controller": "BlindTactileController",
+      "failure_reason": "force_threshold_violation",
+      "final_metrics": {
+        "insertion_depth_m": 0.02732546477490802,
+        "lateral_error_m": 0.0077722001730244,
+        "lateral_y_m": 0.006792178375823174,
+        "lateral_z_m": -0.0037780164690695284,
+        "pitch_error_deg": 4.033739951313671,
+        "yaw_error_deg": 4.531277270573824
+      },
+      "finite_pass": true,
+      "force_threshold_violation": true,
+      "max_control_delta_per_tick": [
+        0.083,
+        0.018125,
+        0.01897877893493663,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak": {
+        "command_history": [
+          {
+            "ctrl": [
+              0.017254545454544655,
+              0.0107365516696455,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.11
+          },
+          {
+            "ctrl": [
+              0.018290909090908178,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.12
+          },
+          {
+            "ctrl": [
+              0.0193272727272717,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.13
+          },
+          {
+            "ctrl": [
+              0.020363636363635224,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.14
+          },
+          {
+            "ctrl": [
+              0.021399999999998743,
+              0.010241183084166041,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.15
+          },
+          {
+            "ctrl": [
+              0.02243636363636227,
+              0.010837626523333803,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.16
+          },
+          {
+            "ctrl": [
+              0.02347272727272579,
+              0.01121702720164495,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.17
+          },
+          {
+            "ctrl": [
+              0.024509090909089315,
+              0.01120191488992594,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.18
+          },
+          {
+            "ctrl": [
+              0.025545454545452834,
+              0.010897328558588666,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.19
+          },
+          {
+            "ctrl": [
+              0.026581818181816357,
+              0.010593254185500799,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.2
+          },
+          {
+            "ctrl": [
+              0.027618181818179877,
+              0.010551082292223877,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.21
+          },
+          {
+            "ctrl": [
+              -0.016,
+              0.0,
+              -0.004,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "blocked_insert:search_index=5",
+            "state": "SEARCH",
+            "time_s": 3.22
+          }
+        ],
+        "contacts": [
+          {
+            "current_metric_norm_n": 578.8160930985081,
+            "frame_x_normal_world": [
+              -0.08557058448666625,
+              -0.9957588967631149,
+              -0.033791930807737215
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 0,
+            "normal_force_n": 544.7136437091792,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.054821735160436647,
+              0.015125586215869144,
+              0.0859296029919614
+            ],
+            "tangent_force_norm_n": 195.74247364047005
+          },
+          {
+            "current_metric_norm_n": 535.3812078637227,
+            "frame_x_normal_world": [
+              -0.08557058448667697,
+              -0.9957588967631139,
+              -0.03379193080773839
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 1,
+            "normal_force_n": 515.4256334726317,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.05571096186010134,
+              0.015087562537056006,
+              0.08592831262586205
+            ],
+            "tangent_force_norm_n": 144.8083357164045
+          },
+          {
+            "current_metric_norm_n": 165.072910381422,
+            "frame_x_normal_world": [
+              -0.28671972965883,
+              -0.8718109790743908,
+              0.397161696780694
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 2,
+            "normal_force_n": 157.37578209431982,
+            "pair": "connector_nose_top_chamfer :: socket_left_wall",
+            "pos": [
+              0.05431056118654571,
+              0.015103665967861106,
+              0.08695500469850401
+            ],
+            "tangent_force_norm_n": 49.8189617715398
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 3,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 4,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          }
+        ],
+        "force": 616.8380408917913,
+        "metrics": {
+          "insertion_depth_m": 0.004435589382554429,
+          "lateral_error_m": 0.01880036054912061,
+          "lateral_y_m": 0.008481995188218648,
+          "lateral_z_m": -0.016778239311798074,
+          "pitch_error_deg": -6.2352212559912985,
+          "yaw_error_deg": -5.123305731817651
+        },
+        "time_s": 3.2259999999998663
+      },
+      "perturbation": {
+        "seed": 0,
+        "socket_pitch_deg": 0.0,
+        "socket_pitch_rad": 0.0,
+        "socket_y_m": 0.0,
+        "socket_yaw_deg": 0.0,
+        "socket_yaw_rad": 0.0,
+        "socket_z_m": 0.0
+      },
+      "seed": null,
+      "success": false
+    },
+    {
+      "completion_time_s": null,
+      "controller": "BlindTactileController",
+      "failure_reason": "force_threshold_violation",
+      "final_metrics": {
+        "insertion_depth_m": 0.02732546477490802,
+        "lateral_error_m": 0.0077722001730244,
+        "lateral_y_m": 0.006792178375823174,
+        "lateral_z_m": -0.0037780164690695284,
+        "pitch_error_deg": 4.033739951313671,
+        "yaw_error_deg": 4.531277270573824
+      },
+      "finite_pass": true,
+      "force_threshold_violation": true,
+      "max_control_delta_per_tick": [
+        0.083,
+        0.018125,
+        0.01897877893493663,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak": {
+        "command_history": [
+          {
+            "ctrl": [
+              0.017254545454544655,
+              0.0107365516696455,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.11
+          },
+          {
+            "ctrl": [
+              0.018290909090908178,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.12
+          },
+          {
+            "ctrl": [
+              0.0193272727272717,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.13
+          },
+          {
+            "ctrl": [
+              0.020363636363635224,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.14
+          },
+          {
+            "ctrl": [
+              0.021399999999998743,
+              0.010241183084166041,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.15
+          },
+          {
+            "ctrl": [
+              0.02243636363636227,
+              0.010837626523333803,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.16
+          },
+          {
+            "ctrl": [
+              0.02347272727272579,
+              0.01121702720164495,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.17
+          },
+          {
+            "ctrl": [
+              0.024509090909089315,
+              0.01120191488992594,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.18
+          },
+          {
+            "ctrl": [
+              0.025545454545452834,
+              0.010897328558588666,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.19
+          },
+          {
+            "ctrl": [
+              0.026581818181816357,
+              0.010593254185500799,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.2
+          },
+          {
+            "ctrl": [
+              0.027618181818179877,
+              0.010551082292223877,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.21
+          },
+          {
+            "ctrl": [
+              -0.016,
+              0.0,
+              -0.004,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "blocked_insert:search_index=5",
+            "state": "SEARCH",
+            "time_s": 3.22
+          }
+        ],
+        "contacts": [
+          {
+            "current_metric_norm_n": 578.8160930985081,
+            "frame_x_normal_world": [
+              -0.08557058448666625,
+              -0.9957588967631149,
+              -0.033791930807737215
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 0,
+            "normal_force_n": 544.7136437091792,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.054821735160436647,
+              0.015125586215869144,
+              0.0859296029919614
+            ],
+            "tangent_force_norm_n": 195.74247364047005
+          },
+          {
+            "current_metric_norm_n": 535.3812078637227,
+            "frame_x_normal_world": [
+              -0.08557058448667697,
+              -0.9957588967631139,
+              -0.03379193080773839
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 1,
+            "normal_force_n": 515.4256334726317,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.05571096186010134,
+              0.015087562537056006,
+              0.08592831262586205
+            ],
+            "tangent_force_norm_n": 144.8083357164045
+          },
+          {
+            "current_metric_norm_n": 165.072910381422,
+            "frame_x_normal_world": [
+              -0.28671972965883,
+              -0.8718109790743908,
+              0.397161696780694
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 2,
+            "normal_force_n": 157.37578209431982,
+            "pair": "connector_nose_top_chamfer :: socket_left_wall",
+            "pos": [
+              0.05431056118654571,
+              0.015103665967861106,
+              0.08695500469850401
+            ],
+            "tangent_force_norm_n": 49.8189617715398
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 3,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 4,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          }
+        ],
+        "force": 616.8380408917913,
+        "metrics": {
+          "insertion_depth_m": 0.004435589382554429,
+          "lateral_error_m": 0.01880036054912061,
+          "lateral_y_m": 0.008481995188218648,
+          "lateral_z_m": -0.016778239311798074,
+          "pitch_error_deg": -6.2352212559912985,
+          "yaw_error_deg": -5.123305731817651
+        },
+        "time_s": 3.2259999999998663
+      },
+      "perturbation": {
+        "seed": 0,
+        "socket_pitch_deg": 0.0,
+        "socket_pitch_rad": 0.0,
+        "socket_y_m": 0.0,
+        "socket_yaw_deg": 0.0,
+        "socket_yaw_rad": 0.0,
+        "socket_z_m": 0.0
+      },
+      "seed": null,
+      "success": false
+    },
+    {
+      "completion_time_s": null,
+      "controller": "BlindTactileController",
+      "failure_reason": "force_threshold_violation",
+      "final_metrics": {
+        "insertion_depth_m": 0.02732546477490802,
+        "lateral_error_m": 0.0077722001730244,
+        "lateral_y_m": 0.006792178375823174,
+        "lateral_z_m": -0.0037780164690695284,
+        "pitch_error_deg": 4.033739951313671,
+        "yaw_error_deg": 4.531277270573824
+      },
+      "finite_pass": true,
+      "force_threshold_violation": true,
+      "max_control_delta_per_tick": [
+        0.083,
+        0.018125,
+        0.01897877893493663,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak": {
+        "command_history": [
+          {
+            "ctrl": [
+              0.017254545454544655,
+              0.0107365516696455,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.11
+          },
+          {
+            "ctrl": [
+              0.018290909090908178,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.12
+          },
+          {
+            "ctrl": [
+              0.0193272727272717,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.13
+          },
+          {
+            "ctrl": [
+              0.020363636363635224,
+              0.010124999999999999,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.14
+          },
+          {
+            "ctrl": [
+              0.021399999999998743,
+              0.010241183084166041,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.15
+          },
+          {
+            "ctrl": [
+              0.02243636363636227,
+              0.010837626523333803,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.16
+          },
+          {
+            "ctrl": [
+              0.02347272727272579,
+              0.01121702720164495,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.17
+          },
+          {
+            "ctrl": [
+              0.024509090909089315,
+              0.01120191488992594,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.18
+          },
+          {
+            "ctrl": [
+              0.025545454545452834,
+              0.010897328558588666,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.19
+          },
+          {
+            "ctrl": [
+              0.026581818181816357,
+              0.010593254185500799,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.2
+          },
+          {
+            "ctrl": [
+              0.027618181818179877,
+              0.010551082292223877,
+              -0.00978167611328656,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "",
+            "state": "INSERT",
+            "time_s": 3.21
+          },
+          {
+            "ctrl": [
+              -0.016,
+              0.0,
+              -0.004,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "event": "blocked_insert:search_index=5",
+            "state": "SEARCH",
+            "time_s": 3.22
+          }
+        ],
+        "contacts": [
+          {
+            "current_metric_norm_n": 578.8160930985081,
+            "frame_x_normal_world": [
+              -0.08557058448666625,
+              -0.9957588967631149,
+              -0.033791930807737215
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 0,
+            "normal_force_n": 544.7136437091792,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.054821735160436647,
+              0.015125586215869144,
+              0.0859296029919614
+            ],
+            "tangent_force_norm_n": 195.74247364047005
+          },
+          {
+            "current_metric_norm_n": 535.3812078637227,
+            "frame_x_normal_world": [
+              -0.08557058448667697,
+              -0.9957588967631139,
+              -0.03379193080773839
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose",
+            "idx": 1,
+            "normal_force_n": 515.4256334726317,
+            "pair": "connector_nose :: socket_left_wall",
+            "pos": [
+              0.05571096186010134,
+              0.015087562537056006,
+              0.08592831262586205
+            ],
+            "tangent_force_norm_n": 144.8083357164045
+          },
+          {
+            "current_metric_norm_n": 165.072910381422,
+            "frame_x_normal_world": [
+              -0.28671972965883,
+              -0.8718109790743908,
+              0.397161696780694
+            ],
+            "geom1": "socket_left_wall",
+            "geom2": "connector_nose_top_chamfer",
+            "idx": 2,
+            "normal_force_n": 157.37578209431982,
+            "pair": "connector_nose_top_chamfer :: socket_left_wall",
+            "pos": [
+              0.05431056118654571,
+              0.015103665967861106,
+              0.08695500469850401
+            ],
+            "tangent_force_norm_n": 49.8189617715398
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 3,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          },
+          {
+            "current_metric_norm_n": 616.8380408917913,
+            "frame_x_normal_world": [
+              -0.11149832904057697,
+              0.9936958088225857,
+              0.011694535030798661
+            ],
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_nose",
+            "idx": 4,
+            "normal_force_n": 592.9466908612109,
+            "pair": "connector_nose :: socket_bottom_wall",
+            "pos": [
+              0.05476038177185714,
+              0.002135526434090604,
+              0.08282513242832562
+            ],
+            "tangent_force_norm_n": 170.00997173096277
+          }
+        ],
+        "force": 616.8380408917913,
+        "metrics": {
+          "insertion_depth_m": 0.004435589382554429,
+          "lateral_error_m": 0.01880036054912061,
+          "lateral_y_m": 0.008481995188218648,
+          "lateral_z_m": -0.016778239311798074,
+          "pitch_error_deg": -6.2352212559912985,
+          "yaw_error_deg": -5.123305731817651
+        },
+        "time_s": 3.2259999999998663
+      },
+      "perturbation": {
+        "seed": 0,
+        "socket_pitch_deg": 0.0,
+        "socket_pitch_rad": 0.0,
+        "socket_y_m": 0.0,
+        "socket_yaw_deg": 0.0,
+        "socket_yaw_rad": 0.0,
+        "socket_z_m": 0.0
+      },
+      "seed": null,
+      "success": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "checkpoint_type": "experimental_review",
+  "failed_tactile_seeds": [
+    112,
+    115,
+    116
+  ],
+  "mujoco_version": "3.9.0",
+  "notes": [
+    "experimental review branch only",
+    "not the official contest PR branch"
+  ],
+  "official_pr_branch": false,
+  "official_pr_opened": false,
+  "phase": "phase1b",
+  "python_version": "3.12.8",
+  "quality_gates": {
+    "baseline_attempts": 16,
+    "baseline_successes": 4,
+    "deterministic_replay": "PASS",
+    "finite_state_pass_count": 32,
+    "hard_threshold_violations": 0,
+    "paired_improvement": 9,
+    "sensor_active_tactile_episodes": 15,
+    "tactile_attempts": 16,
+    "tactile_successes": 13,
+    "validator_passed": true,
+    "worst_peak_contact_force_n": 22.11633815
+  },
+  "schema_version": 1,
+  "sha256": {
+    "submissions/dexcharge/configs/phase1.json": "0dfc4cba6df82c543052decbf643f8ce2761b0b9de9f0c130b90f12fd1406d37",
+    "submissions/dexcharge/media/phase1_demo.mp4": "37f5bcdaf8df4f41bf49d95b9f182fcef47d27e74abf7474866045725c5ed203",
+    "submissions/dexcharge/media/phase1_keyframes.png": "e97b24e45f9093450a61d6146af9302ce372386294ce5335e995a0c51413d131",
+    "submissions/dexcharge/models/dexcharge_phase1.xml": "e8d41356e61ba8e58cf2849c9cba4ba56fced806056e8b890d142f3ec5703230",
+    "submissions/dexcharge/outputs/phase1_comparison.csv": "cf6681bf5ca356414eaffdcc318aa41e975ed4bab5a464847ef0b97fef0ad257",
+    "submissions/dexcharge/outputs/phase1_metrics.json": "59f92ca71085367c8dfe14265bfafd0ba11daa675cadc0e65d2d0bdd6891d7f0",
+    "submissions/dexcharge/outputs/phase1_validation.json": "c8304aae84cf524e08d4a874c9cad119a202a136bc33ac91350923a83f82a7ea",
+    "submissions/dexcharge/src/dexcharge/controller.py": "7055e8f937519c0bba2515d89b9ef3cca4391605f1147b778436284b828ab54f",
+    "submissions/dexcharge/src/dexcharge/episode.py": "40342884eb352fa4f7dbbab2856dbe597a39b959e0e229ec4dbfde5060c63778",
+    "submissions/dexcharge/src/dexcharge/sensors.py": "48a366ea1b8d01ea36fdeadd32a7a61b8c7c87de0ea43a240b552175cf681194"
+  },
+  "source_commit_before_checkpoint": "bf138d3db2c270a9af248948d41186ff084755b1",
+  "validation_command": "bash submissions/dexcharge/run.sh validate",
+  "validation_exit_code": 0
+}

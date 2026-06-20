@@ -1,0 +1,17 @@
+seed,baseline_success,tactile_success,tactile_win,baseline_reason,tactile_reason,baseline_depth_m,tactile_depth_m,baseline_peak_force_n,tactile_peak_force_n,tactile_recoveries
+101,True,True,False,success,success,0.03519883,0.03272771,6.38861242,3.17823234,5
+102,False,True,True,lateral_error_too_high,success,0.03248333,0.03614455,9.2649329,14.53358727,6
+103,False,True,True,lateral_error_too_high,success,0.04054431,0.03976263,4.12451033,2.15208308,37
+104,False,True,True,lateral_error_too_high,success,0.03388175,0.03301001,13.5032291,11.53078146,3
+105,False,True,True,lateral_error_too_high,success,0.0368862,0.03226791,22.11633815,11.75964599,36
+106,False,True,True,orientation_or_hold_failed,success,0.0398722,0.03964416,3.92046997,14.38060142,9
+107,False,True,True,orientation_or_hold_failed,success,0.03964877,0.03930315,10.38393893,2.75994376,29
+108,False,True,True,lateral_error_too_high,success,0.03249195,0.03642246,8.70996429,16.52242212,9
+109,False,True,True,orientation_or_hold_failed,success,0.03981876,0.03271504,19.22372764,8.92732621,4
+110,True,True,False,success,success,0.03453652,0.03226184,9.31365816,3.78612148,5
+111,True,True,False,success,success,0.03266169,0.04146743,2.91585505,2.81583802,0
+112,False,False,False,lateral_error_too_high,lateral_error_too_high,0.03419863,0.03968047,11.08305136,13.63840358,51
+113,False,True,True,lateral_error_too_high,success,0.03974774,0.04005607,2.88115632,3.97424295,1
+114,True,True,False,success,success,0.03256776,0.04072429,2.86647794,2.35908678,0
+115,False,False,False,orientation_or_hold_failed,orientation_or_hold_failed,0.03897191,0.03897138,12.95898717,4.51498715,51
+116,False,False,False,lateral_error_too_high,lateral_error_too_high,0.04248725,0.04181853,5.98011641,7.90855781,51
