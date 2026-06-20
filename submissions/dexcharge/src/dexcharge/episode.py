@@ -16,7 +16,7 @@ from .controller import (
     ControllerState,
     OpenLoopBaseline,
 )
-from .scene import Perturbation, id_for, load_model, new_data, perturbation_from_seed
+from .scene import Perturbation, SceneVariant, id_for, load_model, new_data, perturbation_from_seed
 from .sensors import (
     actuator_forces,
     compliance_velocities,
@@ -120,10 +120,11 @@ def run_episode(
     record_telemetry: bool = True,
     output_variant_xml: str | Path | None = None,
     perturbation_override: Perturbation | None = None,
+    scene_variant: SceneVariant | None = None,
 ) -> dict[str, Any]:
     cfg = config or load_config()
     perturbation = perturbation_override or perturbation_from_seed(seed, cfg.perturbation)
-    model = load_model(perturbation)
+    model = load_model(perturbation, scene_variant)
     data = new_data(model)
     initialize_episode_state(model, data)
 
@@ -134,7 +135,7 @@ def run_episode(
     if output_variant_xml is not None:
         from .scene import write_variant
 
-        write_variant(output_variant_xml, perturbation)
+        write_variant(output_variant_xml, perturbation, scene_variant)
 
     dt = cfg.simulation.timestep_s
     control_steps = max(1, int(round(cfg.simulation.control_dt_s / dt)))

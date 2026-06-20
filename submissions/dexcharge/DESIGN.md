@@ -1,4 +1,4 @@
-# DexCharge Phase 1B Design
+# DexCharge Phase 1C Design
 
 ## Coordinate System
 
@@ -75,6 +75,16 @@ The controller performs a 25-point Y/Z raster over `{-8, -4, 0, +4, +8} mm`, add
 - Deterministic replay: `PASS`.
 
 The temporary `dev_fixture` is a Phase 1 development fixture only. It is not a dexterous hand and is not presented as the final competition embodiment.
+
+## Phase 1C Evidence Integrity Additions
+
+Phase 1C does not alter the normal `models/dexcharge_phase1.xml`, `configs/phase1.json`, controller behavior, perturbation envelope, or success criteria.
+
+- Wrong-key control: `SceneVariant(wrong_key=True)` is diagnostic-only. It compiles a connector rotated 180 degrees about +X before `mj_step`; the controller receives no flag. The task result is false, final depth is `0.02739141 m`, and the negative control status is `PASS`.
+- Four-direction touch calibration: each side uses a separate legal pre-step stage command and MuJoCo dynamics. PASS requires the expected touch sensor to be active, dominant, at least `1.5x` the opposite sensor, and supported by a physical contact pair for that side. Current left/right/top/bottom status is `PASS`.
+- Deterministic replay: all tactile seeds `101..116` are replayed twice. The comparison includes success, failure reason, final metrics, peak force, recovery count, state-transition sequence hash, and command-stream hash. Current status is `PASS`.
+- Demo narrative: seed `105` is selected because current paired evidence has baseline `FAIL` (`lateral_error_too_high`) and tactile `PASS` (`success`) under the same perturbation.
+- Source integrity: validation performs a static AST/source scan for forbidden direct pose writes in Python sources. It is not a runtime teleport detector.
 
 ## Baseline Methodology
 

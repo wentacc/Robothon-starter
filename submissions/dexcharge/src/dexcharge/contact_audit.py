@@ -8,7 +8,7 @@ import numpy as np
 
 from .config import Phase1Config
 from .episode import CONTROLLER_TYPES, initialize_episode_state, make_observation
-from .scene import Perturbation, load_model, new_data
+from .scene import Perturbation, SceneVariant, load_model, new_data
 from .sensors import contact_pair_rows, contact_summary, finite_state, insertion_metrics, touch_vector, wrist_wrench
 
 
@@ -18,8 +18,9 @@ def rollout_contact_audit(
     controller_name: str,
     config: Phase1Config,
     max_time_s: float | None = None,
+    scene_variant: SceneVariant | None = None,
 ) -> dict[str, Any]:
-    model = load_model(perturbation)
+    model = load_model(perturbation, scene_variant)
     data = new_data(model)
     initialize_episode_state(model, data)
     controller = CONTROLLER_TYPES[controller_name](config.controller)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import platform
 import subprocess
@@ -63,6 +64,13 @@ def _diagnostic_summary() -> dict[str, Any]:
     return {"status": "PASS", "recovery_limits": limits}
 
 
+def _load_json_output(name: str) -> dict[str, Any] | None:
+    path = OUTPUT_DIR / name
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dict[str, Any]:
     model = load_model()
     baseline = [r for r in records if r["controller"] == "OpenLoopBaseline"]
@@ -103,6 +111,8 @@ def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dic
     insertion_depths = [float(r["final_metrics"]["insertion_depth_m"]) for r in records]
     completion_times = [float(r["completion_time_s"]) for r in tactile if r["completion_time_s"] is not None]
     deterministic_replay = deterministic_replay_status([int(r["seed"]) for r in tactile], mode)
+    sensor_calibration = _load_json_output("phase1c_sensor_calibration.json") or _load_json_output("phase1b_sensor_calibration.json")
+    wrong_key = _load_json_output("phase1c_wrong_key_negative_control.json")
     metrics = {
         "mode": mode,
         "model_counts": model_counts(model),
@@ -133,8 +143,17 @@ def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dic
             "note": "Detailed zero-perturbation repetitions are in outputs/phase1b_sweep.csv.",
         },
         "wrong_key_negative_control_result": {
-            "status": "RECORDED",
-            "note": "Diagnostic case is recorded in outputs/phase1b_sweep.csv and outputs/phase1b_selected_traces.jsonl.",
+            "status": wrong_key.get("status", "MISSING") if wrong_key else "MISSING",
+            "task_success": wrong_key.get("task_success") if wrong_key else None,
+            "insertion_depth_m": wrong_key.get("insertion_depth_m") if wrong_key else None,
+            "note": "Diagnostic-only wrong-key scene is recorded in outputs/phase1c_wrong_key_negative_control.json.",
+        },
+        "sensor_calibration_result": {
+            "status": sensor_calibration.get("status", "MISSING") if sensor_calibration else "MISSING",
+            "directions": {
+                side: sensor_calibration.get("directions", {}).get(side, {}).get("status")
+                for side in ("left", "right", "top", "bottom")
+            } if sensor_calibration else {},
         },
         "controller_information_firewall_test_result": {
             "status": "PASS",
@@ -151,20 +170,46 @@ def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dic
     return metrics
 
 
+def _hash_jsonable(value: Any) -> str:
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _replay_signature(record: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "seed": record["seed"],
+        "success": record["success"],
+        "failure_reason": record["failure_reason"],
+        "final_metrics": record["final_metrics"],
+        "peak_contact_force_n": record["peak_contact_force_n"],
+        "recovery_count": record["recovery_count"],
+        "state_transition_sequence_hash": _hash_jsonable(
+            [(row["state"], row.get("event", "")) for row in record["state_timeline"]]
+        ),
+        "command_stream_hash": _hash_jsonable(record["stage_commands"]),
+    }
+
+
 def deterministic_replay_status(seeds: list[int], mode: str) -> dict[str, Any]:
     cfg = load_config()
     if not seeds:
         return {"status": "SKIP", "reason": "no seeds"}
-    sample = seeds[: min(4, len(seeds))] if mode == "full" else seeds
+    sample = sorted(set(seeds)) if mode == "full" else seeds
     first = [run_episode(seed=s, controller_name="tactile", config=cfg, record_telemetry=False) for s in sample]
     second = [run_episode(seed=s, controller_name="tactile", config=cfg, record_telemetry=False) for s in sample]
-    first_pairs = [(r["seed"], r["success"], r["failure_reason"]) for r in first]
-    second_pairs = [(r["seed"], r["success"], r["failure_reason"]) for r in second]
+    first_signatures = [_replay_signature(record) for record in first]
+    second_signatures = [_replay_signature(record) for record in second]
+    mismatches = [
+        {"seed": seed, "first": a, "second": b}
+        for seed, a, b in zip(sample, first_signatures, second_signatures)
+        if a != b
+    ]
     return {
-        "status": "PASS" if first_pairs == second_pairs else "FAIL",
+        "status": "PASS" if not mismatches else "FAIL",
         "sampled_seeds": sample,
-        "first": first_pairs,
-        "second": second_pairs,
+        "first": first_signatures,
+        "second": second_signatures,
+        "mismatches": mismatches,
     }
 
 
@@ -183,7 +228,7 @@ def write_comparison_csv(path: Path, paired_rows: list[dict[str, Any]]) -> None:
         "tactile_recoveries",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for row in paired_rows:
             writer.writerow(row)

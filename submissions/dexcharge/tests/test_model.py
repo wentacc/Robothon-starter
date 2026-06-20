@@ -9,9 +9,10 @@ import numpy as np
 from dexcharge import names
 from dexcharge.config import PROJECT_ROOT, load_config
 from dexcharge.episode import initialize_episode_state
-from dexcharge.scene import load_model, model_counts, new_data, validate_required_objects
+from dexcharge.scene import WRONG_KEY_SCENE, load_model, model_counts, new_data, validate_required_objects
 from dexcharge.sensors import finite_state, touch_vector
 from dexcharge.scene import id_for
+from dexcharge.diagnose import run_directional_touch_calibration, run_wrong_key_negative_control
 
 
 class ModelTests(unittest.TestCase):
@@ -74,6 +75,46 @@ class ModelTests(unittest.TestCase):
         frame = renderer.render()
         self.assertEqual(frame.shape, (96, 160, 3))
         self.assertGreater(int(np.max(frame)), int(np.min(frame)))
+
+    def test_wrong_key_scene_rotates_connector_about_insertion_axis(self) -> None:
+        normal = load_model()
+        wrong = load_model(variant=WRONG_KEY_SCENE)
+        self.assertNotEqual(normal.ngeom, wrong.ngeom)
+        normal_data = new_data(normal)
+        wrong_data = new_data(wrong)
+        initialize_episode_state(normal, normal_data)
+        initialize_episode_state(wrong, wrong_data)
+        normal_site = id_for(normal, mujoco.mjtObj.mjOBJ_SITE, "connector_frame")
+        wrong_site = id_for(wrong, mujoco.mjtObj.mjOBJ_SITE, "connector_frame")
+        rel = normal_data.site_xmat[normal_site].reshape(3, 3).T @ wrong_data.site_xmat[wrong_site].reshape(3, 3)
+        angle = float(np.arccos(np.clip((np.trace(rel) - 1.0) / 2.0, -1.0, 1.0)))
+        self.assertAlmostEqual(angle, np.pi, places=5)
+
+    def test_wrong_key_negative_control_fails_task(self) -> None:
+        result = run_wrong_key_negative_control(load_config())
+        self.assertEqual(result["status"], "PASS")
+        self.assertFalse(result["task_success"])
+        self.assertLess(result["insertion_depth_m"], 0.032)
+
+    def test_left_sensor_calibration(self) -> None:
+        result = run_directional_touch_calibration("left")
+        self.assertEqual(result["status"], "PASS", result["failure_reason"])
+        self.assertEqual(result["dominant_sensor"], "left")
+
+    def test_right_sensor_calibration(self) -> None:
+        result = run_directional_touch_calibration("right")
+        self.assertEqual(result["status"], "PASS", result["failure_reason"])
+        self.assertEqual(result["dominant_sensor"], "right")
+
+    def test_top_sensor_calibration(self) -> None:
+        result = run_directional_touch_calibration("top")
+        self.assertEqual(result["status"], "PASS", result["failure_reason"])
+        self.assertEqual(result["dominant_sensor"], "top")
+
+    def test_bottom_sensor_calibration(self) -> None:
+        result = run_directional_touch_calibration("bottom")
+        self.assertEqual(result["status"], "PASS", result["failure_reason"])
+        self.assertEqual(result["dominant_sensor"], "bottom")
 
 
 if __name__ == "__main__":

@@ -1,21 +1,1205 @@
 {
   "passed": true,
+  "quality_gate_details": {
+    "raw_record_audit": {
+      "baseline_successes": 4,
+      "comparison_rows": 16,
+      "failed_tactile_seeds": [
+        112,
+        115,
+        116
+      ],
+      "finite_state_pass": 32,
+      "hard_threshold_violations": 0,
+      "rollout_records": 32,
+      "tactile_successes": 13,
+      "worst_peak_force_n": 22.11633815
+    },
+    "sensor_calibration": {
+      "criteria": {
+        "dominance_ratio_min": 1.5,
+        "expected_physical_contact_pair_required": true,
+        "expected_sensor_active_n": "> 0.001",
+        "expected_sensor_must_be_dominant": true
+      },
+      "directions": {
+        "bottom": {
+          "commanded_stage_ctrl": [
+            0.05,
+            0.0,
+            -0.008,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": "bottom",
+          "dominance_ratio": 60513028716.72459,
+          "dominant_sensor": "bottom",
+          "dominant_value_n": 60.51302872,
+          "expected_sensor": "bottom",
+          "failure_reason": "none",
+          "max_touch_bottom_n": 60.51302872,
+          "max_touch_left_n": 0.0,
+          "max_touch_right_n": 0.0,
+          "max_touch_top_n": 0.0,
+          "opposite_sensor": "top",
+          "opposite_value_n": 0.0,
+          "peak_contact_force_n": 60.92947487,
+          "physical_contact_pairs": [
+            {
+              "max_force_n": 60.92947487,
+              "pair": "connector_nose_bottom_chamfer :: socket_bottom_leadin"
+            },
+            {
+              "max_force_n": 51.12012045,
+              "pair": "connector_nose :: socket_bottom_leadin"
+            }
+          ],
+          "status": "PASS",
+          "touch_stream": [
+            {
+              "time_s": 0.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.052,
+              "touch": {
+                "bottom": 13.828606,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.102,
+              "touch": {
+                "bottom": 8.382047,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.152,
+              "touch": {
+                "bottom": 7.859365,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.202,
+              "touch": {
+                "bottom": 6.70561,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.252,
+              "touch": {
+                "bottom": 5.781018,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.302,
+              "touch": {
+                "bottom": 5.173505,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.352,
+              "touch": {
+                "bottom": 4.31906,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.402,
+              "touch": {
+                "bottom": 3.911189,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.452,
+              "touch": {
+                "bottom": 3.470381,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.502,
+              "touch": {
+                "bottom": 3.029107,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.552,
+              "touch": {
+                "bottom": 2.58562,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.602,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.652,
+              "touch": {
+                "bottom": 13.5483,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.702,
+              "touch": {
+                "bottom": 17.96824,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.752,
+              "touch": {
+                "bottom": 17.748491,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.802,
+              "touch": {
+                "bottom": 17.807838,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.852,
+              "touch": {
+                "bottom": 17.991677,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.902,
+              "touch": {
+                "bottom": 18.265139,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.952,
+              "touch": {
+                "bottom": 18.5844,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.002,
+              "touch": {
+                "bottom": 18.894983,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.052,
+              "touch": {
+                "bottom": 19.181367,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.102,
+              "touch": {
+                "bottom": 19.446084,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.152,
+              "touch": {
+                "bottom": 19.671609,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.202,
+              "touch": {
+                "bottom": 19.86106,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.252,
+              "touch": {
+                "bottom": 20.020244,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            }
+          ]
+        },
+        "left": {
+          "commanded_stage_ctrl": [
+            0.05,
+            0.012,
+            0.008,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": "left",
+          "dominance_ratio": 155379484421.25012,
+          "dominant_sensor": "left",
+          "dominant_value_n": 155.37948442,
+          "expected_sensor": "left",
+          "failure_reason": "none",
+          "max_touch_bottom_n": 84.15509851,
+          "max_touch_left_n": 155.37948442,
+          "max_touch_right_n": 0.0,
+          "max_touch_top_n": 0.0,
+          "opposite_sensor": "right",
+          "opposite_value_n": 0.0,
+          "peak_contact_force_n": 71.66098681,
+          "physical_contact_pairs": [
+            {
+              "max_force_n": 71.66098681,
+              "pair": "connector_nose :: socket_left_leadin"
+            },
+            {
+              "max_force_n": 71.66098681,
+              "pair": "connector_nose :: socket_left_wall"
+            },
+            {
+              "max_force_n": 70.63635578,
+              "pair": "connector_body :: socket_left_leadin"
+            },
+            {
+              "max_force_n": 58.70429595,
+              "pair": "connector_nose_top_chamfer :: socket_left_wall"
+            },
+            {
+              "max_force_n": 48.56165406,
+              "pair": "connector_nose_top_chamfer :: socket_left_leadin"
+            }
+          ],
+          "status": "PASS",
+          "touch_stream": [
+            {
+              "time_s": 0.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 32.751152,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.102,
+              "touch": {
+                "bottom": 28.157081,
+                "left": 108.657788,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.152,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.202,
+              "touch": {
+                "bottom": 0.0,
+                "left": 1.379375,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.252,
+              "touch": {
+                "bottom": 0.0,
+                "left": 1.185096,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.302,
+              "touch": {
+                "bottom": 0.0,
+                "left": 1.189619,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.352,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.934917,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.402,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.938401,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.452,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.939988,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.502,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.942553,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.552,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.945026,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.602,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.946499,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.652,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.947678,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.702,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948328,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.752,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948764,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.802,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948946,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.852,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948994,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.902,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948918,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.952,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948765,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.94855,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948294,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.102,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.948008,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.152,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.947701,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.202,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.94738,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.252,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.94705,
+                "right": 0.0,
+                "top": 0.0
+              }
+            }
+          ]
+        },
+        "right": {
+          "commanded_stage_ctrl": [
+            0.015,
+            -0.014,
+            0.008,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": "right",
+          "dominance_ratio": 28588871331.939476,
+          "dominant_sensor": "right",
+          "dominant_value_n": 28.58887133,
+          "expected_sensor": "right",
+          "failure_reason": "none",
+          "max_touch_bottom_n": 18.64236691,
+          "max_touch_left_n": 0.0,
+          "max_touch_right_n": 28.58887133,
+          "max_touch_top_n": 5.34222633,
+          "opposite_sensor": "left",
+          "opposite_value_n": 0.0,
+          "peak_contact_force_n": 23.70813387,
+          "physical_contact_pairs": [
+            {
+              "max_force_n": 23.70813387,
+              "pair": "connector_nose :: socket_right_leadin"
+            },
+            {
+              "max_force_n": 19.79326616,
+              "pair": "connector_nose_top_chamfer :: socket_right_leadin"
+            }
+          ],
+          "status": "PASS",
+          "touch_stream": [
+            {
+              "time_s": 0.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.102,
+              "touch": {
+                "bottom": 18.458072,
+                "left": 0.0,
+                "right": 26.750354,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.152,
+              "touch": {
+                "bottom": 17.619332,
+                "left": 0.0,
+                "right": 24.72771,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.202,
+              "touch": {
+                "bottom": 17.19934,
+                "left": 0.0,
+                "right": 23.504579,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.252,
+              "touch": {
+                "bottom": 13.380838,
+                "left": 0.0,
+                "right": 18.991,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.302,
+              "touch": {
+                "bottom": 14.505428,
+                "left": 0.0,
+                "right": 19.601119,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.352,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.402,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.452,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.502,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 5.232302,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.552,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.602,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.652,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.702,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.752,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.802,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.852,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.902,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.952,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.102,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.152,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.202,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 1.252,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            }
+          ]
+        },
+        "top": {
+          "commanded_stage_ctrl": [
+            0.04,
+            0.0,
+            0.014,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": "top",
+          "dominance_ratio": 85385735790.08766,
+          "dominant_sensor": "top",
+          "dominant_value_n": 85.38573579,
+          "expected_sensor": "top",
+          "failure_reason": "none",
+          "max_touch_bottom_n": 0.0,
+          "max_touch_left_n": 3.24545836,
+          "max_touch_right_n": 10.9873379,
+          "max_touch_top_n": 85.38573579,
+          "opposite_sensor": "bottom",
+          "opposite_value_n": 0.0,
+          "peak_contact_force_n": 57.28561648,
+          "physical_contact_pairs": [
+            {
+              "max_force_n": 57.28561648,
+              "pair": "connector_nose_top_chamfer :: socket_top_leadin"
+            },
+            {
+              "max_force_n": 33.47411495,
+              "pair": "connector_nose_top_chamfer :: socket_top_wall_left"
+            },
+            {
+              "max_force_n": 31.91262631,
+              "pair": "connector_nose :: socket_top_leadin"
+            },
+            {
+              "max_force_n": 15.93163996,
+              "pair": "connector_nose :: socket_top_wall_left"
+            },
+            {
+              "max_force_n": 3.62847713,
+              "pair": "connector_nose :: socket_left_wall"
+            },
+            {
+              "max_force_n": 2.35295731,
+              "pair": "connector_nose :: socket_left_leadin"
+            }
+          ],
+          "status": "PASS",
+          "touch_stream": [
+            {
+              "time_s": 0.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.102,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.152,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.202,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.252,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.302,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.352,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 5.662327
+              }
+            },
+            {
+              "time_s": 0.402,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.452,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.502,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.118637
+              }
+            },
+            {
+              "time_s": 0.552,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.602,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.652,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.105223
+              }
+            },
+            {
+              "time_s": 0.702,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.752,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.153569
+              }
+            },
+            {
+              "time_s": 0.802,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.0
+              }
+            },
+            {
+              "time_s": 0.852,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.100661
+              }
+            },
+            {
+              "time_s": 0.902,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.148358
+              }
+            },
+            {
+              "time_s": 0.952,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.086541
+              }
+            },
+            {
+              "time_s": 1.002,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.086655
+              }
+            },
+            {
+              "time_s": 1.052,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.08207
+              }
+            },
+            {
+              "time_s": 1.102,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.082324
+              }
+            },
+            {
+              "time_s": 1.152,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.082189
+              }
+            },
+            {
+              "time_s": 1.202,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.082106
+              }
+            },
+            {
+              "time_s": 1.252,
+              "touch": {
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0,
+                "top": 0.082
+              }
+            }
+          ]
+        }
+      },
+      "records_not_identical": true,
+      "status": "PASS"
+    },
+    "wrong_key_negative_control": {
+      "insertion_depth_m": 0.02739141,
+      "status": "PASS",
+      "task_success": false
+    }
+  },
   "quality_gate_failures": [],
   "source_integrity_issues": [],
+  "source_integrity_scan_type": "static_ast_source_scan",
   "unittest": {
-    "command": "./submissions/dexcharge/.venv/bin/python -m unittest discover -s ./submissions/dexcharge/tests",
+    "command": "python -m unittest discover -s tests",
     "exit_code": 0,
-    "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 6.737s\n\nOK\n",
+    "stderr": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 8.205s\n\nOK\n",
     "stdout": ""
   },
   "video_status": {
+    "decodable": true,
+    "final_frame_nonblank": true,
+    "first_frame_nonblank": true,
+    "frame_count": 324,
+    "height": 544,
     "keyframes_exists": true,
     "keyframes_nonblank": true,
     "keyframes_size": [
       768,
       654
     ],
+    "manifest": {
+      "baseline_reason": "lateral_error_too_high",
+      "baseline_success": false,
+      "duration_s": 27.0,
+      "final_card_values": {
+        "baseline_attempts": 16,
+        "baseline_successes": 4,
+        "paired_improvement": 9,
+        "sensor_active_episodes": 15,
+        "tactile_attempts": 16,
+        "tactile_successes": 13
+      },
+      "fps": 12,
+      "frame_count": 324,
+      "height": 544,
+      "keyframes_sha256": "6130e92d60549ff2a8e589a9f528c72c89f46d2801966dd1106e15380c198380",
+      "metrics_json_sha256": "2785063fd63b271a8a9414a96fa2402b27ec2f2eda0f39a48cc99cb47d267ed2",
+      "selected_seed": 105,
+      "tactile_reason": "success",
+      "tactile_success": true,
+      "true_perturbation": {
+        "seed": 105,
+        "socket_pitch_deg": 0.040226050618526576,
+        "socket_pitch_rad": 0.0007020770283671903,
+        "socket_y_m": 0.0022111253376247133,
+        "socket_yaw_deg": -4.839246534640516,
+        "socket_yaw_rad": -0.08446078534520284,
+        "socket_z_m": 0.00786335640770013
+      },
+      "video_sha256": "4f917d170b4117b6200837cd740b1871bfbf20a97633320934520873ea98d941",
+      "width": 960
+    },
+    "manifest_exists": true,
+    "manifest_keyframes_sha256_matches": true,
+    "manifest_video_sha256_matches": true,
+    "middle_frame_nonblank": true,
     "video_exists": true,
-    "video_size_bytes": 410569
+    "video_size_bytes": 425060,
+    "width": 960
   }
 }

@@ -5,6 +5,7 @@ import unittest
 
 from dexcharge.config import load_config
 from dexcharge.controller import ControllerObservation, RateLimiter
+from dexcharge.diagnose import _p, _validate_case
 from dexcharge.episode import run_episode
 from dexcharge.scene import Perturbation
 from dexcharge.validate import scan_forbidden_assignments
@@ -48,6 +49,16 @@ class EpisodeTests(unittest.TestCase):
         tactile = run_episode(seed=0, controller_name="tactile", config=cfg, record_telemetry=False, perturbation_override=zero)
         self.assertTrue(baseline["success"], baseline["failure_reason"])
         self.assertTrue(tactile["success"], tactile["failure_reason"])
+
+    def test_diagnostic_modifiers_are_explicitly_validated(self) -> None:
+        wrong_key = _validate_case({"name": "wrong", "perturbation": _p(1), "modifier": {"wrong_key": True}})
+        forced = _validate_case({"name": "forced", "perturbation": _p(2), "modifier": {"forced_side": "left"}})
+        self.assertEqual(wrong_key, {"wrong_key": True})
+        self.assertEqual(forced, {"forced_side": "left"})
+        with self.assertRaises(ValueError):
+            _validate_case({"name": "bad", "perturbation": _p(3), "wrong_key": True})
+        with self.assertRaises(ValueError):
+            _validate_case({"name": "bad", "perturbation": _p(4), "modifier": {"unused": True}})
 
 
 if __name__ == "__main__":

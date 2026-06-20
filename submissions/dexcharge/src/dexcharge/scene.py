@@ -16,6 +16,11 @@ MODEL_PATH = PROJECT_ROOT / "models" / "dexcharge_phase1.xml"
 SOCKET_ROOT_PATTERN = re.compile(
     r'<body name="socket_root" pos="0\.085 0 0\.100" euler="0 0 0">'
 )
+CONNECTOR_BODY_PATTERN = re.compile(r'<body name="connector" pos="0\.010 0 0">')
+WRONG_KEY_BLOCK_PATTERN = re.compile(
+    r'(<geom name="socket_wrong_key_block" type="box" pos="0\.018 -0\.0065 -0\.0128" '
+    r'size="0\.018 0\.0013 0\.0012" material="mat_warn" contype="1" conaffinity="1"/>)'
+)
 
 
 @dataclass(frozen=True)
@@ -41,6 +46,21 @@ class Perturbation:
         return record
 
 
+@dataclass(frozen=True)
+class SceneVariant:
+    """Diagnostic-only compile-time scene changes; never passed to controllers."""
+
+    wrong_key: bool = False
+
+    @property
+    def name(self) -> str:
+        return "wrong_key" if self.wrong_key else "normal"
+
+
+NORMAL_SCENE = SceneVariant()
+WRONG_KEY_SCENE = SceneVariant(wrong_key=True)
+
+
 def perturbation_from_seed(seed: int, envelope: PerturbationEnvelope) -> Perturbation:
     rng = np.random.default_rng(seed)
     y = float(rng.uniform(*envelope.socket_y_m))
@@ -54,10 +74,30 @@ def nominal_xml() -> str:
     return MODEL_PATH.read_text(encoding="utf-8")
 
 
-def xml_for_perturbation(perturbation: Perturbation | None) -> str:
+def _apply_scene_variant(xml: str, variant: SceneVariant | None) -> str:
+    scene_variant = variant or NORMAL_SCENE
+    if not scene_variant.wrong_key:
+        return xml
+    replacement = '<body name="connector" pos="0.010 0 0" euler="3.141592654 0 0">'
+    xml, count = CONNECTOR_BODY_PATTERN.subn(replacement, xml, count=1)
+    if count != 1:
+        raise ValueError("connector diagnostic wrong-key replacement failed; model template changed")
+    block = (
+        r'\1'
+        '\n      <geom name="socket_wrong_key_diagnostic_block" type="box" '
+        'pos="0.018 -0.0048 -0.0092" size="0.020 0.0024 0.0024" '
+        'material="mat_warn" contype="1" conaffinity="1"/>'
+    )
+    xml, count = WRONG_KEY_BLOCK_PATTERN.subn(block, xml, count=1)
+    if count != 1:
+        raise ValueError("diagnostic wrong-key block insertion failed; model template changed")
+    return xml
+
+
+def xml_for_perturbation(perturbation: Perturbation | None, variant: SceneVariant | None = None) -> str:
     xml = nominal_xml()
     if perturbation is None:
-        return xml
+        return _apply_scene_variant(xml, variant)
     replacement = (
         f'<body name="socket_root" pos="0.085 {perturbation.socket_y_m:.9f} '
         f'{0.100 + perturbation.socket_z_m:.9f}" '
@@ -66,11 +106,11 @@ def xml_for_perturbation(perturbation: Perturbation | None) -> str:
     xml, count = SOCKET_ROOT_PATTERN.subn(replacement, xml, count=1)
     if count != 1:
         raise ValueError("socket_root replacement failed; model template changed")
-    return xml
+    return _apply_scene_variant(xml, variant)
 
 
-def load_model(perturbation: Perturbation | None = None) -> mujoco.MjModel:
-    xml = xml_for_perturbation(perturbation)
+def load_model(perturbation: Perturbation | None = None, variant: SceneVariant | None = None) -> mujoco.MjModel:
+    xml = xml_for_perturbation(perturbation, variant)
     return mujoco.MjModel.from_xml_string(xml)
 
 
@@ -118,5 +158,5 @@ def model_counts(model: mujoco.MjModel) -> dict[str, int]:
     }
 
 
-def write_variant(path: str | Path, perturbation: Perturbation) -> None:
-    Path(path).write_text(xml_for_perturbation(perturbation), encoding="utf-8")
+def write_variant(path: str | Path, perturbation: Perturbation, variant: SceneVariant | None = None) -> None:
+    Path(path).write_text(xml_for_perturbation(perturbation, variant), encoding="utf-8")
