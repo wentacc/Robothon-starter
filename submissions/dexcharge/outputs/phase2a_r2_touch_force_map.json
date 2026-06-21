@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "actual_pad_force_at_target_high_n": 0.615563,
+      "actual_pad_force_at_target_low_n": 0.123112,
+      "digit": "thumb",
+      "touch_activation_threshold_n": 0.05,
+      "touch_actual_force_ratio": 1.0,
+      "touch_target_high_n": 0.615563,
+      "touch_target_low_n": 0.123112
+    },
+    {
+      "actual_pad_force_at_target_high_n": 0.380607,
+      "actual_pad_force_at_target_low_n": 0.076121,
+      "digit": "index",
+      "touch_activation_threshold_n": 0.004,
+      "touch_actual_force_ratio": 1.0,
+      "touch_target_high_n": 0.380607,
+      "touch_target_low_n": 0.076121
+    },
+    {
+      "actual_pad_force_at_target_high_n": 0.422515,
+      "actual_pad_force_at_target_low_n": 0.084503,
+      "digit": "middle",
+      "touch_activation_threshold_n": 0.004,
+      "touch_actual_force_ratio": 1.0,
+      "touch_target_high_n": 0.422515,
+      "touch_target_low_n": 0.084503
+    },
+    {
+      "actual_pad_force_at_target_high_n": 0.472684,
+      "actual_pad_force_at_target_low_n": 0.094537,
+      "digit": "ring",
+      "touch_activation_threshold_n": 0.004,
+      "touch_actual_force_ratio": 1.0,
+      "touch_target_high_n": 0.472684,
+      "touch_target_low_n": 0.094537
+    },
+    {
+      "actual_pad_force_at_target_high_n": 0.509089,
+      "actual_pad_force_at_target_low_n": 0.101818,
+      "digit": "little",
+      "touch_activation_threshold_n": 0.004,
+      "touch_actual_force_ratio": 1.0,
+      "touch_target_high_n": 0.509089,
+      "touch_target_low_n": 0.101818
+    }
+  ],
+  "scope": "phase2a_r2_touch_force_map"
+}

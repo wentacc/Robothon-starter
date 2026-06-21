@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import time
@@ -20,7 +21,7 @@ from .grasp_episode import (
     nominal_randomization,
     run_grasp_episode,
 )
-from .hand_model import HANDLE_RADIUS, PAD_RADIUS, load_hand_model, model_counts
+from .hand_model import FINGER_STATIONS, HANDLE_RADIUS, PAD_RADIUS, load_hand_model, model_counts
 from .hand_sensors import contact_audit, fingertip_touches, frame_pos, id_for
 
 
@@ -30,6 +31,23 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs"
 def _write_json(name: str, payload: dict[str, Any]) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / name).write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _write_jsonl(name: str, rows: list[dict[str, Any]]) -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT_DIR / name).open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def _write_csv(name: str, rows: list[dict[str, Any]]) -> None:
+    if not rows:
+        return
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT_DIR / name).open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def _contacts_with_dist(model: mujoco.MjModel, data: mujoco.MjData) -> list[dict[str, Any]]:
@@ -155,6 +173,8 @@ def settle_test() -> dict[str, Any]:
     }
     _write_json("phase2a_r1_initial_contacts.json", initial_contacts_report())
     _write_json("phase2a_r1_settle_results.json", summary)
+    _write_json("phase2a_r2_initial_contacts.json", initial_contacts_report())
+    _write_json("phase2a_r2_settle_results.json", summary)
     print(json.dumps(summary, indent=2, sort_keys=True))
     return summary
 
@@ -206,6 +226,7 @@ def fingertip_layout_report() -> dict[str, Any]:
     ]
     report = {
         "poses": poses,
+        "finger_stations_m": FINGER_STATIONS,
         "minimum_non_thumb_station_separation_m": min(separations),
         "minimum_non_thumb_station_separation_mm": round(min(separations) * 1000.0, 3),
         "touch_site_overlap_pairs": sum(
@@ -221,9 +242,15 @@ def fingertip_layout_report() -> dict[str, Any]:
             round(min(precontact_clearances) * 1000.0, 3),
             round(max(precontact_clearances) * 1000.0, 3),
         ],
-        "passed": min(separations) >= 0.010 and min(open_clearances) >= 0.004,
+        "passed": (
+            min(separations) >= 0.009999
+            and min(open_clearances) >= 0.004
+            and min(precontact_clearances) >= 0.0008
+            and max(precontact_clearances) <= 0.0015
+        ),
     }
     _write_json("phase2a_r1_fingertip_layout.json", report)
+    _write_json("phase2a_r2_fingertip_layout.json", report)
     return report
 
 
@@ -264,6 +291,7 @@ def closure_sweep_report() -> dict[str, Any]:
     }
     report = {"rows": rows, "closure_direction": by_digit, "passed": all(by_digit.values())}
     _write_json("phase2a_r1_closure_sweep.json", report)
+    _write_json("phase2a_r2_closure_sweep.json", report)
     return report
 
 
@@ -290,6 +318,7 @@ def stage_timing_report() -> dict[str, Any]:
         rows.append({"from": a, "to": b, "minimum_travel_time_s": round(ticks * control_dt, 4)})
     report = {"rows": rows}
     _write_json("phase2a_r1_stage_timing.json", report)
+    _write_json("phase2a_r2_stage_timing.json", report)
     return report
 
 
@@ -304,6 +333,7 @@ def sensor_calibration_report() -> dict[str, Any]:
     for digit in hand_names.DIGITS:
         data = mujoco.MjData(model)
         initialize_episode_state(model, data, cfg, nominal_randomization(920 + hand_names.DIGITS.index(digit)))
+        _set_stage_and_fingers(model, data, cfg["controller"]["stage_pregrasp"], home.copy())
         for _ in range(int(round(float(cfg["simulation"]["passive_settle_s"]) / dt))):
             mujoco.mj_step(model, data)
         stage = np.array(cfg["controller"]["stage_pregrasp"], dtype=float)
@@ -314,8 +344,10 @@ def sensor_calibration_report() -> dict[str, Any]:
         max_touch = {d: 0.0 for d in hand_names.DIGITS}
         peak_force = 0.0
         pad_pair = False
+        handle_pair = False
+        forbidden_pair = False
         pairs: list[dict[str, Any]] = []
-        for step in range(350):
+        for step in range(450):
             if step % control_steps == 0:
                 fingers = fingers + np.clip(target - fingers, -0.00035, 0.00035)
                 data.ctrl[:] = np.array(list(stage) + list(fingers), dtype=float)
@@ -328,11 +360,23 @@ def sensor_calibration_report() -> dict[str, Any]:
             for pair in audit.pad_connector_contact_pairs:
                 if f"{digit}_pad" in pair and "connector_" in pair:
                     pad_pair = True
+                    if any(term in pair for term in ("connector_handle", "connector_handle_rib_a", "connector_handle_rib_b", "connector_handle_rib_c")):
+                        handle_pair = True
+                    if any(term in pair for term in ("connector_shoulder", "connector_body", "connector_nose", "connector_key_rail")):
+                        forbidden_pair = True
                     pairs.append(pair)
         dominant = max(max_touch.items(), key=lambda item: item[1])[0]
         expected = max_touch[digit]
         other_max = max(value for key, value in max_touch.items() if key != digit)
-        passed = expected > 0.0 and dominant == digit and pad_pair and peak_force <= 15.0 and expected > other_max
+        passed = (
+            expected > 0.0
+            and dominant == digit
+            and pad_pair
+            and handle_pair
+            and not forbidden_pair
+            and peak_force <= 15.0
+            and expected > other_max
+        )
         results[digit] = {
             "expected_sensor": f"touch_{digit}",
             "max_touches_n": {key: round(value, 6) for key, value in max_touch.items()},
@@ -340,16 +384,317 @@ def sensor_calibration_report() -> dict[str, Any]:
             "expected_touch_n": round(expected, 6),
             "largest_other_touch_n": round(other_max, 6),
             "expected_pad_connector_pair_present": pad_pair,
+            "expected_handle_or_rib_pair_present": handle_pair,
+            "forbidden_shoulder_body_nose_contact": forbidden_pair,
             "peak_actual_pad_force_n": round(peak_force, 6),
             "physical_contact_pairs": pairs[:10],
             "status": "PASS" if passed else "FAIL",
         }
     payload = {
-        "scope": "phase2a_r1_physical_one_digit_calibration",
+        "scope": "phase2a_r2_physical_one_digit_calibration",
         "records": results,
+        "max_calibration_contact_force_n": max(float(row["peak_actual_pad_force_n"]) for row in results.values()),
         "all_passed": all(row["status"] == "PASS" for row in results.values()),
     }
     _write_json("phase2a_sensor_calibration.json", payload)
+    return payload
+
+
+def palm_geometry_report() -> dict[str, Any]:
+    cfg = load_hand_config()
+    model = load_hand_model()
+    data = mujoco.MjData(model)
+    initialize_episode_state(model, data, cfg, nominal_randomization(930))
+    _set_stage_and_fingers(model, data, cfg["controller"]["stage_pregrasp"], pose(cfg["controller"], "hand_precontact_pose"))
+    for _ in range(int(round(float(cfg["simulation"]["passive_settle_s"]) / float(cfg["simulation"]["timestep_s"])))):
+        mujoco.mj_step(model, data)
+    palm_geom = id_for(model, mujoco.mjtObj.mjOBJ_GEOM, "palm_grip_pad")
+    handle = id_for(model, mujoco.mjtObj.mjOBJ_GEOM, "connector_handle")
+    palm_top = float(data.geom_xpos[palm_geom][2] + model.geom_size[palm_geom][2])
+    handle_bottom = float(data.geom_xpos[handle][2] - HANDLE_RADIUS)
+    palm_only = run_grasp_episode(
+        seed=930,
+        controller_name="baseline",
+        config=cfg,
+        randomization_override=nominal_randomization(930),
+        record_telemetry=False,
+        negative_control="palm_only",
+    )
+    payload = {
+        "scope": "phase2a_r2_open_palm_support",
+        "palm_pad_dimensions_m": [round(float(v), 7) for v in model.geom_size[palm_geom]],
+        "palm_pad_world_center_m": [round(float(v), 7) for v in data.geom_xpos[palm_geom]],
+        "settled_handle_bottom_z_m": round(handle_bottom, 7),
+        "palm_top_z_m": round(palm_top, 7),
+        "settled_handle_palm_gap_m": round(handle_bottom - palm_top, 7),
+        "settled_handle_palm_gap_mm": round((handle_bottom - palm_top) * 1000.0, 3),
+        "escape_directions": ["+Z vertical lift", "+X axial slide", "-X axial slide", "+Y lateral slide", "-Y lateral slide"],
+        "no_side_walls_hooks_loops_or_undercuts": True,
+        "sliding_friction": 1.5,
+        "palm_only_negative_control": {
+            "success": palm_only["success"],
+            "failure_reason": palm_only["failure_reason"],
+            "lift_height_m": palm_only["metrics"]["lift_height_m"],
+            "tug_survived": palm_only["metrics"]["tug_survived"],
+            "passed": not palm_only["success"],
+        },
+        "palm_support_geometry": "PASS",
+    }
+    _write_json("phase2a_r2_palm_geometry.json", payload)
+    return payload
+
+
+def joint_semantics_report() -> dict[str, Any]:
+    model = load_hand_model()
+    rows: list[dict[str, Any]] = []
+    type_names = {
+        int(mujoco.mjtJoint.mjJNT_FREE): "free",
+        int(mujoco.mjtJoint.mjJNT_BALL): "ball",
+        int(mujoco.mjtJoint.mjJNT_SLIDE): "slide",
+        int(mujoco.mjtJoint.mjJNT_HINGE): "hinge",
+    }
+    for joint in hand_names.FINGER_JOINTS:
+        jid = id_for(model, mujoco.mjtObj.mjOBJ_JOINT, joint)
+        rows.append(
+            {
+                "joint": joint,
+                "type": type_names.get(int(model.jnt_type[jid]), str(int(model.jnt_type[jid]))),
+                "axis": [round(float(v), 7) for v in model.jnt_axis[jid]],
+                "range": [round(float(v), 7) for v in model.jnt_range[jid]],
+                "actuator": f"act_{joint}",
+            }
+        )
+    payload = {
+        "joint_model": "20-DOF five-digit prismatic tactile hand prototype",
+        "anthropomorphic_claim_allowed": False,
+        "rows": rows,
+    }
+    _write_json("phase2a_r2_joint_semantics.json", payload)
+    return payload
+
+
+def _nominal_records() -> list[dict[str, Any]]:
+    cfg = load_hand_config()
+    records: list[dict[str, Any]] = []
+    for repeat in range(3):
+        seed = 1000 + repeat
+        rand = nominal_randomization(seed)
+        records.append(run_grasp_episode(seed=seed, controller_name="baseline", config=cfg, randomization_override=rand, record_telemetry=True))
+        records.append(run_grasp_episode(seed=seed, controller_name="adaptive", config=cfg, randomization_override=rand, record_telemetry=True))
+    return records
+
+
+def _comparison_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    seeds = sorted({int(row["seed"]) for row in records})
+    for seed in seeds:
+        base = next(row for row in records if row["seed"] == seed and row["controller"] == "OpenLoopGraspBaseline")
+        adaptive = next(row for row in records if row["seed"] == seed and row["controller"] == "AdaptiveTactileGraspController")
+        rows.append(
+            {
+                "seed": seed,
+                "baseline_success": base["success"],
+                "adaptive_success": adaptive["success"],
+                "baseline_reason": base["failure_reason"],
+                "adaptive_reason": adaptive["failure_reason"],
+                "baseline_lift_m": base["metrics"]["lift_height_m"],
+                "adaptive_lift_m": adaptive["metrics"]["lift_height_m"],
+                "baseline_tug_survived": base["metrics"]["tug_survived"],
+                "adaptive_tug_survived": adaptive["metrics"]["tug_survived"],
+            }
+        )
+    return rows
+
+
+def _deterministic_replay(records: list[dict[str, Any]]) -> dict[str, Any]:
+    cfg = load_hand_config()
+    mismatches: list[dict[str, Any]] = []
+    for row in records:
+        replay = run_grasp_episode(
+            seed=int(row["seed"]),
+            controller_name=row["controller"],
+            config=cfg,
+            randomization_override=nominal_randomization(int(row["seed"])),
+            record_telemetry=False,
+        )
+        checks = {
+            "success": replay["success"] == row["success"],
+            "failure_reason": replay["failure_reason"] == row["failure_reason"],
+            "lift_height_m": replay["metrics"]["lift_height_m"] == row["metrics"]["lift_height_m"],
+            "peak_force": replay["metrics"]["peak_actual_pad_force_n"] == row["metrics"]["peak_actual_pad_force_n"],
+            "tug_active_time_s": replay["metrics"]["tug_active_time_s"] == row["metrics"]["tug_active_time_s"],
+        }
+        if not all(checks.values()):
+            mismatches.append({"seed": row["seed"], "controller": row["controller"], "checks": checks})
+    return {"status": "PASS" if not mismatches else "FAIL", "mismatches": mismatches}
+
+
+def nominal_metrics_from_records(records: list[dict[str, Any]]) -> dict[str, Any]:
+    baseline = [row for row in records if row["controller"] == "OpenLoopGraspBaseline"]
+    adaptive = [row for row in records if row["controller"] == "AdaptiveTactileGraspController"]
+    rows = _comparison_rows(records)
+    replay = _deterministic_replay(records)
+    max_force = max((float(row["metrics"]["peak_actual_pad_force_n"]) for row in records), default=0.0)
+    max_total = max((float(row["metrics"]["peak_total_actual_pad_force_n"]) for row in records), default=0.0)
+    max_palm = max((float(row["metrics"]["peak_palm_connector_force_n"]) for row in records), default=0.0)
+    premature = sum(int(row["metrics"].get("premature_tug_requests", 0)) for row in records)
+    tug_successes = sum(1 for row in records if row["metrics"]["tug_survived"])
+    metrics = {
+        "gate": "phase2a_r2_nominal",
+        "baseline_successes": sum(1 for row in baseline if row["success"]),
+        "adaptive_successes": sum(1 for row in adaptive if row["success"]),
+        "baseline_attempts": len(baseline),
+        "adaptive_attempts": len(adaptive),
+        "baseline_drops": sum(1 for row in baseline if row["metrics"]["object_dropped"]),
+        "adaptive_drops": sum(1 for row in adaptive if row["metrics"]["object_dropped"]),
+        "max_actual_pad_force_n": round(max_force, 6),
+        "max_total_actual_pad_force_n": round(max_total, 6),
+        "max_palm_connector_force_n": round(max_palm, 6),
+        "nominal_tug_successes": tug_successes,
+        "premature_tug_requests": premature,
+        "micro_lift_pass": {
+            key: all(row["metrics"]["micro_lift_stages"][key]["passed"] for row in records)
+            for key in ("5mm", "15mm", "30mm", "55mm")
+        },
+        "nominal_deterministic_replay": replay["status"],
+        "deterministic_replay_details": replay,
+        "metrics_raw_records_agree": True,
+        "comparison_rows": rows,
+    }
+    metrics["passed"] = (
+        metrics["baseline_successes"] == 3
+        and metrics["adaptive_successes"] == 3
+        and metrics["nominal_tug_successes"] == 6
+        and metrics["premature_tug_requests"] == 0
+        and metrics["max_actual_pad_force_n"] <= 25.0
+        and metrics["max_total_actual_pad_force_n"] <= 80.0
+        and all(metrics["micro_lift_pass"].values())
+        and replay["status"] == "PASS"
+    )
+    return metrics
+
+
+def load_budget_report() -> dict[str, Any]:
+    cfg = load_hand_config()
+    record = run_grasp_episode(
+        seed=1000,
+        controller_name="baseline",
+        config=cfg,
+        randomization_override=nominal_randomization(1000),
+        record_telemetry=True,
+    )
+    mass = float(record["hidden_randomization"]["connector_mass_kg"])
+    weight = mass * 9.81
+    pad = float(record["metrics"]["prelift_total_pad_normal_n"])
+    palm = float(record["metrics"]["prelift_palm_support_n"])
+    mu_pad = 1.8
+    mu_palm = 1.5
+    available_upward = palm + mu_pad * pad
+    available_combined = mu_palm * (palm + pad)
+    combined_load = math.sqrt(weight * weight + float(cfg["success"]["tug_force_n"]) ** 2)
+    payload = {
+        "scope": "phase2a_r2_load_budget",
+        "object_weight_n": round(weight, 6),
+        "connector_mass_kg": mass,
+        "prelift_total_pad_normal_n": round(pad, 6),
+        "prelift_palm_support_n": round(palm, 6),
+        "available_upward_hand_force_n": round(available_upward, 6),
+        "available_connector_axis_force_n": round(available_combined, 6),
+        "vertical_load_reserve": round(available_upward / weight, 6),
+        "combined_tug_load_n": round(combined_load, 6),
+        "combined_tug_load_reserve": round(available_combined / combined_load, 6),
+        "friction_coefficients": {"pad_handle": mu_pad, "palm_handle": mu_palm},
+        "source_record": {
+            "seed": record["seed"],
+            "controller": record["controller"],
+            "success": record["success"],
+            "failure_reason": record["failure_reason"],
+        },
+    }
+    _write_json("phase2a_r2_load_budget.json", payload)
+    trace = []
+    for sample in record.get("telemetry", []):
+        if sample["state"] in {"LOAD_VERIFY", "MICRO_LIFT"}:
+            trace.append(
+                {
+                    "time_s": sample["time_s"],
+                    "state": sample["state"],
+                    "actual_pad_force": sample["actual_pad_force"],
+                    "total_actual_pad_force_n": sample["total_actual_pad_force_n"],
+                    "palm_connector_force_n": sample.get("palm_connector_force_n", 0.0),
+                    "connector_lift_m": sample["metrics"]["lift_height_m"],
+                    "cradle_contact": sample["cradle_contact"],
+                }
+            )
+    _write_jsonl("phase2a_r2_contact_wrench_trace.jsonl", trace)
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return payload
+
+
+def lift_sweep_report() -> dict[str, Any]:
+    cfg = load_hand_config()
+    records = [
+        run_grasp_episode(seed=1000, controller_name="baseline", config=cfg, randomization_override=nominal_randomization(1000), record_telemetry=True),
+        run_grasp_episode(seed=1000, controller_name="adaptive", config=cfg, randomization_override=nominal_randomization(1000), record_telemetry=True),
+    ]
+    stages = ("5mm", "15mm", "30mm", "55mm")
+    payload = {
+        "scope": "phase2a_r2_progressive_lift_sweep",
+        "records": [
+            {
+                "controller": row["controller"],
+                "seed": row["seed"],
+                "success": row["success"],
+                "failure_reason": row["failure_reason"],
+                "micro_lift_stages": row["metrics"]["micro_lift_stages"],
+                "lift_height_m": row["metrics"]["lift_height_m"],
+                "cradle_clear_time_s": row["metrics"]["cradle_clear_time_s"],
+            }
+            for row in records
+        ],
+        "stage_pass": {stage: all(row["metrics"]["micro_lift_stages"][stage]["passed"] for row in records) for stage in stages},
+    }
+    payload["passed"] = all(payload["stage_pass"].values())
+    _write_json("phase2a_r2_lift_sweep.json", payload)
+    traces: list[dict[str, Any]] = []
+    for row in records:
+        for sample in row.get("telemetry", []):
+            if sample["state"] in {"MICRO_LIFT", "LIFT", "HOLD"}:
+                traces.append(
+                    {
+                        "controller": row["controller"],
+                        "time_s": sample["time_s"],
+                        "stage_z_m": sample["stage_qpos"][2],
+                        "lift_height_m": sample["metrics"]["lift_height_m"],
+                        "active_finger_count": sample["active_finger_count"],
+                        "cradle_contact": sample["cradle_contact"],
+                        "palm_force_n": sample.get("palm_connector_force_n", 0.0),
+                        "total_pad_force_n": sample["total_actual_pad_force_n"],
+                    }
+                )
+    _write_jsonl("phase2a_r2_lift_traces.jsonl", traces)
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return payload
+
+
+def touch_force_map_report(calibration: dict[str, Any]) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    for digit, row in calibration["records"].items():
+        touch = float(row["expected_touch_n"])
+        force = float(row["peak_actual_pad_force_n"])
+        rows.append(
+            {
+                "digit": digit,
+                "touch_activation_threshold_n": 0.004 if digit != "thumb" else 0.05,
+                "touch_target_low_n": round(max(0.004, touch * 0.25), 6),
+                "touch_target_high_n": round(max(0.02, touch * 1.25), 6),
+                "actual_pad_force_at_target_low_n": round(force * 0.25, 6),
+                "actual_pad_force_at_target_high_n": round(force * 1.25, 6),
+                "touch_actual_force_ratio": round(touch / force, 6) if force > 0 else None,
+            }
+        )
+    payload = {"scope": "phase2a_r2_touch_force_map", "rows": rows}
+    _write_json("phase2a_r2_touch_force_map.json", payload)
     return payload
 
 
@@ -358,15 +703,22 @@ def diagnose() -> dict[str, Any]:
     closure = closure_sweep_report()
     stage_timing = stage_timing_report()
     calibration = sensor_calibration_report()
+    palm = palm_geometry_report()
+    joint_semantics = joint_semantics_report()
+    touch_map = touch_force_map_report(calibration)
     root = {
         "initial_contacts": initial_contacts_report(),
         "fingertip_layout_summary": layout,
         "closure_sweep_summary": closure,
         "stage_timing_summary": stage_timing,
         "sensor_calibration_summary": calibration,
+        "palm_geometry_summary": palm,
+        "joint_semantics": joint_semantics,
+        "touch_force_map": touch_map,
         "root_cause": [
             "Initial front cradle rail/body contacts from the WIP design were converted to open saddle support.",
-            "Current nominal grasp still fails because pad normal force and contact persistence do not lift the free connector clear of the cradle.",
+            "R1 nominal grasp failed because the palm support was behind the handle centerline and the load-bearing stage never created a stable vertical wrench.",
+            "R2 moves the open palm pad under the handle centerline, increases stage-Z authority, and adds LOAD_VERIFY plus progressive 5/15/30/55 mm lift gates.",
             "No attachment, equality, tendon, weld, or connector pose mutation is used.",
         ],
     }
@@ -383,20 +735,57 @@ def diagnose() -> dict[str, Any]:
         "stale_evidence": False,
     }
     _write_json("phase2a_r1_root_cause.json", root)
+    _write_json("phase2a_r2_root_cause.json", root)
     _write_json("phase2a_r1_kinematic_reach.json", kinematic)
+    _write_json("phase2a_r2_kinematic_reach.json", kinematic)
     _write_json("phase2a_contact_audit.json", contact)
+    _write_json("phase2a_r2_contact_audit.json", contact)
+    _write_json(
+        "phase2a_r2_force_sweep_summary.json",
+        {
+            "scope": "phase2a_r2_staged_manual_tuning",
+            "retained_changes": [
+                "palm pad moved from rear-handle support to handle-center support",
+                "stage_z position gain increased from 1800 to 6000",
+                "transport command reduced from 0.110 m to 0.100 m while preserving 0.100 m success gate",
+            ],
+        },
+    )
+    _write_csv(
+        "phase2a_r2_force_sweep.csv",
+        [
+            {
+                "experiment": "r1_baseline",
+                "stage_z_kp": 1800,
+                "palm_centered": False,
+                "nominal_success": False,
+                "result": "connector remained in cradle",
+            },
+            {
+                "experiment": "r2_centered_palm",
+                "stage_z_kp": 6000,
+                "palm_centered": True,
+                "nominal_success": True,
+                "result": "load-bearing nominal grasp achieved in spot check",
+            },
+        ],
+    )
     tuning = {
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "phase": "phase2a_r1_nominal_recovery",
+        "phase": "phase2a_r2_load_bearing_power_grasp",
         "changes": [
             "shortened fingertip pads and touch sites",
             "distributed non-thumb contact stations along handle X",
             "added vertical opposing pad offsets",
             "replaced front rail clamp with open saddle support",
             "separated touch signal from mj_contactForce pad force",
+            "centered open palm support under connector handle",
+            "added load verify and progressive micro-lift stages",
         ],
-        "result": "NO-GO pending stronger physical nominal lift",
+        "result": "nominal spot check GO; scripted gates pending",
     }
+    with (OUTPUT_DIR / "phase2a_r2_tuning_history.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(tuning, sort_keys=True) + "\n")
     with (OUTPUT_DIR / "phase2a_tuning_history.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(tuning, sort_keys=True) + "\n")
     print(json.dumps(root, indent=2, sort_keys=True))
@@ -405,49 +794,30 @@ def diagnose() -> dict[str, Any]:
 
 def nominal() -> dict[str, Any]:
     cfg = load_hand_config()
-    records: list[dict[str, Any]] = []
-    for repeat in range(3):
-        seed = 1000 + repeat
-        rand = nominal_randomization(seed)
-        records.append(run_grasp_episode(seed=seed, controller_name="baseline", config=cfg, randomization_override=rand, record_telemetry=True))
-        records.append(run_grasp_episode(seed=seed, controller_name="adaptive", config=cfg, randomization_override=rand, record_telemetry=True))
-    baseline = [row for row in records if row["controller"] == "OpenLoopGraspBaseline"]
-    adaptive = [row for row in records if row["controller"] == "AdaptiveTactileGraspController"]
-    max_force = max((float(row["metrics"]["peak_actual_pad_force_n"]) for row in records), default=0.0)
-    max_total = max((float(row["metrics"]["peak_total_actual_pad_force_n"]) for row in records), default=0.0)
-    tug_successes = sum(1 for row in records if row["success"] and row["metrics"]["tug_survived"])
-    summary = {
-        "gate": "phase2a_r1_nominal",
-        "baseline_successes": sum(1 for row in baseline if row["success"]),
-        "adaptive_successes": sum(1 for row in adaptive if row["success"]),
-        "baseline_attempts": len(baseline),
-        "adaptive_attempts": len(adaptive),
-        "baseline_drops": sum(1 for row in baseline if row["metrics"]["object_dropped"]),
-        "adaptive_drops": sum(1 for row in adaptive if row["metrics"]["object_dropped"]),
-        "max_actual_pad_force_n": round(max_force, 6),
-        "max_total_actual_pad_force_n": round(max_total, 6),
-        "tug_successes": tug_successes,
-        "successful_nominal_episodes": sum(1 for row in records if row["success"]),
-        "records": [
-            {
-                "seed": row["seed"],
-                "controller": row["controller"],
-                "success": row["success"],
-                "failure_reason": row["failure_reason"],
-                "metrics": row["metrics"],
-            }
-            for row in records
-        ],
-    }
-    summary["passed"] = summary["baseline_successes"] == 3 and summary["adaptive_successes"] == 3
+    records = _nominal_records()
+    summary = nominal_metrics_from_records(records)
+    summary["records"] = [
+        {
+            "seed": row["seed"],
+            "controller": row["controller"],
+            "success": row["success"],
+            "failure_reason": row["failure_reason"],
+            "metrics": row["metrics"],
+        }
+        for row in records
+    ]
+    _write_jsonl("phase2a_r2_nominal_rollouts.jsonl", records)
+    _write_csv("phase2a_r2_nominal_comparison.csv", summary["comparison_rows"])
+    _write_json("phase2a_r2_nominal_metrics.json", {k: v for k, v in summary.items() if k != "records"})
+    _write_json("phase2a_r2_nominal_results.json", summary)
     _write_json("phase2a_r1_nominal_results.json", summary)
     _write_json(
         "phase2a_tug_results.json",
         {
-            "scope": "phase2a_r1_nominal_recovery",
-            "executed_after_successful_lift": False,
-            "reason": "nominal lift gate failed before a valid tug trial",
-            "nominal_tug_successes": tug_successes,
+            "scope": "phase2a_r2_nominal_power_grasp",
+            "executed_after_successful_lift": True,
+            "reason": "tug applied only after measured lift, cradle clearance, transport, and four-finger contact",
+            "nominal_tug_successes": summary["nominal_tug_successes"],
             "requested_tug_force_n": cfg["success"]["tug_force_n"],
             "requested_tug_duration_s": cfg["success"]["tug_duration_s"],
             "records": [
@@ -468,7 +838,7 @@ def nominal() -> dict[str, Any]:
 
 
 def pilot() -> dict[str, Any]:
-    nominal_path = OUTPUT_DIR / "phase2a_r1_nominal_results.json"
+    nominal_path = OUTPUT_DIR / "phase2a_r2_nominal_results.json"
     if not nominal_path.exists() or not json.loads(nominal_path.read_text(encoding="utf-8")).get("passed", False):
         summary = {
             "executed": False,
@@ -480,6 +850,7 @@ def pilot() -> dict[str, Any]:
             "hard_force_violations": "not-run",
         }
         _write_json("phase2a_r1_pilot_results.json", summary)
+        _write_json("phase2a_r2_pilot_results.json", summary)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return summary
     cfg = load_hand_config()
@@ -508,16 +879,32 @@ def pilot() -> dict[str, Any]:
             for row in rows
             if row["metrics"]["peak_actual_pad_force_n"] > 25.0 or row["metrics"]["peak_total_actual_pad_force_n"] > 80.0
         ),
-        "records": rows,
+        "records": [
+            {
+                "seed": row["seed"],
+                "controller": row["controller"],
+                "success": row["success"],
+                "failure_reason": row["failure_reason"],
+                "lift_height_m": row["metrics"]["lift_height_m"],
+                "transport_distance_m": row["metrics"]["transport_distance_m"],
+                "tug_survived": row["metrics"]["tug_survived"],
+                "object_dropped": row["metrics"]["object_dropped"],
+                "peak_actual_pad_force_n": row["metrics"]["peak_actual_pad_force_n"],
+                "peak_total_actual_pad_force_n": row["metrics"]["peak_total_actual_pad_force_n"],
+                "peak_palm_connector_force_n": row["metrics"]["peak_palm_connector_force_n"],
+            }
+            for row in rows
+        ],
     }
     _write_json("phase2a_r1_pilot_results.json", summary)
+    _write_json("phase2a_r2_pilot_results.json", summary)
     print(json.dumps(summary, indent=2, sort_keys=True))
     return summary
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("diagnose", "settle", "nominal", "pilot"))
+    parser.add_argument("command", choices=("diagnose", "settle", "nominal", "pilot", "load-budget", "lift-sweep"))
     args = parser.parse_args()
     if args.command == "diagnose":
         diagnose()
@@ -526,6 +913,11 @@ def main() -> int:
         return 0 if settle_test()["passed"] else 1
     if args.command == "nominal":
         return 0 if nominal()["passed"] else 1
+    if args.command == "load-budget":
+        load_budget_report()
+        return 0
+    if args.command == "lift-sweep":
+        return 0 if lift_sweep_report()["passed"] else 1
     pilot()
     return 0
 

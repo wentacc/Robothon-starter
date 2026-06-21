@@ -1,8 +1,19 @@
 {
   "cradle_contact_during_settle": true,
   "floor_contact_during_settle": false,
-  "initial_contacts_after_mj_forward": [],
-  "max_initial_penetration_m": 0.0,
+  "initial_contacts_after_mj_forward": [
+    {
+      "dist_m": -2.2551405187698492e-17,
+      "geom1": "index_pad",
+      "geom2": "middle_pad"
+    },
+    {
+      "dist_m": -2.2551405187698492e-17,
+      "geom1": "index_pad",
+      "geom2": "middle_pad"
+    }
+  ],
+  "max_initial_penetration_m": 2.2551405187698492e-17,
   "max_initial_penetration_mm": 0.0,
   "peak_settle_contact_force_n": 2.468991,
   "settle_samples": [
@@ -12,7 +23,38 @@
         0.0,
         0.1
       ],
-      "contact_pairs": [],
+      "contact_pairs": [
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "normal_force_n": 0.0,
+          "pos": [
+            -0.11,
+            -0.024,
+            0.0945
+          ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "normal_force_n": 0.0,
+          "pos": [
+            -0.11,
+            -0.024,
+            0.0945
+          ]
+        }
+      ],
       "time_s": 0.002
     },
     {
@@ -211,6 +253,36 @@
             -0.0,
             0.087767
           ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999826,
+            0.000257,
+            0.018637
+          ],
+          "normal_force_n": 2e-06,
+          "pos": [
+            -0.109931,
+            -0.023931,
+            0.092169
+          ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999826,
+            0.000257,
+            0.018637
+          ],
+          "normal_force_n": 2e-06,
+          "pos": [
+            -0.109931,
+            -0.023931,
+            0.092169
+          ]
         }
       ],
       "time_s": 0.202
@@ -311,6 +383,36 @@
             -0.0,
             0.08777
           ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999817,
+            0.000558,
+            0.019097
+          ],
+          "normal_force_n": 1e-06,
+          "pos": [
+            -0.109973,
+            -0.023949,
+            0.092035
+          ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999817,
+            0.000558,
+            0.019097
+          ],
+          "normal_force_n": 1e-06,
+          "pos": [
+            -0.109973,
+            -0.023949,
+            0.092035
+          ]
         }
       ],
       "time_s": 0.302
@@ -410,6 +512,36 @@
             -0.025,
             -0.0,
             0.08777
+          ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999809,
+            0.000854,
+            0.019509
+          ],
+          "normal_force_n": 0.0,
+          "pos": [
+            -0.109901,
+            -0.023927,
+            0.091983
+          ]
+        },
+        {
+          "geom1": "index_pad",
+          "geom2": "middle_pad",
+          "normal": [
+            0.999809,
+            0.000854,
+            0.019509
+          ],
+          "normal_force_n": 0.0,
+          "pos": [
+            -0.109901,
+            -0.023927,
+            0.091983
           ]
         }
       ],

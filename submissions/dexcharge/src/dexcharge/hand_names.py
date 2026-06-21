@@ -49,6 +49,7 @@ REQUIRED_BODIES = (
 
 REQUIRED_SITES = (
     "palm_frame",
+    "palm_touch_site",
     "wrist_wrench_site",
     "connector_frame",
     "connector_tip",

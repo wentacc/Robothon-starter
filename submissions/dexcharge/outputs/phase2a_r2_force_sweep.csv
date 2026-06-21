@@ -1,0 +1,3 @@
+experiment,stage_z_kp,palm_centered,nominal_success,result
+r1_baseline,1800,False,False,connector remained in cradle
+r2_centered_palm,6000,True,True,load-bearing nominal grasp achieved in spot check

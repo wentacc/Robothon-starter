@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "cradle_clear_time_s": 10.344,
+      "failure_reason": "success",
+      "lift_height_m": 0.05317369,
+      "micro_lift_stages": {
+        "15mm": {
+          "max_connector_lift_m": 0.05426833,
+          "max_follow_ratio": 3.617889,
+          "passed": true,
+          "stage_target_m": 0.015
+        },
+        "30mm": {
+          "max_connector_lift_m": 0.05426833,
+          "max_follow_ratio": 1.808944,
+          "passed": true,
+          "stage_target_m": 0.03
+        },
+        "55mm": {
+          "max_connector_lift_m": 0.05426833,
+          "max_follow_ratio": 0.986697,
+          "passed": true,
+          "stage_target_m": 0.055
+        },
+        "5mm": {
+          "max_connector_lift_m": 0.05426833,
+          "max_follow_ratio": 10.853666,
+          "passed": true,
+          "stage_target_m": 0.005
+        }
+      },
+      "seed": 1000,
+      "success": true
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "cradle_clear_time_s": 10.664,
+      "failure_reason": "success",
+      "lift_height_m": 0.0530999,
+      "micro_lift_stages": {
+        "15mm": {
+          "max_connector_lift_m": 0.05432774,
+          "max_follow_ratio": 3.621849,
+          "passed": true,
+          "stage_target_m": 0.015
+        },
+        "30mm": {
+          "max_connector_lift_m": 0.05432774,
+          "max_follow_ratio": 1.810925,
+          "passed": true,
+          "stage_target_m": 0.03
+        },
+        "55mm": {
+          "max_connector_lift_m": 0.05432774,
+          "max_follow_ratio": 0.987777,
+          "passed": true,
+          "stage_target_m": 0.055
+        },
+        "5mm": {
+          "max_connector_lift_m": 0.05432774,
+          "max_follow_ratio": 10.865548,
+          "passed": true,
+          "stage_target_m": 0.005
+        }
+      },
+      "seed": 1000,
+      "success": true
+    }
+  ],
+  "scope": "phase2a_r2_progressive_lift_sweep",
+  "stage_pass": {
+    "15mm": true,
+    "30mm": true,
+    "55mm": true,
+    "5mm": true
+  }
+}

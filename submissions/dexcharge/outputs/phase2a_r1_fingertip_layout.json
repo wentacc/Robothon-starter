@@ -1,6 +1,13 @@
 {
-  "minimum_non_thumb_station_separation_m": 0.015,
-  "minimum_non_thumb_station_separation_mm": 15.0,
+  "finger_stations_m": {
+    "index": -0.056,
+    "little": -0.016,
+    "middle": -0.044,
+    "ring": -0.03,
+    "thumb": -0.034
+  },
+  "minimum_non_thumb_station_separation_m": 0.012000000000000004,
+  "minimum_non_thumb_station_separation_mm": 12.0,
   "open_min_handle_clearance_m": 0.0098221,
   "open_min_handle_clearance_mm": 9.822,
   "passed": true,
@@ -8,67 +15,67 @@
     "hand_adaptive_initial_contact_pose": {
       "digits": {
         "index": {
-          "handle_surface_distance_m": -0.0046758,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.052,
-            -0.0085,
+            -0.056,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.052,
-            -0.0085,
+            -0.056,
+            -0.0029,
             0.0945
           ]
         },
         "little": {
-          "handle_surface_distance_m": -0.0046758,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.007,
-            -0.0085,
+            -0.016,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.007,
-            -0.0085,
+            -0.016,
+            -0.0029,
             0.0945
           ]
         },
         "middle": {
-          "handle_surface_distance_m": -0.0046758,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.037,
-            -0.0085,
+            -0.044,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.037,
-            -0.0085,
+            -0.044,
+            -0.0029,
             0.0945
           ]
         },
         "ring": {
-          "handle_surface_distance_m": -0.0046758,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.022,
-            -0.0085,
+            -0.03,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.022,
-            -0.0085,
+            -0.03,
+            -0.0029,
             0.0945
           ]
         },
         "thumb": {
-          "handle_surface_distance_m": -0.0046758,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.03,
-            0.0085,
+            -0.034,
+            0.0029,
             0.1055
           ],
           "site_center": [
-            -0.03,
-            0.0085,
+            -0.034,
+            0.0029,
             0.1055
           ]
         }
@@ -149,67 +156,67 @@
     "hand_baseline_contact_pose": {
       "digits": {
         "index": {
-          "handle_surface_distance_m": -0.0058978,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.052,
-            -0.007,
+            -0.056,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.052,
-            -0.007,
+            -0.056,
+            -0.0029,
             0.0945
           ]
         },
         "little": {
-          "handle_surface_distance_m": -0.0058978,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.007,
-            -0.007,
+            -0.016,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.007,
-            -0.007,
+            -0.016,
+            -0.0029,
             0.0945
           ]
         },
         "middle": {
-          "handle_surface_distance_m": -0.0058978,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.037,
-            -0.007,
+            -0.044,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.037,
-            -0.007,
+            -0.044,
+            -0.0029,
             0.0945
           ]
         },
         "ring": {
-          "handle_surface_distance_m": -0.0058978,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.022,
-            -0.007,
+            -0.03,
+            -0.0029,
             0.0945
           ],
           "site_center": [
-            -0.022,
-            -0.007,
+            -0.03,
+            -0.0029,
             0.0945
           ]
         },
         "thumb": {
-          "handle_surface_distance_m": -0.0058978,
+          "handle_surface_distance_m": -0.0085823,
           "pad_center": [
-            -0.03,
-            0.007,
+            -0.034,
+            0.0029,
             0.1055
           ],
           "site_center": [
-            -0.03,
-            0.007,
+            -0.034,
+            0.0029,
             0.1055
           ]
         }
@@ -292,12 +299,12 @@
         "index": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.052,
+            -0.056,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.052,
+            -0.056,
             -0.024,
             0.0945
           ]
@@ -305,12 +312,12 @@
         "little": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.007,
+            -0.016,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.007,
+            -0.016,
             -0.024,
             0.0945
           ]
@@ -318,12 +325,12 @@
         "middle": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.037,
+            -0.044,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.037,
+            -0.044,
             -0.024,
             0.0945
           ]
@@ -331,12 +338,12 @@
         "ring": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.022,
+            -0.03,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.022,
+            -0.03,
             -0.024,
             0.0945
           ]
@@ -344,12 +351,12 @@
         "thumb": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.03,
+            -0.034,
             0.024,
             0.1055
           ],
           "site_center": [
-            -0.03,
+            -0.034,
             0.024,
             0.1055
           ]
@@ -431,67 +438,67 @@
     "hand_precontact_pose": {
       "digits": {
         "index": {
-          "handle_surface_distance_m": 0.0024977,
+          "handle_surface_distance_m": 0.0009889,
           "pad_center": [
-            -0.052,
-            -0.0164,
+            -0.056,
+            -0.0148,
             0.0945
           ],
           "site_center": [
-            -0.052,
-            -0.0164,
+            -0.056,
+            -0.0148,
             0.0945
           ]
         },
         "little": {
-          "handle_surface_distance_m": 0.0024977,
+          "handle_surface_distance_m": 0.0009889,
           "pad_center": [
-            -0.007,
-            -0.0164,
+            -0.016,
+            -0.0148,
             0.0945
           ],
           "site_center": [
-            -0.007,
-            -0.0164,
+            -0.016,
+            -0.0148,
             0.0945
           ]
         },
         "middle": {
-          "handle_surface_distance_m": 0.0024977,
+          "handle_surface_distance_m": 0.0009889,
           "pad_center": [
-            -0.037,
-            -0.0164,
+            -0.044,
+            -0.0148,
             0.0945
           ],
           "site_center": [
-            -0.037,
-            -0.0164,
+            -0.044,
+            -0.0148,
             0.0945
           ]
         },
         "ring": {
-          "handle_surface_distance_m": 0.0024977,
+          "handle_surface_distance_m": 0.0009889,
           "pad_center": [
-            -0.022,
-            -0.0164,
+            -0.03,
+            -0.0148,
             0.0945
           ],
           "site_center": [
-            -0.022,
-            -0.0164,
+            -0.03,
+            -0.0148,
             0.0945
           ]
         },
         "thumb": {
-          "handle_surface_distance_m": 0.0024977,
+          "handle_surface_distance_m": 0.0009889,
           "pad_center": [
-            -0.03,
-            0.0164,
+            -0.034,
+            0.0148,
             0.1055
           ],
           "site_center": [
-            -0.03,
-            0.0164,
+            -0.034,
+            0.0148,
             0.1055
           ]
         }
@@ -574,12 +581,12 @@
         "index": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.052,
+            -0.056,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.052,
+            -0.056,
             -0.024,
             0.0945
           ]
@@ -587,12 +594,12 @@
         "little": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.007,
+            -0.016,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.007,
+            -0.016,
             -0.024,
             0.0945
           ]
@@ -600,12 +607,12 @@
         "middle": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.037,
+            -0.044,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.037,
+            -0.044,
             -0.024,
             0.0945
           ]
@@ -613,12 +620,12 @@
         "ring": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.022,
+            -0.03,
             -0.024,
             0.0945
           ],
           "site_center": [
-            -0.022,
+            -0.03,
             -0.024,
             0.0945
           ]
@@ -626,12 +633,12 @@
         "thumb": {
           "handle_surface_distance_m": 0.0098221,
           "pad_center": [
-            -0.03,
+            -0.034,
             0.024,
             0.1055
           ],
           "site_center": [
-            -0.03,
+            -0.034,
             0.024,
             0.1055
           ]
@@ -711,11 +718,11 @@
       ]
     }
   },
-  "precontact_clearance_max_m": 0.0024977,
-  "precontact_clearance_min_m": 0.0024977,
+  "precontact_clearance_max_m": 0.0009889,
+  "precontact_clearance_min_m": 0.0009889,
   "precontact_clearance_range_mm": [
-    2.498,
-    2.498
+    0.989,
+    0.989
   ],
   "touch_site_overlap_pairs": 0
 }

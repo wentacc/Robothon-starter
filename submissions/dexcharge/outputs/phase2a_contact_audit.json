@@ -2,8 +2,19 @@
   "initial_contacts": {
     "cradle_contact_during_settle": true,
     "floor_contact_during_settle": false,
-    "initial_contacts_after_mj_forward": [],
-    "max_initial_penetration_m": 0.0,
+    "initial_contacts_after_mj_forward": [
+      {
+        "dist_m": -2.2551405187698492e-17,
+        "geom1": "index_pad",
+        "geom2": "middle_pad"
+      },
+      {
+        "dist_m": -2.2551405187698492e-17,
+        "geom1": "index_pad",
+        "geom2": "middle_pad"
+      }
+    ],
+    "max_initial_penetration_m": 2.2551405187698492e-17,
     "max_initial_penetration_mm": 0.0,
     "peak_settle_contact_force_n": 2.468991,
     "settle_samples": [
@@ -13,7 +24,38 @@
           0.0,
           0.1
         ],
-        "contact_pairs": [],
+        "contact_pairs": [
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "normal_force_n": 0.0,
+            "pos": [
+              -0.11,
+              -0.024,
+              0.0945
+            ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "normal_force_n": 0.0,
+            "pos": [
+              -0.11,
+              -0.024,
+              0.0945
+            ]
+          }
+        ],
         "time_s": 0.002
       },
       {
@@ -212,6 +254,36 @@
               -0.0,
               0.087767
             ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999826,
+              0.000257,
+              0.018637
+            ],
+            "normal_force_n": 2e-06,
+            "pos": [
+              -0.109931,
+              -0.023931,
+              0.092169
+            ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999826,
+              0.000257,
+              0.018637
+            ],
+            "normal_force_n": 2e-06,
+            "pos": [
+              -0.109931,
+              -0.023931,
+              0.092169
+            ]
           }
         ],
         "time_s": 0.202
@@ -311,6 +383,36 @@
               -0.025,
               -0.0,
               0.08777
+            ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999817,
+              0.000558,
+              0.019097
+            ],
+            "normal_force_n": 1e-06,
+            "pos": [
+              -0.109973,
+              -0.023949,
+              0.092035
+            ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999817,
+              0.000558,
+              0.019097
+            ],
+            "normal_force_n": 1e-06,
+            "pos": [
+              -0.109973,
+              -0.023949,
+              0.092035
             ]
           }
         ],
@@ -412,6 +514,36 @@
               -0.0,
               0.08777
             ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999809,
+              0.000854,
+              0.019509
+            ],
+            "normal_force_n": 0.0,
+            "pos": [
+              -0.109901,
+              -0.023927,
+              0.091983
+            ]
+          },
+          {
+            "geom1": "index_pad",
+            "geom2": "middle_pad",
+            "normal": [
+              0.999809,
+              0.000854,
+              0.019509
+            ],
+            "normal_force_n": 0.0,
+            "pos": [
+              -0.109901,
+              -0.023927,
+              0.091983
+            ]
           }
         ],
         "time_s": 0.402
@@ -433,133 +565,144 @@
   "scope": "phase2a_r1_nominal_recovery",
   "sensor_calibration": {
     "all_passed": true,
+    "max_calibration_contact_force_n": 0.49245,
     "records": {
       "index": {
         "dominant_sensor": "touch_index",
+        "expected_handle_or_rib_pair_present": true,
         "expected_pad_connector_pair_present": true,
         "expected_sensor": "touch_index",
-        "expected_touch_n": 0.465554,
+        "expected_touch_n": 0.304486,
+        "forbidden_shoulder_body_nose_contact": false,
         "largest_other_touch_n": 0.0,
         "max_touches_n": {
-          "index": 0.465554,
+          "index": 0.304486,
           "little": 0.0,
           "middle": 0.0,
           "ring": 0.0,
           "thumb": 0.0
         },
-        "peak_actual_pad_force_n": 0.761321,
+        "peak_actual_pad_force_n": 0.304486,
         "physical_contact_pairs": [
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder",
-          "index_pad::connector_shoulder"
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad",
+          "connector_handle::index_pad"
         ],
         "status": "PASS"
       },
       "little": {
         "dominant_sensor": "touch_little",
+        "expected_handle_or_rib_pair_present": true,
         "expected_pad_connector_pair_present": true,
         "expected_sensor": "touch_little",
-        "expected_touch_n": 3.514935,
+        "expected_touch_n": 0.407271,
+        "forbidden_shoulder_body_nose_contact": false,
         "largest_other_touch_n": 0.0,
         "max_touches_n": {
           "index": 0.0,
-          "little": 3.514935,
+          "little": 0.407271,
           "middle": 0.0,
           "ring": 0.0,
           "thumb": 0.0
         },
-        "peak_actual_pad_force_n": 4.310975,
+        "peak_actual_pad_force_n": 0.407271,
         "physical_contact_pairs": [
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder",
-          "little_pad::connector_shoulder"
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad",
+          "connector_handle::little_pad"
         ],
         "status": "PASS"
       },
       "middle": {
         "dominant_sensor": "touch_middle",
+        "expected_handle_or_rib_pair_present": true,
         "expected_pad_connector_pair_present": true,
         "expected_sensor": "touch_middle",
-        "expected_touch_n": 0.439218,
+        "expected_touch_n": 0.338012,
+        "forbidden_shoulder_body_nose_contact": false,
         "largest_other_touch_n": 0.0,
         "max_touches_n": {
           "index": 0.0,
           "little": 0.0,
-          "middle": 0.439218,
+          "middle": 0.338012,
           "ring": 0.0,
           "thumb": 0.0
         },
-        "peak_actual_pad_force_n": 0.939376,
+        "peak_actual_pad_force_n": 0.338012,
         "physical_contact_pairs": [
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder",
-          "middle_pad::connector_shoulder"
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad",
+          "connector_handle::middle_pad"
         ],
         "status": "PASS"
       },
       "ring": {
         "dominant_sensor": "touch_ring",
+        "expected_handle_or_rib_pair_present": true,
         "expected_pad_connector_pair_present": true,
         "expected_sensor": "touch_ring",
-        "expected_touch_n": 1.34857,
+        "expected_touch_n": 0.378147,
+        "forbidden_shoulder_body_nose_contact": false,
         "largest_other_touch_n": 0.0,
         "max_touches_n": {
           "index": 0.0,
           "little": 0.0,
           "middle": 0.0,
-          "ring": 1.34857,
+          "ring": 0.378147,
           "thumb": 0.0
         },
-        "peak_actual_pad_force_n": 4.45178,
+        "peak_actual_pad_force_n": 0.378147,
         "physical_contact_pairs": [
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder",
-          "ring_pad::connector_shoulder"
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad",
+          "connector_handle::ring_pad"
         ],
         "status": "PASS"
       },
       "thumb": {
         "dominant_sensor": "touch_thumb",
+        "expected_handle_or_rib_pair_present": true,
         "expected_pad_connector_pair_present": true,
         "expected_sensor": "touch_thumb",
-        "expected_touch_n": 2.195489,
+        "expected_touch_n": 0.49245,
+        "forbidden_shoulder_body_nose_contact": false,
         "largest_other_touch_n": 0.0,
         "max_touches_n": {
           "index": 0.0,
           "little": 0.0,
           "middle": 0.0,
           "ring": 0.0,
-          "thumb": 2.195489
+          "thumb": 0.49245
         },
-        "peak_actual_pad_force_n": 3.315552,
+        "peak_actual_pad_force_n": 0.49245,
         "physical_contact_pairs": [
           "connector_handle::thumb_pad",
           "connector_handle::thumb_pad",
@@ -575,7 +718,7 @@
         "status": "PASS"
       }
     },
-    "scope": "phase2a_r1_physical_one_digit_calibration"
+    "scope": "phase2a_r2_physical_one_digit_calibration"
   },
   "stale_evidence": false
 }

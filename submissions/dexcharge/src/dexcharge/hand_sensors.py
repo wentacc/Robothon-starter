@@ -107,8 +107,11 @@ class ContactAudit:
     per_pad_contact_force: dict[str, float]
     all_digit_connector_force: dict[str, float]
     pad_connector_contact_pairs: tuple[str, ...]
+    palm_connector_contact_pairs: tuple[str, ...]
     proximal_connector_contact_pairs: tuple[str, ...]
     total_actual_pad_contact_force_n: float
+    palm_connector_force_n: float
+    total_hand_connector_force_n: float
     total_connector_force_n: float
 
 
@@ -123,6 +126,7 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
     per_pad = {digit: 0.0 for digit in hand_names.DIGITS}
     all_digit = {digit: 0.0 for digit in hand_names.DIGITS}
     pad_pairs: list[str] = []
+    palm_pairs: list[str] = []
     proximal_pairs: list[str] = []
     pairs: list[dict[str, Any]] = []
     connector_contact_count = 0
@@ -130,6 +134,8 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
     connector_cradle = False
     connector_hand = 0
     total_connector_force = 0.0
+    palm_connector_force = 0.0
+    total_hand_connector_force = 0.0
     for i in range(int(data.ncon)):
         con = data.contact[i]
         g1 = _geom_name(model, con.geom1)
@@ -149,6 +155,11 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
             connector_cradle = True
         if has_connector and has_hand:
             connector_hand += 1
+            total_hand_connector_force += normal
+        palm_contact = has_connector and (g1 == "palm_grip_pad" or g2 == "palm_grip_pad")
+        if palm_contact:
+            palm_connector_force += normal
+            palm_pairs.append(f"{g1}::{g2}")
         for digit in hand_names.DIGITS:
             digit_geoms = (g1.startswith(f"{digit}_"), g2.startswith(f"{digit}_"))
             pad_contact = has_connector and (g1 == f"{digit}_pad" or g2 == f"{digit}_pad")
@@ -178,8 +189,11 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
         per_pad_contact_force={k: round(v, 6) for k, v in per_pad.items()},
         all_digit_connector_force={k: round(v, 6) for k, v in all_digit.items()},
         pad_connector_contact_pairs=tuple(sorted(set(pad_pairs))),
+        palm_connector_contact_pairs=tuple(sorted(set(palm_pairs))),
         proximal_connector_contact_pairs=tuple(sorted(set(proximal_pairs))),
         total_actual_pad_contact_force_n=round(sum(per_pad.values()), 6),
+        palm_connector_force_n=round(palm_connector_force, 6),
+        total_hand_connector_force_n=round(total_hand_connector_force, 6),
         total_connector_force_n=round(total_connector_force, 6),
     )
 

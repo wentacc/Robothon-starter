@@ -1,0 +1,22 @@
+{
+  "available_connector_axis_force_n": 8.974053,
+  "available_upward_hand_force_n": 7.361966,
+  "combined_tug_load_n": 5.335935,
+  "combined_tug_load_reserve": 1.681815,
+  "connector_mass_kg": 0.36,
+  "friction_coefficients": {
+    "pad_handle": 1.8,
+    "palm_handle": 1.5
+  },
+  "object_weight_n": 3.5316,
+  "prelift_palm_support_n": 4.258622,
+  "prelift_total_pad_normal_n": 1.72408,
+  "scope": "phase2a_r2_load_budget",
+  "source_record": {
+    "controller": "OpenLoopGraspBaseline",
+    "failure_reason": "success",
+    "seed": 1000,
+    "success": true
+  },
+  "vertical_load_reserve": 2.084598
+}

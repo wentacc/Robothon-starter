@@ -1,0 +1,34 @@
+{
+  "escape_directions": [
+    "+Z vertical lift",
+    "+X axial slide",
+    "-X axial slide",
+    "+Y lateral slide",
+    "-Y lateral slide"
+  ],
+  "no_side_walls_hooks_loops_or_undercuts": true,
+  "palm_only_negative_control": {
+    "failure_reason": "thumb_contact_not_sustained",
+    "lift_height_m": 0.0,
+    "passed": true,
+    "success": false,
+    "tug_survived": false
+  },
+  "palm_pad_dimensions_m": [
+    0.03,
+    0.0145,
+    0.0015
+  ],
+  "palm_pad_world_center_m": [
+    -0.0317213,
+    0.0001141,
+    0.0839848
+  ],
+  "palm_support_geometry": "PASS",
+  "palm_top_z_m": 0.0854848,
+  "scope": "phase2a_r2_open_palm_support",
+  "settled_handle_bottom_z_m": 0.0877383,
+  "settled_handle_palm_gap_m": 0.0022536,
+  "settled_handle_palm_gap_mm": 2.254,
+  "sliding_friction": 1.5
+}

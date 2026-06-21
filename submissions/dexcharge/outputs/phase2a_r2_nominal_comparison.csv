@@ -1,0 +1,4 @@
+seed,baseline_success,adaptive_success,baseline_reason,adaptive_reason,baseline_lift_m,adaptive_lift_m,baseline_tug_survived,adaptive_tug_survived
+1000,True,True,success,success,0.05317369,0.0530999,True,True
+1001,True,True,success,success,0.05317369,0.0530999,True,True
+1002,True,True,success,success,0.05317369,0.0530999,True,True

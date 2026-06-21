@@ -1,0 +1,8 @@
+{
+  "retained_changes": [
+    "palm pad moved from rear-handle support to handle-center support",
+    "stage_z position gain increased from 1800 to 6000",
+    "transport command reduced from 0.110 m to 0.100 m while preserving 0.100 m success gate"
+  ],
+  "scope": "phase2a_r2_staged_manual_tuning"
+}

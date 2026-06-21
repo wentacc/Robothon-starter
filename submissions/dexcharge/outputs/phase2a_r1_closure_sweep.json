@@ -16,7 +16,7 @@
       "moves_toward_handle": null,
       "signed_handle_surface_distance_m": 0.0098221,
       "tip_position": [
-        -0.03,
+        -0.034,
         0.024,
         0.1055
       ]
@@ -29,7 +29,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": 0.0045961,
       "tip_position": [
-        -0.03,
+        -0.034,
         0.0186,
         0.1055
       ]
@@ -42,7 +42,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0005,
       "tip_position": [
-        -0.03,
+        -0.034,
         0.0132,
         0.1055
       ]
@@ -55,7 +55,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0052559,
       "tip_position": [
-        -0.03,
+        -0.034,
         0.0078,
         0.1055
       ]
@@ -68,7 +68,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0087992,
       "tip_position": [
-        -0.03,
+        -0.034,
         0.0024,
         0.1055
       ]
@@ -81,7 +81,7 @@
       "moves_toward_handle": null,
       "signed_handle_surface_distance_m": 0.0098221,
       "tip_position": [
-        -0.052,
+        -0.056,
         -0.024,
         0.0945
       ]
@@ -94,7 +94,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": 0.0045961,
       "tip_position": [
-        -0.052,
+        -0.056,
         -0.0186,
         0.0945
       ]
@@ -107,7 +107,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0005,
       "tip_position": [
-        -0.052,
+        -0.056,
         -0.0132,
         0.0945
       ]
@@ -120,7 +120,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0052559,
       "tip_position": [
-        -0.052,
+        -0.056,
         -0.0078,
         0.0945
       ]
@@ -133,7 +133,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0087992,
       "tip_position": [
-        -0.052,
+        -0.056,
         -0.0024,
         0.0945
       ]
@@ -146,7 +146,7 @@
       "moves_toward_handle": null,
       "signed_handle_surface_distance_m": 0.0098221,
       "tip_position": [
-        -0.037,
+        -0.044,
         -0.024,
         0.0945
       ]
@@ -159,7 +159,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": 0.0045961,
       "tip_position": [
-        -0.037,
+        -0.044,
         -0.0186,
         0.0945
       ]
@@ -172,7 +172,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0005,
       "tip_position": [
-        -0.037,
+        -0.044,
         -0.0132,
         0.0945
       ]
@@ -185,7 +185,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0052559,
       "tip_position": [
-        -0.037,
+        -0.044,
         -0.0078,
         0.0945
       ]
@@ -198,7 +198,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0087992,
       "tip_position": [
-        -0.037,
+        -0.044,
         -0.0024,
         0.0945
       ]
@@ -211,7 +211,7 @@
       "moves_toward_handle": null,
       "signed_handle_surface_distance_m": 0.0098221,
       "tip_position": [
-        -0.022,
+        -0.03,
         -0.024,
         0.0945
       ]
@@ -224,7 +224,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": 0.0045961,
       "tip_position": [
-        -0.022,
+        -0.03,
         -0.0186,
         0.0945
       ]
@@ -237,7 +237,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0005,
       "tip_position": [
-        -0.022,
+        -0.03,
         -0.0132,
         0.0945
       ]
@@ -250,7 +250,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0052559,
       "tip_position": [
-        -0.022,
+        -0.03,
         -0.0078,
         0.0945
       ]
@@ -263,7 +263,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0087992,
       "tip_position": [
-        -0.022,
+        -0.03,
         -0.0024,
         0.0945
       ]
@@ -276,7 +276,7 @@
       "moves_toward_handle": null,
       "signed_handle_surface_distance_m": 0.0098221,
       "tip_position": [
-        -0.007,
+        -0.016,
         -0.024,
         0.0945
       ]
@@ -289,7 +289,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": 0.0045961,
       "tip_position": [
-        -0.007,
+        -0.016,
         -0.0186,
         0.0945
       ]
@@ -302,7 +302,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0005,
       "tip_position": [
-        -0.007,
+        -0.016,
         -0.0132,
         0.0945
       ]
@@ -315,7 +315,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0052559,
       "tip_position": [
-        -0.007,
+        -0.016,
         -0.0078,
         0.0945
       ]
@@ -328,7 +328,7 @@
       "moves_toward_handle": true,
       "signed_handle_surface_distance_m": -0.0087992,
       "tip_position": [
-        -0.007,
+        -0.016,
         -0.0024,
         0.0945
       ]

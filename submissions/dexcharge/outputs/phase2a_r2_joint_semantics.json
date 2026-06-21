@@ -1,0 +1,286 @@
+{
+  "anthropomorphic_claim_allowed": false,
+  "joint_model": "20-DOF five-digit prismatic tactile hand prototype",
+  "rows": [
+    {
+      "actuator": "act_thumb_mcp_abd",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": "thumb_mcp_abd",
+      "range": [
+        -0.004,
+        0.004
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_thumb_mcp_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "thumb_mcp_flex",
+      "range": [
+        -0.016,
+        0.0
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_thumb_pip_flex",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": "thumb_pip_flex",
+      "range": [
+        -0.003,
+        0.003
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_thumb_dip_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "thumb_dip_flex",
+      "range": [
+        -0.006,
+        0.0
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_index_mcp_abd",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": "index_mcp_abd",
+      "range": [
+        -0.004,
+        0.004
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_index_mcp_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "index_mcp_flex",
+      "range": [
+        0.0,
+        0.016
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_index_pip_flex",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": "index_pip_flex",
+      "range": [
+        -0.003,
+        0.003
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_index_dip_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "index_dip_flex",
+      "range": [
+        0.0,
+        0.006
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_middle_mcp_abd",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": "middle_mcp_abd",
+      "range": [
+        -0.004,
+        0.004
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_middle_mcp_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "middle_mcp_flex",
+      "range": [
+        0.0,
+        0.016
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_middle_pip_flex",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": "middle_pip_flex",
+      "range": [
+        -0.003,
+        0.003
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_middle_dip_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "middle_dip_flex",
+      "range": [
+        0.0,
+        0.006
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_ring_mcp_abd",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": "ring_mcp_abd",
+      "range": [
+        -0.004,
+        0.004
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_ring_mcp_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "ring_mcp_flex",
+      "range": [
+        0.0,
+        0.016
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_ring_pip_flex",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": "ring_pip_flex",
+      "range": [
+        -0.003,
+        0.003
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_ring_dip_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "ring_dip_flex",
+      "range": [
+        0.0,
+        0.006
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_little_mcp_abd",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": "little_mcp_abd",
+      "range": [
+        -0.004,
+        0.004
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_little_mcp_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "little_mcp_flex",
+      "range": [
+        0.0,
+        0.016
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_little_pip_flex",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": "little_pip_flex",
+      "range": [
+        -0.003,
+        0.003
+      ],
+      "type": "slide"
+    },
+    {
+      "actuator": "act_little_dip_flex",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "joint": "little_dip_flex",
+      "range": [
+        0.0,
+        0.006
+      ],
+      "type": "slide"
+    }
+  ]
+}

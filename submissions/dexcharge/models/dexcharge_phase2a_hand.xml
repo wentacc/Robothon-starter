@@ -14,6 +14,7 @@
   <asset>
     <material name="mat_floor" rgba="0.13 0.14 0.15 1"/>
     <material name="mat_palm" rgba="0.82 0.72 0.58 1"/>
+    <material name="mat_palm_pad" rgba="0.12 0.12 0.10 1"/>
     <material name="mat_thumb" rgba="0.88 0.60 0.46 1"/>
     <material name="mat_index" rgba="0.70 0.76 0.92 1"/>
     <material name="mat_middle" rgba="0.62 0.82 0.70 1"/>
@@ -109,11 +110,13 @@
                             <body name="palm" pos="0 0 0">
                               <inertial pos="-0.030 0 -0.010" mass="0.18" diaginertia="0.00018 0.00018 0.00012"/>
                               <geom name="palm_plate" type="box" pos="-0.030 0 -0.0200" size="0.048 0.004 0.0042" material="mat_palm" contype="0" conaffinity="0" friction="1.2 0.05 0.02"/>
+                              <geom name="palm_grip_pad" type="box" pos="-0.012 0 -0.0143" size="0.030 0.0145 0.0015" material="mat_palm_pad" contype="2" conaffinity="3" friction="1.5 0.06 0.02"/>
                               <geom name="palm_back" type="box" pos="-0.030 0 0.022" size="0.045 0.030 0.004" material="mat_palm" contype="0" conaffinity="0"/>
                               <site name="palm_frame" pos="-0.030 0 0" size="0.003" rgba="0 1 0 1"/>
+                              <site name="palm_touch_site" type="box" pos="-0.012 0 -0.0131" size="0.031 0.015 0.0020" rgba="0.2 1.0 0.35 0.28"/>
                               <site name="wrist_wrench_site" pos="-0.060 0 0.002" size="0.003" rgba="1 0.1 0.1 1"/>
 
-        <body name="thumb" pos="-0.0100 0.0240 0.0000">
+        <body name="thumb" pos="-0.0140 0.0240 0.0000">
           <joint name="thumb_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="thumb_mcp_body">
@@ -136,7 +139,7 @@
           </body>
         </body>
 
-        <body name="index" pos="-0.0320 -0.0240 0.0000">
+        <body name="index" pos="-0.0360 -0.0240 0.0000">
           <joint name="index_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="index_mcp_body">
@@ -159,7 +162,7 @@
           </body>
         </body>
 
-        <body name="middle" pos="-0.0170 -0.0240 0.0000">
+        <body name="middle" pos="-0.0240 -0.0240 0.0000">
           <joint name="middle_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="middle_mcp_body">
@@ -182,7 +185,7 @@
           </body>
         </body>
 
-        <body name="ring" pos="-0.0020 -0.0240 0.0000">
+        <body name="ring" pos="-0.0100 -0.0240 0.0000">
           <joint name="ring_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="ring_mcp_body">
@@ -205,7 +208,7 @@
           </body>
         </body>
 
-        <body name="little" pos="0.0130 -0.0240 0.0000">
+        <body name="little" pos="0.0040 -0.0240 0.0000">
           <joint name="little_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="little_mcp_body">
@@ -257,7 +260,7 @@
   <actuator>
     <position name="act_stage_x" joint="stage_x" kp="360" ctrllimited="true" ctrlrange="-0.090 0.240" forcelimited="true" forcerange="-35 35"/>
     <position name="act_stage_y" joint="stage_y" kp="360" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-22 22"/>
-    <position name="act_stage_z" joint="stage_z" kp="1800" ctrllimited="true" ctrlrange="-0.020 0.075" forcelimited="true" forcerange="-180 180"/>
+    <position name="act_stage_z" joint="stage_z" kp="6000" ctrllimited="true" ctrlrange="-0.020 0.075" forcelimited="true" forcerange="-180 180"/>
     <position name="act_stage_roll" joint="stage_roll" kp="10" ctrllimited="true" ctrlrange="-0.18 0.18" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_stage_pitch" joint="stage_pitch" kp="10" ctrllimited="true" ctrlrange="-0.16 0.16" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_stage_yaw" joint="stage_yaw" kp="10" ctrllimited="true" ctrlrange="-0.22 0.22" forcelimited="true" forcerange="-3.0 3.0"/>
@@ -289,7 +292,7 @@
     <touch name="touch_middle" site="middle_tip_site"/>
     <touch name="touch_ring" site="ring_tip_site"/>
     <touch name="touch_little" site="little_tip_site"/>
-    <touch name="touch_palm" site="palm_frame"/>
+    <touch name="touch_palm" site="palm_touch_site"/>
     <jointpos name="stage_x_pos" joint="stage_x"/>
     <jointvel name="stage_x_vel" joint="stage_x"/>
     <jointpos name="stage_y_pos" joint="stage_y"/>

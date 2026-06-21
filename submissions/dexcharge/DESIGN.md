@@ -133,7 +133,7 @@ Phase 2A is isolated from the Phase 1E fixture insertion path. It uses:
 
 The Phase 1 figure `8.9 mm` means **correct-orientation clearance to the anti-rotation rib**. It is not a general key-path clearance.
 
-The hand is a procedural MuJoCo primitive model with a palm, thumb, index, middle, ring, and little finger. It has exactly 20 finger actuators: each finger has MCP abduction/adduction, MCP flexion, PIP flexion, and DIP flexion. The palm is mounted after a six-axis commanded stage and passive X/Y/Z/roll/pitch/yaw wrist compliance. The connector is not a child of this chain; it has a `connector_free` free joint.
+The hand is a procedural MuJoCo primitive model with a palm, thumb, index, middle, ring, and little finger. It has exactly 20 independently actuated prismatic finger joints. The joint names use MCP/PIP/DIP labels for controller organization, but the current R2 robot must be described honestly as a **20-DOF five-digit prismatic tactile hand prototype**, not as an anatomically articulated hinge hand. The palm is mounted after a six-axis commanded stage and passive X/Y/Z/roll/pitch/yaw wrist compliance. The connector is not a child of this chain; it has a `connector_free` free joint.
 
 The Phase 2A connector reuses the Phase 1E connector shoulder, body, nose, and key half-size dimensions in primitive geometry. It adds a shallow-ribbed rounded handle for grasping. `outputs/phase2a_connector_parity.json` records the Phase 1E/Phase 2A primitive half-size comparison and notes the frame-offset difference introduced by the handle/free-body layout.
 
@@ -145,19 +145,32 @@ Phase 2A sensors include five fingertip touch sensors, optional palm touch, all 
 
 The dataset separates controller observations/actions from evaluator labels and metadata. Connector mass/friction and success/lift/drift labels are stored outside the observation array.
 
-## Phase 2A Current NO-GO Result
+## Phase 2A-R2 Load-Bearing Nominal Result
 
-The current free-body grasp checkpoint is intentionally documented as failing:
+R2 changes the free-body grasp from the earlier non-lifting R1 state to a nominal load-bearing grasp:
 
-- Nominal baseline: 0/3.
-- Nominal adaptive: 0/3.
-- Randomized baseline: 0/16.
-- Randomized adaptive: 0/16.
-- Paired improvement: 0.
-- Adaptive sensor-active episodes: 2/16.
-- Deterministic replay over sampled adaptive seeds: PASS.
-- Validator exit: FAIL because adaptive success, paired improvement, and force gates fail.
+- The cradle now begins with zero measured connector penetration and supports the connector through passive settle without floor contact.
+- Non-thumb fingertip stations are separated by 12 mm, with zero touch-site overlap and precontact clearance 0.989..0.989 mm.
+- Fingertip task contacts are intended on `connector_handle` or handle ribs, not the shoulder/nose/key rail.
+- A flat open `palm_grip_pad` is added under the handle. It has no side walls, hooks, loops, undercuts, equality, weld, tendon, hidden joint, or magnetic support.
+- `touch_palm` and `mj_contactForce` palm/connector pairs measure palm load transfer separately from fingertip touch.
+- `LOAD_VERIFY` and `MICRO_LIFT` states precede lift, transport, and tug. Tug is applied only after physical lift, cradle clearance, four-finger contact, and transport prerequisites are met.
+- Progressive lift is gated at 5, 15, 30, and 55 mm before transport.
 
-The dominant failure modes are insufficient lift height, object drop, missing independent fingertip dominance, and excessive contact force. The current maximum adaptive fingertip/contact force is `304.202361 N`, above the Phase 2A `25 N` per-fingertip gate and `80 N` total proxy gate.
+Measured R2 nominal evidence:
 
-The Phase 2A demo is a WIP review video generated from current rollout telemetry. It is not presented as success evidence; its final card reports the actual NO-GO metrics. Full authoritative MuJoCo rendered success video should only be regenerated after the grasp mechanics pass.
+- Object weight: 3.5316 N.
+- Pre-lift total pad normal force: 1.72408 N.
+- Pre-lift palm support force: 4.258622 N.
+- Vertical load reserve: 2.084598.
+- Combined tug load reserve: 1.681815.
+- Micro-lift stages 5/15/30/55 mm: PASS.
+- Nominal baseline: 3/3.
+- Nominal adaptive: 3/3.
+- Nominal tug successes: 6/6.
+- Nominal max actual pad force: 1.102471 N.
+- Nominal max total actual pad force: 2.141505 N.
+- Premature tug requests: 0.
+- Nominal deterministic replay: PASS.
+
+The 8-seed pilot remains the honest blocker: baseline 3/8, adaptive 2/8, paired improvement +1, adaptive drops 1, hard force violations 0. The WIP Phase 2A video uses randomized seed 201 failure telemetry and does not claim completion. Full randomized validation is deferred until R3.

@@ -82,11 +82,15 @@ def validate_phase2a() -> dict[str, Any]:
     tests = run_unittest()
     failures: list[str] = []
     phase1 = _load_json("phase1_regression.json")
-    settle = _load_json("phase2a_r1_settle_results.json")
-    layout = _load_json("phase2a_r1_fingertip_layout.json")
+    settle = _load_json("phase2a_r2_settle_results.json") or _load_json("phase2a_r1_settle_results.json")
+    layout = _load_json("phase2a_r2_fingertip_layout.json") or _load_json("phase2a_r1_fingertip_layout.json")
     calibration = _load_json("phase2a_sensor_calibration.json")
-    nominal = _load_json("phase2a_r1_nominal_results.json")
-    pilot = _load_json("phase2a_r1_pilot_results.json")
+    nominal = _load_json("phase2a_r2_nominal_results.json") or _load_json("phase2a_r1_nominal_results.json")
+    pilot = _load_json("phase2a_r2_pilot_results.json") or _load_json("phase2a_r1_pilot_results.json")
+    load_budget = _load_json("phase2a_r2_load_budget.json")
+    lift_sweep = _load_json("phase2a_r2_lift_sweep.json")
+    palm = _load_json("phase2a_r2_palm_geometry.json")
+    joint_semantics = _load_json("phase2a_r2_joint_semantics.json")
 
     if phase1 is None or not phase1.get("passed", False):
         failures.append("Phase 1 regression missing or failed")
@@ -101,8 +105,29 @@ def validate_phase2a() -> dict[str, Any]:
             failures.append("non-thumb fingertip stations are too close")
         if layout.get("open_min_handle_clearance_m", 0.0) < 0.004:
             failures.append("open hand clearance below 4 mm")
+        clearance = layout.get("precontact_clearance_range_mm", [0.0, 999.0])
+        if clearance[0] < 0.8 or clearance[1] > 1.5:
+            failures.append("precontact clearance outside 0.8-1.5 mm")
     if calibration is None or not calibration.get("all_passed", False):
         failures.append("five-digit physical calibration failed")
+    elif calibration.get("max_calibration_contact_force_n", 999.0) > 15.0:
+        failures.append("calibration actual pad force exceeds 15 N")
+    if palm is None:
+        failures.append("missing palm support geometry report")
+    else:
+        if palm.get("palm_support_geometry") != "PASS":
+            failures.append("palm support geometry failed")
+        if not palm.get("palm_only_negative_control", {}).get("passed", False):
+            failures.append("palm-only negative control failed")
+    if load_budget is None:
+        failures.append("missing R2 load budget")
+    else:
+        if load_budget.get("vertical_load_reserve", 0.0) < 1.5:
+            failures.append("vertical load reserve below 1.5")
+        if load_budget.get("prelift_total_pad_normal_n", 0.0) < 1.0:
+            failures.append("prelift pad normal force missing")
+    if lift_sweep is None or not lift_sweep.get("passed", False):
+        failures.append("progressive lift sweep failed")
     if nominal is None:
         failures.append("missing nominal grasp report")
     else:
@@ -114,6 +139,21 @@ def validate_phase2a() -> dict[str, Any]:
             failures.append("nominal per-pad force exceeds 25 N")
         if nominal.get("max_total_actual_pad_force_n", 0.0) > 80.0:
             failures.append("nominal total pad force exceeds 80 N")
+        if nominal.get("nominal_tug_successes") != 6:
+            failures.append("nominal tug successes are not 6/6")
+        if nominal.get("premature_tug_requests", 0) != 0:
+            failures.append("premature tug requests occurred")
+        if nominal.get("nominal_deterministic_replay") != "PASS":
+            failures.append("nominal deterministic replay failed")
+        if not nominal.get("metrics_raw_records_agree", False):
+            failures.append("nominal metrics/raw agreement failed")
+        if not all(nominal.get("micro_lift_pass", {}).values()):
+            failures.append("one or more micro-lift stages failed")
+    if joint_semantics is None or joint_semantics.get("joint_model") != "20-DOF five-digit prismatic tactile hand prototype":
+        failures.append("joint semantics disclosure missing")
+    if pilot is not None and pilot.get("executed", False):
+        if pilot.get("adaptive_successes", 0) < 0:
+            failures.append("pilot metrics malformed")
     dataset_path = PROJECT_ROOT / "outputs" / "phase2a_dataset.npz"
     dataset_status = {"exists": dataset_path.exists(), "finite": False, "size_bytes": dataset_path.stat().st_size if dataset_path.exists() else 0}
     if dataset_path.exists():
@@ -130,7 +170,11 @@ def validate_phase2a() -> dict[str, Any]:
         "sensor_calibration": calibration,
         "nominal": nominal,
         "pilot": pilot,
-        "validator_scope": "Phase 2A-R1 nominal recovery; full 16-seed randomized gate intentionally deferred",
+        "load_budget": load_budget,
+        "lift_sweep": lift_sweep,
+        "palm_geometry": palm,
+        "joint_semantics": joint_semantics,
+        "validator_scope": "Phase 2A-R2 load-bearing nominal power grasp; full 16-seed randomized gate intentionally deferred",
         "passed": not source_issues and tests["exit_code"] == 0 and not failures,
     }
     out = PROJECT_ROOT / "outputs" / "phase2a_grasp_validation.json"

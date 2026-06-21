@@ -17,11 +17,11 @@ STAGE_BASE_X = -0.020
 FINGER_BASE_Y = 0.024
 
 FINGER_STATIONS = {
-    "thumb": -0.030,
-    "index": -0.052,
-    "middle": -0.037,
-    "ring": -0.022,
-    "little": -0.007,
+    "thumb": -0.034,
+    "index": -0.056,
+    "middle": -0.044,
+    "ring": -0.030,
+    "little": -0.016,
 }
 
 
@@ -93,6 +93,7 @@ def build_xml() -> str:
   <asset>
     <material name="mat_floor" rgba="0.13 0.14 0.15 1"/>
     <material name="mat_palm" rgba="0.82 0.72 0.58 1"/>
+    <material name="mat_palm_pad" rgba="0.12 0.12 0.10 1"/>
     <material name="mat_thumb" rgba="0.88 0.60 0.46 1"/>
     <material name="mat_index" rgba="0.70 0.76 0.92 1"/>
     <material name="mat_middle" rgba="0.62 0.82 0.70 1"/>
@@ -188,8 +189,10 @@ def build_xml() -> str:
                             <body name="palm" pos="0 0 0">
                               <inertial pos="-0.030 0 -0.010" mass="0.18" diaginertia="0.00018 0.00018 0.00012"/>
                               <geom name="palm_plate" type="box" pos="-0.030 0 -0.0200" size="0.048 0.004 0.0042" material="mat_palm" contype="0" conaffinity="0" friction="1.2 0.05 0.02"/>
+                              <geom name="palm_grip_pad" type="box" pos="-0.012 0 -0.0143" size="0.030 0.0145 0.0015" material="mat_palm_pad" contype="2" conaffinity="3" friction="1.5 0.06 0.02"/>
                               <geom name="palm_back" type="box" pos="-0.030 0 0.022" size="0.045 0.030 0.004" material="mat_palm" contype="0" conaffinity="0"/>
                               <site name="palm_frame" pos="-0.030 0 0" size="0.003" rgba="0 1 0 1"/>
+                              <site name="palm_touch_site" type="box" pos="-0.012 0 -0.0131" size="0.031 0.015 0.0020" rgba="0.2 1.0 0.35 0.28"/>
                               <site name="wrist_wrench_site" pos="-0.060 0 0.002" size="0.003" rgba="1 0.1 0.1 1"/>
                               {fingers}
                             </body>
@@ -222,7 +225,7 @@ def build_xml() -> str:
   <actuator>
     <position name="act_stage_x" joint="stage_x" kp="360" ctrllimited="true" ctrlrange="-0.090 0.240" forcelimited="true" forcerange="-35 35"/>
     <position name="act_stage_y" joint="stage_y" kp="360" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-22 22"/>
-    <position name="act_stage_z" joint="stage_z" kp="1800" ctrllimited="true" ctrlrange="-0.020 0.075" forcelimited="true" forcerange="-180 180"/>
+    <position name="act_stage_z" joint="stage_z" kp="6000" ctrllimited="true" ctrlrange="-0.020 0.075" forcelimited="true" forcerange="-180 180"/>
     <position name="act_stage_roll" joint="stage_roll" kp="10" ctrllimited="true" ctrlrange="-0.18 0.18" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_stage_pitch" joint="stage_pitch" kp="10" ctrllimited="true" ctrlrange="-0.16 0.16" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_stage_yaw" joint="stage_yaw" kp="10" ctrllimited="true" ctrlrange="-0.22 0.22" forcelimited="true" forcerange="-3.0 3.0"/>
@@ -231,7 +234,7 @@ def build_xml() -> str:
 
   <sensor>
 {touch_sensors}
-    <touch name="touch_palm" site="palm_frame"/>
+    <touch name="touch_palm" site="palm_touch_site"/>
 {joint_sensors}
     <force name="wrist_force" site="wrist_wrench_site"/>
     <torque name="wrist_torque" site="wrist_wrench_site"/>

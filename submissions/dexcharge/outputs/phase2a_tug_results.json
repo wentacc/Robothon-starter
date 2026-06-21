@@ -1,58 +1,58 @@
 {
-  "executed_after_successful_lift": false,
-  "nominal_tug_successes": 0,
-  "reason": "nominal lift gate failed before a valid tug trial",
+  "executed_after_successful_lift": true,
+  "nominal_tug_successes": 6,
+  "reason": "tug applied only after measured lift, cradle clearance, transport, and four-finger contact",
   "records": [
     {
       "controller": "OpenLoopGraspBaseline",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1000,
-      "success": false,
+      "success": true,
       "tug_active_time_s": 0.36,
-      "tug_survived": false
+      "tug_survived": true
     },
     {
       "controller": "AdaptiveTactileGraspController",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1000,
-      "success": false,
-      "tug_active_time_s": 0.0,
-      "tug_survived": false
+      "success": true,
+      "tug_active_time_s": 0.36,
+      "tug_survived": true
     },
     {
       "controller": "OpenLoopGraspBaseline",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1001,
-      "success": false,
+      "success": true,
       "tug_active_time_s": 0.36,
-      "tug_survived": false
+      "tug_survived": true
     },
     {
       "controller": "AdaptiveTactileGraspController",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1001,
-      "success": false,
-      "tug_active_time_s": 0.0,
-      "tug_survived": false
+      "success": true,
+      "tug_active_time_s": 0.36,
+      "tug_survived": true
     },
     {
       "controller": "OpenLoopGraspBaseline",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1002,
-      "success": false,
+      "success": true,
       "tug_active_time_s": 0.36,
-      "tug_survived": false
+      "tug_survived": true
     },
     {
       "controller": "AdaptiveTactileGraspController",
-      "failure_reason": "insufficient_lift_height",
+      "failure_reason": "success",
       "seed": 1002,
-      "success": false,
-      "tug_active_time_s": 0.0,
-      "tug_survived": false
+      "success": true,
+      "tug_active_time_s": 0.36,
+      "tug_survived": true
     }
   ],
   "requested_tug_duration_s": 0.3,
   "requested_tug_force_n": 4.0,
-  "scope": "phase2a_r1_nominal_recovery"
+  "scope": "phase2a_r2_nominal_power_grasp"
 }
