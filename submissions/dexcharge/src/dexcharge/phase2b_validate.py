@@ -109,13 +109,19 @@ def validate() -> dict[str, Any]:
     phase2a_validation = _load_json("phase2a_grasp_validation.json")
     holdout = _load_json("phase2a_r4_holdout_metrics.json")
     nominal = _load_json("phase2b_nominal_metrics.json")
-    a1_cross = _load_json("phase2b_a1_nominal_cross_file_audit.json")
+    a2_cross = _load_json("phase2b_a2_nominal_cross_file_audit.json")
     a1_root = _load_json("phase2b_a1_root_cause.json")
+    perturbation = _load_json("phase2b_a2_perturbation_validation.json")
+    handoff_hold = _load_json("phase2b_a2_handoff_forensics.json")
+    preinsert = _load_json("phase2b_a2_preinsert_sweep.json")
+    reachability = _load_json("phase2b_a2_reachability.json")
+    nose = _load_json("phase2b_a2_nose_sensor_calibration.json")
     frozen = frozen_source_hash_check()
     source = source_integrity_scan()
     tests = run_unittest()
     controller_source = (PROJECT_ROOT / "src" / "dexcharge" / "bridge_controller.py").read_text(encoding="utf-8")
     episode_source = (PROJECT_ROOT / "src" / "dexcharge" / "bridge_episode.py").read_text(encoding="utf-8")
+    config_text = (PROJECT_ROOT / "configs" / "phase2b_bridge.json").read_text(encoding="utf-8")
 
     checks = {
         "phase1_regression": bool(phase1.get("passed")),
@@ -147,7 +153,25 @@ def validate() -> dict[str, Any]:
         "phase2a_grasp_adapter": "Phase2AGraspHandoffAdapter" in episode_source,
         "zeroed_initialization_removed": nominal.get("nonzero_finger_command_handoffs") == 6,
         "pickup_perturbation_application": "connector_randomization_from_bridge" in episode_source,
-        "socket_perturbation_application": "socket variant support remains WIP" not in a1_root.get("proof_perturbation_application_status", ""),
+        "socket_perturbation_application": perturbation.get("socket_perturbation_application") == "PASS",
+        "pickup_perturbation_application": perturbation.get("pickup_perturbation_application") == "PASS",
+        "uniform_preload_removed": "bridge_grip_preload" not in config_text and "uniform_preload" not in controller_source,
+        "sensor_driven_grip_supervisor": "BridgeGripSupervisor" in controller_source and (PROJECT_ROOT / "src" / "dexcharge" / "bridge_grip_supervisor.py").exists(),
+        "handoff_load_verify": "HANDOFF_LOAD_VERIFY" in controller_source,
+        "stationary_handoff_hold_6_of_6": handoff_hold.get("stationary_handoff_hold_passes") == 6,
+        "stationary_height_loss_bounded": handoff_hold.get("max_height_loss_mm", 999.0) <= 2.0,
+        "stationary_connector_palm_drift_bounded": handoff_hold.get("max_connector_palm_drift_mm", 999.0) <= 3.0,
+        "handoff_micro_transit_6_of_6": handoff_hold.get("micro_transit_5mm_passes") == 6,
+        "post_handoff_no_cradle_recontact": nominal.get("post_handoff_cradle_recontacts") == 0 and handoff_hold.get("post_handoff_cradle_recontacts") == 0,
+        "segmented_preinsert_sweep": preinsert.get("preinsert_reach_count") == 6 and preinsert.get("passed") is True,
+        "measured_transform_calibration": (OUTPUT_DIR / "phase2b_a2_transform_calibration.json").exists(),
+        "measured_reachability": reachability.get("passed") is True,
+        "preinsert_tip_gap_12_to_18mm": bool(
+            nominal.get("preinsert_tip_gap_min_mm") is not None
+            and 12.0 <= float(nominal.get("preinsert_tip_gap_min_mm")) <= 18.0
+            and nominal.get("preinsert_tip_gap_max_mm") is not None
+            and 12.0 <= float(nominal.get("preinsert_tip_gap_max_mm")) <= 18.0
+        ),
         "grasp_handoff_6_of_6": nominal.get("grasp_handoffs") == 6,
         "preinsert_reach_6_of_6": nominal.get("preinsert_reach_count") == 6,
         "nominal_open_loop_3_of_3": nominal.get("open_loop_successes") == 3,
@@ -157,7 +181,11 @@ def validate() -> dict[str, Any]:
             and nominal.get("grip_force_violations", 1) == 0
             and nominal.get("insertion_force_violations", 1) == 0
         ),
-        "cross_file_audit": a1_cross.get("status") == "PASS" or nominal.get("cross_file_audit") == "PASS",
+        "nose_sensor_calibration": bool(
+            nose.get("passed") is True
+            and all(nose.get(side, {}).get("status") == "PASS" for side in ("left", "right", "top", "bottom"))
+        ),
+        "cross_file_audit": a2_cross.get("status") == "PASS" or nominal.get("cross_file_audit") == "PASS",
         "deterministic_replay": nominal.get("deterministic_replay") == "PASS",
         "placeholder_uuid": "00000000-0000-0000-0000-000000000000" in (PROJECT_ROOT / "registration.json").read_text(encoding="utf-8"),
         "unit_tests": tests["exit_code"] == 0,
@@ -178,7 +206,7 @@ def validate() -> dict[str, Any]:
             "nominal_tactile_successes": nominal.get("tactile_successes"),
             "grasp_handoffs": nominal.get("grasp_handoffs"),
             "preinsert_reach_count": nominal.get("preinsert_reach_count"),
-            "failure": "Phase 2B-A1 nominal handoff/insertion gates remain unsatisfied" if failures else None,
+            "failure": "Phase 2B-A2 load-bearing handoff/insertion gates remain unsatisfied" if failures else None,
         },
     }
     _write_json("phase2b_validation.json", payload)

@@ -2,14 +2,14 @@
   "artifact_hashes": {
     "phase2a_full_ablation_comparison.csv": "0cf9913e4556893abd2669f9244acc559e5418e43539cbcc2db2db1e18abdd0e",
     "phase2a_full_comparison.csv": "93eff7e8c05ff874df90f644dee35701269ec19772df4228c022524e5ffe341f",
-    "phase2a_full_metrics.json": "53389989086d81b31c8fd28ea111e4177b35d5c4a1855a6f0a63d1c6f62a5eeb",
-    "phase2a_full_rollouts.jsonl": "49ebb9e2e2ddd0fd527d18297e20116ef470749c4ca322341b23ba758a399239",
+    "phase2a_full_metrics.json": "0255174b6f401cf77b56461fe55ee8b9d42f33337090218ee7f5b9f72ce5a819",
+    "phase2a_full_rollouts.jsonl": "c03710773f1b074b1ad679e8e761f492181034311cabfd0bcef8464627ddc00b",
     "phase2a_r2_nominal_results.json": "44631c62067f3ca83ebfe6c987d6631ab44e1d8e083bc259805d6958610ec429",
     "phase2a_r3_metric_window_validation.json": "5b89f75c41157845a9b81bd6bbfe22ec2803b5edb6bef5c64a19046534b7f073",
     "phase2a_r3_pilot_comparison.csv": "8fa4b83ec19bc9fa7e296adb4e277c37b1fa28c7faa7371253af0a6fab362b24",
     "phase2a_r3_pilot_metrics.json": "18706e1833be54249b3507ceed3dc99f16696d253f2b154b8cd87df276799d7d",
     "phase2a_r3_pilot_rollouts.jsonl": "ce540353b0b3b2ba719f6bd754ea953203a8f59d69168ff4ac186e4aea3d12d9",
-    "phase2a_r4_cross_file_audit.json": "5beee1c169fd75a5f2bda0bb1d2de11b8bd7ee26f083f76c592118cfda6075ba"
+    "phase2a_r4_cross_file_audit.json": "31df962112b6d9fe0ff800c27486b47a9094fdededfe0e4f971f2317f8942578"
   },
   "contact_thresholds": {
     "old_global_0_004_threshold_used_for_task_success": false,
@@ -171,8 +171,8 @@
   "unittest": {
     "command": "python -m unittest discover -s tests",
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 37.495s\n\nOK\n",
-    "stdout_tail": "{\n  \"keyframes_path\": \"media/phase2b_bridge_keyframes.png\",\n  \"keyframes_sha256\": null,\n  \"nominal_metrics_sha256\": \"b816f58f893d448196f01d5fc06efd577e8699a1120500517154b0269b7d9ec9\",\n  \"passed\": false,\n  \"phase\": \"phase2b_bridge_demo\",\n  \"pilot_metrics_sha256\": \"2690189b4b4cbe32a9c0cf7d9e9f305624c04f8d56b384afa7aac1dd6ec05dfb\",\n  \"reason\": \"nominal and pilot bridge gates have not both passed; no success-claim video generated\",\n  \"required_label\": \"PHASE 2B-A HAND-HELD INSERTION BRIDGE - LATCH AND FULL PERTURBATION NEXT\",\n  \"selected_seed\": null,\n  \"status\": \"not-run\",\n  \"video_path\": \"media/phase2b_bridge_demo.mp4\",\n  \"video_sha256\": null,\n  \"video_validation\": \"not-run\"\n}\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.204s\n\nOK\n",
+    "stdout_tail": "{\n  \"keyframes_path\": \"media/phase2b_bridge_keyframes.png\",\n  \"keyframes_sha256\": null,\n  \"nominal_metrics_sha256\": \"f7f9ac71a4a5ce960cc7675b01bd88d6c4a115b8e4a6e2c7b21494ac080e08c5\",\n  \"passed\": false,\n  \"phase\": \"phase2b_bridge_demo\",\n  \"pilot_metrics_sha256\": \"2690189b4b4cbe32a9c0cf7d9e9f305624c04f8d56b384afa7aac1dd6ec05dfb\",\n  \"reason\": \"nominal and pilot bridge gates have not both passed; no success-claim video generated\",\n  \"required_label\": \"PHASE 2B-A HAND-HELD INSERTION BRIDGE - LATCH AND FULL PERTURBATION NEXT\",\n  \"selected_seed\": null,\n  \"status\": \"not-run\",\n  \"video_path\": \"media/phase2b_bridge_demo.mp4\",\n  \"video_sha256\": null,\n  \"video_validation\": \"not-run\"\n}\n"
   },
   "validator_scope": "Phase 2A-R4 full 16-seed randomized gate with fair baseline, no-tactile ablation, calibrated evaluator thresholds, continuous tug, deterministic replay, and cross-file audit",
   "video_validation": {

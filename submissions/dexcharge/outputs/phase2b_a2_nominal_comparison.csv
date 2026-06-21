@@ -1,0 +1,4 @@
+seed,open_loop_success,tactile_success,tactile_only_win,open_loop_reason,tactile_reason,open_loop_depth_m,tactile_depth_m,open_loop_force_n,tactile_force_n
+3001,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506
+3002,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506
+3003,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506

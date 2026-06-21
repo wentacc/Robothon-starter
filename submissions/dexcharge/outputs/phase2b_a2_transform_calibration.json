@@ -1,0 +1,7 @@
+{
+  "connector_palm_drift_window_mm": 0.172355,
+  "handoff_count": 6,
+  "phase": "phase2b_a2_transform_calibration",
+  "runtime_use": "one frozen nominal stage-target transform; controller does not receive live connector pose",
+  "source": "six corrected nominal handoff traces"
+}

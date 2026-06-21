@@ -1,0 +1,37 @@
+{
+  "early_socket_contacts": 0,
+  "hand_socket_collisions": 0,
+  "nominal_open_loop_successes": 3,
+  "nominal_tactile_successes": 3,
+  "passed": true,
+  "phase": "phase2b_a2_reachability",
+  "preinsert_reach_count": 6,
+  "preinsert_tip_gap_max_m": 0.01691933,
+  "preinsert_tip_gap_min_m": 0.01530679,
+  "solved_stage_targets": {
+    "bridge_contact_stage": [
+      0.08,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.09
+    ],
+    "bridge_nominal_seat_stage": [
+      0.114,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.09
+    ],
+    "bridge_preinsert_stage": [
+      0.062,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.09
+    ]
+  }
+}

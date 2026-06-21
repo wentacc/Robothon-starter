@@ -34,6 +34,10 @@ class HandoffSnapshot:
     cradle_clear_s: float
     command_hash_source: list[float]
     state: str
+    digit_offsets: dict[str, float]
+    station_offsets: dict[str, float]
+    sensor_squeeze: dict[str, float]
+    touch_history_s: dict[str, float]
 
 
 class Phase2AGraspHandoffAdapter:
@@ -120,4 +124,8 @@ class Phase2AGraspHandoffAdapter:
             cradle_clear_s=float(self.cradle_clear_s),
             command_hash_source=ctrl[6:],
             state=self.controller.state.value,
+            digit_offsets={k: float(v) for k, v in getattr(self.controller, "digit_offsets", {}).items()},
+            station_offsets={k: float(v) for k, v in getattr(self.controller, "station_offsets", {}).items()},
+            sensor_squeeze={k: float(v) for k, v in getattr(self.controller, "sensor_squeeze", {}).items()},
+            touch_history_s={k: float(v) for k, v in self.persistence.items()},
         )

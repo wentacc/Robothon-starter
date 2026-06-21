@@ -43,12 +43,12 @@
     0.055
   ],
   "current_preinsert_target": [
-    0.05,
+    0.062,
     0.0,
     0.055,
     0.0,
     0.0,
-    0.0
+    0.09
   ],
   "initial_stage_qpos": [
     0.0,
@@ -67,5 +67,5 @@
   },
   "phase": "phase2b_a1_root_cause",
   "proof_current_grasp_metric_can_pass_after_fix": "A1 tracks active fingers after handoff instead of all-episode minimum",
-  "proof_perturbation_application_status": "pickup perturbation is now passed into the legal Phase 2A free-joint initializer; socket variant support remains WIP for nonzero pilot"
+  "proof_perturbation_application_status": "pickup perturbation is passed into the legal Phase 2A free-joint initializer; socket perturbations compile a model variant before MjData creation"
 }

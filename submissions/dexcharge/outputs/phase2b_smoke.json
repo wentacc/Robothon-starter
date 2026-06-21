@@ -1,7 +1,7 @@
 {
-  "episode_failure_reason": "insufficient_active_fingers",
+  "episode_failure_reason": "success",
   "episode_finite": true,
-  "episode_success": false,
+  "episode_success": true,
   "model_parity_passed": true,
   "passed": true
 }

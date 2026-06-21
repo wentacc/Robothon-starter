@@ -4,6 +4,7 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import math
 from typing import Any
 
 import mujoco
@@ -19,8 +20,46 @@ PHASE2A_MODEL_PATH = PROJECT_ROOT / "models" / "dexcharge_phase2a_hand.xml"
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
-def load_bridge_model() -> mujoco.MjModel:
-    return mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+def _perturbation_value(perturbation: Any, key: str, default: float = 0.0) -> float:
+    if perturbation is None:
+        return default
+    if isinstance(perturbation, dict):
+        return float(perturbation.get(key, default))
+    return float(getattr(perturbation, key, default))
+
+
+def load_bridge_model(perturbation: Any | None = None) -> mujoco.MjModel:
+    if perturbation is None:
+        return mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+
+    socket_y = _perturbation_value(perturbation, "socket_y_m")
+    socket_z = _perturbation_value(perturbation, "socket_z_m")
+    roll = math.radians(_perturbation_value(perturbation, "socket_roll_deg"))
+    pitch = math.radians(_perturbation_value(perturbation, "socket_pitch_deg"))
+    yaw = math.radians(_perturbation_value(perturbation, "socket_yaw_deg"))
+    if max(abs(socket_y), abs(socket_z), abs(roll), abs(pitch), abs(yaw)) < 1e-14:
+        return mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+
+    tree = ET.parse(MODEL_PATH)
+    root = tree.getroot()
+    socket = root.find(".//body[@name='socket_root']")
+    if socket is None:
+        raise ValueError("socket_root body not found in Phase 2B bridge MJCF")
+    pos = [float(value) for value in socket.attrib.get("pos", "0 0 0").split()]
+    while len(pos) < 3:
+        pos.append(0.0)
+    pos[1] += socket_y
+    pos[2] += socket_z
+    euler = [float(value) for value in socket.attrib.get("euler", "0 0 0").split()]
+    while len(euler) < 3:
+        euler.append(0.0)
+    euler[0] += roll
+    euler[1] += pitch
+    euler[2] += yaw
+    socket.set("pos", " ".join(f"{value:.12g}" for value in pos))
+    socket.set("euler", " ".join(f"{value:.12g}" for value in euler))
+    xml = ET.tostring(root, encoding="unicode")
+    return mujoco.MjModel.from_xml_string(xml)
 
 
 def model_counts(model: mujoco.MjModel | None = None) -> dict[str, int]:

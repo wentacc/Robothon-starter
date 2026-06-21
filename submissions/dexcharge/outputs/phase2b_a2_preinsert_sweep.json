@@ -1,0 +1,86 @@
+{
+  "attempts": 6,
+  "passed": true,
+  "phase": "phase2b_a2_preinsert_sweep",
+  "preinsert_reach_count": 6,
+  "records": [
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3001,
+      "status": "PASS"
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3001,
+      "status": "PASS"
+    },
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3002,
+      "status": "PASS"
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3002,
+      "status": "PASS"
+    },
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3003,
+      "status": "PASS"
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "minimum_active_fingers_during_preinsert": 5,
+      "peak_per_pad_force_n": 1.089833,
+      "peak_total_pad_force_n": 2.148691,
+      "post_handoff_cradle_recontacts": 0,
+      "preinsert_reached": true,
+      "preinsert_tip_gap_m": 0.01530679,
+      "preinsert_tip_gap_max_m": 0.01691933,
+      "preinsert_tip_gap_min_m": 0.01530679,
+      "seed": 3003,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "keyframes_path": "media/phase2b_bridge_keyframes.png",
   "keyframes_sha256": null,
-  "nominal_metrics_sha256": "ac70be1c0fcfa459511029df21aafd4c6f7b0b9ef7658beb24ba3541c91d8fd6",
+  "nominal_metrics_sha256": "d5aa1c569d7610805d522047e522c3575fb2e9528e6a32f4e12bd95717cc794d",
   "passed": false,
   "phase": "phase2b_bridge_demo",
   "pilot_metrics_sha256": "2690189b4b4cbe32a9c0cf7d9e9f305624c04f8d56b384afa7aac1dd6ec05dfb",

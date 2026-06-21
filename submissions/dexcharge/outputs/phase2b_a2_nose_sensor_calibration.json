@@ -1,0 +1,96 @@
+{
+  "bottom": {
+    "dominant_sensor": "bottom",
+    "expected_active": true,
+    "expected_sensor": "bottom",
+    "max_touch_n": {
+      "bottom": 1.6659741297710051,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "peak_connector_socket_force_n": 4.09641491,
+    "physical_contact_pairs": [
+      [
+        "socket_left_leadin",
+        "connector_body"
+      ],
+      [
+        "socket_bottom_leadin",
+        "connector_body"
+      ]
+    ],
+    "reason": null,
+    "status": "PASS"
+  },
+  "left": {
+    "dominant_sensor": "left",
+    "expected_active": true,
+    "expected_sensor": "left",
+    "max_touch_n": {
+      "bottom": 0.0,
+      "left": 1.814610680725645,
+      "right": 0.0,
+      "top": 0.0
+    },
+    "peak_connector_socket_force_n": 2.09528406,
+    "physical_contact_pairs": [
+      [
+        "socket_left_leadin",
+        "connector_body"
+      ]
+    ],
+    "reason": null,
+    "status": "PASS"
+  },
+  "passed": true,
+  "phase": "phase2b_a2_nose_sensor_calibration",
+  "right": {
+    "dominant_sensor": "right",
+    "expected_active": true,
+    "expected_sensor": "right",
+    "max_touch_n": {
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 3.1451526913208068,
+      "top": 0.0
+    },
+    "peak_connector_socket_force_n": 3.46579013,
+    "physical_contact_pairs": [
+      [
+        "socket_right_leadin",
+        "connector_body"
+      ]
+    ],
+    "reason": null,
+    "status": "PASS"
+  },
+  "top": {
+    "dominant_sensor": "top",
+    "expected_active": true,
+    "expected_sensor": "top",
+    "max_touch_n": {
+      "bottom": 0.0,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 1.2200333295967876
+    },
+    "peak_connector_socket_force_n": 6.15945289,
+    "physical_contact_pairs": [
+      [
+        "socket_left_leadin",
+        "connector_body"
+      ],
+      [
+        "socket_top_leadin",
+        "connector_body"
+      ],
+      [
+        "socket_top_wall_left",
+        "connector_nose_top_chamfer"
+      ]
+    ],
+    "reason": null,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "base_counts": {
+    "nbody": 42,
+    "neq": 0,
+    "ngeom": 61,
+    "njnt": 33,
+    "nsensor": 110,
+    "nu": 26
+  },
+  "base_geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+  "cases": {
+    "combined": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.001,
+        0.154
+      ],
+      "socket_frame_x_axis": [
+        0.99967638,
+        0.02169985,
+        0.01327635
+      ],
+      "socket_frame_y_axis": [
+        -0.02181302,
+        0.99972645,
+        0.00843892
+      ]
+    },
+    "pure_pitch": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.0,
+        0.155
+      ],
+      "socket_frame_x_axis": [
+        0.9998477,
+        0.0,
+        0.01745241
+      ],
+      "socket_frame_y_axis": [
+        -0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "pure_roll": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.0,
+        0.155
+      ],
+      "socket_frame_x_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "socket_frame_y_axis": [
+        0.0,
+        0.9998477,
+        0.01745241
+      ]
+    },
+    "pure_y": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.002,
+        0.155
+      ],
+      "socket_frame_x_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "socket_frame_y_axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "pure_yaw": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.0,
+        0.155
+      ],
+      "socket_frame_x_axis": [
+        0.99939083,
+        0.0348995,
+        0.0
+      ],
+      "socket_frame_y_axis": [
+        -0.0348995,
+        0.99939083,
+        0.0
+      ]
+    },
+    "pure_z": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.0,
+        0.153
+      ],
+      "socket_frame_x_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "socket_frame_y_axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "zero": {
+      "counts_match": true,
+      "geom_name_hash": "8d8a6386edfe61c7fd4d782a9a4f24b33b6ed6b24ca1e2e2d3194911dd447d70",
+      "geom_names_match": true,
+      "socket_frame_pos_m": [
+        0.16,
+        0.0,
+        0.155
+      ],
+      "socket_frame_x_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "socket_frame_y_axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "passed": true,
+  "phase": "phase2b_a2_perturbation_validation",
+  "pickup_perturbation_application": "PASS",
+  "socket_perturbation_application": "PASS"
+}

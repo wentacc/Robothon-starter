@@ -1,6 +1,6 @@
-# PHASE 2B-A1 NOMINAL HAND-HELD INSERTION - WIP REVIEW CHECKPOINT
+# PHASE 2B-A2 NOMINAL HAND-HELD INSERTION - REVIEW CHECKPOINT
 
-This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion and Phase 2A-R4 free-body grasp evidence, then adds a first Phase 2B bridge model and validator. The bridge is not yet a successful hand-held insertion.
+This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion and Phase 2A-R4 free-body grasp evidence, then adds a nominal Phase 2B bridge model and validator. The bridge is nominal-only in this checkpoint; randomized Phase 2B pilot validation is next.
 
 DexCharge Phase 1E remains the verified fixture-based insertion baseline. Phase 2A-R4 is an experimental free-body grasp checkpoint with a procedural five-digit MuJoCo hand. It does not perform connector insertion.
 
@@ -59,8 +59,13 @@ Review focus:
 - The hand is still a prismatic prototype, not an anatomically hinged hand.
 - The video uses seed 201 because fair baseline and no-tactile ablation fail while adaptive succeeds under the same hidden randomization.
 - Phase 2B-A1 model parity passes against the complete Phase 1E socket, with four nose touch sensors and no connector-hand equality.
-- Phase 2B-A1 composes the frozen Phase 2A adaptive grasp controller and reaches 6/6 real grasp handoffs with nonzero 20-finger handoff commands.
-- Phase 2B-A1 nominal insertion currently fails 0/3 for both open-loop and tactile controllers with `insufficient_active_fingers`; preinsert reach is 0/6 because the connector settles back into the cradle after handoff.
+- Phase 2B-A2 composes the frozen Phase 2A adaptive grasp controller and reaches 6/6 real grasp handoffs with nonzero 20-finger handoff commands.
+- Blind uniform preload is removed; the bridge now uses a sensor-driven `BridgeGripSupervisor` initialized from the exact Phase 2A handoff snapshot.
+- Stationary handoff hold is 6/6, 5 mm micro-transit is 6/6, and segmented preinsert reach is 6/6.
+- Measured preinsert tip gap is 15.30679..16.91933 mm.
+- Nominal open-loop insertion is 3/3 and nominal tactile insertion is 3/3.
+- Four nose-touch calibration cases PASS.
+- Phase 2B pilot is intentionally not run in this A2 nominal checkpoint.
 
 Bridge review commands:
 
@@ -68,6 +73,8 @@ Bridge review commands:
 bash "submissions/dexcharge/run.sh" phase2a-holdout
 bash "submissions/dexcharge/run.sh" phase2b-smoke
 bash "submissions/dexcharge/run.sh" phase2b-parity
+bash "submissions/dexcharge/run.sh" phase2b-handoff-hold
+bash "submissions/dexcharge/run.sh" phase2b-preinsert-sweep
 bash "submissions/dexcharge/run.sh" phase2b-handoff-diagnose
 bash "submissions/dexcharge/run.sh" phase2b-acquire
 bash "submissions/dexcharge/run.sh" phase2b-nominal

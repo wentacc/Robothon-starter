@@ -158,6 +158,8 @@ def _success(metrics: dict[str, Any], success_cfg: dict[str, Any]) -> tuple[bool
         return False, "grasp_acquisition_not_completed"
     if metrics["minimum_active_fingers"] < 4:
         return False, "insufficient_active_fingers"
+    if metrics.get("minimum_active_fingers_during_insertion", 0) < 4:
+        return False, "insufficient_active_fingers_during_insertion"
     if metrics["dropped"]:
         return False, "connector_drop_or_floor_contact"
     if metrics["insertion_depth_m"] < success_cfg["min_insertion_depth_m"]:
@@ -191,7 +193,7 @@ def run_bridge_episode(
 ) -> dict[str, Any]:
     config = config or load_bridge_config()
     perturbation = perturbation or nominal_bridge_perturbation(seed)
-    model = load_bridge_model()
+    model = load_bridge_model(perturbation)
     data = mujoco.MjData(model)
     hand_cfg = load_hand_config()
     initialize_episode_state(model, data, hand_cfg, connector_randomization_from_bridge(perturbation))
@@ -213,6 +215,11 @@ def run_bridge_episode(
     min_active_during_preinsert = 5
     min_active_during_insertion = 5
     min_active_during_seated_hold = 5
+    seen_preinsert_interval = False
+    seen_insertion_interval = False
+    seen_seated_interval = False
+    post_handoff_cradle_recontacts = 0
+    preinsert_tip_gaps: list[float] = []
     grasp_acquired = False
     handoff_snapshot: dict[str, Any] | None = None
     handoff_trace: list[dict[str, Any]] = []
@@ -241,7 +248,7 @@ def run_bridge_episode(
                     grasp_acquired = True
                     handoff_snapshot = asdict(grasp.snapshot)
                     controller_cls = CONTROLLER_TYPES[controller_name]
-                    controller = controller_cls(config, np.array(grasp.snapshot.ctrl, dtype=float))
+                    controller = controller_cls(config, np.array(grasp.snapshot.ctrl, dtype=float), handoff_snapshot)
                     data.ctrl[:] = controller.initial_ctrl()
                     state_timeline.append(
                         {
@@ -263,21 +270,28 @@ def run_bridge_episode(
         mujoco.mj_step(model, data)
         contacts = bridge_contact_summary(model, data)
         pose_metrics = socket_relative_metrics(model, data)
+        audit = contact_audit(model, data)
         active = sum(1 for value in fingertip_touches(model, data).values() if value > 0.05)
         if not grasp_acquired:
             pre_grasp_max_active = max(pre_grasp_max_active, active)
         else:
             min_active_after_grasp = min(min_active_after_grasp, active)
+            if audit.connector_cradle_contact:
+                post_handoff_cradle_recontacts += 1
             if last_state in {"PREINSERT_TRANSIT", "PREINSERT_VERIFY"}:
+                seen_preinsert_interval = True
                 min_active_during_preinsert = min(min_active_during_preinsert, active)
+                if last_state == "PREINSERT_VERIFY":
+                    preinsert_tip_gaps.append(max(0.0, -float(pose_metrics["insertion_depth_m"])))
             if last_state in {"GUARDED_CONTACT", "CONTACT_LOCALIZE", "TRANSLATION_ALIGN", "ROTATION_ALIGN", "INSERT"}:
+                seen_insertion_interval = True
                 min_active_during_insertion = min(min_active_during_insertion, active)
             if last_state == "SEAT_VERIFY":
+                seen_seated_interval = True
                 min_active_during_seated_hold = min(min_active_during_seated_hold, active)
         peak_socket_force = max(peak_socket_force, float(contacts["connector_socket"]["peak_force_n"]))
         peak_pad_force = max(peak_pad_force, max(float(v) for v in contacts["per_pad_contact_force"].values()))
         peak_total_pad_force = max(peak_total_pad_force, float(contacts["total_actual_pad_contact_force_n"]))
-        audit = contact_audit(model, data)
         floor_contact = any(
             ("floor" in (row["geom1"], row["geom2"]) and (str(row["geom1"]).startswith("connector_") or str(row["geom2"]).startswith("connector_")))
             for row in audit.pairs
@@ -297,10 +311,15 @@ def run_bridge_episode(
             handoff_trace.append(
                 {
                     "time_s": round(float(data.time), 6),
+                    "state": last_state,
                     "grasp_acquired": grasp_acquired,
                     "active_fingers": active,
+                    "fingertip_touch": fingertip_touches(model, data),
                     "palm_touch_n": round(float(palm_touch(model, data)), 6),
+                    "wrist_force_n": tuple(round(float(v), 6) for v in wrist_wrench(model, data)["force"]),
                     "connector_z_m": round(connector_z, 8),
+                    "connector_frame_pos_m": [round(float(v), 8) for v in frame_pos(model, data, "connector_frame")],
+                    "palm_frame_pos_m": [round(float(v), 8) for v in frame_pos(model, data, "palm_frame")],
                     "cradle_contact": audit.connector_cradle_contact,
                 }
             )
@@ -326,9 +345,9 @@ def run_bridge_episode(
         "pre_grasp_max_active_fingers": int(pre_grasp_max_active),
         "minimum_active_fingers": int(min_active_after_grasp if grasp_acquired else 0),
         "minimum_active_fingers_after_grasp": int(min_active_after_grasp if grasp_acquired else 0),
-        "minimum_active_fingers_during_preinsert": int(min_active_during_preinsert if min_active_during_preinsert != 5 else min_active_after_grasp if grasp_acquired else 0),
-        "minimum_active_fingers_during_insertion": int(min_active_during_insertion if min_active_during_insertion != 5 else 0),
-        "minimum_active_fingers_during_seated_hold": int(min_active_during_seated_hold if min_active_during_seated_hold != 5 else 0),
+        "minimum_active_fingers_during_preinsert": int(min_active_during_preinsert if seen_preinsert_interval else 0),
+        "minimum_active_fingers_during_insertion": int(min_active_during_insertion if seen_insertion_interval else 0),
+        "minimum_active_fingers_during_seated_hold": int(min_active_during_seated_hold if seen_seated_interval else 0),
         "dropped": dropped,
         "finite_state": finite_state(data),
         "insertion_depth_m": pose_metrics["insertion_depth_m"],
@@ -342,8 +361,14 @@ def run_bridge_episode(
         "peak_total_pad_force_n": round(peak_total_pad_force, 8),
         "current_connector_socket_contacts": contacts["connector_socket"],
         "current_nose_touch": nose_touches(model, data),
+        "post_handoff_cradle_recontacts": int(post_handoff_cradle_recontacts),
+        "preinsert_tip_gap_m": round(float(preinsert_tip_gaps[-1]), 8) if preinsert_tip_gaps else None,
+        "preinsert_tip_gap_min_m": round(float(min(preinsert_tip_gaps)), 8) if preinsert_tip_gaps else None,
+        "preinsert_tip_gap_max_m": round(float(max(preinsert_tip_gaps)), 8) if preinsert_tip_gaps else None,
         "handoff": handoff_snapshot,
         "handoff_command_hash": _stable_hash(handoff_snapshot["command_hash_source"]) if handoff_snapshot else None,
+        "grip_recovery_events": list(getattr(controller, "recovery_events", [])) if controller is not None else [],
+        "grip_recovery_event_hash": _stable_hash(getattr(controller, "recovery_events", [])) if controller is not None else None,
         "final_state": last_state,
     }
     success, reason = _success(metrics, config["success"])

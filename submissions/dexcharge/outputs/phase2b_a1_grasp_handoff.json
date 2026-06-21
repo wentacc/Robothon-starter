@@ -1,6 +1,6 @@
 {
   "attempts": 6,
-  "drops": 6,
+  "drops": 0,
   "force_violations": 0,
   "grasp_acquisitions": 6,
   "grasp_handoffs": 6,
@@ -9,48 +9,48 @@
   "rows": [
     {
       "controller": "HandHeldOpenLoopInsertionBaseline",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3001
     },
     {
       "controller": "HandHeldTactileInsertionController",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3001
     },
     {
       "controller": "HandHeldOpenLoopInsertionBaseline",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3002
     },
     {
       "controller": "HandHeldTactileInsertionController",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3002
     },
     {
       "controller": "HandHeldOpenLoopInsertionBaseline",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3003
     },
     {
       "controller": "HandHeldTactileInsertionController",
-      "failure_reason": "insufficient_active_fingers",
-      "final_state": "PREINSERT_TRANSIT",
+      "failure_reason": "success",
+      "final_state": "COMPLETE",
       "grasp_acquired": true,
       "handoff": true,
       "seed": 3003

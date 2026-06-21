@@ -8,9 +8,14 @@
     "deterministic_replay": true,
     "frozen_source_hashes": true,
     "grasp_handoff_6_of_6": true,
-    "nominal_no_drop_or_force_violation": false,
-    "nominal_open_loop_3_of_3": false,
-    "nominal_tactile_3_of_3": false,
+    "handoff_load_verify": true,
+    "handoff_micro_transit_6_of_6": true,
+    "measured_reachability": true,
+    "measured_transform_calibration": true,
+    "nominal_no_drop_or_force_violation": true,
+    "nominal_open_loop_3_of_3": true,
+    "nominal_tactile_3_of_3": true,
+    "nose_sensor_calibration": true,
     "nose_touch_sensors": true,
     "observation_firewall": true,
     "phase1_regression": true,
@@ -19,21 +24,23 @@
     "phase2a_regression": true,
     "pickup_perturbation_application": true,
     "placeholder_uuid": true,
-    "preinsert_reach_6_of_6": false,
+    "post_handoff_no_cradle_recontact": true,
+    "preinsert_reach_6_of_6": true,
+    "preinsert_tip_gap_12_to_18mm": true,
     "seating_stops_present": true,
-    "socket_perturbation_application": false,
+    "segmented_preinsert_sweep": true,
+    "sensor_driven_grip_supervisor": true,
+    "socket_perturbation_application": true,
+    "stationary_connector_palm_drift_bounded": true,
+    "stationary_handoff_hold_6_of_6": true,
+    "stationary_height_loss_bounded": true,
     "timer_only_scaffold_removed": true,
+    "uniform_preload_removed": true,
     "unit_tests": true,
     "video_validation": true,
     "zeroed_initialization_removed": true
   },
-  "failures": [
-    "socket_perturbation_application",
-    "preinsert_reach_6_of_6",
-    "nominal_open_loop_3_of_3",
-    "nominal_tactile_3_of_3",
-    "nominal_no_drop_or_force_violation"
-  ],
+  "failures": [],
   "frozen_source_hashes": {
     "files": {
       "configs/phase1.json": {
@@ -114,22 +121,22 @@
     },
     "status": "PASS"
   },
-  "passed": false,
+  "passed": true,
   "phase": "phase2b_bridge_validation",
   "source_integrity_scan": {
     "issues": [],
     "status": "PASS"
   },
   "summary": {
-    "failure": "Phase 2B-A1 nominal handoff/insertion gates remain unsatisfied",
+    "failure": null,
     "grasp_handoffs": 6,
-    "nominal_open_loop_successes": 0,
-    "nominal_tactile_successes": 0,
+    "nominal_open_loop_successes": 3,
+    "nominal_tactile_successes": 3,
     "phase2a_holdout_successes": 31,
-    "preinsert_reach_count": 0
+    "preinsert_reach_count": 6
   },
   "unit_tests": {
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 37.998s\n\nOK\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.320s\n\nOK\n"
   }
 }

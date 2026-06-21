@@ -248,9 +248,9 @@ The authoritative Phase 2A demo uses seed `201` because fair baseline and no-tac
 
 Connector insertion with the hand remains Phase 2B work.
 
-## Phase 2B-A Bridge Design Status
+## Phase 2B-A2 Bridge Design Status
 
-Phase 2B-A is additive. It introduces `models/dexcharge_phase2b_bridge.xml`, `configs/phase2b_bridge.json`, and `src/dexcharge/bridge_*` modules. Frozen Phase 1E and Phase 2A-R4 source files are not edited.
+Phase 2B-A2 is additive. It uses `models/dexcharge_phase2b_bridge.xml`, `configs/phase2b_bridge.json`, and `src/dexcharge/bridge_*` modules. Frozen Phase 1E and Phase 2A-R4 source files are not edited.
 
 The combined model starts from the Phase 2A-R4 free connector, five-digit prismatic tactile hand prototype, open palm support, cradle, six-axis stage, and passive wrist. It adds the complete Phase 1E keyed socket architecture:
 
@@ -272,23 +272,32 @@ The combined model starts from the Phase 2A-R4 free connector, five-digit prisma
 
 Connector geometry parity is checked under one rigid frame offset of 3 mm in X, introduced by the Phase 2A handle frame. The connector remains a free body and there are no connector-hand equality constraints.
 
-The A1 bridge controller now composes the frozen Phase 2A adaptive grasp controller through `bridge_grasp_adapter.py`. It runs the real Phase 2A pickup and lift sequence to a stable HOLD, then latches the final 26-actuator command vector and hands the 20 finger commands to the bridge controller. The current measured handoff gate is 6/6 grasp acquisitions, 6/6 handoffs, and 6/6 nonzero finger-command handoffs.
+The bridge controller composes the frozen Phase 2A adaptive grasp controller through `bridge_grasp_adapter.py`. It runs the real Phase 2A pickup and lift sequence to a stable HOLD, then latches the final 26-actuator command vector and hands the 20 finger commands to the bridge controller. The measured handoff gate is 6/6 grasp acquisitions, 6/6 handoffs, and 6/6 nonzero finger-command handoffs.
 
 The bridge controller is organized around the intended supervisors:
 
 - `GripSupervisor`: sustain four fingers including thumb, monitor palm contact, and recover bounded grip loss.
 - `InsertionSupervisor`: use nose touch, wrist wrench, compliance, and stage state for guarded contact and blind alignment.
 
-The current implementation exposes a firewall-safe `BridgeObservation` with no connector pose, socket pose, hidden perturbation, evaluator error, evaluator success, raw sensordata, or seed lookup. The original timer-only scaffold and zeroed 26-actuator initialization are removed. Pickup perturbations are routed through the legal free-joint initializer, but socket perturbation model variants remain WIP and are not used for scoring in A1.
+The current implementation exposes a firewall-safe `BridgeObservation` with no connector pose, socket pose, hidden perturbation, evaluator error, evaluator success, raw sensordata, or seed lookup. The original timer-only scaffold and zeroed 26-actuator initialization are removed. Pickup perturbations are routed through the legal free-joint initializer. Socket perturbations are applied by compiling a transformed `socket_root` model variant before `MjData` creation; body, geom, and sensor name lists remain unchanged.
 
-Current measured bridge gate:
+The A2 load-bearing handoff repair removes blind uniform preload. `BridgeGripSupervisor` starts from the exact Phase 2A handoff finger targets, preserves digit/station offsets from the handoff snapshot, and uses calibrated per-digit touch bands, palm touch, wrist load, finger state, actuator force, stage/compliance state, and command history. It applies bounded per-digit corrections and clamps each digit to at most 2.5 mm additional correction from handoff.
 
-- Nominal open-loop insertion: 0/3.
-- Nominal tactile insertion: 0/3.
-- Grasp acquisition and handoff: 6/6.
-- Preinsert reach: 0/6.
-- Failure reason: `insufficient_active_fingers`.
-- Pilot seeds 301..308: not run after nominal gate failure.
-- Success video: not generated.
+Measured A2 bridge gate:
 
-Next engineering work is to make the bridge `GripSupervisor` load-bearing after handoff, retain at least four active fingertips including thumb through preinsert transit, then solve guarded nominal seating against the complete Phase 1E socket.
+- Stationary handoff hold: 6/6.
+- 5 mm micro-transit: 6/6.
+- Segmented preinsert sweep: 6/6.
+- Measured preinsert tip gap: 15.30679..16.91933 mm.
+- Nominal open-loop insertion: 3/3.
+- Nominal tactile insertion: 3/3.
+- Post-handoff cradle recontacts: 0.
+- Minimum active fingers during insertion: 5.
+- Minimum seated hold: 0.454 s.
+- Worst successful connector/socket force: 1.62629506 N.
+- Nose sensor calibration: left/right/top/bottom all PASS.
+- Deterministic replay and cross-file audit: PASS.
+- Pilot seeds 301..308: not run in A2 by design.
+- Success video: not generated for this nominal-only checkpoint.
+
+Next engineering work is randomized Phase 2B pilot validation on seeds 301..308 using the same load-bearing handoff and measured preinsert reach.

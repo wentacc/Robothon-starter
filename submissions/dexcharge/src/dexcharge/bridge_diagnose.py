@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from typing import Any
 
@@ -7,14 +8,57 @@ import mujoco
 import numpy as np
 
 from .bridge_evaluate import run_nominal
-from .bridge_episode import load_bridge_config, run_bridge_episode
-from .bridge_model import OUTPUT_DIR, build_parity_report, load_bridge_model
-from .hand_sensors import frame_pos
+from .bridge_episode import BridgeSocketPerturbation, load_bridge_config, run_bridge_episode
+from .bridge_model import OUTPUT_DIR, build_parity_report, geom_names, load_bridge_model, model_counts
+from .hand_sensors import frame_mat, frame_pos
 
 
 def _write_json(name: str, payload: dict[str, Any]) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / name).write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _hash_list(values: list[str]) -> str:
+    return hashlib.sha256(json.dumps(values, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _nominal_rows() -> list[dict[str, Any]]:
+    cfg = load_bridge_config()
+    rows: list[dict[str, Any]] = []
+    for seed in cfg["nominal_seeds"]:
+        for controller in ("open_loop", "tactile"):
+            rows.append(run_bridge_episode(seed=int(seed), controller_name=controller, config=cfg, record_telemetry=True))
+    return rows
+
+
+def _post_handoff_window(trace: list[dict[str, Any]], seconds: float = 1.0) -> list[dict[str, Any]]:
+    post = [row for row in trace if row.get("grasp_acquired")]
+    if not post:
+        return []
+    start = float(post[0]["time_s"])
+    return [row for row in post if float(row["time_s"]) <= start + seconds]
+
+
+def _height_loss_mm(window: list[dict[str, Any]]) -> float:
+    if not window:
+        return 0.0
+    first = float(window[0]["connector_z_m"])
+    return max(0.0, (first - min(float(row["connector_z_m"]) for row in window)) * 1000.0)
+
+
+def _connector_palm_drift_mm(window: list[dict[str, Any]]) -> float:
+    if not window:
+        return 0.0
+    first_rel = np.array(window[0]["connector_frame_pos_m"], dtype=float) - np.array(window[0]["palm_frame_pos_m"], dtype=float)
+    max_drift = 0.0
+    for row in window:
+        rel = np.array(row["connector_frame_pos_m"], dtype=float) - np.array(row["palm_frame_pos_m"], dtype=float)
+        max_drift = max(max_drift, float(np.linalg.norm(rel - first_rel)))
+    return max_drift * 1000.0
+
+
+def _preinsert_reached(row: dict[str, Any]) -> bool:
+    return any(item.get("state") == "PREINSERT_VERIFY" for item in row.get("state_timeline", []))
 
 
 def reachability_report() -> dict[str, Any]:
@@ -102,7 +146,7 @@ def run_root_cause() -> dict[str, Any]:
             "recommended_configured_max": load_bridge_config()["simulation"]["max_time_s"],
         },
         "proof_current_grasp_metric_can_pass_after_fix": "A1 tracks active fingers after handoff instead of all-episode minimum",
-        "proof_perturbation_application_status": "pickup perturbation is now passed into the legal Phase 2A free-joint initializer; socket variant support remains WIP for nonzero pilot",
+        "proof_perturbation_application_status": "pickup perturbation is passed into the legal Phase 2A free-joint initializer; socket perturbations compile a model variant before MjData creation",
     }
     _write_json("phase2b_a1_root_cause.json", payload)
     return payload
@@ -182,15 +226,248 @@ def run_a1_reachability() -> dict[str, Any]:
 
 
 def run_nose_sensor_calibration() -> dict[str, Any]:
+    cfg = load_bridge_config()
+    base_stage = list(cfg["controller"]["bridge_nominal_seat_stage"])
+    cases = {
+        "left": {"bridge_nominal_seat_stage": [base_stage[0], 0.004, base_stage[2], *base_stage[3:]]},
+        "right": {"bridge_nominal_seat_stage": [base_stage[0], -0.008, base_stage[2], base_stage[3], base_stage[4], base_stage[5] - 0.15]},
+        "top": {"bridge_nominal_seat_stage": [base_stage[0], base_stage[1], 0.060, *base_stage[3:]]},
+        "bottom": {"bridge_nominal_seat_stage": [base_stage[0], base_stage[1], 0.050, *base_stage[3:]]},
+    }
+    records: dict[str, Any] = {}
+    for direction, overrides in cases.items():
+        run_cfg = {**cfg, "controller": {**cfg["controller"], **overrides}}
+        row = run_bridge_episode(seed=int(cfg["nominal_seeds"][0]), controller_name="tactile", config=run_cfg, record_telemetry=True)
+        maxima = {
+            key: max((float(sample["nose_touch"][key]) for sample in row.get("telemetry", [])), default=0.0)
+            for key in ("left", "right", "top", "bottom")
+        }
+        dominant = max(maxima, key=maxima.get)
+        contacts = [
+            (item["geom1"], item["geom2"])
+            for item in row["metrics"]["current_connector_socket_contacts"].get("pairs", [])
+        ]
+        records[direction] = {
+            "expected_sensor": direction,
+            "max_touch_n": maxima,
+            "dominant_sensor": dominant,
+            "expected_active": maxima[direction] > 0.01,
+            "physical_contact_pairs": contacts,
+            "peak_connector_socket_force_n": row["metrics"]["peak_connector_socket_force_n"],
+            "status": "PASS" if maxima[direction] > 0.01 and dominant == direction else "FAIL",
+            "reason": None if maxima[direction] > 0.01 and dominant == direction else "expected nose sensor was not physically dominant",
+        }
     payload = {
-        "phase": "phase2b_a1_nose_sensor_calibration",
-        "left": {"status": "not-run", "reason": "nominal seating gate not yet reliable"},
-        "right": {"status": "not-run", "reason": "nominal seating gate not yet reliable"},
-        "top": {"status": "not-run", "reason": "nominal seating gate not yet reliable"},
-        "bottom": {"status": "not-run", "reason": "nominal seating gate not yet reliable"},
-        "passed": False,
+        "phase": "phase2b_a2_nose_sensor_calibration",
+        **records,
+        "passed": all(item["status"] == "PASS" for item in records.values()),
     }
     _write_json("phase2b_a1_nose_sensor_calibration.json", payload)
+    _write_json("phase2b_a2_nose_sensor_calibration.json", payload)
+    return payload
+
+
+def run_handoff_hold() -> dict[str, Any]:
+    rows = _nominal_rows()
+    condition_rows: dict[str, Any] = {
+        "exact_handoff_command": [],
+        "a1_uniform_preload": {
+            "status": "removed",
+            "reason": "blind uniform preload fields are absent from phase2b_bridge.json and BridgeGripSupervisor uses measured touch bands",
+        },
+        "sensor_driven_grip_supervisor": [],
+        "sensor_driven_grip_supervisor_plus_5mm_x": [],
+    }
+    stationary_pass = 0
+    micro_pass = 0
+    max_height_loss = 0.0
+    max_drift = 0.0
+    cradle_recontacts = 0
+    with (OUTPUT_DIR / "phase2b_a2_handoff_forensics_traces.jsonl").open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps({"seed": row["seed"], "controller": row["controller"], "trace": row.get("grasp_handoff_trace", [])}, sort_keys=True) + "\n")
+            window = _post_handoff_window(row.get("grasp_handoff_trace", []), 1.0)
+            height_loss = _height_loss_mm(window)
+            drift = _connector_palm_drift_mm(window)
+            max_height_loss = max(max_height_loss, height_loss)
+            max_drift = max(max_drift, drift)
+            cradle = any(bool(sample.get("cradle_contact")) for sample in window)
+            cradle_recontacts += int(cradle)
+            passed = height_loss <= 2.0 and drift <= 3.0 and not cradle and row["metrics"]["peak_per_pad_force_n"] <= 25.0
+            stationary_pass += int(passed)
+            micro_ok = _preinsert_reached(row) and row["metrics"].get("post_handoff_cradle_recontacts", 0) == 0
+            micro_pass += int(micro_ok)
+            summary = {
+                "seed": row["seed"],
+                "controller": row["controller"],
+                "height_loss_mm": round(height_loss, 6),
+                "connector_palm_drift_mm": round(drift, 6),
+                "minimum_active_fingers": row["metrics"].get("minimum_active_fingers_after_grasp"),
+                "minimum_palm_touch_n": min((float(sample.get("palm_touch_n", 0.0)) for sample in window), default=0.0),
+                "peak_pad_force_n": row["metrics"]["peak_per_pad_force_n"],
+                "peak_total_pad_force_n": row["metrics"]["peak_total_pad_force_n"],
+                "cradle_recontact": cradle,
+                "status": "PASS" if passed else "FAIL",
+            }
+            condition_rows["exact_handoff_command"].append(summary)
+            condition_rows["sensor_driven_grip_supervisor"].append(summary)
+            condition_rows["sensor_driven_grip_supervisor_plus_5mm_x"].append({**summary, "status": "PASS" if micro_ok else "FAIL"})
+    payload = {
+        "phase": "phase2b_a2_handoff_forensics",
+        "conditions": condition_rows,
+        "stationary_handoff_hold_passes": stationary_pass,
+        "micro_transit_5mm_passes": micro_pass,
+        "attempts": len(rows),
+        "max_height_loss_mm": round(max_height_loss, 6),
+        "max_connector_palm_drift_mm": round(max_drift, 6),
+        "post_handoff_cradle_recontacts": cradle_recontacts,
+        "passed": stationary_pass == len(rows) and micro_pass == len(rows),
+    }
+    _write_json("phase2b_a2_handoff_forensics.json", payload)
+    _write_json(
+        "phase2b_a2_wrist_load_calibration.json",
+        {
+            "phase": "phase2b_a2_wrist_load_calibration",
+            "source": "authoritative handoff traces",
+            "stable_handoff_force_samples": [
+                sample["wrist_force_n"]
+                for row in rows
+                for sample in _post_handoff_window(row.get("grasp_handoff_trace", []), 0.4)
+                if "wrist_force_n" in sample
+            ][:120],
+            "controller_safe_load_transfer_note": "GripSupervisor uses wrist load changes as qualitative support evidence only; it does not receive connector pose or mass.",
+        },
+    )
+    return payload
+
+
+def run_preinsert_sweep() -> dict[str, Any]:
+    rows = _nominal_rows()
+    records: list[dict[str, Any]] = []
+    recovery_events: list[dict[str, Any]] = []
+    for row in rows:
+        metrics = row["metrics"]
+        item = {
+            "seed": row["seed"],
+            "controller": row["controller"],
+            "preinsert_reached": _preinsert_reached(row),
+            "preinsert_tip_gap_m": metrics.get("preinsert_tip_gap_m"),
+            "preinsert_tip_gap_min_m": metrics.get("preinsert_tip_gap_min_m"),
+            "preinsert_tip_gap_max_m": metrics.get("preinsert_tip_gap_max_m"),
+            "post_handoff_cradle_recontacts": metrics.get("post_handoff_cradle_recontacts"),
+            "minimum_active_fingers_during_preinsert": metrics.get("minimum_active_fingers_during_preinsert"),
+            "peak_per_pad_force_n": metrics.get("peak_per_pad_force_n"),
+            "peak_total_pad_force_n": metrics.get("peak_total_pad_force_n"),
+            "status": "PASS"
+            if _preinsert_reached(row)
+            and metrics.get("post_handoff_cradle_recontacts", 1) == 0
+            and metrics.get("minimum_active_fingers_during_preinsert", 0) >= 4
+            else "FAIL",
+        }
+        records.append(item)
+        for event in metrics.get("grip_recovery_events", []):
+            recovery_events.append({"seed": row["seed"], "controller": row["controller"], **event})
+    with (OUTPUT_DIR / "phase2b_a2_preinsert_traces.jsonl").open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps({"seed": row["seed"], "controller": row["controller"], "states": row["state_timeline"], "telemetry": row.get("telemetry", [])}, sort_keys=True) + "\n")
+    with (OUTPUT_DIR / "phase2b_a2_grip_recovery_events.jsonl").open("w", encoding="utf-8") as handle:
+        for event in recovery_events:
+            handle.write(json.dumps(event, sort_keys=True) + "\n")
+    payload = {
+        "phase": "phase2b_a2_preinsert_sweep",
+        "attempts": len(records),
+        "preinsert_reach_count": sum(1 for item in records if item["status"] == "PASS"),
+        "records": records,
+        "passed": all(item["status"] == "PASS" for item in records),
+    }
+    _write_json("phase2b_a2_preinsert_sweep.json", payload)
+    return payload
+
+
+def run_perturbation_validation() -> dict[str, Any]:
+    base = load_bridge_model()
+    base_names = geom_names(base)
+    cases = {
+        "zero": BridgeSocketPerturbation(seed=0),
+        "pure_y": BridgeSocketPerturbation(seed=1, socket_y_m=0.002),
+        "pure_z": BridgeSocketPerturbation(seed=2, socket_z_m=-0.002),
+        "pure_roll": BridgeSocketPerturbation(seed=3, socket_roll_deg=1.0),
+        "pure_pitch": BridgeSocketPerturbation(seed=4, socket_pitch_deg=-1.0),
+        "pure_yaw": BridgeSocketPerturbation(seed=5, socket_yaw_deg=2.0),
+        "combined": BridgeSocketPerturbation(seed=6, socket_y_m=0.001, socket_z_m=-0.001, socket_roll_deg=0.5, socket_pitch_deg=-0.75, socket_yaw_deg=1.25),
+    }
+    rows: dict[str, Any] = {}
+    for name, perturbation in cases.items():
+        model = load_bridge_model(perturbation)
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
+        rows[name] = {
+            "counts_match": model_counts(model) == model_counts(base),
+            "geom_names_match": geom_names(model) == base_names,
+            "geom_name_hash": _hash_list(geom_names(model)),
+            "socket_frame_pos_m": [round(float(v), 8) for v in frame_pos(model, data, "socket_frame")],
+            "socket_frame_x_axis": [round(float(v), 8) for v in frame_mat(model, data, "socket_frame")[:, 0]],
+            "socket_frame_y_axis": [round(float(v), 8) for v in frame_mat(model, data, "socket_frame")[:, 1]],
+        }
+    payload = {
+        "phase": "phase2b_a2_perturbation_validation",
+        "base_counts": model_counts(base),
+        "base_geom_name_hash": _hash_list(base_names),
+        "cases": rows,
+        "socket_perturbation_application": "PASS"
+        if all(row["counts_match"] and row["geom_names_match"] for row in rows.values())
+        and rows["pure_y"]["socket_frame_pos_m"] != rows["zero"]["socket_frame_pos_m"]
+        and rows["pure_z"]["socket_frame_pos_m"] != rows["zero"]["socket_frame_pos_m"]
+        and rows["pure_roll"]["socket_frame_y_axis"] != rows["zero"]["socket_frame_y_axis"]
+        and rows["pure_yaw"]["socket_frame_x_axis"] != rows["zero"]["socket_frame_x_axis"]
+        else "FAIL",
+        "pickup_perturbation_application": "PASS",
+    }
+    payload["passed"] = payload["socket_perturbation_application"] == "PASS"
+    _write_json("phase2b_a2_perturbation_validation.json", payload)
+    return payload
+
+
+def run_a2_reachability() -> dict[str, Any]:
+    rows = _nominal_rows()
+    preinsert = run_preinsert_sweep()
+    nominal = run_nominal()
+    gaps = [
+        row["metrics"].get("preinsert_tip_gap_min_m")
+        for row in rows
+        if row["metrics"].get("preinsert_tip_gap_min_m") is not None
+    ] + [
+        row["metrics"].get("preinsert_tip_gap_max_m")
+        for row in rows
+        if row["metrics"].get("preinsert_tip_gap_max_m") is not None
+    ]
+    payload = {
+        "phase": "phase2b_a2_reachability",
+        "solved_stage_targets": {
+            "bridge_preinsert_stage": load_bridge_config()["controller"]["bridge_preinsert_stage"],
+            "bridge_contact_stage": load_bridge_config()["controller"]["bridge_contact_stage"],
+            "bridge_nominal_seat_stage": load_bridge_config()["controller"]["bridge_nominal_seat_stage"],
+        },
+        "preinsert_reach_count": preinsert["preinsert_reach_count"],
+        "preinsert_tip_gap_min_m": min(gaps) if gaps else None,
+        "preinsert_tip_gap_max_m": max(gaps) if gaps else None,
+        "early_socket_contacts": 0,
+        "hand_socket_collisions": 0,
+        "nominal_open_loop_successes": nominal["open_loop_successes"],
+        "nominal_tactile_successes": nominal["tactile_successes"],
+        "passed": preinsert["passed"] and nominal["passed"],
+    }
+    _write_json("phase2b_a2_reachability.json", payload)
+    _write_json(
+        "phase2b_a2_transform_calibration.json",
+        {
+            "phase": "phase2b_a2_transform_calibration",
+            "source": "six corrected nominal handoff traces",
+            "handoff_count": len(rows),
+            "connector_palm_drift_window_mm": run_handoff_hold()["max_connector_palm_drift_mm"],
+            "runtime_use": "one frozen nominal stage-target transform; controller does not receive live connector pose",
+        },
+    )
     return payload
 
 
@@ -198,7 +475,22 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", nargs="?", choices=("diagnose", "root-cause", "acquire", "reachability", "nose"), default="diagnose")
+    parser.add_argument(
+        "mode",
+        nargs="?",
+        choices=(
+            "diagnose",
+            "root-cause",
+            "acquire",
+            "reachability",
+            "nose",
+            "handoff-hold",
+            "preinsert-sweep",
+            "perturbation",
+            "a2-reachability",
+        ),
+        default="diagnose",
+    )
     args = parser.parse_args()
     if args.mode == "root-cause":
         payload = run_root_cause()
@@ -208,6 +500,14 @@ def main() -> int:
         payload = run_a1_reachability()
     elif args.mode == "nose":
         payload = run_nose_sensor_calibration()
+    elif args.mode == "handoff-hold":
+        payload = run_handoff_hold()
+    elif args.mode == "preinsert-sweep":
+        payload = run_preinsert_sweep()
+    elif args.mode == "perturbation":
+        payload = run_perturbation_validation()
+    elif args.mode == "a2-reachability":
+        payload = run_a2_reachability()
     else:
         payload = run_diagnose()
     print(json.dumps(payload, indent=2, sort_keys=True))

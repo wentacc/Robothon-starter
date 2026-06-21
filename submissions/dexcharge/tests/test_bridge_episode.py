@@ -6,13 +6,16 @@ from dexcharge.bridge_episode import load_bridge_config, run_bridge_episode
 
 
 class BridgeEpisodeTests(unittest.TestCase):
-    def test_bridge_episode_is_finite_and_honest_failure(self) -> None:
+    def test_bridge_episode_is_finite_and_nominal_success(self) -> None:
         row = run_bridge_episode(seed=3001, controller_name="tactile", config=load_bridge_config(), record_telemetry=False)
-        self.assertFalse(row["success"])
+        self.assertTrue(row["success"])
         self.assertTrue(row["metrics"]["finite_state"])
         self.assertTrue(row["metrics"]["grasp_acquired"])
         self.assertIsNotNone(row["metrics"]["handoff"])
-        self.assertEqual(row["failure_reason"], "insufficient_active_fingers")
+        self.assertEqual(row["failure_reason"], "success")
+        self.assertGreaterEqual(row["metrics"]["minimum_active_fingers_during_insertion"], 4)
+        self.assertGreaterEqual(row["metrics"]["seated_hold_s"], 0.25)
+        self.assertLessEqual(row["metrics"]["peak_connector_socket_force_n"], 120.0)
 
     def test_bridge_episode_deterministic_failure_record(self) -> None:
         cfg = load_bridge_config()

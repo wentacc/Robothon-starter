@@ -1,0 +1,238 @@
+{
+  "attempts": 6,
+  "conditions": {
+    "a1_uniform_preload": {
+      "reason": "blind uniform preload fields are absent from phase2b_bridge.json and BridgeGripSupervisor uses measured touch bands",
+      "status": "removed"
+    },
+    "exact_handoff_command": [
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      }
+    ],
+    "sensor_driven_grip_supervisor": [
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      }
+    ],
+    "sensor_driven_grip_supervisor_plus_5mm_x": [
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3001,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3002,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      },
+      {
+        "connector_palm_drift_mm": 0.172355,
+        "controller": "HandHeldTactileInsertionController",
+        "cradle_recontact": false,
+        "height_loss_mm": 0.0,
+        "minimum_active_fingers": 5,
+        "minimum_palm_touch_n": 2.908733,
+        "peak_pad_force_n": 1.089833,
+        "peak_total_pad_force_n": 2.148691,
+        "seed": 3003,
+        "status": "PASS"
+      }
+    ]
+  },
+  "max_connector_palm_drift_mm": 0.172355,
+  "max_height_loss_mm": 0.0,
+  "micro_transit_5mm_passes": 6,
+  "passed": true,
+  "phase": "phase2b_a2_handoff_forensics",
+  "post_handoff_cradle_recontacts": 0,
+  "stationary_handoff_hold_passes": 6
+}

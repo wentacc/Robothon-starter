@@ -82,6 +82,17 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
             if any(item.get("state") == "PREINSERT_VERIFY" for item in row.get("state_timeline", []))
         ),
         "tactile_drops": sum(1 for row in tactile if row["metrics"]["dropped"]),
+        "open_loop_drops": sum(1 for row in open_loop if row["metrics"]["dropped"]),
+        "nominal_drops": sum(1 for row in records if row["metrics"]["dropped"]),
+        "post_handoff_cradle_recontacts": sum(int(row["metrics"].get("post_handoff_cradle_recontacts", 0)) for row in records),
+        "preinsert_tip_gap_min_mm": min(
+            (row["metrics"].get("preinsert_tip_gap_min_m") * 1000.0 for row in records if row["metrics"].get("preinsert_tip_gap_min_m") is not None),
+            default=None,
+        ),
+        "preinsert_tip_gap_max_mm": max(
+            (row["metrics"].get("preinsert_tip_gap_max_m") * 1000.0 for row in records if row["metrics"].get("preinsert_tip_gap_max_m") is not None),
+            default=None,
+        ),
         "grip_force_violations": sum(
             1
             for row in tactile
@@ -109,6 +120,7 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "finite_state_count": sum(1 for row in records if row["metrics"]["finite_state"]),
         "deterministic_replay": _deterministic_replay(records),
         "cross_file_audit": "PASS",
+        "grip_recovery_event_hashes": [row["metrics"].get("grip_recovery_event_hash") for row in records],
         "comparison_rows": comparison,
         "evaluation_wall_clock_runtime_s": round(runtime_s, 6),
     }
@@ -144,16 +156,21 @@ def run_nominal() -> dict[str, Any]:
     raw_path = OUTPUT_DIR / "phase2b_nominal_rollouts.jsonl"
     write_jsonl(raw_path, rows)
     write_jsonl(OUTPUT_DIR / "phase2b_a1_nominal_rollouts.jsonl", rows)
+    write_jsonl(OUTPUT_DIR / "phase2b_a2_nominal_rollouts.jsonl", rows)
     write_jsonl(OUTPUT_DIR / "phase2b_a1_handoff_traces.jsonl", [trace for row in rows for trace in row.get("grasp_handoff_trace", [])])
+    write_jsonl(OUTPUT_DIR / "phase2b_a2_handoff_traces.jsonl", [trace for row in rows for trace in row.get("grasp_handoff_trace", [])])
     reloaded = _read_jsonl(raw_path)
     metrics = _aggregate(reloaded, "nominal", time.perf_counter() - start)
     metrics["passed"] = metrics["open_loop_successes"] == 3 and metrics["tactile_successes"] == 3
     metrics["failure"] = None if metrics["passed"] else "bridge nominal insertion gate failed"
     write_csv(OUTPUT_DIR / "phase2b_nominal_comparison.csv", metrics["comparison_rows"])
     write_csv(OUTPUT_DIR / "phase2b_a1_nominal_comparison.csv", metrics["comparison_rows"])
+    write_csv(OUTPUT_DIR / "phase2b_a2_nominal_comparison.csv", metrics["comparison_rows"])
     _write_json("phase2b_nominal_metrics.json", metrics)
     _write_json("phase2b_a1_nominal_metrics.json", metrics)
+    _write_json("phase2b_a2_nominal_metrics.json", metrics)
     _write_json("phase2b_a1_nominal_determinism.json", {"status": metrics["deterministic_replay"], "scope": "nominal_open_loop_and_tactile"})
+    _write_json("phase2b_a2_nominal_determinism.json", {"status": metrics["deterministic_replay"], "scope": "nominal_open_loop_and_tactile"})
     run_cross_file_audit()
     return metrics
 
@@ -222,8 +239,10 @@ def run_cross_file_audit() -> dict[str, Any]:
     audit = {"checks": checks, "status": "PASS" if all(checks.values()) else "FAIL"}
     _write_json("phase2b_cross_file_audit.json", audit)
     _write_json("phase2b_a1_nominal_cross_file_audit.json", audit)
+    _write_json("phase2b_a2_nominal_cross_file_audit.json", audit)
     determinism = {"status": nominal_metrics.get("deterministic_replay", "FAIL"), "scope": "nominal_bridge_records"}
     _write_json("phase2b_determinism.json", determinism)
+    _write_json("phase2b_a2_nominal_determinism.json", determinism)
     return audit
 
 

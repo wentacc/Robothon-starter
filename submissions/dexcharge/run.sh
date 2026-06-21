@@ -119,8 +119,15 @@ PY
     ;;
   phase2b-handoff-diagnose)
     "$PY" -m dexcharge.bridge_diagnose root-cause
-    "$PY" -m dexcharge.bridge_diagnose reachability
+    "$PY" -m dexcharge.bridge_diagnose perturbation
+    "$PY" -m dexcharge.bridge_diagnose a2-reachability
     "$PY" -m dexcharge.bridge_diagnose nose || true
+    ;;
+  phase2b-handoff-hold)
+    "$PY" -m dexcharge.bridge_diagnose handoff-hold
+    ;;
+  phase2b-preinsert-sweep)
+    "$PY" -m dexcharge.bridge_diagnose preinsert-sweep
     ;;
   phase2b-acquire)
     "$PY" -m dexcharge.bridge_diagnose acquire
@@ -147,8 +154,9 @@ PY
     bash "$SCRIPT_DIR/run.sh" phase2b-smoke
     bash "$SCRIPT_DIR/run.sh" phase2b-parity
     bash "$SCRIPT_DIR/run.sh" phase2b-diagnose
+    bash "$SCRIPT_DIR/run.sh" phase2b-handoff-hold
+    bash "$SCRIPT_DIR/run.sh" phase2b-preinsert-sweep
     bash "$SCRIPT_DIR/run.sh" phase2b-nominal || true
-    bash "$SCRIPT_DIR/run.sh" phase2b-pilot || true
     bash "$SCRIPT_DIR/run.sh" phase2b-demo
     bash "$SCRIPT_DIR/run.sh" phase2b-validate
     ;;
@@ -185,6 +193,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|phase2a-holdout|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all|phase2b-smoke|phase2b-parity|phase2b-diagnose|phase2b-handoff-diagnose|phase2b-acquire|phase2b-nominal|phase2b-pilot|phase2b-demo|phase2b-validate|phase2b-all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|phase2a-holdout|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all|phase2b-smoke|phase2b-parity|phase2b-diagnose|phase2b-handoff-hold|phase2b-preinsert-sweep|phase2b-handoff-diagnose|phase2b-acquire|phase2b-nominal|phase2b-pilot|phase2b-demo|phase2b-validate|phase2b-all}"
     ;;
 esac
