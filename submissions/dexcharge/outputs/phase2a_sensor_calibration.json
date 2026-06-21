@@ -1,0 +1,52 @@
+{
+  "index": {
+    "dominant_sensor": null,
+    "expected_sensor": "touch_index",
+    "hard_task_contact_threshold_n": 25.0,
+    "max_observed_contact_force_n": 394.693715,
+    "physical_contact_pair_present": false,
+    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
+    "scope": "diagnostic_only",
+    "status": "FAIL"
+  },
+  "little": {
+    "dominant_sensor": null,
+    "expected_sensor": "touch_little",
+    "hard_task_contact_threshold_n": 25.0,
+    "max_observed_contact_force_n": 394.693715,
+    "physical_contact_pair_present": false,
+    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
+    "scope": "diagnostic_only",
+    "status": "FAIL"
+  },
+  "middle": {
+    "dominant_sensor": null,
+    "expected_sensor": "touch_middle",
+    "hard_task_contact_threshold_n": 25.0,
+    "max_observed_contact_force_n": 394.693715,
+    "physical_contact_pair_present": false,
+    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
+    "scope": "diagnostic_only",
+    "status": "FAIL"
+  },
+  "ring": {
+    "dominant_sensor": null,
+    "expected_sensor": "touch_ring",
+    "hard_task_contact_threshold_n": 25.0,
+    "max_observed_contact_force_n": 394.693715,
+    "physical_contact_pair_present": false,
+    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
+    "scope": "diagnostic_only",
+    "status": "FAIL"
+  },
+  "thumb": {
+    "dominant_sensor": null,
+    "expected_sensor": "touch_thumb",
+    "hard_task_contact_threshold_n": 25.0,
+    "max_observed_contact_force_n": 394.693715,
+    "physical_contact_pair_present": false,
+    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
+    "scope": "diagnostic_only",
+    "status": "FAIL"
+  }
+}

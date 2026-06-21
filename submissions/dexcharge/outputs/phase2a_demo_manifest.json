@@ -1,0 +1,40 @@
+{
+  "adaptive_terminal_outcome": "FAIL",
+  "baseline_terminal_outcome": "FAIL",
+  "checkpoint_status": "FAIL",
+  "demo_records_sha256": "353e9299b02640704124ef16f0c25882700f342ad4ba98301390d24455d9bb19",
+  "final_card_values": {
+    "adaptive_successes": 0,
+    "baseline_successes": 0,
+    "hard_grasp_force_violations": 31,
+    "paired_improvement": 0
+  },
+  "keyframes": {
+    "path": "media/phase2a_grasp_keyframes.png",
+    "sha256": "52a03837cecdabb037744dbc63cc4675ad16386d8a957b04a18fe53474ae62b3"
+  },
+  "metrics_json_sha256": "b94842cc6fccb418b91720f52edbdb48804445949887ec2a7f2e50b0fcaccea8",
+  "notes": [
+    "WIP checkpoint video is generated from current rollout telemetry.",
+    "It does not claim Phase 2A success."
+  ],
+  "selected_seed": 201,
+  "source_record_match": "PASS",
+  "terminal_frame_indexes": {
+    "adaptive": 347,
+    "baseline": 179
+  },
+  "terminal_simulation_times": {
+    "adaptive": 8.402,
+    "baseline": 8.402
+  },
+  "video": {
+    "duration_s": 35.0,
+    "fps": 12,
+    "frame_count": 420,
+    "height": 544,
+    "path": "media/phase2a_grasp_demo.mp4",
+    "sha256": "0d91d2381942d9bd9b442581026a42bde04ca786ec383b2fa6ab51a558ac5d2c",
+    "width": 960
+  }
+}

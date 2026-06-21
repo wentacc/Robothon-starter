@@ -26,3 +26,21 @@
 | Demo/video manifest validated | `bash "submissions/dexcharge/run.sh" validate` | `src/dexcharge/validate.py` | `outputs/phase1_validation.json` video status | full video |
 | Static source audit for forbidden pose writes | `bash "submissions/dexcharge/run.sh" validate` | `src/dexcharge/validate.py` | `outputs/phase1_validation.json` source integrity field | n/a |
 | Fixture limitation disclosed | inspect docs | `README.md`, `DESIGN.md`, `JUDGE_BRIEF.md` | docs | title and overlay text |
+
+## Phase 2A Free-Body Grasp Checkpoint
+
+| Claim | Command | Source | Output | Video |
+|---|---|---|---|---|
+| Frozen Phase 1E behavior preserved | `bash "submissions/dexcharge/run.sh" phase1-regression` | `src/dexcharge/phase1_regression.py` | `outputs/phase1_metrics.json`, stdout | n/a |
+| Phase 1E source/output hashes recorded | inspect artifact | `src/dexcharge/phase1_regression.py` | `outputs/phase1e_frozen_manifest.json` | n/a |
+| Hand model compiles | `bash "submissions/dexcharge/run.sh" hand-smoke` | `models/dexcharge_phase2a_hand.xml`, `src/dexcharge/hand_model.py` | smoke stdout | n/a |
+| Exactly 20 finger actuators and five fingertip sensors | `bash "submissions/dexcharge/run.sh" hand-smoke` | `src/dexcharge/hand_names.py`, `src/dexcharge/hand_model.py`, `tests/test_hand_model.py` | `outputs/phase2a_grasp_metrics.json` model counts | n/a |
+| Connector is a free body with no hand equality attachment | `bash "submissions/dexcharge/run.sh" phase2a-validate` | `models/dexcharge_phase2a_hand.xml`, `src/dexcharge/grasp_episode.py` | `outputs/phase2a_grasp_validation.json` | n/a |
+| Phase 2A connector primitive dimensions compared with Phase 1E | `bash "submissions/dexcharge/run.sh" grasp-diagnose` | `src/dexcharge/grasp_diagnose.py`, both model XML files | `outputs/phase2a_connector_parity.json` | n/a |
+| Grasp diagnostics and selected traces | `bash "submissions/dexcharge/run.sh" grasp-diagnose` | `src/dexcharge/grasp_diagnose.py`, `src/dexcharge/grasp_episode.py` | `outputs/phase2a_contact_audit.json`, `outputs/phase2a_selected_traces.jsonl` | n/a |
+| Fingertip sensor calibration currently fails | `bash "submissions/dexcharge/run.sh" grasp-diagnose` | `src/dexcharge/grasp_diagnose.py`, `src/dexcharge/hand_sensors.py` | `outputs/phase2a_sensor_calibration.json` | n/a |
+| 4 N tug pathway exists but is not credited due failed grasp | `bash "submissions/dexcharge/run.sh" grasp-diagnose` | `src/dexcharge/grasp_episode.py` | `outputs/phase2a_tug_results.json` | n/a |
+| Paired randomized grasp metrics | `bash "submissions/dexcharge/run.sh" grasp-evaluate` | `src/dexcharge/grasp_evaluate.py`, `src/dexcharge/grasp_episode.py` | `outputs/phase2a_grasp_metrics.json`, `outputs/phase2a_grasp_comparison.csv`, `outputs/phase2a_grasp_rollouts.jsonl` | final Phase 2A WIP card |
+| Dataset separates observations, actions, evaluator labels, and metadata | `bash "submissions/dexcharge/run.sh" grasp-dataset` | `src/dexcharge/grasp_dataset.py` | `outputs/phase2a_dataset.npz`, `outputs/phase2a_dataset_schema.json` | n/a |
+| Phase 2A validator fails on real gates | `bash "submissions/dexcharge/run.sh" phase2a-validate` | `src/dexcharge/phase2a_validate.py`, `tests/` | `outputs/phase2a_grasp_validation.json` | n/a |
+| WIP demo does not claim success | `bash "submissions/dexcharge/run.sh" grasp-demo` | `src/dexcharge/render_grasp_demo.py` | `outputs/phase2a_demo_manifest.json`, `outputs/phase2a_demo_records.json`, `media/phase2a_grasp_demo.mp4`, `media/phase2a_grasp_keyframes.png` | full WIP video |

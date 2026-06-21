@@ -1,0 +1,20 @@
+{
+  "dataset_status": {
+    "exists": true,
+    "finite": true,
+    "size_bytes": 887235
+  },
+  "passed": false,
+  "quality_gate_failures": [
+    "adaptive grasp did not reach 14/16",
+    "adaptive grasp did not improve by +4 paired seeds",
+    "grasp force violation recorded"
+  ],
+  "source_integrity_issues": [],
+  "unittest": {
+    "command": "python -m unittest discover -s tests",
+    "exit_code": 0,
+    "stderr": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 25.093s\n\nOK\n",
+    "stdout": ""
+  }
+}

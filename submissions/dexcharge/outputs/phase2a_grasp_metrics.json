@@ -1,0 +1,324 @@
+{
+  "adaptive_active_finger_count_statistics": {
+    "count": 16,
+    "max": 3.0,
+    "mean": 0.375,
+    "min": 0.0
+  },
+  "adaptive_attempts": 16,
+  "adaptive_peak_per_finger_force_statistics": {
+    "count": 16,
+    "max": 304.202361,
+    "mean": 150.2064355625,
+    "min": 28.298558
+  },
+  "adaptive_success_rate": 0.0,
+  "adaptive_successes": 0,
+  "adaptive_translation_drift_statistics": {
+    "count": 16,
+    "max": 0.35349181,
+    "mean": 0.163352954375,
+    "min": 0.01566213
+  },
+  "baseline_attempts": 16,
+  "baseline_success_rate": 0.0,
+  "baseline_successes": 0,
+  "deterministic_replay_status": {
+    "first": [
+      [
+        201,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        202,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        203,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        204,
+        false,
+        "insufficient_lift_height"
+      ]
+    ],
+    "second": [
+      [
+        201,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        202,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        203,
+        false,
+        "insufficient_lift_height"
+      ],
+      [
+        204,
+        false,
+        "insufficient_lift_height"
+      ]
+    ],
+    "status": "PASS"
+  },
+  "drop_count": 32,
+  "evaluation_wall_clock_runtime_s": 24.508398,
+  "finite_state_pass_count": 32,
+  "four_finger_adaptive_episodes": 13,
+  "git_commit_sha": "7705c4dfb7f8c943e58fc2215db840d81805210b",
+  "hard_grasp_force_violations": 31,
+  "median_completion_time_s": 8.5,
+  "metrics_raw_records_agree": true,
+  "mode": "full",
+  "model_counts": {
+    "nbody": 42,
+    "ngeom": 52,
+    "njnt": 33,
+    "nsensor": 106,
+    "nu": 26
+  },
+  "mujoco_version": "3.9.0",
+  "paired_improvement": 0,
+  "paired_rows": [
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08650439,
+      "adaptive_peak_per_finger_force_n": 97.815033,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.2740478,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08650439,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 201
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08658532,
+      "adaptive_peak_per_finger_force_n": 194.491784,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.10854883,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08649729,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 202
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08660024,
+      "adaptive_peak_per_finger_force_n": 215.532541,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.15070367,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08653479,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 203
+    },
+    {
+      "adaptive_active_fingers": 3,
+      "adaptive_lift_m": 0.01343858,
+      "adaptive_peak_per_finger_force_n": 98.342373,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.01566213,
+      "adaptive_win": false,
+      "baseline_active_fingers": 5,
+      "baseline_lift_m": 0.01558234,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 204
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08657453,
+      "adaptive_peak_per_finger_force_n": 34.195933,
+      "adaptive_reason": "four_finger_contact_not_sustained",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.14739992,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08646996,
+      "baseline_reason": "four_finger_contact_not_sustained",
+      "baseline_success": false,
+      "seed": 205
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08646741,
+      "adaptive_peak_per_finger_force_n": 28.298558,
+      "adaptive_reason": "four_finger_contact_not_sustained",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.09013163,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08646742,
+      "baseline_reason": "four_finger_contact_not_sustained",
+      "baseline_success": false,
+      "seed": 206
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08658672,
+      "adaptive_peak_per_finger_force_n": 215.180572,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.11193095,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08650081,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 207
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08652841,
+      "adaptive_peak_per_finger_force_n": 104.574652,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.35349181,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08659769,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 208
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08652407,
+      "adaptive_peak_per_finger_force_n": 304.202361,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.22951492,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08652407,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 209
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08651856,
+      "adaptive_peak_per_finger_force_n": 187.611553,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.12788449,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08650854,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 210
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08654653,
+      "adaptive_peak_per_finger_force_n": 179.796187,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.22926713,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08654653,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 211
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08385022,
+      "adaptive_peak_per_finger_force_n": 76.874798,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.10880325,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08647038,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 212
+    },
+    {
+      "adaptive_active_fingers": 3,
+      "adaptive_lift_m": -0.01666122,
+      "adaptive_peak_per_finger_force_n": 184.208876,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.02271754,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.02604801,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 213
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08653165,
+      "adaptive_peak_per_finger_force_n": 240.56257,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.18423643,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08653165,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 214
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08646478,
+      "adaptive_peak_per_finger_force_n": 52.022411,
+      "adaptive_reason": "four_finger_contact_not_sustained",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.1341017,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08646478,
+      "baseline_reason": "four_finger_contact_not_sustained",
+      "baseline_success": false,
+      "seed": 215
+    },
+    {
+      "adaptive_active_fingers": 0,
+      "adaptive_lift_m": -0.08654426,
+      "adaptive_peak_per_finger_force_n": 189.592767,
+      "adaptive_reason": "insufficient_lift_height",
+      "adaptive_success": false,
+      "adaptive_translation_drift_m": 0.32520507,
+      "adaptive_win": false,
+      "baseline_active_fingers": 0,
+      "baseline_lift_m": -0.08654426,
+      "baseline_reason": "insufficient_lift_height",
+      "baseline_success": false,
+      "seed": 216
+    }
+  ],
+  "python_version": "3.12.8",
+  "quality_gate_status": {
+    "gate_4_passed": false,
+    "reason": "current mechanics do not achieve nominal grasp; see paired rows and selected traces"
+  },
+  "sensor_active_adaptive_episodes": 2,
+  "thumb_active_adaptive_episodes": 16
+}

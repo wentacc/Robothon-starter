@@ -1,0 +1,17 @@
+seed,baseline_success,adaptive_success,adaptive_win,baseline_reason,adaptive_reason,baseline_lift_m,adaptive_lift_m,baseline_active_fingers,adaptive_active_fingers,adaptive_peak_per_finger_force_n,adaptive_translation_drift_m
+201,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08650439,-0.08650439,0,0,97.815033,0.2740478
+202,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08649729,-0.08658532,0,0,194.491784,0.10854883
+203,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08653479,-0.08660024,0,0,215.532541,0.15070367
+204,False,False,False,insufficient_lift_height,insufficient_lift_height,0.01558234,0.01343858,5,3,98.342373,0.01566213
+205,False,False,False,four_finger_contact_not_sustained,four_finger_contact_not_sustained,-0.08646996,-0.08657453,0,0,34.195933,0.14739992
+206,False,False,False,four_finger_contact_not_sustained,four_finger_contact_not_sustained,-0.08646742,-0.08646741,0,0,28.298558,0.09013163
+207,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08650081,-0.08658672,0,0,215.180572,0.11193095
+208,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08659769,-0.08652841,0,0,104.574652,0.35349181
+209,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08652407,-0.08652407,0,0,304.202361,0.22951492
+210,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08650854,-0.08651856,0,0,187.611553,0.12788449
+211,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08654653,-0.08654653,0,0,179.796187,0.22926713
+212,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08647038,-0.08385022,0,0,76.874798,0.10880325
+213,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.02604801,-0.01666122,0,3,184.208876,0.02271754
+214,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08653165,-0.08653165,0,0,240.56257,0.18423643
+215,False,False,False,four_finger_contact_not_sustained,four_finger_contact_not_sustained,-0.08646478,-0.08646478,0,0,52.022411,0.1341017
+216,False,False,False,insufficient_lift_height,insufficient_lift_height,-0.08654426,-0.08654426,0,0,189.592767,0.32520507

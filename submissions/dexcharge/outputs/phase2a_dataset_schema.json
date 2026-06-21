@@ -1,0 +1,44 @@
+{
+  "actions": "26 actuator commands: six stage commands followed by 20 finger commands",
+  "controller_observations": [
+    "time_s",
+    "active_finger_count",
+    "stage_qpos_0..5",
+    "stage_qvel_0..5",
+    "compliance_qpos_0..5",
+    "compliance_qvel_0..5",
+    "finger_qpos_0..19",
+    "finger_qvel_0..19",
+    "touch_thumb",
+    "touch_index",
+    "touch_middle",
+    "touch_ring",
+    "touch_little",
+    "palm_touch",
+    "wrist_fx",
+    "wrist_fy",
+    "wrist_fz",
+    "wrist_tx",
+    "wrist_ty",
+    "wrist_tz",
+    "finger_actuator_force_0..19"
+  ],
+  "evaluator_labels": [
+    "evaluator_success_labels",
+    "evaluator_lift_height_m",
+    "evaluator_transport_distance_m",
+    "evaluator_translation_drift_m"
+  ],
+  "forbidden_policy_fields_absent": [
+    "connector_world_pose",
+    "connector_quaternion",
+    "randomization_values"
+  ],
+  "metadata": [
+    "episode_ids",
+    "timestamps",
+    "controller_ids",
+    "metadata_connector_mass_kg",
+    "metadata_friction_multiplier"
+  ]
+}

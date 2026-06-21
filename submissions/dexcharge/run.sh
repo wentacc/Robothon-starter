@@ -49,6 +49,59 @@ PY
   validate)
     "$PY" -m dexcharge.validate
     ;;
+  phase1-regression)
+    "$PY" -m dexcharge.phase1_regression
+    ;;
+  hand-smoke)
+    "$PY" - <<'PY'
+import json
+import mujoco
+from dexcharge.hand_model import load_hand_model, model_counts, validate_hand_objects
+from dexcharge.grasp_episode import initialize_episode_state, load_hand_config, nominal_randomization
+from dexcharge.hand_sensors import finite_state
+
+cfg = load_hand_config()
+model = load_hand_model()
+data = mujoco.MjData(model)
+initialize_episode_state(model, data, cfg, nominal_randomization(0))
+finite = True
+for _ in range(5000):
+    mujoco.mj_step(model, data)
+    finite = finite and finite_state(data)
+summary = {
+    "model_counts": model_counts(model),
+    "missing_required_objects": validate_hand_objects(model),
+    "finite_5000_step_smoke": finite,
+}
+print(json.dumps(summary, indent=2, sort_keys=True))
+raise SystemExit(0 if finite and not summary["missing_required_objects"] else 1)
+PY
+    ;;
+  grasp-diagnose)
+    "$PY" -m dexcharge.grasp_diagnose
+    ;;
+  grasp-evaluate)
+    "$PY" -m dexcharge.grasp_evaluate --mode "${DEXCHARGE_GRASP_EVAL_MODE:-full}"
+    ;;
+  grasp-dataset)
+    "$PY" -m dexcharge.grasp_dataset
+    ;;
+  grasp-demo)
+    "$PY" -m dexcharge.render_grasp_demo
+    ;;
+  phase2a-validate)
+    "$PY" -m dexcharge.phase2a_validate
+    ;;
+  phase2a-all)
+    bash "$SCRIPT_DIR/run.sh" setup
+    bash "$SCRIPT_DIR/run.sh" phase1-regression
+    bash "$SCRIPT_DIR/run.sh" hand-smoke
+    bash "$SCRIPT_DIR/run.sh" grasp-diagnose
+    bash "$SCRIPT_DIR/run.sh" grasp-evaluate
+    bash "$SCRIPT_DIR/run.sh" grasp-dataset
+    bash "$SCRIPT_DIR/run.sh" grasp-demo
+    bash "$SCRIPT_DIR/run.sh" phase2a-validate
+    ;;
   all)
     bash "$SCRIPT_DIR/run.sh" setup
     bash "$SCRIPT_DIR/run.sh" diagnose
@@ -58,6 +111,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|hand-smoke|grasp-diagnose|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
     ;;
 esac

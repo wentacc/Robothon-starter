@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "active_fingers": 1,
+      "case": "nominal_a",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.02920232,
+      "peak_per_finger_force_n": 190.750035,
+      "success": false,
+      "thumb_time_s": 8.48,
+      "transport_distance_m": 0.08628625
+    },
+    {
+      "active_fingers": 1,
+      "case": "nominal_b",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.02920232,
+      "peak_per_finger_force_n": 190.750035,
+      "success": false,
+      "thumb_time_s": 8.48,
+      "transport_distance_m": 0.08628625
+    },
+    {
+      "active_fingers": 1,
+      "case": "nominal_c",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.02920232,
+      "peak_per_finger_force_n": 190.750035,
+      "success": false,
+      "thumb_time_s": 8.48,
+      "transport_distance_m": 0.08628625
+    },
+    {
+      "active_fingers": 0,
+      "case": "x_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.04583348,
+      "peak_per_finger_force_n": 394.693715,
+      "success": false,
+      "thumb_time_s": 8.03,
+      "transport_distance_m": 0.17389607
+    },
+    {
+      "active_fingers": 0,
+      "case": "x_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 78.469909,
+      "success": false,
+      "thumb_time_s": 3.91,
+      "transport_distance_m": 0.10979523
+    },
+    {
+      "active_fingers": 0,
+      "case": "y_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.08658997,
+      "peak_per_finger_force_n": 144.612878,
+      "success": false,
+      "thumb_time_s": 5.932,
+      "transport_distance_m": 0.14686581
+    },
+    {
+      "active_fingers": 0,
+      "case": "y_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 57.728803,
+      "success": false,
+      "thumb_time_s": 2.424,
+      "transport_distance_m": 0.07315676
+    },
+    {
+      "active_fingers": 0,
+      "case": "yaw_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.08658997,
+      "peak_per_finger_force_n": 21.233626,
+      "success": false,
+      "thumb_time_s": 1.596,
+      "transport_distance_m": 0.0657304
+    },
+    {
+      "active_fingers": 1,
+      "case": "yaw_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.05516394,
+      "peak_per_finger_force_n": 103.797041,
+      "success": false,
+      "thumb_time_s": 7.914,
+      "transport_distance_m": 0.04571201
+    },
+    {
+      "active_fingers": 0,
+      "case": "pitch_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 262.308117,
+      "success": false,
+      "thumb_time_s": 4.222,
+      "transport_distance_m": 0.02743223
+    },
+    {
+      "active_fingers": 0,
+      "case": "pitch_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 120.434367,
+      "success": false,
+      "thumb_time_s": 3.612,
+      "transport_distance_m": 0.11218209
+    },
+    {
+      "active_fingers": 0,
+      "case": "roll_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.08658997,
+      "peak_per_finger_force_n": 190.79005,
+      "success": false,
+      "thumb_time_s": 4.418,
+      "transport_distance_m": 0.11350596
+    },
+    {
+      "active_fingers": 0,
+      "case": "roll_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 190.445647,
+      "success": false,
+      "thumb_time_s": 3.86,
+      "transport_distance_m": 0.10816488
+    },
+    {
+      "active_fingers": 0,
+      "case": "mass_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.08647065,
+      "peak_per_finger_force_n": 190.79637,
+      "success": false,
+      "thumb_time_s": 7.028,
+      "transport_distance_m": 0.18288883
+    },
+    {
+      "active_fingers": 0,
+      "case": "mass_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.08656576,
+      "peak_per_finger_force_n": 190.841527,
+      "success": false,
+      "thumb_time_s": 5.562,
+      "transport_distance_m": 0.10237261
+    },
+    {
+      "active_fingers": 0,
+      "case": "friction_min",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.03748982,
+      "peak_per_finger_force_n": 182.120688,
+      "success": false,
+      "thumb_time_s": 8.138,
+      "transport_distance_m": 0.18486613
+    },
+    {
+      "active_fingers": 0,
+      "case": "friction_max",
+      "failure_reason": "insufficient_lift_height",
+      "lift_height_m": -0.086509,
+      "peak_per_finger_force_n": 194.633833,
+      "success": false,
+      "thumb_time_s": 5.894,
+      "transport_distance_m": 0.08547429
+    }
+  ],
+  "negative_controls": {
+    "no_thumb": "insufficient_lift_height",
+    "weak_grip": "insufficient_lift_height"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "base_commit": "7705c4dfb7f8c943e58fc2215db840d81805210b",
+  "hashes": {
+    "configs/phase1.json": "160d1c7a0e3e21cffb418e3da43ee281a799a66cd23da810d58cc7f52fd476de",
+    "models/dexcharge_phase1.xml": "3874870f4956ed9191d4453481dbcf56f31a867cf4dc9d6bf2ce3a3ea1e84d67",
+    "outputs/phase1_demo_records.json": "01a9cb8dda9e99ef5d9175018c5fbe359a81bfd5d66e76e5aea624043f272a33",
+    "outputs/phase1_metrics.json": "19e678bb53d6c52334cd3d696cbc66a25402953c5bd86b2ae654e04ddb64d790",
+    "outputs/phase1e_key_selectivity.json": "4d2291db6a8a6bfe69c47d59eca13924cf9a5618c83f69a4c9aec6075faa77d6",
+    "src/dexcharge/controller.py": "7055e8f937519c0bba2515d89b9ef3cca4391605f1147b778436284b828ab54f",
+    "src/dexcharge/episode.py": "e83f8a0f663e2b11fc3b6d049c673345763cf999248cfaffce9c55ff6c22141d",
+    "src/dexcharge/evaluate.py": "8c75ed0ffcbb81e48a8fed6433cd82c2965fadb6c496f627493fe8232fb46d8d",
+    "src/dexcharge/sensors.py": "b0b67e1ec33021ff2154459f0cfa5e873c65d3c4b2311da719f2da7a7b2f4b76",
+    "src/dexcharge/validate.py": "61194b6b9618609c4649129ec5fa1aec388b83ad27ac0760a04fbaf83a2260e5"
+  },
+  "notes": "Phase 2A must not change these Phase 1E source and evidence files except by regenerating normalized evidence through phase1-regression.",
+  "phase": "phase1e_frozen_for_phase2a",
+  "python_version": "3.12.8",
+  "schema_version": 1
+}

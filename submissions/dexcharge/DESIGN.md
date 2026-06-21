@@ -1,4 +1,4 @@
-# DexCharge Phase 1E Design
+# DexCharge Phase 1E and Phase 2A Design
 
 ## Coordinate System
 
@@ -119,3 +119,45 @@ Detailed experiment records are in `outputs/phase1b_tuning_history.jsonl`.
 ## Future Latch And Tug-Test
 
 Add a latch detent primitive near the seating stop, detect latch contact state, then command a bounded reverse-X tug. Success should require that the connector remains seated during the tug.
+
+## Phase 2A Free-Body Grasp Architecture
+
+Phase 2A is isolated from the Phase 1E fixture insertion path. It uses:
+
+- `models/dexcharge_phase2a_hand.xml`
+- `configs/phase2a_grasp.json`
+- `src/dexcharge/hand_*`
+- `src/dexcharge/grasp_*`
+- `src/dexcharge/render_grasp_demo.py`
+- `src/dexcharge/phase2a_validate.py`
+
+The Phase 1 figure `8.9 mm` means **correct-orientation clearance to the anti-rotation rib**. It is not a general key-path clearance.
+
+The hand is a procedural MuJoCo primitive model with a palm, thumb, index, middle, ring, and little finger. It has exactly 20 finger actuators: each finger has MCP abduction/adduction, MCP flexion, PIP flexion, and DIP flexion. The palm is mounted after a six-axis commanded stage and passive X/Y/Z/roll/pitch/yaw wrist compliance. The connector is not a child of this chain; it has a `connector_free` free joint.
+
+The Phase 2A connector reuses the Phase 1E connector shoulder, body, nose, and key half-size dimensions in primitive geometry. It adds a shallow-ribbed rounded handle for grasping. `outputs/phase2a_connector_parity.json` records the Phase 1E/Phase 2A primitive half-size comparison and notes the frame-offset difference introduced by the handle/free-body layout.
+
+## Phase 2A Sensors And Firewall
+
+Phase 2A sensors include five fingertip touch sensors, optional palm touch, all 20 finger joint positions and velocities, 20 finger actuator-force sensors, stage state, passive compliance state, local wrist force/torque, palm frame pose, and evaluator-only connector/cradle/socket frame sensors.
+
+`GraspObservation` is immutable and includes only simulation time, nominal stage targets, stage/compliance state, finger qpos/qvel, fingertip touch, palm touch, finger actuator force, wrist wrench, controller state/history, and contact-persistence counters. It excludes connector world pose/quaternion, hidden mass/friction/randomization, evaluator drift, evaluator success, raw sensordata, `MjModel`, and `MjData`.
+
+The dataset separates controller observations/actions from evaluator labels and metadata. Connector mass/friction and success/lift/drift labels are stored outside the observation array.
+
+## Phase 2A Current NO-GO Result
+
+The current free-body grasp checkpoint is intentionally documented as failing:
+
+- Nominal baseline: 0/3.
+- Nominal adaptive: 0/3.
+- Randomized baseline: 0/16.
+- Randomized adaptive: 0/16.
+- Paired improvement: 0.
+- Adaptive sensor-active episodes: 2/16.
+- Deterministic replay over sampled adaptive seeds: PASS.
+- Validator exit: FAIL because adaptive success, paired improvement, and force gates fail.
+
+The dominant failure modes are insufficient lift height, object drop, missing independent fingertip dominance, and excessive contact force. The current maximum adaptive fingertip/contact force is `304.202361 N`, above the Phase 2A `25 N` per-fingertip gate and `80 N` total proxy gate.
+
+The Phase 2A demo is a WIP review video generated from current rollout telemetry. It is not presented as success evidence; its final card reports the actual NO-GO metrics. Full authoritative MuJoCo rendered success video should only be regenerated after the grasp mechanics pass.

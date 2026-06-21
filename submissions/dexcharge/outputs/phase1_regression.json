@@ -1,0 +1,246 @@
+{
+  "baseline_successes": 4,
+  "checks": {
+    "baseline_successes_is_4": true,
+    "deterministic_replay_pass": true,
+    "finite_state_pass_32": true,
+    "outcomes_identical": true,
+    "paired_improvement_at_least_9": true,
+    "tactile_successes_at_least_13": true,
+    "worst_force_le_23_n": true,
+    "zero_hard_force_violations": true
+  },
+  "deterministic_replay": {
+    "first": [
+      [
+        101,
+        true,
+        "success"
+      ],
+      [
+        102,
+        true,
+        "success"
+      ],
+      [
+        103,
+        true,
+        "success"
+      ],
+      [
+        104,
+        true,
+        "success"
+      ]
+    ],
+    "second": [
+      [
+        101,
+        true,
+        "success"
+      ],
+      [
+        102,
+        true,
+        "success"
+      ],
+      [
+        103,
+        true,
+        "success"
+      ],
+      [
+        104,
+        true,
+        "success"
+      ]
+    ],
+    "status": "PASS"
+  },
+  "finite_state_pass_count": 32,
+  "hard_threshold_violations": 0,
+  "mismatches": [],
+  "paired_improvement": 9,
+  "paired_rows": [
+    {
+      "actual_baseline": true,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 6.38861242,
+      "baseline_reason": "success",
+      "expected_baseline": true,
+      "expected_tactile": true,
+      "seed": 101,
+      "tactile_peak_force_n": 3.17823234,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 10.14424309,
+      "baseline_reason": "insufficient_insertion_depth",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 102,
+      "tactile_peak_force_n": 14.53358727,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 4.12451033,
+      "baseline_reason": "lateral_error_too_high",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 103,
+      "tactile_peak_force_n": 2.1526714,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 13.5032291,
+      "baseline_reason": "insufficient_insertion_depth",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 104,
+      "tactile_peak_force_n": 11.53078146,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 22.11633815,
+      "baseline_reason": "lateral_error_too_high",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 105,
+      "tactile_peak_force_n": 11.75964599,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 3.92046997,
+      "baseline_reason": "orientation_or_hold_failed",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 106,
+      "tactile_peak_force_n": 16.60913125,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 10.38393893,
+      "baseline_reason": "orientation_or_hold_failed",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 107,
+      "tactile_peak_force_n": 2.75994376,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 8.70996429,
+      "baseline_reason": "insufficient_insertion_depth",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 108,
+      "tactile_peak_force_n": 16.52242212,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 19.22372764,
+      "baseline_reason": "orientation_or_hold_failed",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 109,
+      "tactile_peak_force_n": 8.92732621,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": true,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 9.31365816,
+      "baseline_reason": "success",
+      "expected_baseline": true,
+      "expected_tactile": true,
+      "seed": 110,
+      "tactile_peak_force_n": 3.78612148,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": true,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 2.91585505,
+      "baseline_reason": "success",
+      "expected_baseline": true,
+      "expected_tactile": true,
+      "seed": 111,
+      "tactile_peak_force_n": 2.81583802,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": false,
+      "baseline_peak_force_n": 11.08305136,
+      "baseline_reason": "lateral_error_too_high",
+      "expected_baseline": false,
+      "expected_tactile": false,
+      "seed": 112,
+      "tactile_peak_force_n": 10.90248297,
+      "tactile_reason": "insufficient_insertion_depth"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 2.88115632,
+      "baseline_reason": "lateral_error_too_high",
+      "expected_baseline": false,
+      "expected_tactile": true,
+      "seed": 113,
+      "tactile_peak_force_n": 3.97424295,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": true,
+      "actual_tactile": true,
+      "baseline_peak_force_n": 2.86647794,
+      "baseline_reason": "success",
+      "expected_baseline": true,
+      "expected_tactile": true,
+      "seed": 114,
+      "tactile_peak_force_n": 4.18348705,
+      "tactile_reason": "success"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": false,
+      "baseline_peak_force_n": 12.95898717,
+      "baseline_reason": "orientation_or_hold_failed",
+      "expected_baseline": false,
+      "expected_tactile": false,
+      "seed": 115,
+      "tactile_peak_force_n": 4.51498715,
+      "tactile_reason": "orientation_or_hold_failed"
+    },
+    {
+      "actual_baseline": false,
+      "actual_tactile": false,
+      "baseline_peak_force_n": 5.98011641,
+      "baseline_reason": "lateral_error_too_high",
+      "expected_baseline": false,
+      "expected_tactile": false,
+      "seed": 116,
+      "tactile_peak_force_n": 11.14296323,
+      "tactile_reason": "orientation_or_hold_failed"
+    }
+  ],
+  "passed": true,
+  "runtime_s": 28.40063,
+  "tactile_successes": 13,
+  "worst_peak_contact_force_n": 22.11633815
+}

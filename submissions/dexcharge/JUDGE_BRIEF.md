@@ -1,51 +1,61 @@
-# PHASE 1 ENGINEERING EVIDENCE — NOT FINAL SUBMISSION
+# PHASE 2A ENGINEERING EVIDENCE - NOT FINAL SUBMISSION
 
-DexCharge Phase 1E is an auditable MuJoCo physics spine with functional connector/socket keying for blind tactile EV connector mating. It uses a temporary development fixture, not a dexterous hand.
+DexCharge Phase 1E remains the verified fixture-based insertion baseline. Phase 2A is a new experimental free-body grasp checkpoint with a procedural five-finger MuJoCo hand. It does not perform connector insertion and is currently NO-GO.
 
-1. Smoke test:
-
-   ```bash
-   bash "submissions/dexcharge/run.sh" smoke
-   ```
-
-2. Diagnostic sweep:
+1. Verify frozen Phase 1E regression:
 
    ```bash
-   bash "submissions/dexcharge/run.sh" diagnose
+   bash "submissions/dexcharge/run.sh" phase1-regression
    ```
 
-3. Paired evaluation:
+2. Compile and smoke-test the hand:
 
    ```bash
-   bash "submissions/dexcharge/run.sh" evaluate
+   bash "submissions/dexcharge/run.sh" hand-smoke
    ```
 
-4. Inspect metrics:
+3. Run Phase 2A diagnostics:
 
    ```bash
-   cat "submissions/dexcharge/outputs/phase1_metrics.json"
-   cat "submissions/dexcharge/outputs/phase1_comparison.csv"
+   bash "submissions/dexcharge/run.sh" grasp-diagnose
    ```
 
-5. Generate demo and validate:
+4. Run paired grasp evaluation:
 
    ```bash
-   bash "submissions/dexcharge/run.sh" demo
-   bash "submissions/dexcharge/run.sh" validate
+   bash "submissions/dexcharge/run.sh" grasp-evaluate
    ```
 
-Current full evaluation:
+5. Build dataset, demo, and validation artifacts:
+
+   ```bash
+   bash "submissions/dexcharge/run.sh" grasp-dataset
+   bash "submissions/dexcharge/run.sh" grasp-demo
+   bash "submissions/dexcharge/run.sh" phase2a-validate
+   ```
+
+Current Phase 1E regression:
 
 - Baseline: 4/16.
 - Blind tactile: 13/16.
 - Paired improvement: +9.
 - Hard force violations: 0.
-- Validation: PASS.
-- Roll gate: PASS, roll/pitch/yaw all limited to 2.5 degrees.
-- Functional wrong-key negative control: PASS, identical socket geometry, task success false, depth 0.03038232 m, blocking pair `connector_key_rail :: socket_anti_rotation_rib`.
-- Key selectivity: correct nominal 3/3, wrong-key nominal 0/3.
-- Directional calibration: left/right/top/bottom PASS.
-- Deterministic replay: all 16 tactile seeds PASS.
-- Demo seed: 105, baseline FAIL and tactile PASS on the same perturbation, with frames captured from the authoritative episode executions.
+- Functional keying and wrong-key negative control: PASS.
 
-The final failed tactile seeds are 112, 115, and 116. They are retained as regression targets for future work.
+Current Phase 2A free-body grasp checkpoint:
+
+- Hand model compiles with 20 finger actuators and five fingertip touch sensors.
+- Connector has a free joint and no hand/connector equality attachment.
+- Dataset generation is finite and separates controller observations from evaluator labels.
+- Randomized baseline: 0/16.
+- Randomized adaptive: 0/16.
+- Paired improvement: 0.
+- Sensor-active adaptive episodes: 2/16.
+- Force violations: 31.
+- Phase 2A validator: FAIL, honestly, because grasp success and force gates are not met.
+
+Review focus:
+
+- Finger/cradle/handle geometry does not yet produce stable lift.
+- Fingertip calibration does not independently dominate per digit.
+- Contact force policy is violated before transport/tug can be credited.
