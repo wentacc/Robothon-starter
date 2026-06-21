@@ -1,10 +1,10 @@
 {
   "keyframes_path": "media/phase2b_bridge_keyframes.png",
   "keyframes_sha256": null,
-  "nominal_metrics_sha256": "d5aa1c569d7610805d522047e522c3575fb2e9528e6a32f4e12bd95717cc794d",
+  "nominal_metrics_sha256": "6b519caa6c852414757fe1e59f94ad1b3ab4d53a13438e1e1a3a4a7cdf256307",
   "passed": false,
   "phase": "phase2b_bridge_demo",
-  "pilot_metrics_sha256": "2690189b4b4cbe32a9c0cf7d9e9f305624c04f8d56b384afa7aac1dd6ec05dfb",
+  "pilot_metrics_sha256": "46c9b798a57b0d348b619aa7ee4d3bfba0cd6cf0087a001df025fa72e74671df",
   "reason": "nominal and pilot bridge gates have not both passed; no success-claim video generated",
   "required_label": "PHASE 2B-A HAND-HELD INSERTION BRIDGE - LATCH AND FULL PERTURBATION NEXT",
   "selected_seed": null,

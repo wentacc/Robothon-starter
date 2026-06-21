@@ -1,15 +1,20 @@
 {
   "checks": {
     "anti_rotation_rib_present": true,
+    "calibrated_active_finger_thresholds": true,
     "complete_phase1e_socket_parity": true,
     "connector_free_joint": true,
     "connector_hand_equality": true,
+    "contact_localize_used": true,
+    "controller_complete_state_required": true,
     "cross_file_audit": true,
     "deterministic_replay": true,
     "frozen_source_hashes": true,
     "grasp_handoff_6_of_6": true,
     "handoff_load_verify": true,
     "handoff_micro_transit_6_of_6": true,
+    "integrity_controls": true,
+    "jam_backoff_defined": true,
     "measured_reachability": true,
     "measured_transform_calibration": true,
     "nominal_no_drop_or_force_violation": true,
@@ -23,10 +28,16 @@
     "phase2a_holdout": true,
     "phase2a_regression": true,
     "pickup_perturbation_application": true,
+    "pilot_baseline_only_wins": true,
+    "pilot_no_drop_or_force_violation": true,
+    "pilot_successes_complete": true,
+    "pilot_tactile_gate": false,
+    "pilot_tactile_only_wins": false,
     "placeholder_uuid": true,
     "post_handoff_no_cradle_recontact": true,
     "preinsert_reach_6_of_6": true,
     "preinsert_tip_gap_12_to_18mm": true,
+    "rotation_align_used": true,
     "seating_stops_present": true,
     "segmented_preinsert_sweep": true,
     "sensor_driven_grip_supervisor": true,
@@ -34,13 +45,18 @@
     "stationary_connector_palm_drift_bounded": true,
     "stationary_handoff_hold_6_of_6": true,
     "stationary_height_loss_bounded": true,
+    "tactile_response_map": true,
     "timer_only_scaffold_removed": true,
+    "translation_align_used": true,
     "uniform_preload_removed": true,
     "unit_tests": true,
     "video_validation": true,
     "zeroed_initialization_removed": true
   },
-  "failures": [],
+  "failures": [
+    "pilot_tactile_gate",
+    "pilot_tactile_only_wins"
+  ],
   "frozen_source_hashes": {
     "files": {
       "configs/phase1.json": {
@@ -121,22 +137,34 @@
     },
     "status": "PASS"
   },
-  "passed": true,
+  "passed": false,
   "phase": "phase2b_bridge_validation",
   "source_integrity_scan": {
     "issues": [],
     "status": "PASS"
   },
   "summary": {
-    "failure": null,
+    "failure": "Phase 2B-A3 randomized tactile pilot gates remain unsatisfied",
     "grasp_handoffs": 6,
     "nominal_open_loop_successes": 3,
     "nominal_tactile_successes": 3,
     "phase2a_holdout_successes": 31,
+    "pilot_failed_tactile_seeds": [
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "pilot_open_loop_successes": 0,
+    "pilot_tactile_successes": 0,
     "preinsert_reach_count": 6
   },
   "unit_tests": {
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.320s\n\nOK\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 33.749s\n\nOK\n"
   }
 }

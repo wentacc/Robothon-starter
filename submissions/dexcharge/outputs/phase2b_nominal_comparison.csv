@@ -1,4 +1,4 @@
-seed,open_loop_success,tactile_success,tactile_only_win,open_loop_reason,tactile_reason,open_loop_depth_m,tactile_depth_m,open_loop_force_n,tactile_force_n
-3001,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506
-3002,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506
-3003,True,True,False,success,success,0.03256347,0.03256347,1.62629506,1.62629506
+seed,open_loop_success,tactile_success,tactile_only_win,open_loop_reason,tactile_reason,open_loop_depth_m,tactile_depth_m,open_loop_force_n,tactile_force_n,open_loop_final_state,tactile_final_state,open_loop_seated_hold_s,tactile_seated_hold_s
+3001,True,True,False,success,success,0.03256347,0.03256879,1.62629506,3.77277113,COMPLETE,COMPLETE,0.402,0.402
+3002,True,True,False,success,success,0.03256347,0.03256879,1.62629506,3.77277113,COMPLETE,COMPLETE,0.402,0.402
+3003,True,True,False,success,success,0.03256347,0.03256879,1.62629506,3.77277113,COMPLETE,COMPLETE,0.402,0.402

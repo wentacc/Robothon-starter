@@ -1,0 +1,17 @@
+seed,controller,success,failure_reason,classification,grasp_acquired,handoff,preinsert_reached,insertion_depth_m,lateral_error_m,roll_error_deg,pitch_error_deg,yaw_error_deg,peak_connector_socket_force_n,minimum_active_fingers_during_insertion,seated_hold_s
+301,HandHeldOpenLoopInsertionBaseline,False,pitch_error_exceeds_threshold,rotation_misalignment,True,True,True,0.03679157,0.0015761,-1.79055426,-3.35631872,-2.68420071,1.64838633,5,0.0
+301,HandHeldTactileInsertionController,False,pitch_error_exceeds_threshold,rotation_misalignment,True,True,True,0.03679157,0.0015761,-1.79055426,-3.35631872,-2.68420071,1.64838633,5,0.0
+302,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03149138,0.00098881,-0.33641794,-2.72391083,-5.06172929,1.8338033,5,0.0
+302,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03149138,0.00098881,-0.33641794,-2.72391083,-5.06172929,1.8338033,5,0.0
+303,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03129432,0.00054937,-1.69694191,-1.67960965,-5.56444887,2.13121407,5,0.0
+303,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03129432,0.00054937,-1.69694191,-1.67960965,-5.56444887,2.13121407,5,0.0
+304,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03152707,0.00139691,-0.6477966,-3.89056135,-2.05941711,1.66419843,5,0.0
+304,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03152707,0.00139691,-0.6477966,-3.89056135,-2.05941711,1.66419843,5,0.0
+305,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03168977,0.00182004,-0.09563211,-2.72409209,-1.33996145,1.78477964,5,0.0
+305,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03168977,0.00182004,-0.09563211,-2.72409209,-1.33996145,1.78477964,5,0.0
+306,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03148034,0.00173306,-2.57040711,-3.64127748,-2.51686315,1.99826186,5,0.0
+306,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03148034,0.00173306,-2.57040711,-3.64127748,-2.51686315,1.99826186,5,0.0
+307,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03084548,0.00156944,-0.31954066,-3.80656942,-2.66723564,2.01058066,5,0.0
+307,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03084548,0.00156944,-0.31954066,-3.80656942,-2.66723564,2.01058066,5,0.0
+308,HandHeldOpenLoopInsertionBaseline,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03132556,0.00081769,-0.63387307,-2.44338984,-3.53825818,2.15682303,5,0.0
+308,HandHeldTactileInsertionController,False,insufficient_insertion_depth,insertion_stall,True,True,True,0.03132556,0.00081769,-0.63387307,-2.44338984,-3.53825818,2.15682303,5,0.0

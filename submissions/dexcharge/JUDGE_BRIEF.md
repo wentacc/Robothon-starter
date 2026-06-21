@@ -1,6 +1,6 @@
-# PHASE 2B-A2 NOMINAL HAND-HELD INSERTION - REVIEW CHECKPOINT
+# PHASE 2B-A3 RANDOMIZED HAND-HELD INSERTION PILOT - REVIEW CHECKPOINT
 
-This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion and Phase 2A-R4 free-body grasp evidence, then adds a nominal Phase 2B bridge model and validator. The bridge is nominal-only in this checkpoint; randomized Phase 2B pilot validation is next.
+This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion, Phase 2A-R4 free-body grasp evidence, and Phase 2B-A2 nominal bridge. It then runs the first randomized Phase 2B pilot on seeds 301..308. The pilot currently fails and is a NO-GO for first-score submission.
 
 DexCharge Phase 1E remains the verified fixture-based insertion baseline. Phase 2A-R4 is an experimental free-body grasp checkpoint with a procedural five-digit MuJoCo hand. It does not perform connector insertion.
 
@@ -65,7 +65,14 @@ Review focus:
 - Measured preinsert tip gap is 15.30679..16.91933 mm.
 - Nominal open-loop insertion is 3/3 and nominal tactile insertion is 3/3.
 - Four nose-touch calibration cases PASS.
-- Phase 2B pilot is intentionally not run in this A2 nominal checkpoint.
+- Phase 2B-A3 pilot was run on seeds 301..308.
+- Pilot open-loop insertion: 0/8.
+- Pilot tactile insertion: 0/8.
+- Tactile-only wins: 0.
+- Pilot drops and force violations: 0.
+- Exact pilot replay and cross-file audit: PASS.
+- Phase 2B-A3 validator: FAIL on `pilot_tactile_gate` and `pilot_tactile_only_wins`.
+- No Phase 2B success video is generated.
 
 Bridge review commands:
 
@@ -78,5 +85,7 @@ bash "submissions/dexcharge/run.sh" phase2b-preinsert-sweep
 bash "submissions/dexcharge/run.sh" phase2b-handoff-diagnose
 bash "submissions/dexcharge/run.sh" phase2b-acquire
 bash "submissions/dexcharge/run.sh" phase2b-nominal
+bash "submissions/dexcharge/run.sh" phase2b-tactile-map
+bash "submissions/dexcharge/run.sh" phase2b-pilot
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```

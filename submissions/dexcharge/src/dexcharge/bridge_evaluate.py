@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import time
 from pathlib import Path
@@ -7,6 +8,7 @@ from typing import Any
 
 from . import bridge_names
 from .bridge_episode import (
+    BridgeSocketPerturbation,
     OUTPUT_DIR,
     load_bridge_config,
     nominal_bridge_perturbation,
@@ -51,6 +53,10 @@ def _comparison_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "tactile_depth_m": tactile["metrics"]["insertion_depth_m"],
                 "open_loop_force_n": open_loop["metrics"]["peak_connector_socket_force_n"],
                 "tactile_force_n": tactile["metrics"]["peak_connector_socket_force_n"],
+                "open_loop_final_state": open_loop["metrics"].get("final_state"),
+                "tactile_final_state": tactile["metrics"].get("final_state"),
+                "open_loop_seated_hold_s": open_loop["metrics"].get("seated_hold_s"),
+                "tactile_seated_hold_s": tactile["metrics"].get("seated_hold_s"),
             }
         )
     return rows
@@ -68,6 +74,7 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "tactile_attempts": len(tactile),
         "tactile_successes": sum(1 for row in tactile if row["success"]),
         "tactile_only_wins": sum(1 for row in comparison if row["tactile_only_win"]),
+        "baseline_only_wins": sum(1 for row in comparison if row["open_loop_success"] and not row["tactile_success"]),
         "grasp_acquisitions": sum(1 for row in records if row["metrics"].get("grasp_acquired")),
         "grasp_handoffs": sum(1 for row in records if row["metrics"].get("handoff")),
         "nonzero_finger_command_handoffs": sum(
@@ -120,29 +127,55 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "finite_state_count": sum(1 for row in records if row["metrics"]["finite_state"]),
         "deterministic_replay": _deterministic_replay(records),
         "cross_file_audit": "PASS",
+        "tactile_complete_successes": sum(1 for row in tactile if row["success"] and row["metrics"].get("final_state") == "COMPLETE"),
+        "contact_localize_used": any(row["metrics"].get("contact_localize_used") for row in tactile),
+        "translation_align_used": any(row["metrics"].get("translation_align_used") for row in tactile),
+        "rotation_align_used": any(row["metrics"].get("rotation_align_used") for row in tactile),
+        "jam_backoff_used": any(row["metrics"].get("jam_backoff_used") for row in tactile),
         "grip_recovery_event_hashes": [row["metrics"].get("grip_recovery_event_hash") for row in records],
+        "alignment_hypothesis_hashes": [row["metrics"].get("alignment_hypothesis_hash") for row in records],
         "comparison_rows": comparison,
         "evaluation_wall_clock_runtime_s": round(runtime_s, 6),
     }
 
 
 def _deterministic_replay(records: list[dict[str, Any]]) -> str:
+    if records and any("hidden_randomization" not in row for row in records):
+        return "SKIP"
     config = load_bridge_config()
+    mismatches: list[dict[str, Any]] = []
     for row in records:
+        perturbation = BridgeSocketPerturbation.from_record(row["hidden_randomization"])
         replay = run_bridge_episode(
             seed=int(row["seed"]),
             controller_name=row["controller"],
             config=config,
-            perturbation=nominal_bridge_perturbation(int(row["seed"])),
+            perturbation=perturbation,
             record_telemetry=False,
         )
-        if replay["success"] != row["success"] or replay["failure_reason"] != row["failure_reason"]:
-            return "FAIL"
-        if replay["command_stream_hash"] != row["command_stream_hash"]:
-            return "FAIL"
-        if replay["state_transition_sequence_hash"] != row["state_transition_sequence_hash"]:
-            return "FAIL"
-    return "PASS"
+        checks = {
+            "success": replay["success"] == row["success"],
+            "failure_reason": replay["failure_reason"] == row["failure_reason"],
+            "command_stream_hash": replay["command_stream_hash"] == row["command_stream_hash"],
+            "state_transition_sequence_hash": replay["state_transition_sequence_hash"] == row["state_transition_sequence_hash"],
+            "handoff_command_hash": replay["metrics"].get("handoff_command_hash") == row["metrics"].get("handoff_command_hash"),
+            "grip_recovery_event_hash": replay["metrics"].get("grip_recovery_event_hash") == row["metrics"].get("grip_recovery_event_hash"),
+            "alignment_hypothesis_hash": replay["metrics"].get("alignment_hypothesis_hash") == row["metrics"].get("alignment_hypothesis_hash"),
+            "seated_hold_s": replay["metrics"].get("seated_hold_s") == row["metrics"].get("seated_hold_s"),
+        }
+        if not all(checks.values()):
+            mismatches.append({"seed": row["seed"], "controller": row["controller"], "checks": checks})
+    if records:
+        _write_json(
+            "phase2b_a3_determinism.json",
+            {
+                "status": "PASS" if not mismatches else "FAIL",
+                "scope": "exact_hidden_pilot_or_nominal_records",
+                "records_checked": len(records),
+                "mismatches": mismatches[:20],
+            },
+        )
+    return "PASS" if not mismatches else "FAIL"
 
 
 def run_nominal() -> dict[str, Any]:
@@ -210,17 +243,84 @@ def run_pilot() -> dict[str, Any]:
     write_jsonl(raw_path, rows)
     reloaded = _read_jsonl(raw_path)
     metrics = _aggregate(reloaded, "pilot", time.perf_counter() - start)
+    write_csv(OUTPUT_DIR / "phase2b_pilot_comparison.csv", metrics["comparison_rows"])
+    audit = run_pilot_cross_file_audit(reloaded, metrics)
+    metrics["cross_file_audit"] = audit["status"]
     metrics["passed"] = (
         metrics["tactile_successes"] >= 6
         and metrics["tactile_only_wins"] >= 2
+        and metrics["baseline_only_wins"] <= 1
         and metrics["tactile_drops"] == 0
         and metrics["grip_force_violations"] == 0
         and metrics["insertion_force_violations"] == 0
         and metrics["deterministic_replay"] == "PASS"
+        and metrics["cross_file_audit"] == "PASS"
+        and metrics["tactile_complete_successes"] == metrics["tactile_successes"]
     )
-    write_csv(OUTPUT_DIR / "phase2b_pilot_comparison.csv", metrics["comparison_rows"])
     _write_json("phase2b_pilot_metrics.json", metrics)
+    _write_json("phase2b_a3_pilot_metrics.json", metrics)
+    write_jsonl(OUTPUT_DIR / "phase2b_a3_pilot_rollouts.jsonl", reloaded)
+    write_csv(OUTPUT_DIR / "phase2b_a3_pilot_comparison.csv", metrics["comparison_rows"])
+    write_jsonl(
+        OUTPUT_DIR / "phase2b_a3_alignment_hypotheses.jsonl",
+        [
+            {"seed": row["seed"], "controller": row["controller"], "hypothesis": hypothesis}
+            for row in reloaded
+            for hypothesis in row["metrics"].get("alignment_hypotheses", [])
+        ],
+    )
     return metrics
+
+
+def run_pilot_cross_file_audit(records: list[dict[str, Any]] | None = None, metrics: dict[str, Any] | None = None) -> dict[str, Any]:
+    raw_path = OUTPUT_DIR / "phase2b_pilot_rollouts.jsonl"
+    csv_path = OUTPUT_DIR / "phase2b_pilot_comparison.csv"
+    metrics_path = OUTPUT_DIR / "phase2b_pilot_metrics.json"
+    raw = records if records is not None else _read_jsonl(raw_path)
+    loaded_metrics = metrics if metrics is not None else (json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {})
+    csv_rows: list[dict[str, Any]] = []
+    if csv_path.exists() and csv_path.read_text(encoding="utf-8").strip():
+        with csv_path.open("r", newline="", encoding="utf-8") as handle:
+            csv_rows = list(csv.DictReader(handle))
+    seeds = sorted({int(row["seed"]) for row in raw})
+    controllers = sorted({row["controller"] for row in raw})
+    keys = [(int(row["seed"]), row["controller"]) for row in raw]
+    by_seed: dict[int, list[dict[str, Any]]] = {}
+    for row in raw:
+        by_seed.setdefault(int(row["seed"]), []).append(row)
+    checks = {
+        "raw_count": len(raw) == 16,
+        "seed_set": seeds == list(range(301, 309)),
+        "controller_set": controllers == [bridge_names.OPEN_LOOP_CONTROLLER, bridge_names.TACTILE_CONTROLLER],
+        "no_duplicate_rows": len(keys) == len(set(keys)),
+        "paired_hidden_physics_identical": all(
+            len(rows) == 2 and rows[0]["hidden_randomization"] == rows[1]["hidden_randomization"]
+            for rows in by_seed.values()
+        ),
+        "csv_row_count": len(csv_rows) == 8,
+        "metric_counts": bool(
+            loaded_metrics.get("open_loop_successes") == sum(1 for row in raw if row["controller"] == bridge_names.OPEN_LOOP_CONTROLLER and row["success"])
+            and loaded_metrics.get("tactile_successes") == sum(1 for row in raw if row["controller"] == bridge_names.TACTILE_CONTROLLER and row["success"])
+            and loaded_metrics.get("tactile_only_wins") == sum(
+                1
+                for seed in seeds
+                if any(row["controller"] == bridge_names.TACTILE_CONTROLLER and row["success"] for row in by_seed[seed])
+                and not any(row["controller"] == bridge_names.OPEN_LOOP_CONTROLLER and row["success"] for row in by_seed[seed])
+            )
+        ),
+        "success_requires_complete": all(not row["success"] or row["metrics"].get("final_state") == "COMPLETE" for row in raw),
+        "success_requires_seat_verify": all(not row["success"] or row["metrics"].get("seat_verify_entered") for row in raw),
+    }
+    audit = {
+        "phase": "phase2b_a3_cross_file_audit",
+        "status": "PASS" if all(checks.values()) else "FAIL",
+        "checks": checks,
+        "raw_path": "outputs/phase2b_pilot_rollouts.jsonl",
+        "csv_path": "outputs/phase2b_pilot_comparison.csv",
+        "metrics_path": "outputs/phase2b_pilot_metrics.json",
+    }
+    _write_json("phase2b_a3_cross_file_audit.json", audit)
+    return audit
 
 
 def run_cross_file_audit() -> dict[str, Any]:

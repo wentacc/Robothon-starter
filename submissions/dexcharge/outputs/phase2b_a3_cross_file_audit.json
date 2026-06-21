@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "controller_set": true,
+    "csv_row_count": true,
+    "metric_counts": true,
+    "no_duplicate_rows": true,
+    "paired_hidden_physics_identical": true,
+    "raw_count": true,
+    "seed_set": true,
+    "success_requires_complete": true,
+    "success_requires_seat_verify": true
+  },
+  "csv_path": "outputs/phase2b_pilot_comparison.csv",
+  "metrics_path": "outputs/phase2b_pilot_metrics.json",
+  "phase": "phase2b_a3_cross_file_audit",
+  "raw_path": "outputs/phase2b_pilot_rollouts.jsonl",
+  "status": "PASS"
+}

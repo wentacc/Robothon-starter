@@ -248,7 +248,7 @@ The authoritative Phase 2A demo uses seed `201` because fair baseline and no-tac
 
 Connector insertion with the hand remains Phase 2B work.
 
-## Phase 2B-A2 Bridge Design Status
+## Phase 2B-A2/A3 Bridge Design Status
 
 Phase 2B-A2 is additive. It uses `models/dexcharge_phase2b_bridge.xml`, `configs/phase2b_bridge.json`, and `src/dexcharge/bridge_*` modules. Frozen Phase 1E and Phase 2A-R4 source files are not edited.
 
@@ -297,7 +297,12 @@ Measured A2 bridge gate:
 - Worst successful connector/socket force: 1.62629506 N.
 - Nose sensor calibration: left/right/top/bottom all PASS.
 - Deterministic replay and cross-file audit: PASS.
-- Pilot seeds 301..308: not run in A2 by design.
-- Success video: not generated for this nominal-only checkpoint.
+- A3 pilot seeds 301..308: open-loop 0/8 and tactile 0/8.
+- A3 tactile-only wins: 0; baseline-only wins: 0.
+- A3 pilot drops, grip-force violations, and insertion-force violations: 0.
+- A3 exact perturbation deterministic replay and raw/CSV/metrics cross-file audit: PASS.
+- A3 tactile state-machine names `CONTACT_LOCALIZE`, `TRANSLATION_ALIGN`, and `ROTATION_ALIGN` are now executed and logged. `JAM_BACKOFF` is defined but was not triggered in the current pilot.
+- A3 response-map diagnostics show that several randomized cases have quiet or ambiguous nose-touch signals before final depth/orientation gates fail.
+- Success video: not generated because the A3 randomized pilot gate failed.
 
-Next engineering work is randomized Phase 2B pilot validation on seeds 301..308 using the same load-bearing handoff and measured preinsert reach.
+Next engineering work is to improve physically observable blind insertion progress and orientation correction before rerunning the same seeds 301..308. Holdout seeds 309..324 remain untouched.

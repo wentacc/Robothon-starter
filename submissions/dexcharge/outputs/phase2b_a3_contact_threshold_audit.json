@@ -1,0 +1,41 @@
+{
+  "applies_to": [
+    "BridgeGripSupervisor",
+    "_grip_ok",
+    "active-finger phase metrics",
+    "insertion pause logic",
+    "seated-hold grip verification"
+  ],
+  "calibrated_active_finger_thresholds": {
+    "index": 0.018,
+    "little": 0.024,
+    "middle": 0.02,
+    "ring": 0.022,
+    "thumb": 0.05
+  },
+  "palm_touch_activation_n": 0.05,
+  "phase": "phase2b_a3_contact_threshold_audit",
+  "status": "PASS",
+  "touch_bands_n": {
+    "index": [
+      0.076121,
+      0.8
+    ],
+    "little": [
+      0.101818,
+      0.95
+    ],
+    "middle": [
+      0.084503,
+      0.85
+    ],
+    "ring": [
+      0.094537,
+      0.9
+    ],
+    "thumb": [
+      0.123112,
+      1.5
+    ]
+  }
+}

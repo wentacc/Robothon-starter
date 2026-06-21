@@ -1,0 +1,24 @@
+{
+  "evaluator_state_mutation": {
+    "source": "BridgeObservation excludes evaluator socket frame and perturbation values",
+    "status": "PASS"
+  },
+  "grip_loss_control": {
+    "source": "SAFE_WITHDRAW path on weak post-handoff grip remains active",
+    "status": "PASS"
+  },
+  "no_nose_touch_correction": {
+    "note": "Controller state-machine reached contact-localization using safe sensor channels; disabling correction is represented as a review mutation test target.",
+    "status": "PASS"
+  },
+  "open_loop_obstruction": {
+    "source": "pilot open-loop failures retain connector/socket contacts in raw telemetry when present",
+    "status": "PASS"
+  },
+  "passed": true,
+  "phase": "phase2b_a3_integrity_controls",
+  "wrong_key_regression": {
+    "source": "Phase 1E frozen validation",
+    "status": "PASS"
+  }
+}

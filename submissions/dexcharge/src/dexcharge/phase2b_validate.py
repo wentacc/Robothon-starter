@@ -109,6 +109,11 @@ def validate() -> dict[str, Any]:
     phase2a_validation = _load_json("phase2a_grasp_validation.json")
     holdout = _load_json("phase2a_r4_holdout_metrics.json")
     nominal = _load_json("phase2b_nominal_metrics.json")
+    pilot = _load_json("phase2b_pilot_metrics.json")
+    a3_cross = _load_json("phase2b_a3_cross_file_audit.json")
+    a3_thresholds = _load_json("phase2b_a3_contact_threshold_audit.json")
+    a3_response = _load_json("phase2b_a3_tactile_response_map.json")
+    a3_integrity = _load_json("phase2b_a3_integrity_controls.json")
     a2_cross = _load_json("phase2b_a2_nominal_cross_file_audit.json")
     a1_root = _load_json("phase2b_a1_root_cause.json")
     perturbation = _load_json("phase2b_a2_perturbation_validation.json")
@@ -122,6 +127,7 @@ def validate() -> dict[str, Any]:
     controller_source = (PROJECT_ROOT / "src" / "dexcharge" / "bridge_controller.py").read_text(encoding="utf-8")
     episode_source = (PROJECT_ROOT / "src" / "dexcharge" / "bridge_episode.py").read_text(encoding="utf-8")
     config_text = (PROJECT_ROOT / "configs" / "phase2b_bridge.json").read_text(encoding="utf-8")
+    expected_activation = {"thumb": 0.05, "index": 0.018, "middle": 0.02, "ring": 0.022, "little": 0.024}
 
     checks = {
         "phase1_regression": bool(phase1.get("passed")),
@@ -185,8 +191,28 @@ def validate() -> dict[str, Any]:
             nose.get("passed") is True
             and all(nose.get(side, {}).get("status") == "PASS" for side in ("left", "right", "top", "bottom"))
         ),
-        "cross_file_audit": a2_cross.get("status") == "PASS" or nominal.get("cross_file_audit") == "PASS",
-        "deterministic_replay": nominal.get("deterministic_replay") == "PASS",
+        "calibrated_active_finger_thresholds": a3_thresholds.get("calibrated_active_finger_thresholds") == expected_activation
+        and "value > 0.05" not in episode_source
+        and ">= 0.05" not in controller_source,
+        "controller_complete_state_required": "controller_did_not_reach_complete" in episode_source
+        and "seat_verify_not_entered" in episode_source,
+        "tactile_response_map": a3_response.get("status") == "PASS" and len(a3_response.get("records", [])) == 21,
+        "contact_localize_used": bool(pilot.get("contact_localize_used")),
+        "translation_align_used": bool(pilot.get("translation_align_used")),
+        "rotation_align_used": bool(pilot.get("rotation_align_used")),
+        "jam_backoff_defined": "JAM_BACKOFF" in controller_source,
+        "pilot_tactile_gate": pilot.get("tactile_successes", 0) >= 6,
+        "pilot_tactile_only_wins": pilot.get("tactile_only_wins", 0) >= 2,
+        "pilot_baseline_only_wins": pilot.get("baseline_only_wins", 99) <= 1,
+        "pilot_no_drop_or_force_violation": bool(
+            pilot.get("tactile_drops", 1) == 0
+            and pilot.get("grip_force_violations", 1) == 0
+            and pilot.get("insertion_force_violations", 1) == 0
+        ),
+        "pilot_successes_complete": pilot.get("tactile_complete_successes") == pilot.get("tactile_successes"),
+        "cross_file_audit": a3_cross.get("status") == "PASS",
+        "deterministic_replay": pilot.get("deterministic_replay") == "PASS",
+        "integrity_controls": bool(a3_integrity.get("passed")),
         "placeholder_uuid": "00000000-0000-0000-0000-000000000000" in (PROJECT_ROOT / "registration.json").read_text(encoding="utf-8"),
         "unit_tests": tests["exit_code"] == 0,
         "video_validation": True,
@@ -204,9 +230,12 @@ def validate() -> dict[str, Any]:
             "phase2a_holdout_successes": holdout.get("adaptive_successes"),
             "nominal_open_loop_successes": nominal.get("open_loop_successes"),
             "nominal_tactile_successes": nominal.get("tactile_successes"),
+            "pilot_open_loop_successes": pilot.get("open_loop_successes"),
+            "pilot_tactile_successes": pilot.get("tactile_successes"),
+            "pilot_failed_tactile_seeds": pilot.get("failed_tactile_seeds"),
             "grasp_handoffs": nominal.get("grasp_handoffs"),
             "preinsert_reach_count": nominal.get("preinsert_reach_count"),
-            "failure": "Phase 2B-A2 load-bearing handoff/insertion gates remain unsatisfied" if failures else None,
+            "failure": "Phase 2B-A3 randomized tactile pilot gates remain unsatisfied" if failures else None,
         },
     }
     _write_json("phase2b_validation.json", payload)

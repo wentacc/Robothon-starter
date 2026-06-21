@@ -1,0 +1,31 @@
+{
+  "phase": "phase2b_a3_score_readiness",
+  "status": "NO-GO",
+  "reason": "randomized Phase 2B-A3 pilot failed: tactile insertion 0/8 and tactile-only wins 0",
+  "measured_evidence": {
+    "phase1_regression": "PASS",
+    "phase2a_validation": "PASS",
+    "phase2b_nominal_open_loop": "3/3",
+    "phase2b_nominal_tactile": "3/3",
+    "pilot_open_loop": "0/8",
+    "pilot_tactile": "0/8",
+    "tactile_only_wins": 0,
+    "baseline_only_wins": 0,
+    "pilot_drops": 0,
+    "pilot_grip_force_violations": 0,
+    "pilot_insertion_force_violations": 0,
+    "deterministic_replay": "PASS",
+    "cross_file_audit": "PASS",
+    "video_validation": "not-run"
+  },
+  "rubric_facing_summary": {
+    "reproducibility": "strong for existing evidence; pilot replay now uses exact hidden perturbations from raw rows",
+    "mujoco_depth": "connector remains free body with complete Phase 1E socket parity and genuine hand/socket contacts",
+    "task_design": "bridge task is physically meaningful but randomized insertion is not reliable yet",
+    "control": "tactile state-machine states are executed and logged, but current sensing does not recover randomized insertion",
+    "dexterity": "five-digit prismatic tactile hand preserves nominal grasp and insertion but fails randomized bridge",
+    "engineering_quality": "validator now fails on real pilot gates instead of stale nominal artifacts",
+    "presentation": "no success-claim video generated because pilot failed",
+    "innovation": "free-body grasp-to-insertion bridge is present at nominal level; randomized blind insertion remains future work"
+  }
+}

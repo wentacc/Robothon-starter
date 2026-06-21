@@ -1,0 +1,9 @@
+seed,open_loop_success,tactile_success,tactile_only_win,open_loop_reason,tactile_reason,open_loop_depth_m,tactile_depth_m,open_loop_force_n,tactile_force_n,open_loop_final_state,tactile_final_state,open_loop_seated_hold_s,tactile_seated_hold_s
+301,False,False,False,pitch_error_exceeds_threshold,pitch_error_exceeds_threshold,0.03679157,0.03619033,1.64838633,3.89050527,COMPLETE,COMPLETE,0.0,0.0
+302,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03149138,0.03058275,1.8338033,2.35007588,COMPLETE,COMPLETE,0.0,0.0
+303,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03129432,0.03163101,2.13121407,3.60328919,COMPLETE,COMPLETE,0.0,0.0
+304,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03152707,0.03085227,1.66419843,2.73135608,COMPLETE,COMPLETE,0.0,0.0
+305,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03168977,0.03113034,1.78477964,2.96516475,COMPLETE,COMPLETE,0.0,0.0
+306,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03148034,0.03187778,1.99826186,3.84622449,COMPLETE,COMPLETE,0.0,0.0
+307,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03084548,0.03019847,2.01058066,3.18171625,COMPLETE,COMPLETE,0.0,0.0
+308,False,False,False,insufficient_insertion_depth,insufficient_insertion_depth,0.03132556,0.03158454,2.15682303,3.56056676,COMPLETE,COMPLETE,0.0,0.0

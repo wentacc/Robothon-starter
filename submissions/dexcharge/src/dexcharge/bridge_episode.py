@@ -64,6 +64,20 @@ class BridgeSocketPerturbation:
     def to_record(self) -> dict[str, float | int]:
         return asdict(self)
 
+    @classmethod
+    def from_record(cls, record: dict[str, Any]) -> "BridgeSocketPerturbation":
+        return cls(
+            seed=int(record["seed"]),
+            socket_y_m=float(record.get("socket_y_m", 0.0)),
+            socket_z_m=float(record.get("socket_z_m", 0.0)),
+            socket_yaw_deg=float(record.get("socket_yaw_deg", 0.0)),
+            socket_pitch_deg=float(record.get("socket_pitch_deg", 0.0)),
+            socket_roll_deg=float(record.get("socket_roll_deg", 0.0)),
+            connector_x_m=float(record.get("connector_x_m", 0.0)),
+            connector_y_m=float(record.get("connector_y_m", 0.0)),
+            connector_yaw_deg=float(record.get("connector_yaw_deg", 0.0)),
+        )
+
 
 def load_bridge_config() -> dict[str, Any]:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
@@ -148,6 +162,10 @@ def _stable_hash(value: Any) -> str:
 
 
 def _success(metrics: dict[str, Any], success_cfg: dict[str, Any]) -> tuple[bool, str]:
+    if metrics.get("final_state") != "COMPLETE":
+        return False, "controller_did_not_reach_complete"
+    if not metrics.get("seat_verify_entered", False):
+        return False, "seat_verify_not_entered"
     if not metrics["finite_state"]:
         return False, "nonfinite_state"
     if not metrics["connector_free_body"]:
@@ -181,6 +199,11 @@ def _success(metrics: dict[str, Any], success_cfg: dict[str, Any]) -> tuple[bool
     if metrics["peak_total_pad_force_n"] > success_cfg["max_total_pad_force_n"]:
         return False, "total_pad_force_violation"
     return True, "success"
+
+
+def _active_finger_count(touches: dict[str, float], config: dict[str, Any]) -> int:
+    thresholds = config["controller"]["evaluator_touch_activation_n"]
+    return sum(1 for digit, value in touches.items() if float(value) >= float(thresholds[digit]))
 
 
 def run_bridge_episode(
@@ -227,6 +250,8 @@ def run_bridge_episode(
     dropped = False
     seated_hold = 0.0
     last_state = "GRASP_ACQUIRE"
+    seat_verify_entered = False
+    state_names_seen: set[str] = {last_state}
     initial_connector_z = float(frame_pos(model, data, "connector_frame")[2])
 
     for step in range(max_steps):
@@ -244,6 +269,7 @@ def run_bridge_episode(
                         }
                     )
                     last_state = grasp.controller.state.value
+                    state_names_seen.add(last_state)
                 if grasp.snapshot is not None:
                     grasp_acquired = True
                     handoff_snapshot = asdict(grasp.snapshot)
@@ -258,6 +284,7 @@ def run_bridge_episode(
                         }
                     )
                     last_state = "GRASP_HANDOFF"
+                    state_names_seen.add(last_state)
             else:
                 assert controller is not None
                 obs = make_bridge_observation(model, data, controller.state, len(commands))
@@ -267,11 +294,14 @@ def run_bridge_episode(
                 if command.state != last_state:
                     state_timeline.append({"time_s": round(float(data.time), 6), "state": command.state, "reason": command.reason})
                     last_state = command.state
+                    state_names_seen.add(last_state)
+                    if last_state == "SEAT_VERIFY":
+                        seat_verify_entered = True
         mujoco.mj_step(model, data)
         contacts = bridge_contact_summary(model, data)
         pose_metrics = socket_relative_metrics(model, data)
         audit = contact_audit(model, data)
-        active = sum(1 for value in fingertip_touches(model, data).values() if value > 0.05)
+        active = _active_finger_count(fingertip_touches(model, data), config)
         if not grasp_acquired:
             pre_grasp_max_active = max(pre_grasp_max_active, active)
         else:
@@ -286,7 +316,7 @@ def run_bridge_episode(
             if last_state in {"GUARDED_CONTACT", "CONTACT_LOCALIZE", "TRANSLATION_ALIGN", "ROTATION_ALIGN", "INSERT"}:
                 seen_insertion_interval = True
                 min_active_during_insertion = min(min_active_during_insertion, active)
-            if last_state == "SEAT_VERIFY":
+            if last_state in {"SEAT_VERIFY", "COMPLETE"}:
                 seen_seated_interval = True
                 min_active_during_seated_hold = min(min_active_during_seated_hold, active)
         peak_socket_force = max(peak_socket_force, float(contacts["connector_socket"]["peak_force_n"]))
@@ -306,7 +336,7 @@ def run_bridge_episode(
             and abs(pose_metrics["pitch_error_deg"]) <= config["success"]["max_pitch_error_deg"]
             and abs(pose_metrics["yaw_error_deg"]) <= config["success"]["max_yaw_error_deg"]
         )
-        seated_hold = seated_hold + dt if seat_ok else 0.0
+        seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_VERIFY", "COMPLETE"} else 0.0
         if record_telemetry and step % (control_steps * 5) == 0:
             handoff_trace.append(
                 {
@@ -369,7 +399,15 @@ def run_bridge_episode(
         "handoff_command_hash": _stable_hash(handoff_snapshot["command_hash_source"]) if handoff_snapshot else None,
         "grip_recovery_events": list(getattr(controller, "recovery_events", [])) if controller is not None else [],
         "grip_recovery_event_hash": _stable_hash(getattr(controller, "recovery_events", [])) if controller is not None else None,
+        "alignment_hypotheses": list(getattr(controller, "alignment_hypotheses", [])) if controller is not None else [],
+        "alignment_hypothesis_hash": _stable_hash(getattr(controller, "alignment_hypotheses", [])) if controller is not None else None,
         "final_state": last_state,
+        "seat_verify_entered": seat_verify_entered,
+        "state_names_seen": sorted(state_names_seen),
+        "contact_localize_used": "CONTACT_LOCALIZE" in state_names_seen,
+        "translation_align_used": "TRANSLATION_ALIGN" in state_names_seen,
+        "rotation_align_used": "ROTATION_ALIGN" in state_names_seen,
+        "jam_backoff_used": "JAM_BACKOFF" in state_names_seen,
     }
     success, reason = _success(metrics, config["success"])
     if reason == "grasp_acquisition_not_completed":
