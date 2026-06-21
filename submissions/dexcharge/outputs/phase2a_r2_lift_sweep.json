@@ -3,31 +3,31 @@
   "records": [
     {
       "controller": "OpenLoopGraspBaseline",
-      "cradle_clear_time_s": 10.344,
+      "cradle_clear_time_s": 8.326,
       "failure_reason": "success",
-      "lift_height_m": 0.05317369,
+      "lift_height_m": 0.05353605,
       "micro_lift_stages": {
         "15mm": {
-          "max_connector_lift_m": 0.05426833,
-          "max_follow_ratio": 3.617889,
+          "max_connector_lift_m": 0.05414001,
+          "max_follow_ratio": 3.609334,
           "passed": true,
           "stage_target_m": 0.015
         },
         "30mm": {
-          "max_connector_lift_m": 0.05426833,
-          "max_follow_ratio": 1.808944,
+          "max_connector_lift_m": 0.05414001,
+          "max_follow_ratio": 1.804667,
           "passed": true,
           "stage_target_m": 0.03
         },
         "55mm": {
-          "max_connector_lift_m": 0.05426833,
-          "max_follow_ratio": 0.986697,
+          "max_connector_lift_m": 0.05414001,
+          "max_follow_ratio": 0.984364,
           "passed": true,
           "stage_target_m": 0.055
         },
         "5mm": {
-          "max_connector_lift_m": 0.05426833,
-          "max_follow_ratio": 10.853666,
+          "max_connector_lift_m": 0.05414001,
+          "max_follow_ratio": 10.828002,
           "passed": true,
           "stage_target_m": 0.005
         }
@@ -37,31 +37,31 @@
     },
     {
       "controller": "AdaptiveTactileGraspController",
-      "cradle_clear_time_s": 10.664,
+      "cradle_clear_time_s": 7.846,
       "failure_reason": "success",
-      "lift_height_m": 0.0530999,
+      "lift_height_m": 0.05358906,
       "micro_lift_stages": {
         "15mm": {
-          "max_connector_lift_m": 0.05432774,
-          "max_follow_ratio": 3.621849,
+          "max_connector_lift_m": 0.05419754,
+          "max_follow_ratio": 3.613169,
           "passed": true,
           "stage_target_m": 0.015
         },
         "30mm": {
-          "max_connector_lift_m": 0.05432774,
-          "max_follow_ratio": 1.810925,
+          "max_connector_lift_m": 0.05419754,
+          "max_follow_ratio": 1.806585,
           "passed": true,
           "stage_target_m": 0.03
         },
         "55mm": {
-          "max_connector_lift_m": 0.05432774,
-          "max_follow_ratio": 0.987777,
+          "max_connector_lift_m": 0.05419754,
+          "max_follow_ratio": 0.98541,
           "passed": true,
           "stage_target_m": 0.055
         },
         "5mm": {
-          "max_connector_lift_m": 0.05432774,
-          "max_follow_ratio": 10.865548,
+          "max_connector_lift_m": 0.05419754,
+          "max_follow_ratio": 10.839508,
           "passed": true,
           "stage_target_m": 0.005
         }

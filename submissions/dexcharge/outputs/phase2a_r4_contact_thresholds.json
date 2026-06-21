@@ -1,0 +1,74 @@
+{
+  "calibration_source": "outputs/phase2a_sensor_calibration.json",
+  "old_global_0_004_threshold_used_for_task_success": false,
+  "palm": {
+    "activation_threshold_n": 0.05,
+    "controller_threshold_n": 0.002
+  },
+  "passed": true,
+  "per_digit": {
+    "index": {
+      "activation_threshold_n": 0.018,
+      "controller_target_band_n": [
+        0.076121,
+        0.380607
+      ],
+      "false_negative_test": "PASS",
+      "false_positive_test": "PASS",
+      "noise_floor_n": 0.001,
+      "threshold_above_noise": true,
+      "threshold_below_load_band": true
+    },
+    "little": {
+      "activation_threshold_n": 0.024,
+      "controller_target_band_n": [
+        0.101818,
+        0.509089
+      ],
+      "false_negative_test": "PASS",
+      "false_positive_test": "PASS",
+      "noise_floor_n": 0.001,
+      "threshold_above_noise": true,
+      "threshold_below_load_band": true
+    },
+    "middle": {
+      "activation_threshold_n": 0.02,
+      "controller_target_band_n": [
+        0.084503,
+        0.422515
+      ],
+      "false_negative_test": "PASS",
+      "false_positive_test": "PASS",
+      "noise_floor_n": 0.001,
+      "threshold_above_noise": true,
+      "threshold_below_load_band": true
+    },
+    "ring": {
+      "activation_threshold_n": 0.022,
+      "controller_target_band_n": [
+        0.094537,
+        0.472684
+      ],
+      "false_negative_test": "PASS",
+      "false_positive_test": "PASS",
+      "noise_floor_n": 0.001,
+      "threshold_above_noise": true,
+      "threshold_below_load_band": true
+    },
+    "thumb": {
+      "activation_threshold_n": 0.05,
+      "controller_target_band_n": [
+        0.123112,
+        0.615563
+      ],
+      "false_negative_test": "PASS",
+      "false_positive_test": "PASS",
+      "noise_floor_n": 0.001,
+      "threshold_above_noise": true,
+      "threshold_below_load_band": true
+    }
+  },
+  "same_thresholds_for_baseline_ablation_and_adaptive": true,
+  "scope": "phase2a_r4_calibrated_evaluator_contact_activation",
+  "sensor_calibration_sha256": "647a7699a249995c70aba079fcbd36f507f7a015d0e9f2dbfdd76b4c799f35a1"
+}

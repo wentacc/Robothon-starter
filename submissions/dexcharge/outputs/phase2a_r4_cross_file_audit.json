@@ -1,0 +1,19 @@
+{
+  "ablation_comparison_sha256": "0cf9913e4556893abd2669f9244acc559e5418e43539cbcc2db2db1e18abdd0e",
+  "checks": {
+    "ablation_csv_matches_raw": true,
+    "baseline_adaptive_csv_matches_raw": true,
+    "comparison_rows": true,
+    "controller_set": true,
+    "metrics_counts_match_raw": true,
+    "no_duplicates": true,
+    "paired_hidden_randomization_equal": true,
+    "raw_row_count": true,
+    "seed_set": true
+  },
+  "comparison_sha256": "93eff7e8c05ff874df90f644dee35701269ec19772df4228c022524e5ffe341f",
+  "metrics_sha256": "ab4270e3f5dc4d0fff4f4a83fcfd25d7dff5d9355efdb661515513b3a6787a3d",
+  "raw_sha256": "8665438fb3bfcefc5ce5cf746dd1895f43556ca93963932bcaa214e043902f26",
+  "scope": "phase2a_r4_cross_file_audit",
+  "status": "PASS"
+}

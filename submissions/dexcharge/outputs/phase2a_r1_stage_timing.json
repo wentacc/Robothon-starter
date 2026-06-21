@@ -12,12 +12,12 @@
     },
     {
       "from": "stage_lift",
-      "minimum_travel_time_s": 2.0,
+      "minimum_travel_time_s": 2.12,
       "to": "stage_transport"
     },
     {
       "from": "stage_transport",
-      "minimum_travel_time_s": 0.1,
+      "minimum_travel_time_s": 0.12,
       "to": "stage_handoff"
     }
   ]

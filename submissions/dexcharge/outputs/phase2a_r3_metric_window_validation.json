@@ -6,8 +6,8 @@
     "tug_drift_has_pre_tug_reference": true
   },
   "details": {
-    "nominal_sha256": "c64b84a9df5988870341bdf75a908fc41c0bf5035dfa610382cc8bc6af6066b3",
-    "pilot_sha256": "82b0019e7ad00571abf30de771eb24469239263f858dd9a5c704edb37f90cebb"
+    "nominal_sha256": "44631c62067f3ca83ebfe6c987d6631ab44e1d8e083bc259805d6958610ec429",
+    "pilot_sha256": "18706e1833be54249b3507ceed3dc99f16696d253f2b154b8cd87df276799d7d"
   },
   "passed": true,
   "scope": "phase2a_r3_metric_window_validation"

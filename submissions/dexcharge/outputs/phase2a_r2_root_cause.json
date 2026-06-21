@@ -1654,7 +1654,7 @@
         ],
         "joint": "thumb_mcp_flex",
         "range": [
-          -0.016,
+          -0.02,
           0.0
         ],
         "type": "slide"
@@ -1682,7 +1682,7 @@
         ],
         "joint": "thumb_dip_flex",
         "range": [
-          -0.006,
+          -0.009,
           0.0
         ],
         "type": "slide"
@@ -1711,7 +1711,7 @@
         "joint": "index_mcp_flex",
         "range": [
           0.0,
-          0.016
+          0.02
         ],
         "type": "slide"
       },
@@ -1739,7 +1739,7 @@
         "joint": "index_dip_flex",
         "range": [
           0.0,
-          0.006
+          0.009
         ],
         "type": "slide"
       },
@@ -1767,7 +1767,7 @@
         "joint": "middle_mcp_flex",
         "range": [
           0.0,
-          0.016
+          0.02
         ],
         "type": "slide"
       },
@@ -1795,7 +1795,7 @@
         "joint": "middle_dip_flex",
         "range": [
           0.0,
-          0.006
+          0.009
         ],
         "type": "slide"
       },
@@ -1823,7 +1823,7 @@
         "joint": "ring_mcp_flex",
         "range": [
           0.0,
-          0.016
+          0.02
         ],
         "type": "slide"
       },
@@ -1851,7 +1851,7 @@
         "joint": "ring_dip_flex",
         "range": [
           0.0,
-          0.006
+          0.009
         ],
         "type": "slide"
       },
@@ -1879,7 +1879,7 @@
         "joint": "little_mcp_flex",
         "range": [
           0.0,
-          0.016
+          0.02
         ],
         "type": "slide"
       },
@@ -1907,7 +1907,7 @@
         "joint": "little_dip_flex",
         "range": [
           0.0,
-          0.006
+          0.009
         ],
         "type": "slide"
       }
@@ -2124,12 +2124,12 @@
       },
       {
         "from": "stage_lift",
-        "minimum_travel_time_s": 2.0,
+        "minimum_travel_time_s": 2.12,
         "to": "stage_transport"
       },
       {
         "from": "stage_transport",
-        "minimum_travel_time_s": 0.1,
+        "minimum_travel_time_s": 0.12,
         "to": "stage_handoff"
       }
     ]

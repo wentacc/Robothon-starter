@@ -8,16 +8,16 @@ import numpy as np
 
 from .config import PROJECT_ROOT
 from .grasp_episode import load_hand_config, run_grasp_episode
-from .grasp_recovery import pilot
+from .grasp_recovery import full
 
 
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
 def _load_rollouts() -> list[dict[str, Any]]:
-    path = OUTPUT_DIR / "phase2a_r3_pilot_rollouts.jsonl"
+    path = OUTPUT_DIR / "phase2a_full_rollouts.jsonl"
     if not path.exists():
-        pilot()
+        full()
     rows = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -28,7 +28,11 @@ def _load_rollouts() -> list[dict[str, Any]]:
     cfg = load_hand_config()
     telemetry_rows: list[dict[str, Any]] = []
     for row in rows:
-        controller_name = "baseline" if row["controller"] == "OpenLoopGraspBaseline" else "adaptive"
+        controller_name = {
+            "OpenLoopGraspBaseline": "baseline",
+            "AdaptiveNoTactileAblation": "ablation",
+            "AdaptiveTactileGraspController": "adaptive",
+        }[row["controller"]]
         telemetry_rows.append(
             run_grasp_episode(
                 seed=int(row["seed"]),
@@ -92,7 +96,7 @@ def build_dataset() -> dict[str, Any]:
             friction_metadata.append(float(rand.get("friction_multiplier", 0.0)))
             episode_ids.append(episode_id)
             timestamps.append(float(sample["time_s"]))
-            controller_ids.append(0 if row["controller"] == "OpenLoopGraspBaseline" else 1)
+            controller_ids.append({"OpenLoopGraspBaseline": 0, "AdaptiveNoTactileAblation": 1, "AdaptiveTactileGraspController": 2}[row["controller"]])
     obs_arr = np.array(observations, dtype=np.float32)
     act_arr = np.array(actions, dtype=np.float32)
     label_arr = np.array(labels, dtype=np.int8)

@@ -1,15 +1,55 @@
 {
   "artifact_hashes": {
-    "phase2a_r2_nominal_results.json": "c64b84a9df5988870341bdf75a908fc41c0bf5035dfa610382cc8bc6af6066b3",
-    "phase2a_r3_metric_window_validation.json": "b4262f9b8bda271d7b8e77d88be1fd009e2dddac5c813647099bf19a59640b66",
-    "phase2a_r3_pilot_comparison.csv": "74b0fe9691d8765fa1dc01fa7a91b6d34bb4cf177ca459fe6229df258f85a837",
-    "phase2a_r3_pilot_metrics.json": "82b0019e7ad00571abf30de771eb24469239263f858dd9a5c704edb37f90cebb",
-    "phase2a_r3_pilot_rollouts.jsonl": "ea349bd7cade2580d1bc0189d8e938fccd99f20b481f9d0e35c1eef64fd62573"
+    "phase2a_full_ablation_comparison.csv": "0cf9913e4556893abd2669f9244acc559e5418e43539cbcc2db2db1e18abdd0e",
+    "phase2a_full_comparison.csv": "93eff7e8c05ff874df90f644dee35701269ec19772df4228c022524e5ffe341f",
+    "phase2a_full_metrics.json": "48deb743e1a0221b0fd40ea0440a07a5e319db210e2c5afc80563a17cee10c3a",
+    "phase2a_full_rollouts.jsonl": "8665438fb3bfcefc5ce5cf746dd1895f43556ca93963932bcaa214e043902f26",
+    "phase2a_r2_nominal_results.json": "44631c62067f3ca83ebfe6c987d6631ab44e1d8e083bc259805d6958610ec429",
+    "phase2a_r3_metric_window_validation.json": "5b89f75c41157845a9b81bd6bbfe22ec2803b5edb6bef5c64a19046534b7f073",
+    "phase2a_r3_pilot_comparison.csv": "8fa4b83ec19bc9fa7e296adb4e277c37b1fa28c7faa7371253af0a6fab362b24",
+    "phase2a_r3_pilot_metrics.json": "18706e1833be54249b3507ceed3dc99f16696d253f2b154b8cd87df276799d7d",
+    "phase2a_r3_pilot_rollouts.jsonl": "ce540353b0b3b2ba719f6bd754ea953203a8f59d69168ff4ac186e4aea3d12d9",
+    "phase2a_r4_cross_file_audit.json": "24f7c51fcfa5bf2646290d4e7575da0c138030f4f48c4b07e5fe85fb414195af"
+  },
+  "contact_thresholds": {
+    "old_global_0_004_threshold_used_for_task_success": false,
+    "passed": true,
+    "same_thresholds_for_baseline_ablation_and_adaptive": true
+  },
+  "cross_file_audit": {
+    "checks": {
+      "ablation_csv_matches_raw": true,
+      "baseline_adaptive_csv_matches_raw": true,
+      "comparison_rows": true,
+      "controller_set": true,
+      "metrics_counts_match_raw": true,
+      "no_duplicates": true,
+      "paired_hidden_randomization_equal": true,
+      "raw_row_count": true,
+      "seed_set": true
+    },
+    "status": "PASS"
   },
   "dataset_status": {
     "exists": true,
     "finite": true,
-    "size_bytes": 666143
+    "size_bytes": 1930949
+  },
+  "fairness_contract": {
+    "common_transport_endpoint": [
+      0.106,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "removed_asymmetries": {
+      "adaptive_power_squeeze_m": true,
+      "adaptive_transport_overshoot_m": true,
+      "baseline_transport_wrist_min_n": true
+    }
   },
   "fingertip_layout": {
     "minimum_non_thumb_station_separation_mm": 12.0,
@@ -19,6 +59,28 @@
       0.989
     ],
     "touch_site_overlap_pairs": 0
+  },
+  "full": {
+    "ablation_only_wins": 0,
+    "ablation_successes": 11,
+    "adaptive_drops": 0,
+    "adaptive_hard_force_violations": 0,
+    "adaptive_only_wins_vs_ablation": 5,
+    "adaptive_only_wins_vs_baseline": 3,
+    "adaptive_premature_tug_requests": 0,
+    "adaptive_successes": 16,
+    "adaptive_tug_successes": 16,
+    "baseline_only_wins": 0,
+    "baseline_successes": 13,
+    "continuous_tug_validation": "PASS",
+    "cross_file_audit": "PASS",
+    "deterministic_replay": "PASS",
+    "failed_adaptive_seeds": [],
+    "max_successful_transport_drift_m": 0.0022535,
+    "max_successful_transport_orientation_drift_deg": 7.40130367,
+    "max_successful_tug_induced_drift_m": 0.00995916,
+    "passed": true,
+    "seed205_recovery": "PASS"
   },
   "joint_semantics": {
     "anthropomorphic_claim_allowed": false,
@@ -78,18 +140,16 @@
   "pilot": {
     "adaptive_drops": 0,
     "adaptive_only_wins": 2,
-    "adaptive_successes": 7,
-    "baseline_only_wins": 1,
+    "adaptive_successes": 8,
+    "baseline_only_wins": 0,
     "baseline_successes": 6,
     "deterministic_replay": "PASS",
     "executed": true,
-    "failed_adaptive_seeds": [
-      205
-    ],
+    "failed_adaptive_seeds": [],
     "hard_force_violations": 0,
-    "max_successful_transport_drift_m": 0.00207967,
-    "max_successful_transport_orientation_drift_deg": 6.02189781,
-    "max_successful_tug_induced_drift_m": 0.00604793,
+    "max_successful_transport_drift_m": 0.00214955,
+    "max_successful_transport_orientation_drift_deg": 7.40130367,
+    "max_successful_tug_induced_drift_m": 0.00657661,
     "metrics_raw_records_agree": true,
     "passed": true,
     "premature_tug_requests": 0,
@@ -111,19 +171,20 @@
   "unittest": {
     "command": "python -m unittest discover -s tests",
     "exit_code": 0,
-    "stderr_tail": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 28.711s\n\nOK\n",
+    "stderr_tail": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 29.367s\n\nOK\n",
     "stdout_tail": ""
   },
-  "validator_scope": "Phase 2A-R3 tactile centering pilot gate; full 16-seed randomized gate intentionally deferred",
+  "validator_scope": "Phase 2A-R4 full 16-seed randomized gate with fair baseline, no-tactile ablation, calibrated evaluator thresholds, continuous tug, deterministic replay, and cross-file audit",
   "video_validation": {
     "checks": {
+      "ablation_terminal_fail": true,
       "adaptive_terminal_pass": true,
       "baseline_terminal_fail": true,
       "checkpoint_status_pass": true,
       "final_card_matches_metrics": true,
+      "full_passed": true,
       "keyframes_hash_match": true,
       "metrics_hash_match": true,
-      "pilot_passed": true,
       "records_hash_match": true,
       "selected_seed_has_pair": true,
       "source_record_match": true,
@@ -135,9 +196,9 @@
     "manifest_summary": {
       "adaptive_terminal_outcome": "PASS",
       "baseline_terminal_outcome": "FAIL",
-      "duration_s": 35.0,
-      "frame_count": 420,
-      "selected_seed": 204
+      "duration_s": 41.0,
+      "frame_count": 492,
+      "selected_seed": 201
     },
     "passed": true,
     "reason": null

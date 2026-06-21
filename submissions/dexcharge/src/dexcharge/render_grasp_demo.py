@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .config import PROJECT_ROOT
 from .grasp_episode import load_hand_config, run_grasp_episode
-from .grasp_recovery import pilot
+from .grasp_recovery import full
 
 
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
@@ -29,9 +29,9 @@ def _sha256(path: Path) -> str:
 
 
 def _load_rollouts() -> list[dict[str, Any]]:
-    path = OUTPUT_DIR / "phase2a_r3_pilot_rollouts.jsonl"
+    path = OUTPUT_DIR / "phase2a_full_rollouts.jsonl"
     if not path.exists():
-        pilot()
+        full()
     rows: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -47,8 +47,9 @@ def _select_seed(rows: list[dict[str, Any]]) -> int:
     for seed in sorted(by_seed):
         pair = by_seed[seed]
         baseline = pair.get("OpenLoopGraspBaseline")
+        ablation = pair.get("AdaptiveNoTactileAblation")
         adaptive = pair.get("AdaptiveTactileGraspController")
-        if baseline and adaptive and (not baseline["success"]) and adaptive["success"]:
+        if baseline and ablation and adaptive and (not baseline["success"]) and (not ablation["success"]) and adaptive["success"]:
             return seed
     return min(by_seed) if by_seed else 201
 
@@ -130,14 +131,16 @@ def _frame(
     if metrics is not None:
         passed = bool(metrics.get("passed", False))
         lines = [
-            "PHASE 2A-R3 PILOT: PASS" if passed else "PHASE 2A-R3 PILOT: NO-GO",
-            f"baseline pilot: {metrics.get('baseline_successes', 0)}/8",
-            f"adaptive pilot: {metrics.get('adaptive_successes', 0)}/8",
-            f"adaptive-only wins: {metrics.get('adaptive_only_wins', 0)}",
+            "PHASE 2A-R4 FULL: PASS" if passed else "PHASE 2A-R4 FULL: NO-GO",
+            f"baseline full: {metrics.get('baseline_successes', 0)}/16",
+            f"ablation full: {metrics.get('ablation_successes', 0)}/16",
+            f"adaptive full: {metrics.get('adaptive_successes', 0)}/16",
+            f"adaptive-only vs baseline: {metrics.get('adaptive_only_wins_vs_baseline', 0)}",
+            f"adaptive-only vs ablation: {metrics.get('adaptive_only_wins_vs_ablation', 0)}",
             f"baseline-only wins: {metrics.get('baseline_only_wins', 0)}",
             f"adaptive drops: {metrics.get('adaptive_drops', 0)}",
             f"premature tug requests: {metrics.get('premature_tug_requests', 0)}",
-            "full 16-seed validation next; Phase 2B insertion not implemented",
+            "hand-held insertion next; Phase 2B insertion not implemented",
         ]
         _draw_lines(draw, lines, (34, 165), body_font, (235, 238, 241))
         return img
@@ -206,22 +209,25 @@ def _write_keyframes(frames: list[Image.Image], path: Path) -> None:
 
 def render_demo() -> dict[str, Any]:
     source_rows = _load_rollouts()
-    metrics_path = OUTPUT_DIR / "phase2a_r3_pilot_metrics.json"
+    metrics_path = OUTPUT_DIR / "phase2a_full_metrics.json"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
     seed = _select_seed(source_rows)
     by_key = {(int(row["seed"]), row["controller"]): row for row in source_rows}
     source_baseline = by_key.get((seed, "OpenLoopGraspBaseline")) or next(row for row in source_rows if row["controller"] == "OpenLoopGraspBaseline")
+    source_ablation = by_key.get((seed, "AdaptiveNoTactileAblation")) or next(row for row in source_rows if row["controller"] == "AdaptiveNoTactileAblation")
     source_adaptive = by_key.get((seed, "AdaptiveTactileGraspController")) or next(row for row in source_rows if row["controller"] == "AdaptiveTactileGraspController")
     cfg = load_hand_config()
     baseline = run_grasp_episode(seed=seed, controller_name="baseline", config=cfg, record_telemetry=True)
+    ablation = run_grasp_episode(seed=seed, controller_name="ablation", config=cfg, record_telemetry=True)
     adaptive = run_grasp_episode(seed=seed, controller_name="adaptive", config=cfg, record_telemetry=True)
     source_matches = {
         "baseline": "PASS" if _source_match(source_baseline, baseline) else "FAIL",
+        "ablation": "PASS" if _source_match(source_ablation, ablation) else "FAIL",
         "adaptive": "PASS" if _source_match(source_adaptive, adaptive) else "FAIL",
     }
 
     records = []
-    for row in (baseline, adaptive):
+    for row in (baseline, ablation, adaptive):
         terminal_sample = _sample_for_fraction(row, 1.0)
         records.append(
             {
@@ -240,7 +246,13 @@ def render_demo() -> dict[str, Any]:
                 "rendered_terminal_metrics": terminal_sample.get("metrics", row["metrics"]),
                 "rendered_terminal_state": terminal_sample.get("state", "UNKNOWN"),
                 "rendered_terminal_outcome": "PASS" if row["success"] else "FAIL",
-                "source_record_match": source_matches["baseline" if row["controller"] == "OpenLoopGraspBaseline" else "adaptive"],
+                "source_record_match": source_matches[
+                    {
+                        "OpenLoopGraspBaseline": "baseline",
+                        "AdaptiveNoTactileAblation": "ablation",
+                        "AdaptiveTactileGraspController": "adaptive",
+                    }[row["controller"]]
+                ],
             }
         )
 
@@ -253,10 +265,14 @@ def render_demo() -> dict[str, Any]:
     records_path.write_text(json.dumps(records, indent=2, sort_keys=True), encoding="utf-8")
 
     frames: list[Image.Image] = []
-    title = "DexCharge Phase 2A-R3 - Randomized Tactile Grasp Evidence"
+    title = "DexCharge Phase 2A-R4 - Full Randomized Tactile Grasp Evidence"
     for _ in range(FPS * 3):
-        frames.append(_frame(title=title, subtitle="FULL 16-SEED VALIDATION NEXT"))
-    for record, label, seconds in ((baseline, "Open-loop baseline execution", 12), (adaptive, "Adaptive tactile execution", 14)):
+        frames.append(_frame(title=title, subtitle="HAND-HELD INSERTION NEXT"))
+    for record, label, seconds in (
+        (baseline, "Fair fixed baseline execution", 9),
+        (ablation, "No-tactile adaptive ablation execution", 9),
+        (adaptive, "Adaptive tactile execution with transport recovery", 14),
+    ):
         count = FPS * seconds
         for i in range(count):
             terminal = i == count - 1
@@ -270,19 +286,22 @@ def render_demo() -> dict[str, Any]:
     all_source_match = all(value == "PASS" for value in source_matches.values())
     manifest = {
         "selected_seed": seed,
-        "checkpoint_status": "PASS" if metrics.get("passed", False) and (not baseline["success"]) and adaptive["success"] and all_source_match else "FAIL",
+        "checkpoint_status": "PASS" if metrics.get("passed", False) and (not baseline["success"]) and (not ablation["success"]) and adaptive["success"] and all_source_match else "FAIL",
         "metrics_json_sha256": _sha256(metrics_path) if metrics_path.exists() else None,
         "demo_records_sha256": _sha256(records_path),
         "baseline_terminal_outcome": "PASS" if baseline["success"] else "FAIL",
+        "ablation_terminal_outcome": "PASS" if ablation["success"] else "FAIL",
         "adaptive_terminal_outcome": "PASS" if adaptive["success"] else "FAIL",
         "source_record_match": "PASS" if all_source_match else "FAIL",
         "terminal_frame_indexes": {
-            "baseline": FPS * 3 + FPS * 12 - 1,
-            "adaptive": FPS * 3 + FPS * 12 + FPS * 14 - 1,
+            "baseline": FPS * 3 + FPS * 9 - 1,
+            "ablation": FPS * 3 + FPS * 9 + FPS * 9 - 1,
+            "adaptive": FPS * 3 + FPS * 9 + FPS * 9 + FPS * 14 - 1,
         },
         "terminal_simulation_times": {
             "baseline": records[0]["rendered_terminal_time_s"],
-            "adaptive": records[1]["rendered_terminal_time_s"],
+            "ablation": records[1]["rendered_terminal_time_s"],
+            "adaptive": records[2]["rendered_terminal_time_s"],
         },
         "video": {
             "path": "media/phase2a_grasp_demo.mp4",
@@ -299,15 +318,17 @@ def render_demo() -> dict[str, Any]:
         },
         "final_card_values": {
             "baseline_successes": metrics.get("baseline_successes", 0),
+            "ablation_successes": metrics.get("ablation_successes", 0),
             "adaptive_successes": metrics.get("adaptive_successes", 0),
-            "adaptive_only_wins": metrics.get("adaptive_only_wins", 0),
+            "adaptive_only_wins_vs_baseline": metrics.get("adaptive_only_wins_vs_baseline", 0),
+            "adaptive_only_wins_vs_ablation": metrics.get("adaptive_only_wins_vs_ablation", 0),
             "baseline_only_wins": metrics.get("baseline_only_wins", 0),
-            "hard_force_violations": metrics.get("hard_force_violations", 0),
-            "full_16_seed_validation": "not-run",
+            "hard_force_violations": metrics.get("adaptive_hard_force_violations", 0),
+            "full_16_seed_validation": "PASS" if metrics.get("passed", False) else "FAIL",
         },
         "notes": [
-            "Video frames and terminal outcomes are generated by telemetry-enabled executions for this selected pilot seed.",
-            "This is an eight-seed pilot checkpoint; full 16-seed validation and Phase 2B insertion are not implemented.",
+            "Video frames and terminal outcomes are generated by telemetry-enabled executions for this selected full-evaluation seed.",
+            "This is a full 16-seed Phase 2A checkpoint; Phase 2B hand-held insertion is not implemented.",
         ],
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")

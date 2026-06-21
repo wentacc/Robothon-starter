@@ -120,13 +120,13 @@
           <joint name="thumb_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="thumb_mcp_body">
-            <joint name="thumb_mcp_flex" type="slide" axis="0 1 0" range="-0.016 0.000" damping="0.45" armature="0.0008"/>
+            <joint name="thumb_mcp_flex" type="slide" axis="0 1 0" range="-0.020 0.000" damping="0.45" armature="0.0008"/>
             <geom name="thumb_proximal" type="capsule" fromto="0 0 0 0 -0.0100 0" size="0.0022" material="mat_thumb" contype="0" conaffinity="0"/>
             <body name="thumb_pip_body">
               <joint name="thumb_pip_flex" type="slide" axis="0 0 1" range="-0.003 0.003" damping="0.25" armature="0.0005"/>
               <geom name="thumb_middle" type="capsule" fromto="0 0 0 0 -0.0060 0" size="0.0019" material="mat_thumb" contype="0" conaffinity="0"/>
               <body name="thumb_dip_body">
-                <joint name="thumb_dip_flex" type="slide" axis="0 1 0" range="-0.006 0.000" damping="0.35" armature="0.0006"/>
+                <joint name="thumb_dip_flex" type="slide" axis="0 1 0" range="-0.009 0.000" damping="0.35" armature="0.0006"/>
                 <geom name="thumb_distal" type="capsule" fromto="0 0 0 0 -0.0040 0" size="0.0017" material="mat_thumb" contype="0" conaffinity="0"/>
                 <body name="thumb_tip_body">
                   <geom name="thumb_pad" type="capsule" fromto="-0.0030 0 0.0055 0.0030 0 0.0055" size="0.0030" material="mat_pad" contype="2" conaffinity="3" friction="1.8 0.08 0.02"/>
@@ -143,13 +143,13 @@
           <joint name="index_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="index_mcp_body">
-            <joint name="index_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.016" damping="0.45" armature="0.0008"/>
+            <joint name="index_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.020" damping="0.45" armature="0.0008"/>
             <geom name="index_proximal" type="capsule" fromto="0 0 0 0 0.0100 0" size="0.0022" material="mat_index" contype="0" conaffinity="0"/>
             <body name="index_pip_body">
               <joint name="index_pip_flex" type="slide" axis="0 0 1" range="-0.003 0.003" damping="0.25" armature="0.0005"/>
               <geom name="index_middle" type="capsule" fromto="0 0 0 0 0.0060 0" size="0.0019" material="mat_index" contype="0" conaffinity="0"/>
               <body name="index_dip_body">
-                <joint name="index_dip_flex" type="slide" axis="0 1 0" range="0.000 0.006" damping="0.35" armature="0.0006"/>
+                <joint name="index_dip_flex" type="slide" axis="0 1 0" range="0.000 0.009" damping="0.35" armature="0.0006"/>
                 <geom name="index_distal" type="capsule" fromto="0 0 0 0 0.0040 0" size="0.0017" material="mat_index" contype="0" conaffinity="0"/>
                 <body name="index_tip_body">
                   <geom name="index_pad" type="capsule" fromto="-0.0030 0 -0.0055 0.0030 0 -0.0055" size="0.0030" material="mat_pad" contype="2" conaffinity="3" friction="1.8 0.08 0.02"/>
@@ -166,13 +166,13 @@
           <joint name="middle_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="middle_mcp_body">
-            <joint name="middle_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.016" damping="0.45" armature="0.0008"/>
+            <joint name="middle_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.020" damping="0.45" armature="0.0008"/>
             <geom name="middle_proximal" type="capsule" fromto="0 0 0 0 0.0100 0" size="0.0022" material="mat_middle" contype="0" conaffinity="0"/>
             <body name="middle_pip_body">
               <joint name="middle_pip_flex" type="slide" axis="0 0 1" range="-0.003 0.003" damping="0.25" armature="0.0005"/>
               <geom name="middle_middle" type="capsule" fromto="0 0 0 0 0.0060 0" size="0.0019" material="mat_middle" contype="0" conaffinity="0"/>
               <body name="middle_dip_body">
-                <joint name="middle_dip_flex" type="slide" axis="0 1 0" range="0.000 0.006" damping="0.35" armature="0.0006"/>
+                <joint name="middle_dip_flex" type="slide" axis="0 1 0" range="0.000 0.009" damping="0.35" armature="0.0006"/>
                 <geom name="middle_distal" type="capsule" fromto="0 0 0 0 0.0040 0" size="0.0017" material="mat_middle" contype="0" conaffinity="0"/>
                 <body name="middle_tip_body">
                   <geom name="middle_pad" type="capsule" fromto="-0.0030 0 -0.0055 0.0030 0 -0.0055" size="0.0030" material="mat_pad" contype="2" conaffinity="3" friction="1.8 0.08 0.02"/>
@@ -189,13 +189,13 @@
           <joint name="ring_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="ring_mcp_body">
-            <joint name="ring_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.016" damping="0.45" armature="0.0008"/>
+            <joint name="ring_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.020" damping="0.45" armature="0.0008"/>
             <geom name="ring_proximal" type="capsule" fromto="0 0 0 0 0.0100 0" size="0.0022" material="mat_ring" contype="0" conaffinity="0"/>
             <body name="ring_pip_body">
               <joint name="ring_pip_flex" type="slide" axis="0 0 1" range="-0.003 0.003" damping="0.25" armature="0.0005"/>
               <geom name="ring_middle" type="capsule" fromto="0 0 0 0 0.0060 0" size="0.0019" material="mat_ring" contype="0" conaffinity="0"/>
               <body name="ring_dip_body">
-                <joint name="ring_dip_flex" type="slide" axis="0 1 0" range="0.000 0.006" damping="0.35" armature="0.0006"/>
+                <joint name="ring_dip_flex" type="slide" axis="0 1 0" range="0.000 0.009" damping="0.35" armature="0.0006"/>
                 <geom name="ring_distal" type="capsule" fromto="0 0 0 0 0.0040 0" size="0.0017" material="mat_ring" contype="0" conaffinity="0"/>
                 <body name="ring_tip_body">
                   <geom name="ring_pad" type="capsule" fromto="-0.0030 0 -0.0055 0.0030 0 -0.0055" size="0.0030" material="mat_pad" contype="2" conaffinity="3" friction="1.8 0.08 0.02"/>
@@ -212,13 +212,13 @@
           <joint name="little_mcp_abd" type="slide" axis="1 0 0" range="-0.004 0.004" damping="0.30" armature="0.0006"/>
           <inertial pos="0 0 0" mass="0.010" diaginertia="0.000004 0.000004 0.000004"/>
           <body name="little_mcp_body">
-            <joint name="little_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.016" damping="0.45" armature="0.0008"/>
+            <joint name="little_mcp_flex" type="slide" axis="0 1 0" range="0.000 0.020" damping="0.45" armature="0.0008"/>
             <geom name="little_proximal" type="capsule" fromto="0 0 0 0 0.0100 0" size="0.0022" material="mat_little" contype="0" conaffinity="0"/>
             <body name="little_pip_body">
               <joint name="little_pip_flex" type="slide" axis="0 0 1" range="-0.003 0.003" damping="0.25" armature="0.0005"/>
               <geom name="little_middle" type="capsule" fromto="0 0 0 0 0.0060 0" size="0.0019" material="mat_little" contype="0" conaffinity="0"/>
               <body name="little_dip_body">
-                <joint name="little_dip_flex" type="slide" axis="0 1 0" range="0.000 0.006" damping="0.35" armature="0.0006"/>
+                <joint name="little_dip_flex" type="slide" axis="0 1 0" range="0.000 0.009" damping="0.35" armature="0.0006"/>
                 <geom name="little_distal" type="capsule" fromto="0 0 0 0 0.0040 0" size="0.0017" material="mat_little" contype="0" conaffinity="0"/>
                 <body name="little_tip_body">
                   <geom name="little_pad" type="capsule" fromto="-0.0030 0 -0.0055 0.0030 0 -0.0055" size="0.0030" material="mat_pad" contype="2" conaffinity="3" friction="1.8 0.08 0.02"/>
@@ -265,25 +265,25 @@
     <position name="act_stage_pitch" joint="stage_pitch" kp="10" ctrllimited="true" ctrlrange="-0.16 0.16" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_stage_yaw" joint="stage_yaw" kp="10" ctrllimited="true" ctrlrange="-0.22 0.22" forcelimited="true" forcerange="-3.0 3.0"/>
     <position name="act_thumb_mcp_abd" joint="thumb_mcp_abd" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_thumb_mcp_flex" joint="thumb_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-18 18"/>
+    <position name="act_thumb_mcp_flex" joint="thumb_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-18 18"/>
     <position name="act_thumb_pip_flex" joint="thumb_pip_flex" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_thumb_dip_flex" joint="thumb_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-9 9"/>
+    <position name="act_thumb_dip_flex" joint="thumb_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-9 9"/>
     <position name="act_index_mcp_abd" joint="index_mcp_abd" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_index_mcp_flex" joint="index_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-18 18"/>
+    <position name="act_index_mcp_flex" joint="index_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-18 18"/>
     <position name="act_index_pip_flex" joint="index_pip_flex" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_index_dip_flex" joint="index_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-9 9"/>
+    <position name="act_index_dip_flex" joint="index_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-9 9"/>
     <position name="act_middle_mcp_abd" joint="middle_mcp_abd" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_middle_mcp_flex" joint="middle_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-18 18"/>
+    <position name="act_middle_mcp_flex" joint="middle_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-18 18"/>
     <position name="act_middle_pip_flex" joint="middle_pip_flex" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_middle_dip_flex" joint="middle_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-9 9"/>
+    <position name="act_middle_dip_flex" joint="middle_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-9 9"/>
     <position name="act_ring_mcp_abd" joint="ring_mcp_abd" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_ring_mcp_flex" joint="ring_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-18 18"/>
+    <position name="act_ring_mcp_flex" joint="ring_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-18 18"/>
     <position name="act_ring_pip_flex" joint="ring_pip_flex" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_ring_dip_flex" joint="ring_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-9 9"/>
+    <position name="act_ring_dip_flex" joint="ring_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-9 9"/>
     <position name="act_little_mcp_abd" joint="little_mcp_abd" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_little_mcp_flex" joint="little_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-18 18"/>
+    <position name="act_little_mcp_flex" joint="little_mcp_flex" kp="220" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-18 18"/>
     <position name="act_little_pip_flex" joint="little_pip_flex" kp="28" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-1.2 1.2"/>
-    <position name="act_little_dip_flex" joint="little_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.016 0.016" forcelimited="true" forcerange="-9 9"/>
+    <position name="act_little_dip_flex" joint="little_dip_flex" kp="150" ctrllimited="true" ctrlrange="-0.020 0.020" forcelimited="true" forcerange="-9 9"/>
   </actuator>
 
   <sensor>

@@ -104,7 +104,7 @@ def _nonblank(frame: np.ndarray) -> bool:
     return bool(np.asarray(frame).std() > 1.0)
 
 
-def validate_demo_video(r3_pilot: dict[str, Any] | None) -> dict[str, Any]:
+def validate_demo_video(full_metrics: dict[str, Any] | None) -> dict[str, Any]:
     manifest_path = PROJECT_ROOT / "outputs" / "phase2a_demo_manifest.json"
     records_path = PROJECT_ROOT / "outputs" / "phase2a_demo_records.json"
     video_path = PROJECT_ROOT / "media" / "phase2a_grasp_demo.mp4"
@@ -120,22 +120,25 @@ def validate_demo_video(r3_pilot: dict[str, Any] | None) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     records = json.loads(records_path.read_text(encoding="utf-8"))
     checks: dict[str, bool] = {}
-    checks["pilot_passed"] = bool(r3_pilot and r3_pilot.get("passed", False))
-    checks["selected_seed_has_pair"] = int(manifest.get("selected_seed", -1)) in {201, 202, 203, 204, 205, 206, 207, 208}
+    checks["full_passed"] = bool(full_metrics and full_metrics.get("passed", False))
+    checks["selected_seed_has_pair"] = int(manifest.get("selected_seed", -1)) in set(range(201, 217))
     checks["checkpoint_status_pass"] = manifest.get("checkpoint_status") == "PASS"
     checks["baseline_terminal_fail"] = manifest.get("baseline_terminal_outcome") == "FAIL"
+    checks["ablation_terminal_fail"] = manifest.get("ablation_terminal_outcome") == "FAIL"
     checks["adaptive_terminal_pass"] = manifest.get("adaptive_terminal_outcome") == "PASS"
     checks["source_record_match"] = manifest.get("source_record_match") == "PASS" and all(row.get("source_record_match") == "PASS" for row in records)
-    checks["metrics_hash_match"] = manifest.get("metrics_json_sha256") == _sha256_path(PROJECT_ROOT / "outputs" / "phase2a_r3_pilot_metrics.json")
+    checks["metrics_hash_match"] = manifest.get("metrics_json_sha256") == _sha256_path(PROJECT_ROOT / "outputs" / "phase2a_full_metrics.json")
     checks["records_hash_match"] = manifest.get("demo_records_sha256") == _sha256_path(records_path)
     checks["video_hash_match"] = manifest.get("video", {}).get("sha256") == _sha256_path(video_path)
     checks["keyframes_hash_match"] = manifest.get("keyframes", {}).get("sha256") == _sha256_path(keyframes_path)
     checks["final_card_matches_metrics"] = bool(
-        r3_pilot
-        and manifest.get("final_card_values", {}).get("baseline_successes") == r3_pilot.get("baseline_successes")
-        and manifest.get("final_card_values", {}).get("adaptive_successes") == r3_pilot.get("adaptive_successes")
-        and manifest.get("final_card_values", {}).get("adaptive_only_wins") == r3_pilot.get("adaptive_only_wins")
-        and manifest.get("final_card_values", {}).get("hard_force_violations") == r3_pilot.get("hard_force_violations")
+        full_metrics
+        and manifest.get("final_card_values", {}).get("baseline_successes") == full_metrics.get("baseline_successes")
+        and manifest.get("final_card_values", {}).get("ablation_successes") == full_metrics.get("ablation_successes")
+        and manifest.get("final_card_values", {}).get("adaptive_successes") == full_metrics.get("adaptive_successes")
+        and manifest.get("final_card_values", {}).get("adaptive_only_wins_vs_baseline") == full_metrics.get("adaptive_only_wins_vs_baseline")
+        and manifest.get("final_card_values", {}).get("adaptive_only_wins_vs_ablation") == full_metrics.get("adaptive_only_wins_vs_ablation")
+        and manifest.get("final_card_values", {}).get("hard_force_violations") == full_metrics.get("adaptive_hard_force_violations")
     )
     try:
         reader = imageio.get_reader(video_path)
@@ -182,8 +185,13 @@ def validate_phase2a() -> dict[str, Any]:
     nominal = _load_json("phase2a_r2_nominal_results.json") or _load_json("phase2a_r1_nominal_results.json")
     pilot = _load_json("phase2a_r2_pilot_results.json") or _load_json("phase2a_r1_pilot_results.json")
     r3_pilot = _load_json("phase2a_r3_pilot_metrics.json")
+    full_metrics = _load_json("phase2a_full_metrics.json")
+    fairness = _load_json("phase2a_r4_fairness_contract.json")
+    contact_thresholds = _load_json("phase2a_r4_contact_thresholds.json")
+    cross_file = _load_json("phase2a_r4_cross_file_audit.json")
+    determinism = _load_json("phase2a_full_determinism.json")
     metric_windows = _load_json("phase2a_r3_metric_window_validation.json")
-    video = validate_demo_video(r3_pilot)
+    video = validate_demo_video(full_metrics)
     load_budget = _load_json("phase2a_r2_load_budget.json")
     lift_sweep = _load_json("phase2a_r2_lift_sweep.json")
     palm = _load_json("phase2a_r2_palm_geometry.json")
@@ -250,33 +258,66 @@ def validate_phase2a() -> dict[str, Any]:
         failures.append("R3 metric-window validation missing or failed")
     if joint_semantics is None or joint_semantics.get("joint_model") != "20-DOF five-digit prismatic tactile hand prototype":
         failures.append("joint semantics disclosure missing")
-    if r3_pilot is None:
-        failures.append("missing R3 pilot metrics")
+    if r3_pilot is None or not r3_pilot.get("passed", False):
+        failures.append("R3 pilot regression missing or failed")
+    if fairness is None or not fairness.get("passed", False):
+        failures.append("R4 fairness contract missing or failed")
+    if contact_thresholds is None or not contact_thresholds.get("passed", False):
+        failures.append("calibrated evaluator contact thresholds missing or failed")
+    if cross_file is None or cross_file.get("status") != "PASS":
+        failures.append("R4 cross-file audit missing or failed")
+    if determinism is None or determinism.get("status") != "PASS":
+        failures.append("R4 full deterministic replay missing or failed")
+    if full_metrics is None:
+        failures.append("missing R4 full metrics")
     else:
-        if not r3_pilot.get("executed", False):
-            failures.append("R3 pilot was not executed")
-        if r3_pilot.get("adaptive_successes", 0) < 6:
-            failures.append("adaptive pilot success count below 6/8")
-        if r3_pilot.get("adaptive_only_wins", 0) < 2:
-            failures.append("adaptive-only pilot wins below 2")
-        if r3_pilot.get("adaptive_drops", 99) != 0:
-            failures.append("adaptive pilot drops occurred")
-        if r3_pilot.get("hard_force_violations", 99) != 0:
-            failures.append("pilot hard-force violations occurred")
-        if r3_pilot.get("premature_tug_requests", 99) != 0:
-            failures.append("pilot premature tug requests occurred")
-        if r3_pilot.get("deterministic_replay") != "PASS":
-            failures.append("pilot deterministic replay failed")
-        if not r3_pilot.get("metrics_raw_records_agree", False):
-            failures.append("pilot raw/CSV/metrics agreement failed")
-        if not r3_pilot.get("adaptive_offset_changes_observed", False):
-            failures.append("adaptive offset changes were not observed")
+        if full_metrics.get("baseline_successes") != 13:
+            failures.append("fair baseline full success count changed")
+        if full_metrics.get("ablation_successes") != 11:
+            failures.append("no-tactile ablation full success count changed")
+        if full_metrics.get("adaptive_successes", 0) < 14:
+            failures.append("adaptive full success count below 14/16")
+        if full_metrics.get("adaptive_only_wins_vs_baseline", 0) < 3:
+            failures.append("adaptive-only wins versus baseline below 3")
+        if full_metrics.get("baseline_only_wins", 99) > 1:
+            failures.append("baseline-only wins above 1")
+        if full_metrics.get("adaptive_net_success_advantage_over_baseline", 0) < 2:
+            failures.append("adaptive net advantage over baseline below 2")
+        if full_metrics.get("adaptive_only_wins_vs_ablation", 0) < 4:
+            failures.append("adaptive-only wins versus ablation below 4")
+        if full_metrics.get("adaptive_net_success_advantage_over_ablation", 0) < 3:
+            failures.append("adaptive net advantage over ablation below 3")
+        if full_metrics.get("adaptive_drops", 99) != 0:
+            failures.append("adaptive drops occurred in full suite")
+        if full_metrics.get("adaptive_hard_force_violations", 99) != 0:
+            failures.append("adaptive hard-force violations occurred in full suite")
+        if full_metrics.get("adaptive_premature_tug_requests", 99) != 0:
+            failures.append("adaptive premature tug requests occurred in full suite")
+        if full_metrics.get("adaptive_tug_successes") != full_metrics.get("adaptive_successes"):
+            failures.append("not every successful adaptive rollout passed tug")
+        if full_metrics.get("seed205_recovery") != "PASS":
+            failures.append("seed 205 adaptive recovery failed")
+        if full_metrics.get("continuous_tug_validation") != "PASS":
+            failures.append("continuous tug validation failed")
+        if full_metrics.get("cross_file_audit") != "PASS":
+            failures.append("full metrics cross-file audit failed")
+        if not full_metrics.get("passed", False):
+            failures.append("R4 full metric gate failed")
     if not video.get("passed", False):
         failures.append(f"authoritative demo video validation failed: {video.get('reason')}")
     cfg_path = PROJECT_ROOT / "configs" / "phase2a_grasp.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     if float(cfg.get("controller", {}).get("adaptive_balance_increment", 0.0)) <= 0.0:
         failures.append("adaptive_balance_increment is zero")
+    controller_cfg = cfg.get("controller", {})
+    if "adaptive_transport_overshoot_m" in controller_cfg:
+        failures.append("adaptive fixed transport overshoot remains")
+    if "baseline_transport_wrist_min_n" in controller_cfg:
+        failures.append("baseline-only verifier remains")
+    if "adaptive_power_squeeze_m" in controller_cfg:
+        failures.append("adaptive fixed non-sensor squeeze remains")
+    if not controller_cfg.get("evaluator_touch_activation_n"):
+        failures.append("missing calibrated evaluator touch activation thresholds")
     dataset_path = PROJECT_ROOT / "outputs" / "phase2a_dataset.npz"
     dataset_status = {"exists": dataset_path.exists(), "finite": False, "size_bytes": dataset_path.stat().st_size if dataset_path.exists() else 0}
     if dataset_path.exists():
@@ -290,6 +331,11 @@ def validate_phase2a() -> dict[str, Any]:
             "phase2a_r3_pilot_metrics.json",
             "phase2a_r3_pilot_comparison.csv",
             "phase2a_r3_pilot_rollouts.jsonl",
+            "phase2a_full_metrics.json",
+            "phase2a_full_comparison.csv",
+            "phase2a_full_ablation_comparison.csv",
+            "phase2a_full_rollouts.jsonl",
+            "phase2a_r4_cross_file_audit.json",
         ]
     }
     result = {
@@ -310,13 +356,17 @@ def validate_phase2a() -> dict[str, Any]:
         "nominal": _summary(nominal, ["passed", "baseline_successes", "adaptive_successes", "nominal_tug_successes", "premature_tug_requests", "nominal_deterministic_replay", "metrics_raw_records_agree"]),
         "metric_windows": _summary(metric_windows, ["passed", "checks"]),
         "pilot": _summary(r3_pilot, ["executed", "passed", "baseline_successes", "adaptive_successes", "adaptive_only_wins", "baseline_only_wins", "adaptive_drops", "hard_force_violations", "premature_tug_requests", "failed_adaptive_seeds", "deterministic_replay", "metrics_raw_records_agree", "max_successful_transport_drift_m", "max_successful_transport_orientation_drift_deg", "max_successful_tug_induced_drift_m", "seed206_recovery"]),
+        "full": _summary(full_metrics, ["passed", "baseline_successes", "ablation_successes", "adaptive_successes", "adaptive_only_wins_vs_baseline", "baseline_only_wins", "adaptive_only_wins_vs_ablation", "ablation_only_wins", "adaptive_drops", "adaptive_hard_force_violations", "adaptive_premature_tug_requests", "adaptive_tug_successes", "failed_adaptive_seeds", "seed205_recovery", "deterministic_replay", "continuous_tug_validation", "cross_file_audit", "max_successful_transport_drift_m", "max_successful_transport_orientation_drift_deg", "max_successful_tug_induced_drift_m"]),
+        "fairness_contract": _summary(fairness, ["passed", "removed_asymmetries", "common_transport_endpoint"]),
+        "contact_thresholds": _summary(contact_thresholds, ["passed", "old_global_0_004_threshold_used_for_task_success", "same_thresholds_for_baseline_ablation_and_adaptive"]),
+        "cross_file_audit": _summary(cross_file, ["status", "checks"]),
         "load_budget": _summary(load_budget, ["vertical_load_reserve", "combined_tug_load_reserve", "prelift_total_pad_normal_n", "prelift_palm_support_n"]),
         "lift_sweep": _summary(lift_sweep, ["passed", "stage_pass"]),
         "palm_geometry": _summary(palm, ["palm_support_geometry", "palm_only_negative_control"]),
         "joint_semantics": _summary(joint_semantics, ["joint_model", "anthropomorphic_claim_allowed"]),
         "artifact_hashes": artifact_hashes,
         "observation_firewall": "PASS" if not source_issues else "FAIL",
-        "validator_scope": "Phase 2A-R3 tactile centering pilot gate; full 16-seed randomized gate intentionally deferred",
+        "validator_scope": "Phase 2A-R4 full 16-seed randomized gate with fair baseline, no-tactile ablation, calibrated evaluator thresholds, continuous tug, deterministic replay, and cross-file audit",
         "passed": not source_issues and tests["exit_code"] == 0 and not failures,
     }
     out = PROJECT_ROOT / "outputs" / "phase2a_grasp_validation.json"

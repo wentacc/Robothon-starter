@@ -1,0 +1,93 @@
+{
+  "adaptive_differences": {
+    "adaptive_balance_increment": {
+      "justification": "applied only from allowed touch, palm, wrist, and command-history observations",
+      "value": 8e-05
+    },
+    "adaptive_sensor_squeeze_increment": {
+      "justification": "bounded per-digit preload increment triggered by calibrated touch bands",
+      "value": 8e-05
+    }
+  },
+  "common_transport_endpoint": [
+    0.106,
+    0.0,
+    0.055,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "controller_specific_success_thresholds": false,
+  "passed": true,
+  "removed_asymmetries": {
+    "adaptive_power_squeeze_m": true,
+    "adaptive_transport_overshoot_m": true,
+    "baseline_transport_wrist_min_n": true
+  },
+  "same_common_trajectory": {
+    "finger_rate_limit": 0.00035,
+    "stage_handoff": [
+      0.111,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stage_home": [
+      -0.06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stage_lift": [
+      0.0,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stage_pregrasp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stage_rate_limits": {
+      "stage_pitch": 0.01,
+      "stage_roll": 0.01,
+      "stage_x": 0.001,
+      "stage_y": 0.00065,
+      "stage_yaw": 0.01,
+      "stage_z": 0.001
+    },
+    "stage_transport": [
+      0.106,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "time_budget_s": 14.0,
+    "tug_rules": {
+      "max_orientation_drift_deg": 10.0,
+      "max_per_finger_force_n": 25.0,
+      "max_post_tug_translation_drift_m": 0.01,
+      "max_total_grasp_force_n": 80.0,
+      "max_translation_drift_m": 0.008,
+      "min_cradle_clear_time_s": 0.35,
+      "min_lift_height_m": 0.05,
+      "min_multifinger_hold_s": 0.2,
+      "min_transport_distance_m": 0.1,
+      "tug_duration_s": 0.3,
+      "tug_force_n": 4.0
+    }
+  },
+  "scope": "phase2a_r4_fair_controller_comparison_contract"
+}

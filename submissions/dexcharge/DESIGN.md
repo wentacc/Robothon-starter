@@ -203,4 +203,47 @@ Measured R3 pilot evidence over seeds 201..208:
 
 The authoritative Phase 2A demo uses seed 204 because the baseline fails and the adaptive controller succeeds under the same hidden randomization. The displayed terminal outcomes and metrics come from telemetry-enabled executions and are checked against the current pilot source records.
 
-Full 16-seed randomized Phase 2A validation is intentionally not run in R3. Connector insertion with the hand remains Phase 2B work.
+## Phase 2A-R4 Fair Full Randomized Validation
+
+R4 keeps the R2/R3 free connector, open palm support, cradle, randomization envelope, force gates, and success thresholds. It does not convert the hand to hinges; the robot remains a **20-DOF five-digit prismatic tactile hand prototype**.
+
+Fair comparison contract:
+
+- `OpenLoopGraspBaseline`, `AdaptiveNoTactileAblation`, and `AdaptiveTactileGraspController` share the same stage home pose, pregrasp pose, lift targets, transport endpoint, handoff endpoint, rate limits, episode time budget, and tug arming rules.
+- `adaptive_transport_overshoot_m`, `baseline_transport_wrist_min_n`, and fixed `adaptive_power_squeeze_m` are removed.
+- The no-tactile ablation shares the adaptive scene and common trajectory but disables per-digit tactile offsets, station adjustment, tactile stage bias, and transport recovery.
+- Adaptive-only differences are bounded actions derived from allowed touch, palm, wrist, stage/compliance, and command-history observations.
+
+Evaluator contact activation now uses calibrated per-digit thresholds from `evaluator_touch_activation_n` plus a calibrated palm threshold. These thresholds are above noise and below each digit's load-bearing controller band. The task gate no longer uses the old global `0.004 N` touch threshold.
+
+The evaluator tug state is explicit:
+
+`DISARMED -> ARMING -> ACTIVE -> COMPLETE/FAILED`
+
+A successful rollout must contain exactly one contiguous 4 N tug block with 150 samples at `dt=0.002 s`. `data.xfrc_applied` is nonzero only during that active block.
+
+Measured R4 full evidence over seeds `201..216`:
+
+- Fair baseline: `13/16`.
+- No-tactile ablation: `11/16`.
+- Adaptive tactile: `16/16`.
+- Adaptive-only wins over baseline: `3`.
+- Baseline-only wins: `0`.
+- Adaptive-only wins over ablation: `5`.
+- Ablation-only wins: `0`.
+- Adaptive drops: `0`.
+- Adaptive hard-force violations: `0`.
+- Adaptive premature tug requests: `0`.
+- Adaptive tug successes: `16/16`.
+- Failed adaptive seeds: none.
+- Seed 205 recovery: `PASS`.
+- Max successful adaptive transport drift: `0.0022535 m`.
+- Max successful adaptive transport orientation drift: `7.40130367 deg`.
+- Max successful adaptive tug-induced drift: `0.00995916 m`.
+- Full deterministic replay: `PASS`.
+- Cross-file JSONL/CSV/metrics audit: `PASS`.
+- Phase 2A-R4 validator: `PASS`.
+
+The authoritative Phase 2A demo uses seed `201` because fair baseline and no-tactile ablation fail while the adaptive tactile controller succeeds under the same hidden randomization. The displayed terminal outcomes and metrics come from telemetry-enabled authoritative executions and are checked against `outputs/phase2a_full_rollouts.jsonl`.
+
+Connector insertion with the hand remains Phase 2B work.

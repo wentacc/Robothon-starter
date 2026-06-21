@@ -2,11 +2,11 @@
   "rows": [
     {
       "adaptive_offsets": {
-        "index": 0.00072,
+        "index": 0.002800000000000002,
         "little": 0.00072,
-        "middle": 0.00072,
-        "ring": 0.00072,
-        "thumb": -0.0003199999999999999
+        "middle": 0.00152,
+        "ring": 0.00128,
+        "thumb": -0.0008
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -24,21 +24,21 @@
       },
       "seed": 201,
       "station_offsets": {
-        "index": 0.0007840000000000001,
-        "little": -0.0007840000000000001,
-        "middle": 0.0007840000000000001,
-        "ring": -0.0007840000000000001,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.0005600000000000001,
+        "index": 0.00152,
         "little": 0.00064,
-        "middle": 0.00064,
+        "middle": 0.00072,
         "ring": 0.00064,
-        "thumb": -0.0006399999999999999
+        "thumb": -0.0008
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -56,21 +56,21 @@
       },
       "seed": 202,
       "station_offsets": {
-        "index": 0.0007840000000000001,
-        "little": -0.0007840000000000001,
-        "middle": 0.0007840000000000001,
-        "ring": -0.0007840000000000001,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.00088,
+        "index": 0.00176,
         "little": 0.00064,
         "middle": 0.0008,
         "ring": 0.00072,
-        "thumb": -0.0004799999999999999
+        "thumb": -0.0008
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -88,21 +88,21 @@
       },
       "seed": 203,
       "station_offsets": {
-        "index": 0.0009800000000000002,
-        "little": -0.0009800000000000002,
-        "middle": 0.0009800000000000002,
-        "ring": -0.0009800000000000002,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.0005600000000000001,
-        "little": 0.0008,
-        "middle": 0.00072,
-        "ring": 0.00072,
-        "thumb": -0.00056
+        "index": 0.003840000000000005,
+        "little": 0.00152,
+        "middle": 0.002800000000000002,
+        "ring": 0.002400000000000001,
+        "thumb": 0.00015999999999999993
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -120,23 +120,23 @@
       },
       "seed": 204,
       "station_offsets": {
-        "index": 0.000224,
-        "little": -0.000224,
-        "middle": 0.000224,
-        "ring": -0.000224,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.0008,
+        "index": 0.004000000000000005,
         "little": 0.0005600000000000001,
-        "middle": 0.00072,
-        "ring": 0.00064,
-        "thumb": -0.00056
+        "middle": 0.00192,
+        "ring": 0.00144,
+        "thumb": -0.0008
       },
-      "failure_reason": "tug_not_survived",
+      "failure_reason": "success",
       "hidden_randomization": {
         "connector_mass_kg": 0.2989305292401901,
         "connector_pitch_deg": -0.9288279042497537,
@@ -152,21 +152,21 @@
       },
       "seed": 205,
       "station_offsets": {
-        "index": 0.0009520000000000003,
-        "little": -0.0009520000000000003,
-        "middle": 0.0009520000000000003,
-        "ring": -0.0009520000000000003,
+        "index": 0.0024160000000000006,
+        "little": -0.0024160000000000006,
+        "middle": 0.0024160000000000006,
+        "ring": -0.0024160000000000006,
         "thumb": 0.0
       },
-      "success": false
+      "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.00064,
+        "index": 0.0005600000000000001,
         "little": 0.00064,
         "middle": 0.00064,
         "ring": 0.00064,
-        "thumb": -0.0007199999999999999
+        "thumb": -0.0008
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -184,21 +184,21 @@
       },
       "seed": 206,
       "station_offsets": {
-        "index": 0.0008400000000000001,
-        "little": -0.0008400000000000001,
-        "middle": 0.0008400000000000001,
-        "ring": -0.0008400000000000001,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.00064,
+        "index": 0.00144,
         "little": 0.00072,
-        "middle": 0.00064,
+        "middle": 0.0008,
         "ring": 0.00072,
-        "thumb": -0.00056
+        "thumb": -0.0008
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -216,21 +216,21 @@
       },
       "seed": 207,
       "station_offsets": {
-        "index": 0.0006439999999999999,
-        "little": -0.0006439999999999999,
-        "middle": 0.0006439999999999999,
-        "ring": -0.0006439999999999999,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
     },
     {
       "adaptive_offsets": {
-        "index": 0.0008,
-        "little": 0.0008,
-        "middle": 0.0008,
-        "ring": 0.0008,
-        "thumb": -0.0004799999999999999
+        "index": 0.0037600000000000047,
+        "little": 0.00136,
+        "middle": 0.0025600000000000015,
+        "ring": 0.0021600000000000005,
+        "thumb": -8.131516293641283e-20
       },
       "failure_reason": "success",
       "hidden_randomization": {
@@ -248,10 +248,10 @@
       },
       "seed": 208,
       "station_offsets": {
-        "index": 0.000756,
-        "little": -0.000756,
-        "middle": 0.000756,
-        "ring": -0.000756,
+        "index": 0.0025,
+        "little": -0.0025,
+        "middle": 0.0025,
+        "ring": -0.0025,
         "thumb": 0.0
       },
       "success": true
