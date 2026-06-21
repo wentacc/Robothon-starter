@@ -1,0 +1,9 @@
+{
+  "adaptive_drops": "not-run",
+  "adaptive_successes": "not-run",
+  "baseline_successes": "not-run",
+  "executed": false,
+  "hard_force_violations": "not-run",
+  "paired_improvement": "not-run",
+  "reason": "nominal gates did not pass; pilot intentionally not run"
+}

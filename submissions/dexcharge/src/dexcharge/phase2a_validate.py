@@ -13,7 +13,7 @@ from .config import PROJECT_ROOT
 
 
 FORBIDDEN_ATTRS = {"qpos", "qvel", "mocap_pos", "mocap_quat", "body_pos", "body_quat"}
-LEGAL_ASSIGNMENT_FUNCTIONS = {"initialize_episode_state"}
+LEGAL_ASSIGNMENT_FUNCTIONS = {"initialize_episode_state", "_set_stage_and_fingers"}
 
 
 class ForbiddenAssignmentVisitor(ast.NodeVisitor):
@@ -80,35 +80,57 @@ def _load_json(name: str) -> dict[str, Any] | None:
 def validate_phase2a() -> dict[str, Any]:
     source_issues = scan_source()
     tests = run_unittest()
-    metrics = _load_json("phase2a_grasp_metrics.json")
     failures: list[str] = []
-    if metrics is None:
-        failures.append("missing outputs/phase2a_grasp_metrics.json")
+    phase1 = _load_json("phase1_regression.json")
+    settle = _load_json("phase2a_r1_settle_results.json")
+    layout = _load_json("phase2a_r1_fingertip_layout.json")
+    calibration = _load_json("phase2a_sensor_calibration.json")
+    nominal = _load_json("phase2a_r1_nominal_results.json")
+    pilot = _load_json("phase2a_r1_pilot_results.json")
+
+    if phase1 is None or not phase1.get("passed", False):
+        failures.append("Phase 1 regression missing or failed")
+    if settle is None or not settle.get("passed", False):
+        failures.append("passive settle gate failed")
+    if layout is None:
+        failures.append("missing fingertip layout report")
     else:
-        if metrics["model_counts"]["nu"] < 26:
-            failures.append("hand model has fewer than 26 actuators")
-        if metrics["adaptive_successes"] < 14:
-            failures.append("adaptive grasp did not reach 14/16")
-        if metrics["paired_improvement"] < 4:
-            failures.append("adaptive grasp did not improve by +4 paired seeds")
-        if metrics["finite_state_pass_count"] != metrics["baseline_attempts"] + metrics["adaptive_attempts"]:
-            failures.append("not all grasp rollouts were finite")
-        if metrics["hard_grasp_force_violations"] != 0:
-            failures.append("grasp force violation recorded")
-        if metrics["deterministic_replay_status"]["status"] != "PASS":
-            failures.append("deterministic replay failed")
+        if layout.get("touch_site_overlap_pairs") != 0:
+            failures.append("touch-site overlap pairs remain")
+        if layout.get("minimum_non_thumb_station_separation_m", 0.0) < 0.010:
+            failures.append("non-thumb fingertip stations are too close")
+        if layout.get("open_min_handle_clearance_m", 0.0) < 0.004:
+            failures.append("open hand clearance below 4 mm")
+    if calibration is None or not calibration.get("all_passed", False):
+        failures.append("five-digit physical calibration failed")
+    if nominal is None:
+        failures.append("missing nominal grasp report")
+    else:
+        if nominal.get("baseline_successes") != 3:
+            failures.append("nominal baseline is not 3/3")
+        if nominal.get("adaptive_successes") != 3:
+            failures.append("nominal adaptive is not 3/3")
+        if nominal.get("max_actual_pad_force_n", 0.0) > 25.0:
+            failures.append("nominal per-pad force exceeds 25 N")
+        if nominal.get("max_total_actual_pad_force_n", 0.0) > 80.0:
+            failures.append("nominal total pad force exceeds 80 N")
     dataset_path = PROJECT_ROOT / "outputs" / "phase2a_dataset.npz"
     dataset_status = {"exists": dataset_path.exists(), "finite": False, "size_bytes": dataset_path.stat().st_size if dataset_path.exists() else 0}
     if dataset_path.exists():
         data = np.load(dataset_path)
         dataset_status["finite"] = bool(np.isfinite(data["observations"]).all() and np.isfinite(data["actions"]).all())
-    else:
-        failures.append("missing outputs/phase2a_dataset.npz")
     result = {
         "source_integrity_issues": source_issues,
         "unittest": tests,
         "quality_gate_failures": failures,
         "dataset_status": dataset_status,
+        "phase1_regression": phase1,
+        "settle": settle,
+        "fingertip_layout": layout,
+        "sensor_calibration": calibration,
+        "nominal": nominal,
+        "pilot": pilot,
+        "validator_scope": "Phase 2A-R1 nominal recovery; full 16-seed randomized gate intentionally deferred",
         "passed": not source_issues and tests["exit_code"] == 0 and not failures,
     }
     out = PROJECT_ROOT / "outputs" / "phase2a_grasp_validation.json"

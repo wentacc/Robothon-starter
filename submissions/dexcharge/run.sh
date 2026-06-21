@@ -52,6 +52,9 @@ PY
   phase1-regression)
     "$PY" -m dexcharge.phase1_regression
     ;;
+  grasp-settle-test)
+    "$PY" -m dexcharge.grasp_recovery settle
+    ;;
   hand-smoke)
     "$PY" - <<'PY'
 import json
@@ -78,7 +81,13 @@ raise SystemExit(0 if finite and not summary["missing_required_objects"] else 1)
 PY
     ;;
   grasp-diagnose)
-    "$PY" -m dexcharge.grasp_diagnose
+    "$PY" -m dexcharge.grasp_recovery diagnose
+    ;;
+  grasp-nominal)
+    "$PY" -m dexcharge.grasp_recovery nominal
+    ;;
+  grasp-pilot)
+    "$PY" -m dexcharge.grasp_recovery pilot
     ;;
   grasp-evaluate)
     "$PY" -m dexcharge.grasp_evaluate --mode "${DEXCHARGE_GRASP_EVAL_MODE:-full}"
@@ -111,6 +120,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|hand-smoke|grasp-diagnose|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-nominal|grasp-pilot|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
     ;;
 esac

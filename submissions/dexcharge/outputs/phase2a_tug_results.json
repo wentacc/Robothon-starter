@@ -1,72 +1,58 @@
 {
-  "four_n": {
-    "metrics": {
-      "active_finger_count_final": 1,
-      "cradle_clear_time_s": 0.0,
-      "cradle_contact_final": false,
-      "finite_state": true,
-      "forbidden_state_mutation": false,
-      "four_finger_contact_time_s": 2.046,
-      "free_body": true,
-      "has_connector_hand_equality": false,
-      "integrated_grasp_force_time": 366.28278569,
-      "lift_height_m": -0.02920232,
-      "object_dropped": true,
-      "orientation_drift_deg": 98.83839208,
-      "peak_per_finger_force_n": 190.750035,
-      "per_finger_peak_force_n": {
-        "index": 70.72155,
-        "little": 165.862927,
-        "middle": 190.750035,
-        "ring": 88.710093,
-        "thumb": 58.537309
-      },
-      "post_tug_translation_drift_m": 0.0,
-      "thumb_active_final": true,
-      "thumb_contact_time_s": 8.48,
-      "total_grasp_force_proxy_n": 308.378169,
-      "translation_drift_m": 0.0754285,
-      "transport_distance_m": 0.08628625,
-      "tug_active_time_s": 0.0,
-      "tug_survived": false,
-      "tug_survived_time_s": 0.0
+  "executed_after_successful_lift": false,
+  "nominal_tug_successes": 0,
+  "reason": "nominal lift gate failed before a valid tug trial",
+  "records": [
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1000,
+      "success": false,
+      "tug_active_time_s": 0.36,
+      "tug_survived": false
     },
-    "reason": "insufficient_lift_height",
-    "success": false
-  },
-  "six_n_stress": {
-    "metrics": {
-      "active_finger_count_final": 1,
-      "cradle_clear_time_s": 0.0,
-      "cradle_contact_final": false,
-      "finite_state": true,
-      "forbidden_state_mutation": false,
-      "four_finger_contact_time_s": 2.046,
-      "free_body": true,
-      "has_connector_hand_equality": false,
-      "integrated_grasp_force_time": 366.28278569,
-      "lift_height_m": -0.02920232,
-      "object_dropped": true,
-      "orientation_drift_deg": 98.83839208,
-      "peak_per_finger_force_n": 190.750035,
-      "per_finger_peak_force_n": {
-        "index": 70.72155,
-        "little": 165.862927,
-        "middle": 190.750035,
-        "ring": 88.710093,
-        "thumb": 58.537309
-      },
-      "post_tug_translation_drift_m": 0.0,
-      "thumb_active_final": true,
-      "thumb_contact_time_s": 8.48,
-      "total_grasp_force_proxy_n": 308.378169,
-      "translation_drift_m": 0.0754285,
-      "transport_distance_m": 0.08628625,
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1000,
+      "success": false,
       "tug_active_time_s": 0.0,
-      "tug_survived": false,
-      "tug_survived_time_s": 0.0
+      "tug_survived": false
     },
-    "reason": "insufficient_lift_height",
-    "success": false
-  }
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1001,
+      "success": false,
+      "tug_active_time_s": 0.36,
+      "tug_survived": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1001,
+      "success": false,
+      "tug_active_time_s": 0.0,
+      "tug_survived": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1002,
+      "success": false,
+      "tug_active_time_s": 0.36,
+      "tug_survived": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_reason": "insufficient_lift_height",
+      "seed": 1002,
+      "success": false,
+      "tug_active_time_s": 0.0,
+      "tug_survived": false
+    }
+  ],
+  "requested_tug_duration_s": 0.3,
+  "requested_tug_force_n": 4.0,
+  "scope": "phase2a_r1_nominal_recovery"
 }

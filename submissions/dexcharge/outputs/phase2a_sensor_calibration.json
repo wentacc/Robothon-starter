@@ -1,52 +1,146 @@
 {
-  "index": {
-    "dominant_sensor": null,
-    "expected_sensor": "touch_index",
-    "hard_task_contact_threshold_n": 25.0,
-    "max_observed_contact_force_n": 394.693715,
-    "physical_contact_pair_present": false,
-    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
-    "scope": "diagnostic_only",
-    "status": "FAIL"
+  "all_passed": true,
+  "records": {
+    "index": {
+      "dominant_sensor": "touch_index",
+      "expected_pad_connector_pair_present": true,
+      "expected_sensor": "touch_index",
+      "expected_touch_n": 0.465554,
+      "largest_other_touch_n": 0.0,
+      "max_touches_n": {
+        "index": 0.465554,
+        "little": 0.0,
+        "middle": 0.0,
+        "ring": 0.0,
+        "thumb": 0.0
+      },
+      "peak_actual_pad_force_n": 0.761321,
+      "physical_contact_pairs": [
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder",
+        "index_pad::connector_shoulder"
+      ],
+      "status": "PASS"
+    },
+    "little": {
+      "dominant_sensor": "touch_little",
+      "expected_pad_connector_pair_present": true,
+      "expected_sensor": "touch_little",
+      "expected_touch_n": 3.514935,
+      "largest_other_touch_n": 0.0,
+      "max_touches_n": {
+        "index": 0.0,
+        "little": 3.514935,
+        "middle": 0.0,
+        "ring": 0.0,
+        "thumb": 0.0
+      },
+      "peak_actual_pad_force_n": 4.310975,
+      "physical_contact_pairs": [
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder",
+        "little_pad::connector_shoulder"
+      ],
+      "status": "PASS"
+    },
+    "middle": {
+      "dominant_sensor": "touch_middle",
+      "expected_pad_connector_pair_present": true,
+      "expected_sensor": "touch_middle",
+      "expected_touch_n": 0.439218,
+      "largest_other_touch_n": 0.0,
+      "max_touches_n": {
+        "index": 0.0,
+        "little": 0.0,
+        "middle": 0.439218,
+        "ring": 0.0,
+        "thumb": 0.0
+      },
+      "peak_actual_pad_force_n": 0.939376,
+      "physical_contact_pairs": [
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder",
+        "middle_pad::connector_shoulder"
+      ],
+      "status": "PASS"
+    },
+    "ring": {
+      "dominant_sensor": "touch_ring",
+      "expected_pad_connector_pair_present": true,
+      "expected_sensor": "touch_ring",
+      "expected_touch_n": 1.34857,
+      "largest_other_touch_n": 0.0,
+      "max_touches_n": {
+        "index": 0.0,
+        "little": 0.0,
+        "middle": 0.0,
+        "ring": 1.34857,
+        "thumb": 0.0
+      },
+      "peak_actual_pad_force_n": 4.45178,
+      "physical_contact_pairs": [
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder",
+        "ring_pad::connector_shoulder"
+      ],
+      "status": "PASS"
+    },
+    "thumb": {
+      "dominant_sensor": "touch_thumb",
+      "expected_pad_connector_pair_present": true,
+      "expected_sensor": "touch_thumb",
+      "expected_touch_n": 2.195489,
+      "largest_other_touch_n": 0.0,
+      "max_touches_n": {
+        "index": 0.0,
+        "little": 0.0,
+        "middle": 0.0,
+        "ring": 0.0,
+        "thumb": 2.195489
+      },
+      "peak_actual_pad_force_n": 3.315552,
+      "physical_contact_pairs": [
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad",
+        "connector_handle::thumb_pad"
+      ],
+      "status": "PASS"
+    }
   },
-  "little": {
-    "dominant_sensor": null,
-    "expected_sensor": "touch_little",
-    "hard_task_contact_threshold_n": 25.0,
-    "max_observed_contact_force_n": 394.693715,
-    "physical_contact_pair_present": false,
-    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
-    "scope": "diagnostic_only",
-    "status": "FAIL"
-  },
-  "middle": {
-    "dominant_sensor": null,
-    "expected_sensor": "touch_middle",
-    "hard_task_contact_threshold_n": 25.0,
-    "max_observed_contact_force_n": 394.693715,
-    "physical_contact_pair_present": false,
-    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
-    "scope": "diagnostic_only",
-    "status": "FAIL"
-  },
-  "ring": {
-    "dominant_sensor": null,
-    "expected_sensor": "touch_ring",
-    "hard_task_contact_threshold_n": 25.0,
-    "max_observed_contact_force_n": 394.693715,
-    "physical_contact_pair_present": false,
-    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
-    "scope": "diagnostic_only",
-    "status": "FAIL"
-  },
-  "thumb": {
-    "dominant_sensor": null,
-    "expected_sensor": "touch_thumb",
-    "hard_task_contact_threshold_n": 25.0,
-    "max_observed_contact_force_n": 394.693715,
-    "physical_contact_pair_present": false,
-    "reason": "current fingertip layout does not independently dominate during nominal forced contact",
-    "scope": "diagnostic_only",
-    "status": "FAIL"
-  }
+  "scope": "phase2a_r1_physical_one_digit_calibration"
 }

@@ -104,7 +104,11 @@ class ContactAudit:
     connector_cradle_contact: bool
     connector_hand_contact_count: int
     pairs: tuple[dict[str, Any], ...]
-    per_finger_contact_force: dict[str, float]
+    per_pad_contact_force: dict[str, float]
+    all_digit_connector_force: dict[str, float]
+    pad_connector_contact_pairs: tuple[str, ...]
+    proximal_connector_contact_pairs: tuple[str, ...]
+    total_actual_pad_contact_force_n: float
     total_connector_force_n: float
 
 
@@ -116,7 +120,10 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
     connector_terms = ("connector_",)
     cradle_terms = ("cradle_",)
     hand_terms = ("palm_", "thumb_", "index_", "middle_", "ring_", "little_")
-    per_finger = {digit: 0.0 for digit in hand_names.DIGITS}
+    per_pad = {digit: 0.0 for digit in hand_names.DIGITS}
+    all_digit = {digit: 0.0 for digit in hand_names.DIGITS}
+    pad_pairs: list[str] = []
+    proximal_pairs: list[str] = []
     pairs: list[dict[str, Any]] = []
     connector_contact_count = 0
     cradle_contact_count = 0
@@ -143,8 +150,15 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
         if has_connector and has_hand:
             connector_hand += 1
         for digit in hand_names.DIGITS:
-            if has_connector and (digit in g1 or digit in g2):
-                per_finger[digit] += normal
+            digit_geoms = (g1.startswith(f"{digit}_"), g2.startswith(f"{digit}_"))
+            pad_contact = has_connector and (g1 == f"{digit}_pad" or g2 == f"{digit}_pad")
+            if has_connector and any(digit_geoms):
+                all_digit[digit] += normal
+                if pad_contact:
+                    per_pad[digit] += normal
+                    pad_pairs.append(f"{g1}::{g2}")
+                else:
+                    proximal_pairs.append(f"{g1}::{g2}")
         pairs.append(
             {
                 "geom1": g1,
@@ -161,7 +175,11 @@ def contact_audit(model: mujoco.MjModel, data: mujoco.MjData) -> ContactAudit:
         connector_cradle_contact=connector_cradle,
         connector_hand_contact_count=connector_hand,
         pairs=tuple(pairs),
-        per_finger_contact_force={k: round(v, 6) for k, v in per_finger.items()},
+        per_pad_contact_force={k: round(v, 6) for k, v in per_pad.items()},
+        all_digit_connector_force={k: round(v, 6) for k, v in all_digit.items()},
+        pad_connector_contact_pairs=tuple(sorted(set(pad_pairs))),
+        proximal_connector_contact_pairs=tuple(sorted(set(proximal_pairs))),
+        total_actual_pad_contact_force_n=round(sum(per_pad.values()), 6),
         total_connector_force_n=round(total_connector_force, 6),
     )
 

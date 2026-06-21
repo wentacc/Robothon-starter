@@ -1,178 +1,581 @@
 {
-  "cases": [
-    {
-      "active_fingers": 1,
-      "case": "nominal_a",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.02920232,
-      "peak_per_finger_force_n": 190.750035,
-      "success": false,
-      "thumb_time_s": 8.48,
-      "transport_distance_m": 0.08628625
-    },
-    {
-      "active_fingers": 1,
-      "case": "nominal_b",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.02920232,
-      "peak_per_finger_force_n": 190.750035,
-      "success": false,
-      "thumb_time_s": 8.48,
-      "transport_distance_m": 0.08628625
-    },
-    {
-      "active_fingers": 1,
-      "case": "nominal_c",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.02920232,
-      "peak_per_finger_force_n": 190.750035,
-      "success": false,
-      "thumb_time_s": 8.48,
-      "transport_distance_m": 0.08628625
-    },
-    {
-      "active_fingers": 0,
-      "case": "x_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.04583348,
-      "peak_per_finger_force_n": 394.693715,
-      "success": false,
-      "thumb_time_s": 8.03,
-      "transport_distance_m": 0.17389607
-    },
-    {
-      "active_fingers": 0,
-      "case": "x_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 78.469909,
-      "success": false,
-      "thumb_time_s": 3.91,
-      "transport_distance_m": 0.10979523
-    },
-    {
-      "active_fingers": 0,
-      "case": "y_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.08658997,
-      "peak_per_finger_force_n": 144.612878,
-      "success": false,
-      "thumb_time_s": 5.932,
-      "transport_distance_m": 0.14686581
-    },
-    {
-      "active_fingers": 0,
-      "case": "y_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 57.728803,
-      "success": false,
-      "thumb_time_s": 2.424,
-      "transport_distance_m": 0.07315676
-    },
-    {
-      "active_fingers": 0,
-      "case": "yaw_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.08658997,
-      "peak_per_finger_force_n": 21.233626,
-      "success": false,
-      "thumb_time_s": 1.596,
-      "transport_distance_m": 0.0657304
-    },
-    {
-      "active_fingers": 1,
-      "case": "yaw_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.05516394,
-      "peak_per_finger_force_n": 103.797041,
-      "success": false,
-      "thumb_time_s": 7.914,
-      "transport_distance_m": 0.04571201
-    },
-    {
-      "active_fingers": 0,
-      "case": "pitch_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 262.308117,
-      "success": false,
-      "thumb_time_s": 4.222,
-      "transport_distance_m": 0.02743223
-    },
-    {
-      "active_fingers": 0,
-      "case": "pitch_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 120.434367,
-      "success": false,
-      "thumb_time_s": 3.612,
-      "transport_distance_m": 0.11218209
-    },
-    {
-      "active_fingers": 0,
-      "case": "roll_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.08658997,
-      "peak_per_finger_force_n": 190.79005,
-      "success": false,
-      "thumb_time_s": 4.418,
-      "transport_distance_m": 0.11350596
-    },
-    {
-      "active_fingers": 0,
-      "case": "roll_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 190.445647,
-      "success": false,
-      "thumb_time_s": 3.86,
-      "transport_distance_m": 0.10816488
-    },
-    {
-      "active_fingers": 0,
-      "case": "mass_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.08647065,
-      "peak_per_finger_force_n": 190.79637,
-      "success": false,
-      "thumb_time_s": 7.028,
-      "transport_distance_m": 0.18288883
-    },
-    {
-      "active_fingers": 0,
-      "case": "mass_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.08656576,
-      "peak_per_finger_force_n": 190.841527,
-      "success": false,
-      "thumb_time_s": 5.562,
-      "transport_distance_m": 0.10237261
-    },
-    {
-      "active_fingers": 0,
-      "case": "friction_min",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.03748982,
-      "peak_per_finger_force_n": 182.120688,
-      "success": false,
-      "thumb_time_s": 8.138,
-      "transport_distance_m": 0.18486613
-    },
-    {
-      "active_fingers": 0,
-      "case": "friction_max",
-      "failure_reason": "insufficient_lift_height",
-      "lift_height_m": -0.086509,
-      "peak_per_finger_force_n": 194.633833,
-      "success": false,
-      "thumb_time_s": 5.894,
-      "transport_distance_m": 0.08547429
+  "initial_contacts": {
+    "cradle_contact_during_settle": true,
+    "floor_contact_during_settle": false,
+    "initial_contacts_after_mj_forward": [],
+    "max_initial_penetration_m": 0.0,
+    "max_initial_penetration_mm": 0.0,
+    "peak_settle_contact_force_n": 2.468991,
+    "settle_samples": [
+      {
+        "connector_pos": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "contact_pairs": [],
+        "time_s": 0.002
+      },
+      {
+        "connector_pos": [
+          -3.22e-05,
+          0.0,
+          0.0994887
+        ],
+        "contact_pairs": [
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.722674,
+            "pos": [
+              -0.006998,
+              -0.01,
+              0.086086
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.722674,
+            "pos": [
+              -0.006998,
+              0.01,
+              0.086086
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.67278,
+            "pos": [
+              0.005002,
+              -0.01,
+              0.086101
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.67278,
+            "pos": [
+              0.005002,
+              0.01,
+              0.086101
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.424892,
+            "pos": [
+              -0.058032,
+              -0.0,
+              0.087671
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.290103,
+            "pos": [
+              -0.025,
+              -0.0,
+              0.087713
+            ]
+          }
+        ],
+        "time_s": 0.102
+      },
+      {
+        "connector_pos": [
+          -1.11e-05,
+          0.0,
+          0.0995563
+        ],
+        "contact_pairs": [
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726109,
+            "pos": [
+              -0.006999,
+              -0.01,
+              0.086125
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726109,
+            "pos": [
+              -0.006999,
+              0.01,
+              0.086125
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679404,
+            "pos": [
+              0.005001,
+              -0.01,
+              0.08613
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679404,
+            "pos": [
+              0.005001,
+              0.01,
+              0.08613
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.423056,
+            "pos": [
+              -0.058011,
+              -0.0,
+              0.087753
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.296102,
+            "pos": [
+              -0.025,
+              -0.0,
+              0.087767
+            ]
+          }
+        ],
+        "time_s": 0.202
+      },
+      {
+        "connector_pos": [
+          -9.9e-06,
+          0.0,
+          0.0995594
+        ],
+        "contact_pairs": [
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726232,
+            "pos": [
+              -0.006999,
+              -0.01,
+              0.086127
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726232,
+            "pos": [
+              -0.006999,
+              0.01,
+              0.086127
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679545,
+            "pos": [
+              0.005001,
+              -0.01,
+              0.086132
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679545,
+            "pos": [
+              0.005001,
+              0.01,
+              0.086132
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.423492,
+            "pos": [
+              -0.05801,
+              -0.0,
+              0.087757
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.296486,
+            "pos": [
+              -0.025,
+              -0.0,
+              0.08777
+            ]
+          }
+        ],
+        "time_s": 0.302
+      },
+      {
+        "connector_pos": [
+          -9.8e-06,
+          0.0,
+          0.0995595
+        ],
+        "contact_pairs": [
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726237,
+            "pos": [
+              -0.006999,
+              -0.01,
+              0.086127
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.726237,
+            "pos": [
+              -0.006999,
+              0.01,
+              0.086127
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679552,
+            "pos": [
+              0.005001,
+              -0.01,
+              0.086132
+            ]
+          },
+          {
+            "geom1": "cradle_front_saddle_visual",
+            "geom2": "connector_shoulder",
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "normal_force_n": 0.679552,
+            "pos": [
+              0.005001,
+              0.01,
+              0.086132
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.423514,
+            "pos": [
+              -0.05801,
+              -0.0,
+              0.087757
+            ]
+          },
+          {
+            "geom1": "connector_handle",
+            "geom2": "cradle_saddle_visual",
+            "normal": [
+              -0.0,
+              0.0,
+              -1.0
+            ],
+            "normal_force_n": 0.296505,
+            "pos": [
+              -0.025,
+              -0.0,
+              0.08777
+            ]
+          }
+        ],
+        "time_s": 0.402
+      }
+    ],
+    "settled_center_displacement_m": 0.0004406,
+    "settled_connector_pos": [
+      -9.8e-06,
+      0.0,
+      0.0995595
+    ],
+    "suspected_penetration_check": {
+      "connector_handle_radius_m": 0.0118,
+      "connector_rail_z_center_difference_m": 0.011,
+      "cradle_rail_radius_m": 0.0028,
+      "rail_y_offset_m": 0.0104
     }
-  ],
-  "negative_controls": {
-    "no_thumb": "insufficient_lift_height",
-    "weak_grip": "insufficient_lift_height"
-  }
+  },
+  "scope": "phase2a_r1_nominal_recovery",
+  "sensor_calibration": {
+    "all_passed": true,
+    "records": {
+      "index": {
+        "dominant_sensor": "touch_index",
+        "expected_pad_connector_pair_present": true,
+        "expected_sensor": "touch_index",
+        "expected_touch_n": 0.465554,
+        "largest_other_touch_n": 0.0,
+        "max_touches_n": {
+          "index": 0.465554,
+          "little": 0.0,
+          "middle": 0.0,
+          "ring": 0.0,
+          "thumb": 0.0
+        },
+        "peak_actual_pad_force_n": 0.761321,
+        "physical_contact_pairs": [
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder",
+          "index_pad::connector_shoulder"
+        ],
+        "status": "PASS"
+      },
+      "little": {
+        "dominant_sensor": "touch_little",
+        "expected_pad_connector_pair_present": true,
+        "expected_sensor": "touch_little",
+        "expected_touch_n": 3.514935,
+        "largest_other_touch_n": 0.0,
+        "max_touches_n": {
+          "index": 0.0,
+          "little": 3.514935,
+          "middle": 0.0,
+          "ring": 0.0,
+          "thumb": 0.0
+        },
+        "peak_actual_pad_force_n": 4.310975,
+        "physical_contact_pairs": [
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder",
+          "little_pad::connector_shoulder"
+        ],
+        "status": "PASS"
+      },
+      "middle": {
+        "dominant_sensor": "touch_middle",
+        "expected_pad_connector_pair_present": true,
+        "expected_sensor": "touch_middle",
+        "expected_touch_n": 0.439218,
+        "largest_other_touch_n": 0.0,
+        "max_touches_n": {
+          "index": 0.0,
+          "little": 0.0,
+          "middle": 0.439218,
+          "ring": 0.0,
+          "thumb": 0.0
+        },
+        "peak_actual_pad_force_n": 0.939376,
+        "physical_contact_pairs": [
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder",
+          "middle_pad::connector_shoulder"
+        ],
+        "status": "PASS"
+      },
+      "ring": {
+        "dominant_sensor": "touch_ring",
+        "expected_pad_connector_pair_present": true,
+        "expected_sensor": "touch_ring",
+        "expected_touch_n": 1.34857,
+        "largest_other_touch_n": 0.0,
+        "max_touches_n": {
+          "index": 0.0,
+          "little": 0.0,
+          "middle": 0.0,
+          "ring": 1.34857,
+          "thumb": 0.0
+        },
+        "peak_actual_pad_force_n": 4.45178,
+        "physical_contact_pairs": [
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder",
+          "ring_pad::connector_shoulder"
+        ],
+        "status": "PASS"
+      },
+      "thumb": {
+        "dominant_sensor": "touch_thumb",
+        "expected_pad_connector_pair_present": true,
+        "expected_sensor": "touch_thumb",
+        "expected_touch_n": 2.195489,
+        "largest_other_touch_n": 0.0,
+        "max_touches_n": {
+          "index": 0.0,
+          "little": 0.0,
+          "middle": 0.0,
+          "ring": 0.0,
+          "thumb": 2.195489
+        },
+        "peak_actual_pad_force_n": 3.315552,
+        "physical_contact_pairs": [
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad",
+          "connector_handle::thumb_pad"
+        ],
+        "status": "PASS"
+      }
+    },
+    "scope": "phase2a_r1_physical_one_digit_calibration"
+  },
+  "stale_evidence": false
 }

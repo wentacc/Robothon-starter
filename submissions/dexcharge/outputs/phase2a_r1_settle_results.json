@@ -1,0 +1,2177 @@
+{
+  "attempts": 5,
+  "config_passive_settle_s": 0.5,
+  "floor_contact_count": 0,
+  "gate": "N0_passive_settle",
+  "max_initial_penetration_mm": 0.0,
+  "passed": true,
+  "peak_settle_contact_force_n": 2.468991,
+  "results": [
+    {
+      "cradle_contact_during_settle": true,
+      "floor_contact_during_settle": false,
+      "initial_contacts_after_mj_forward": [],
+      "max_initial_penetration_m": 0.0,
+      "max_initial_penetration_mm": 0.0,
+      "passed": true,
+      "peak_settle_contact_force_n": 2.468991,
+      "repeat": 1,
+      "settle_samples": [
+        {
+          "connector_pos": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "contact_pairs": [],
+          "time_s": 0.002
+        },
+        {
+          "connector_pos": [
+            -3.22e-05,
+            0.0,
+            0.0994887
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                -0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                -0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.424892,
+              "pos": [
+                -0.058032,
+                -0.0,
+                0.087671
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.290103,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087713
+              ]
+            }
+          ],
+          "time_s": 0.102
+        },
+        {
+          "connector_pos": [
+            -1.11e-05,
+            0.0,
+            0.0995563
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423056,
+              "pos": [
+                -0.058011,
+                -0.0,
+                0.087753
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296102,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087767
+              ]
+            }
+          ],
+          "time_s": 0.202
+        },
+        {
+          "connector_pos": [
+            -9.9e-06,
+            0.0,
+            0.0995594
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423492,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296486,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.302
+        },
+        {
+          "connector_pos": [
+            -9.8e-06,
+            0.0,
+            0.0995595
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423514,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296505,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.402
+        }
+      ],
+      "settled_center_displacement_m": 0.0004406,
+      "settled_connector_pos": [
+        -9.8e-06,
+        0.0,
+        0.0995595
+      ],
+      "suspected_penetration_check": {
+        "connector_handle_radius_m": 0.0118,
+        "connector_rail_z_center_difference_m": 0.011,
+        "cradle_rail_radius_m": 0.0028,
+        "rail_y_offset_m": 0.0104
+      }
+    },
+    {
+      "cradle_contact_during_settle": true,
+      "floor_contact_during_settle": false,
+      "initial_contacts_after_mj_forward": [],
+      "max_initial_penetration_m": 0.0,
+      "max_initial_penetration_mm": 0.0,
+      "passed": true,
+      "peak_settle_contact_force_n": 2.468991,
+      "repeat": 2,
+      "settle_samples": [
+        {
+          "connector_pos": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "contact_pairs": [],
+          "time_s": 0.002
+        },
+        {
+          "connector_pos": [
+            -3.22e-05,
+            0.0,
+            0.0994887
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                -0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                -0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.424892,
+              "pos": [
+                -0.058032,
+                -0.0,
+                0.087671
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.290103,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087713
+              ]
+            }
+          ],
+          "time_s": 0.102
+        },
+        {
+          "connector_pos": [
+            -1.11e-05,
+            0.0,
+            0.0995563
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423056,
+              "pos": [
+                -0.058011,
+                -0.0,
+                0.087753
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296102,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087767
+              ]
+            }
+          ],
+          "time_s": 0.202
+        },
+        {
+          "connector_pos": [
+            -9.9e-06,
+            0.0,
+            0.0995594
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423492,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296486,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.302
+        },
+        {
+          "connector_pos": [
+            -9.8e-06,
+            0.0,
+            0.0995595
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423514,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296505,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.402
+        }
+      ],
+      "settled_center_displacement_m": 0.0004406,
+      "settled_connector_pos": [
+        -9.8e-06,
+        0.0,
+        0.0995595
+      ],
+      "suspected_penetration_check": {
+        "connector_handle_radius_m": 0.0118,
+        "connector_rail_z_center_difference_m": 0.011,
+        "cradle_rail_radius_m": 0.0028,
+        "rail_y_offset_m": 0.0104
+      }
+    },
+    {
+      "cradle_contact_during_settle": true,
+      "floor_contact_during_settle": false,
+      "initial_contacts_after_mj_forward": [],
+      "max_initial_penetration_m": 0.0,
+      "max_initial_penetration_mm": 0.0,
+      "passed": true,
+      "peak_settle_contact_force_n": 2.468991,
+      "repeat": 3,
+      "settle_samples": [
+        {
+          "connector_pos": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "contact_pairs": [],
+          "time_s": 0.002
+        },
+        {
+          "connector_pos": [
+            -3.22e-05,
+            0.0,
+            0.0994887
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                -0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                -0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.424892,
+              "pos": [
+                -0.058032,
+                -0.0,
+                0.087671
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.290103,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087713
+              ]
+            }
+          ],
+          "time_s": 0.102
+        },
+        {
+          "connector_pos": [
+            -1.11e-05,
+            0.0,
+            0.0995563
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423056,
+              "pos": [
+                -0.058011,
+                -0.0,
+                0.087753
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296102,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087767
+              ]
+            }
+          ],
+          "time_s": 0.202
+        },
+        {
+          "connector_pos": [
+            -9.9e-06,
+            0.0,
+            0.0995594
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423492,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296486,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.302
+        },
+        {
+          "connector_pos": [
+            -9.8e-06,
+            0.0,
+            0.0995595
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423514,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296505,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.402
+        }
+      ],
+      "settled_center_displacement_m": 0.0004406,
+      "settled_connector_pos": [
+        -9.8e-06,
+        0.0,
+        0.0995595
+      ],
+      "suspected_penetration_check": {
+        "connector_handle_radius_m": 0.0118,
+        "connector_rail_z_center_difference_m": 0.011,
+        "cradle_rail_radius_m": 0.0028,
+        "rail_y_offset_m": 0.0104
+      }
+    },
+    {
+      "cradle_contact_during_settle": true,
+      "floor_contact_during_settle": false,
+      "initial_contacts_after_mj_forward": [],
+      "max_initial_penetration_m": 0.0,
+      "max_initial_penetration_mm": 0.0,
+      "passed": true,
+      "peak_settle_contact_force_n": 2.468991,
+      "repeat": 4,
+      "settle_samples": [
+        {
+          "connector_pos": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "contact_pairs": [],
+          "time_s": 0.002
+        },
+        {
+          "connector_pos": [
+            -3.22e-05,
+            0.0,
+            0.0994887
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                -0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                -0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.424892,
+              "pos": [
+                -0.058032,
+                -0.0,
+                0.087671
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.290103,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087713
+              ]
+            }
+          ],
+          "time_s": 0.102
+        },
+        {
+          "connector_pos": [
+            -1.11e-05,
+            0.0,
+            0.0995563
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423056,
+              "pos": [
+                -0.058011,
+                -0.0,
+                0.087753
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296102,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087767
+              ]
+            }
+          ],
+          "time_s": 0.202
+        },
+        {
+          "connector_pos": [
+            -9.9e-06,
+            0.0,
+            0.0995594
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423492,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296486,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.302
+        },
+        {
+          "connector_pos": [
+            -9.8e-06,
+            0.0,
+            0.0995595
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423514,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296505,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.402
+        }
+      ],
+      "settled_center_displacement_m": 0.0004406,
+      "settled_connector_pos": [
+        -9.8e-06,
+        0.0,
+        0.0995595
+      ],
+      "suspected_penetration_check": {
+        "connector_handle_radius_m": 0.0118,
+        "connector_rail_z_center_difference_m": 0.011,
+        "cradle_rail_radius_m": 0.0028,
+        "rail_y_offset_m": 0.0104
+      }
+    },
+    {
+      "cradle_contact_during_settle": true,
+      "floor_contact_during_settle": false,
+      "initial_contacts_after_mj_forward": [],
+      "max_initial_penetration_m": 0.0,
+      "max_initial_penetration_mm": 0.0,
+      "passed": true,
+      "peak_settle_contact_force_n": 2.468991,
+      "repeat": 5,
+      "settle_samples": [
+        {
+          "connector_pos": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "contact_pairs": [],
+          "time_s": 0.002
+        },
+        {
+          "connector_pos": [
+            -3.22e-05,
+            0.0,
+            0.0994887
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                -0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.722674,
+              "pos": [
+                -0.006998,
+                0.01,
+                0.086086
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                -0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.67278,
+              "pos": [
+                0.005002,
+                0.01,
+                0.086101
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.424892,
+              "pos": [
+                -0.058032,
+                -0.0,
+                0.087671
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.290103,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087713
+              ]
+            }
+          ],
+          "time_s": 0.102
+        },
+        {
+          "connector_pos": [
+            -1.11e-05,
+            0.0,
+            0.0995563
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726109,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086125
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679404,
+              "pos": [
+                0.005001,
+                0.01,
+                0.08613
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423056,
+              "pos": [
+                -0.058011,
+                -0.0,
+                0.087753
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296102,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.087767
+              ]
+            }
+          ],
+          "time_s": 0.202
+        },
+        {
+          "connector_pos": [
+            -9.9e-06,
+            0.0,
+            0.0995594
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726232,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679545,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423492,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296486,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.302
+        },
+        {
+          "connector_pos": [
+            -9.8e-06,
+            0.0,
+            0.0995595
+          ],
+          "contact_pairs": [
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                -0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.726237,
+              "pos": [
+                -0.006999,
+                0.01,
+                0.086127
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                -0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "cradle_front_saddle_visual",
+              "geom2": "connector_shoulder",
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "normal_force_n": 0.679552,
+              "pos": [
+                0.005001,
+                0.01,
+                0.086132
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.423514,
+              "pos": [
+                -0.05801,
+                -0.0,
+                0.087757
+              ]
+            },
+            {
+              "geom1": "connector_handle",
+              "geom2": "cradle_saddle_visual",
+              "normal": [
+                -0.0,
+                0.0,
+                -1.0
+              ],
+              "normal_force_n": 0.296505,
+              "pos": [
+                -0.025,
+                -0.0,
+                0.08777
+              ]
+            }
+          ],
+          "time_s": 0.402
+        }
+      ],
+      "settled_center_displacement_m": 0.0004406,
+      "settled_connector_pos": [
+        -9.8e-06,
+        0.0,
+        0.0995595
+      ],
+      "suspected_penetration_check": {
+        "connector_handle_radius_m": 0.0118,
+        "connector_rail_z_center_difference_m": 0.011,
+        "cradle_rail_radius_m": 0.0028,
+        "rail_y_offset_m": 0.0104
+      }
+    }
+  ],
+  "successes": 5
+}

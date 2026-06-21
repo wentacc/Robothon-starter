@@ -18,6 +18,7 @@ from .grasp_controller import (
     GraspObservation,
     GraspState,
     OpenLoopGraspBaseline,
+    pose,
 )
 from .hand_model import load_hand_model
 from .hand_sensors import (
@@ -175,14 +176,7 @@ def initialize_episode_state(
 
 
 def _initial_finger_open(config: dict[str, Any]) -> np.ndarray:
-    value = float(config["controller"]["open_finger_target"])
-    out = []
-    for digit in hand_names.DIGITS:
-        if digit == "thumb":
-            out.extend((0.08, value, value * 0.86, value * 0.72))
-        else:
-            out.extend((0.0, value, value * 0.92, value * 0.75))
-    return np.array(out, dtype=float)
+    return pose(config["controller"], "hand_home_open_pose")
 
 
 def make_observation(
@@ -227,11 +221,19 @@ def apply_tug_disturbance(
     *,
     active: bool,
     force_n: float,
-) -> None:
+) -> tuple[float, float, float]:
     connector_body = id_for(model, mujoco.mjtObj.mjOBJ_BODY, "free_connector")
     data.xfrc_applied[connector_body, :] = 0.0
     if active:
-        data.xfrc_applied[connector_body, 0] = -float(force_n)
+        axis = np.array(data.xmat[connector_body], dtype=float).reshape(3, 3)[:, 0]
+        connector_pos = frame_pos(model, data, "connector_frame")
+        palm_pos = frame_pos(model, data, "palm_frame")
+        if float(np.dot(axis, connector_pos - palm_pos)) < 0.0:
+            axis = -axis
+        force = axis * float(force_n)
+        data.xfrc_applied[connector_body, :3] = force
+        return tuple(float(v) for v in force)
+    return (0.0, 0.0, 0.0)
 
 
 def _success_failure_reason(metrics: dict[str, Any], success_cfg: dict[str, float]) -> str:
@@ -239,9 +241,9 @@ def _success_failure_reason(metrics: dict[str, Any], success_cfg: dict[str, floa
         return "connector_not_free_body"
     if metrics["has_connector_hand_equality"]:
         return "connector_hand_equality_present"
-    if metrics["thumb_contact_time_s"] < success_cfg["min_multifinger_hold_s"]:
+    if metrics["max_continuous_thumb_contact_s"] < success_cfg["min_multifinger_hold_s"]:
         return "thumb_contact_not_sustained"
-    if metrics["four_finger_contact_time_s"] < success_cfg["min_multifinger_hold_s"]:
+    if metrics["max_continuous_four_finger_contact_s"] < success_cfg["min_multifinger_hold_s"]:
         return "four_finger_contact_not_sustained"
     if metrics["lift_height_m"] < success_cfg["min_lift_height_m"]:
         return "insufficient_lift_height"
@@ -263,9 +265,11 @@ def _success_failure_reason(metrics: dict[str, Any], success_cfg: dict[str, floa
         return "nonfinite_state"
     if metrics["forbidden_state_mutation"]:
         return "forbidden_state_mutation"
-    if metrics["peak_per_finger_force_n"] > success_cfg["max_per_finger_force_n"]:
+    if metrics["proximal_connector_contact_count"] > 0:
+        return "non_pad_connector_contact"
+    if metrics["peak_actual_pad_force_n"] > success_cfg["max_per_finger_force_n"]:
         return "per_finger_force_limit"
-    if metrics["total_grasp_force_proxy_n"] > success_cfg["max_total_grasp_force_n"]:
+    if metrics["peak_total_actual_pad_force_n"] > success_cfg["max_total_grasp_force_n"]:
         return "total_force_limit"
     return "success"
 
@@ -290,9 +294,13 @@ def run_grasp_episode(
     model = load_hand_model()
     data = mujoco.MjData(model)
     initialize_episode_state(model, data, cfg, randomization)
+    settle_steps = int(round(float(cfg["simulation"].get("passive_settle_s", 0.0)) / float(cfg["simulation"]["timestep_s"])))
+    for _ in range(settle_steps):
+        mujoco.mj_step(model, data)
     controller_cls = CONTROLLER_TYPES[controller_name]
     controller = controller_cls(cfg["controller"])
     controller.reset()
+    controller.state_start_s = float(data.time)
 
     dt = float(cfg["simulation"]["timestep_s"])
     control_steps = max(1, int(round(float(cfg["simulation"]["control_dt_s"]) / dt)))
@@ -301,12 +309,21 @@ def run_grasp_episode(
     threshold = float(cfg["controller"]["touch_threshold_n"])
 
     contact_persistence = {digit: 0.0 for digit in hand_names.DIGITS}
-    four_finger_time = 0.0
+    cumulative_contact_time = {digit: 0.0 for digit in hand_names.DIGITS}
+    current_contact_time = {digit: 0.0 for digit in hand_names.DIGITS}
+    max_contact_time = {digit: 0.0 for digit in hand_names.DIGITS}
+    current_four_finger_time = 0.0
+    max_four_finger_time = 0.0
+    cumulative_four_finger_time = 0.0
     thumb_time = 0.0
     cradle_clear_time = 0.0
-    peak_per_finger = {digit: 0.0 for digit in hand_names.DIGITS}
-    total_grasp_force_proxy = 0.0
-    peak_total_grasp_force = 0.0
+    peak_pad_force = {digit: 0.0 for digit in hand_names.DIGITS}
+    peak_all_digit_force = {digit: 0.0 for digit in hand_names.DIGITS}
+    integrated_touch_signal = 0.0
+    peak_total_touch_signal = 0.0
+    peak_total_actual_pad_force = 0.0
+    proximal_contact_count = 0
+    max_active_finger_count = 0
     finite_pass = True
     object_dropped = False
     tug_active_time = 0.0
@@ -319,6 +336,7 @@ def run_grasp_episode(
     command_stream: list[dict[str, Any]] = []
     sample_stream: list[dict[str, Any]] = []
     contact_rows: list[dict[str, Any]] = []
+    tug_samples: list[dict[str, Any]] = []
     last_state: GraspState | None = None
     start = time.perf_counter()
 
@@ -353,33 +371,53 @@ def run_grasp_episode(
         if over_limit_tug:
             tug_force = 6.0
         tug_active = controller.state == GraspState.TUG_TEST
-        apply_tug_disturbance(model, data, active=tug_active, force_n=tug_force)
+        tug_vector = apply_tug_disturbance(model, data, active=tug_active, force_n=tug_force)
+        if tug_active:
+            tug_samples.append({"time_s": round(now, 5), "force_n": [round(float(v), 7) for v in tug_vector]})
         mujoco.mj_step(model, data)
 
         touches = fingertip_touches(model, data)
         active_fingers = [digit for digit, value in touches.items() if value >= threshold]
+        max_active_finger_count = max(max_active_finger_count, len(active_fingers))
         for digit in hand_names.DIGITS:
             if touches[digit] >= threshold:
                 contact_persistence[digit] += dt
+                cumulative_contact_time[digit] += dt
+                current_contact_time[digit] += dt
+                max_contact_time[digit] = max(max_contact_time[digit], current_contact_time[digit])
             else:
                 contact_persistence[digit] = 0.0
+                current_contact_time[digit] = 0.0
         if "thumb" in active_fingers:
             thumb_time += dt
         if len(active_fingers) >= 4 and "thumb" in active_fingers:
-            four_finger_time += dt
+            cumulative_four_finger_time += dt
+            current_four_finger_time += dt
+            max_four_finger_time = max(max_four_finger_time, current_four_finger_time)
+        else:
+            current_four_finger_time = 0.0
         audit = contact_audit(model, data)
-        for digit, force in audit.per_finger_contact_force.items():
-            peak_per_finger[digit] = max(peak_per_finger[digit], float(force), touches[digit])
+        for digit, force in audit.per_pad_contact_force.items():
+            peak_pad_force[digit] = max(peak_pad_force[digit], float(force))
+        for digit, force in audit.all_digit_connector_force.items():
+            peak_all_digit_force[digit] = max(peak_all_digit_force[digit], float(force))
+        proximal_contact_count += len(audit.proximal_connector_contact_pairs)
+        peak_total_actual_pad_force = max(peak_total_actual_pad_force, float(audit.total_actual_pad_contact_force_n))
         total_now = sum(float(v) for v in touches.values())
-        peak_total_grasp_force = max(peak_total_grasp_force, total_now)
-        total_grasp_force_proxy += total_now * dt
+        peak_total_touch_signal = max(peak_total_touch_signal, total_now)
+        integrated_touch_signal += total_now * dt
         finite_pass = finite_pass and finite_state(data)
         pose_metrics = relative_pose_metrics(model, data, reference)
         if pose_metrics["lift_height_m"] > 0.020 and not audit.connector_cradle_contact:
             cradle_clear_time += dt
         else:
             cradle_clear_time = 0.0
-        if pose_metrics["lift_height_m"] < -0.012 and now > 1.0:
+        floor_contact = any(
+            ("floor" in pair["geom1"] or "floor" in pair["geom2"])
+            and (pair["geom1"].startswith("connector_") or pair["geom2"].startswith("connector_"))
+            for pair in audit.pairs
+        )
+        if (pose_metrics["lift_height_m"] < -0.020 and now > float(cfg["simulation"].get("passive_settle_s", 0.0)) + 0.5) or floor_contact:
             object_dropped = True
         if tug_active:
             tug_active_time += dt
@@ -407,7 +445,10 @@ def run_grasp_episode(
                 "wrist": wrist_wrench(model, data),
                 "metrics": pose_metrics,
                 "cradle_contact": audit.connector_cradle_contact,
+                "actual_pad_force": audit.per_pad_contact_force,
+                "total_actual_pad_force_n": audit.total_actual_pad_contact_force_n,
                 "tug_force_n": tug_force if tug_active else 0.0,
+                "tug_force_vector_n": tug_vector,
                 "retry_count": controller.retry_count,
             }
             sample_stream.append(sample)
@@ -422,8 +463,12 @@ def run_grasp_episode(
     metrics: dict[str, Any] = {
         "free_body": True,
         "has_connector_hand_equality": _has_connector_hand_equality(model),
-        "thumb_contact_time_s": round(thumb_time, 6),
-        "four_finger_contact_time_s": round(four_finger_time, 6),
+        "thumb_contact_time_s": round(cumulative_contact_time["thumb"], 6),
+        "four_finger_contact_time_s": round(cumulative_four_finger_time, 6),
+        "max_continuous_thumb_contact_s": round(max_contact_time["thumb"], 6),
+        "max_continuous_four_finger_contact_s": round(max_four_finger_time, 6),
+        "per_digit_cumulative_contact_s": {k: round(v, 6) for k, v in cumulative_contact_time.items()},
+        "per_digit_max_continuous_contact_s": {k: round(v, 6) for k, v in max_contact_time.items()},
         "lift_height_m": final_pose["lift_height_m"],
         "cradle_clear_time_s": round(cradle_clear_time, 6),
         "transport_distance_m": final_pose["transport_distance_m"],
@@ -436,13 +481,21 @@ def run_grasp_episode(
         "object_dropped": object_dropped,
         "finite_state": finite_pass,
         "forbidden_state_mutation": False,
-        "peak_per_finger_force_n": round(max(peak_per_finger.values()), 6),
-        "per_finger_peak_force_n": {k: round(v, 6) for k, v in peak_per_finger.items()},
-        "total_grasp_force_proxy_n": round(peak_total_grasp_force, 6),
-        "integrated_grasp_force_time": round(total_grasp_force_proxy, 8),
+        "peak_per_finger_force_n": round(max(peak_pad_force.values()), 6),
+        "peak_actual_pad_force_n": round(max(peak_pad_force.values()), 6),
+        "per_finger_peak_force_n": {k: round(v, 6) for k, v in peak_pad_force.items()},
+        "per_digit_peak_actual_pad_force_n": {k: round(v, 6) for k, v in peak_pad_force.items()},
+        "per_digit_peak_all_digit_connector_force_n": {k: round(v, 6) for k, v in peak_all_digit_force.items()},
+        "total_grasp_force_proxy_n": round(peak_total_actual_pad_force, 6),
+        "peak_total_actual_pad_force_n": round(peak_total_actual_pad_force, 6),
+        "peak_total_touch_signal_n": round(peak_total_touch_signal, 6),
+        "integrated_touch_signal_time": round(integrated_touch_signal, 8),
+        "proximal_connector_contact_count": proximal_contact_count,
         "active_finger_count_final": sum(1 for value in fingertip_touches(model, data).values() if value >= threshold),
+        "max_active_finger_count": max_active_finger_count,
         "thumb_active_final": fingertip_touches(model, data)["thumb"] >= threshold,
         "cradle_contact_final": contact_audit(model, data).connector_cradle_contact,
+        "tug_samples": tug_samples,
     }
     reason = _success_failure_reason(metrics, success_cfg)
     success = reason == "success"

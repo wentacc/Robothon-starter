@@ -1,0 +1,1085 @@
+{
+  "closure_sweep": {
+    "closure_direction": {
+      "index": true,
+      "little": true,
+      "middle": true,
+      "ring": true,
+      "thumb": true
+    },
+    "passed": true,
+    "rows": [
+      {
+        "close_target_m": 0.0,
+        "connector_penetration_by_aabb": false,
+        "digit": "thumb",
+        "joint_limit_margin_m": 0.016,
+        "moves_toward_handle": null,
+        "signed_handle_surface_distance_m": 0.0098221,
+        "tip_position": [
+          -0.03,
+          0.024,
+          0.1055
+        ]
+      },
+      {
+        "close_target_m": 0.004,
+        "connector_penetration_by_aabb": false,
+        "digit": "thumb",
+        "joint_limit_margin_m": 0.012,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": 0.0045961,
+        "tip_position": [
+          -0.03,
+          0.0186,
+          0.1055
+        ]
+      },
+      {
+        "close_target_m": 0.008,
+        "connector_penetration_by_aabb": false,
+        "digit": "thumb",
+        "joint_limit_margin_m": 0.008,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0005,
+        "tip_position": [
+          -0.03,
+          0.0132,
+          0.1055
+        ]
+      },
+      {
+        "close_target_m": 0.012,
+        "connector_penetration_by_aabb": true,
+        "digit": "thumb",
+        "joint_limit_margin_m": 0.004,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0052559,
+        "tip_position": [
+          -0.03,
+          0.0078,
+          0.1055
+        ]
+      },
+      {
+        "close_target_m": 0.016,
+        "connector_penetration_by_aabb": true,
+        "digit": "thumb",
+        "joint_limit_margin_m": 0.0,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0087992,
+        "tip_position": [
+          -0.03,
+          0.0024,
+          0.1055
+        ]
+      },
+      {
+        "close_target_m": 0.0,
+        "connector_penetration_by_aabb": false,
+        "digit": "index",
+        "joint_limit_margin_m": 0.016,
+        "moves_toward_handle": null,
+        "signed_handle_surface_distance_m": 0.0098221,
+        "tip_position": [
+          -0.052,
+          -0.024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.004,
+        "connector_penetration_by_aabb": false,
+        "digit": "index",
+        "joint_limit_margin_m": 0.012,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": 0.0045961,
+        "tip_position": [
+          -0.052,
+          -0.0186,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.008,
+        "connector_penetration_by_aabb": false,
+        "digit": "index",
+        "joint_limit_margin_m": 0.008,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0005,
+        "tip_position": [
+          -0.052,
+          -0.0132,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.012,
+        "connector_penetration_by_aabb": true,
+        "digit": "index",
+        "joint_limit_margin_m": 0.004,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0052559,
+        "tip_position": [
+          -0.052,
+          -0.0078,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.016,
+        "connector_penetration_by_aabb": true,
+        "digit": "index",
+        "joint_limit_margin_m": 0.0,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0087992,
+        "tip_position": [
+          -0.052,
+          -0.0024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.0,
+        "connector_penetration_by_aabb": false,
+        "digit": "middle",
+        "joint_limit_margin_m": 0.016,
+        "moves_toward_handle": null,
+        "signed_handle_surface_distance_m": 0.0098221,
+        "tip_position": [
+          -0.037,
+          -0.024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.004,
+        "connector_penetration_by_aabb": false,
+        "digit": "middle",
+        "joint_limit_margin_m": 0.012,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": 0.0045961,
+        "tip_position": [
+          -0.037,
+          -0.0186,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.008,
+        "connector_penetration_by_aabb": false,
+        "digit": "middle",
+        "joint_limit_margin_m": 0.008,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0005,
+        "tip_position": [
+          -0.037,
+          -0.0132,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.012,
+        "connector_penetration_by_aabb": true,
+        "digit": "middle",
+        "joint_limit_margin_m": 0.004,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0052559,
+        "tip_position": [
+          -0.037,
+          -0.0078,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.016,
+        "connector_penetration_by_aabb": true,
+        "digit": "middle",
+        "joint_limit_margin_m": 0.0,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0087992,
+        "tip_position": [
+          -0.037,
+          -0.0024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.0,
+        "connector_penetration_by_aabb": false,
+        "digit": "ring",
+        "joint_limit_margin_m": 0.016,
+        "moves_toward_handle": null,
+        "signed_handle_surface_distance_m": 0.0098221,
+        "tip_position": [
+          -0.022,
+          -0.024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.004,
+        "connector_penetration_by_aabb": false,
+        "digit": "ring",
+        "joint_limit_margin_m": 0.012,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": 0.0045961,
+        "tip_position": [
+          -0.022,
+          -0.0186,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.008,
+        "connector_penetration_by_aabb": false,
+        "digit": "ring",
+        "joint_limit_margin_m": 0.008,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0005,
+        "tip_position": [
+          -0.022,
+          -0.0132,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.012,
+        "connector_penetration_by_aabb": true,
+        "digit": "ring",
+        "joint_limit_margin_m": 0.004,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0052559,
+        "tip_position": [
+          -0.022,
+          -0.0078,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.016,
+        "connector_penetration_by_aabb": true,
+        "digit": "ring",
+        "joint_limit_margin_m": 0.0,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0087992,
+        "tip_position": [
+          -0.022,
+          -0.0024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.0,
+        "connector_penetration_by_aabb": false,
+        "digit": "little",
+        "joint_limit_margin_m": 0.016,
+        "moves_toward_handle": null,
+        "signed_handle_surface_distance_m": 0.0098221,
+        "tip_position": [
+          -0.007,
+          -0.024,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.004,
+        "connector_penetration_by_aabb": false,
+        "digit": "little",
+        "joint_limit_margin_m": 0.012,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": 0.0045961,
+        "tip_position": [
+          -0.007,
+          -0.0186,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.008,
+        "connector_penetration_by_aabb": false,
+        "digit": "little",
+        "joint_limit_margin_m": 0.008,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0005,
+        "tip_position": [
+          -0.007,
+          -0.0132,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.012,
+        "connector_penetration_by_aabb": true,
+        "digit": "little",
+        "joint_limit_margin_m": 0.004,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0052559,
+        "tip_position": [
+          -0.007,
+          -0.0078,
+          0.0945
+        ]
+      },
+      {
+        "close_target_m": 0.016,
+        "connector_penetration_by_aabb": true,
+        "digit": "little",
+        "joint_limit_margin_m": 0.0,
+        "moves_toward_handle": true,
+        "signed_handle_surface_distance_m": -0.0087992,
+        "tip_position": [
+          -0.007,
+          -0.0024,
+          0.0945
+        ]
+      }
+    ]
+  },
+  "fingertip_layout": {
+    "minimum_non_thumb_station_separation_m": 0.015,
+    "minimum_non_thumb_station_separation_mm": 15.0,
+    "open_min_handle_clearance_m": 0.0098221,
+    "open_min_handle_clearance_mm": 9.822,
+    "passed": true,
+    "poses": {
+      "hand_adaptive_initial_contact_pose": {
+        "digits": {
+          "index": {
+            "handle_surface_distance_m": -0.0046758,
+            "pad_center": [
+              -0.052,
+              -0.0085,
+              0.0945
+            ],
+            "site_center": [
+              -0.052,
+              -0.0085,
+              0.0945
+            ]
+          },
+          "little": {
+            "handle_surface_distance_m": -0.0046758,
+            "pad_center": [
+              -0.007,
+              -0.0085,
+              0.0945
+            ],
+            "site_center": [
+              -0.007,
+              -0.0085,
+              0.0945
+            ]
+          },
+          "middle": {
+            "handle_surface_distance_m": -0.0046758,
+            "pad_center": [
+              -0.037,
+              -0.0085,
+              0.0945
+            ],
+            "site_center": [
+              -0.037,
+              -0.0085,
+              0.0945
+            ]
+          },
+          "ring": {
+            "handle_surface_distance_m": -0.0046758,
+            "pad_center": [
+              -0.022,
+              -0.0085,
+              0.0945
+            ],
+            "site_center": [
+              -0.022,
+              -0.0085,
+              0.0945
+            ]
+          },
+          "thumb": {
+            "handle_surface_distance_m": -0.0046758,
+            "pad_center": [
+              -0.03,
+              0.0085,
+              0.1055
+            ],
+            "site_center": [
+              -0.03,
+              0.0085,
+              0.1055
+            ]
+          }
+        },
+        "touch_site_overlaps": [
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "index"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "ring",
+              "little"
+            ]
+          }
+        ]
+      },
+      "hand_baseline_contact_pose": {
+        "digits": {
+          "index": {
+            "handle_surface_distance_m": -0.0058978,
+            "pad_center": [
+              -0.052,
+              -0.007,
+              0.0945
+            ],
+            "site_center": [
+              -0.052,
+              -0.007,
+              0.0945
+            ]
+          },
+          "little": {
+            "handle_surface_distance_m": -0.0058978,
+            "pad_center": [
+              -0.007,
+              -0.007,
+              0.0945
+            ],
+            "site_center": [
+              -0.007,
+              -0.007,
+              0.0945
+            ]
+          },
+          "middle": {
+            "handle_surface_distance_m": -0.0058978,
+            "pad_center": [
+              -0.037,
+              -0.007,
+              0.0945
+            ],
+            "site_center": [
+              -0.037,
+              -0.007,
+              0.0945
+            ]
+          },
+          "ring": {
+            "handle_surface_distance_m": -0.0058978,
+            "pad_center": [
+              -0.022,
+              -0.007,
+              0.0945
+            ],
+            "site_center": [
+              -0.022,
+              -0.007,
+              0.0945
+            ]
+          },
+          "thumb": {
+            "handle_surface_distance_m": -0.0058978,
+            "pad_center": [
+              -0.03,
+              0.007,
+              0.1055
+            ],
+            "site_center": [
+              -0.03,
+              0.007,
+              0.1055
+            ]
+          }
+        },
+        "touch_site_overlaps": [
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "index"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "ring",
+              "little"
+            ]
+          }
+        ]
+      },
+      "hand_home_open_pose": {
+        "digits": {
+          "index": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.052,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.052,
+              -0.024,
+              0.0945
+            ]
+          },
+          "little": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.007,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.007,
+              -0.024,
+              0.0945
+            ]
+          },
+          "middle": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.037,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.037,
+              -0.024,
+              0.0945
+            ]
+          },
+          "ring": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.022,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.022,
+              -0.024,
+              0.0945
+            ]
+          },
+          "thumb": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.03,
+              0.024,
+              0.1055
+            ],
+            "site_center": [
+              -0.03,
+              0.024,
+              0.1055
+            ]
+          }
+        },
+        "touch_site_overlaps": [
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "index"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "ring",
+              "little"
+            ]
+          }
+        ]
+      },
+      "hand_precontact_pose": {
+        "digits": {
+          "index": {
+            "handle_surface_distance_m": 0.0024977,
+            "pad_center": [
+              -0.052,
+              -0.0164,
+              0.0945
+            ],
+            "site_center": [
+              -0.052,
+              -0.0164,
+              0.0945
+            ]
+          },
+          "little": {
+            "handle_surface_distance_m": 0.0024977,
+            "pad_center": [
+              -0.007,
+              -0.0164,
+              0.0945
+            ],
+            "site_center": [
+              -0.007,
+              -0.0164,
+              0.0945
+            ]
+          },
+          "middle": {
+            "handle_surface_distance_m": 0.0024977,
+            "pad_center": [
+              -0.037,
+              -0.0164,
+              0.0945
+            ],
+            "site_center": [
+              -0.037,
+              -0.0164,
+              0.0945
+            ]
+          },
+          "ring": {
+            "handle_surface_distance_m": 0.0024977,
+            "pad_center": [
+              -0.022,
+              -0.0164,
+              0.0945
+            ],
+            "site_center": [
+              -0.022,
+              -0.0164,
+              0.0945
+            ]
+          },
+          "thumb": {
+            "handle_surface_distance_m": 0.0024977,
+            "pad_center": [
+              -0.03,
+              0.0164,
+              0.1055
+            ],
+            "site_center": [
+              -0.03,
+              0.0164,
+              0.1055
+            ]
+          }
+        },
+        "touch_site_overlaps": [
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "index"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "ring",
+              "little"
+            ]
+          }
+        ]
+      },
+      "hand_pregrasp_open_pose": {
+        "digits": {
+          "index": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.052,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.052,
+              -0.024,
+              0.0945
+            ]
+          },
+          "little": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.007,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.007,
+              -0.024,
+              0.0945
+            ]
+          },
+          "middle": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.037,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.037,
+              -0.024,
+              0.0945
+            ]
+          },
+          "ring": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.022,
+              -0.024,
+              0.0945
+            ],
+            "site_center": [
+              -0.022,
+              -0.024,
+              0.0945
+            ]
+          },
+          "thumb": {
+            "handle_surface_distance_m": 0.0098221,
+            "pad_center": [
+              -0.03,
+              0.024,
+              0.1055
+            ],
+            "site_center": [
+              -0.03,
+              0.024,
+              0.1055
+            ]
+          }
+        },
+        "touch_site_overlaps": [
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "index"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "thumb",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "middle"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "index",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "ring"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "middle",
+              "little"
+            ]
+          },
+          {
+            "overlap_volume_m3": 0.0,
+            "pair": [
+              "ring",
+              "little"
+            ]
+          }
+        ]
+      }
+    },
+    "precontact_clearance_max_m": 0.0024977,
+    "precontact_clearance_min_m": 0.0024977,
+    "precontact_clearance_range_mm": [
+      2.498,
+      2.498
+    ],
+    "touch_site_overlap_pairs": 0
+  },
+  "pregrasp_pose_source": "computed from current model/site positions at controller stage_pregrasp",
+  "stage_timing": {
+    "rows": [
+      {
+        "from": "stage_home",
+        "minimum_travel_time_s": 1.2,
+        "to": "stage_pregrasp"
+      },
+      {
+        "from": "stage_pregrasp",
+        "minimum_travel_time_s": 1.28,
+        "to": "stage_lift"
+      },
+      {
+        "from": "stage_lift",
+        "minimum_travel_time_s": 2.2,
+        "to": "stage_transport"
+      },
+      {
+        "from": "stage_transport",
+        "minimum_travel_time_s": 0.2,
+        "to": "stage_handoff"
+      }
+    ]
+  }
+}

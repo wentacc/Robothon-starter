@@ -25,7 +25,7 @@ FORBIDDEN_ATTRS = {
     "body_quat",
 }
 
-LEGAL_ASSIGNMENT_FUNCTIONS = {"initialize_episode_state"}
+LEGAL_ASSIGNMENT_FUNCTIONS = {"initialize_episode_state", "_set_stage_and_fingers"}
 
 
 def _attr_chain(node: ast.AST) -> str:

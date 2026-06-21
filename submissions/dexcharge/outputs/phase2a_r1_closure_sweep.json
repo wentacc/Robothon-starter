@@ -1,0 +1,337 @@
+{
+  "closure_direction": {
+    "index": true,
+    "little": true,
+    "middle": true,
+    "ring": true,
+    "thumb": true
+  },
+  "passed": true,
+  "rows": [
+    {
+      "close_target_m": 0.0,
+      "connector_penetration_by_aabb": false,
+      "digit": "thumb",
+      "joint_limit_margin_m": 0.016,
+      "moves_toward_handle": null,
+      "signed_handle_surface_distance_m": 0.0098221,
+      "tip_position": [
+        -0.03,
+        0.024,
+        0.1055
+      ]
+    },
+    {
+      "close_target_m": 0.004,
+      "connector_penetration_by_aabb": false,
+      "digit": "thumb",
+      "joint_limit_margin_m": 0.012,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": 0.0045961,
+      "tip_position": [
+        -0.03,
+        0.0186,
+        0.1055
+      ]
+    },
+    {
+      "close_target_m": 0.008,
+      "connector_penetration_by_aabb": false,
+      "digit": "thumb",
+      "joint_limit_margin_m": 0.008,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0005,
+      "tip_position": [
+        -0.03,
+        0.0132,
+        0.1055
+      ]
+    },
+    {
+      "close_target_m": 0.012,
+      "connector_penetration_by_aabb": true,
+      "digit": "thumb",
+      "joint_limit_margin_m": 0.004,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0052559,
+      "tip_position": [
+        -0.03,
+        0.0078,
+        0.1055
+      ]
+    },
+    {
+      "close_target_m": 0.016,
+      "connector_penetration_by_aabb": true,
+      "digit": "thumb",
+      "joint_limit_margin_m": 0.0,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0087992,
+      "tip_position": [
+        -0.03,
+        0.0024,
+        0.1055
+      ]
+    },
+    {
+      "close_target_m": 0.0,
+      "connector_penetration_by_aabb": false,
+      "digit": "index",
+      "joint_limit_margin_m": 0.016,
+      "moves_toward_handle": null,
+      "signed_handle_surface_distance_m": 0.0098221,
+      "tip_position": [
+        -0.052,
+        -0.024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.004,
+      "connector_penetration_by_aabb": false,
+      "digit": "index",
+      "joint_limit_margin_m": 0.012,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": 0.0045961,
+      "tip_position": [
+        -0.052,
+        -0.0186,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.008,
+      "connector_penetration_by_aabb": false,
+      "digit": "index",
+      "joint_limit_margin_m": 0.008,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0005,
+      "tip_position": [
+        -0.052,
+        -0.0132,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.012,
+      "connector_penetration_by_aabb": true,
+      "digit": "index",
+      "joint_limit_margin_m": 0.004,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0052559,
+      "tip_position": [
+        -0.052,
+        -0.0078,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.016,
+      "connector_penetration_by_aabb": true,
+      "digit": "index",
+      "joint_limit_margin_m": 0.0,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0087992,
+      "tip_position": [
+        -0.052,
+        -0.0024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.0,
+      "connector_penetration_by_aabb": false,
+      "digit": "middle",
+      "joint_limit_margin_m": 0.016,
+      "moves_toward_handle": null,
+      "signed_handle_surface_distance_m": 0.0098221,
+      "tip_position": [
+        -0.037,
+        -0.024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.004,
+      "connector_penetration_by_aabb": false,
+      "digit": "middle",
+      "joint_limit_margin_m": 0.012,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": 0.0045961,
+      "tip_position": [
+        -0.037,
+        -0.0186,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.008,
+      "connector_penetration_by_aabb": false,
+      "digit": "middle",
+      "joint_limit_margin_m": 0.008,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0005,
+      "tip_position": [
+        -0.037,
+        -0.0132,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.012,
+      "connector_penetration_by_aabb": true,
+      "digit": "middle",
+      "joint_limit_margin_m": 0.004,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0052559,
+      "tip_position": [
+        -0.037,
+        -0.0078,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.016,
+      "connector_penetration_by_aabb": true,
+      "digit": "middle",
+      "joint_limit_margin_m": 0.0,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0087992,
+      "tip_position": [
+        -0.037,
+        -0.0024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.0,
+      "connector_penetration_by_aabb": false,
+      "digit": "ring",
+      "joint_limit_margin_m": 0.016,
+      "moves_toward_handle": null,
+      "signed_handle_surface_distance_m": 0.0098221,
+      "tip_position": [
+        -0.022,
+        -0.024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.004,
+      "connector_penetration_by_aabb": false,
+      "digit": "ring",
+      "joint_limit_margin_m": 0.012,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": 0.0045961,
+      "tip_position": [
+        -0.022,
+        -0.0186,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.008,
+      "connector_penetration_by_aabb": false,
+      "digit": "ring",
+      "joint_limit_margin_m": 0.008,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0005,
+      "tip_position": [
+        -0.022,
+        -0.0132,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.012,
+      "connector_penetration_by_aabb": true,
+      "digit": "ring",
+      "joint_limit_margin_m": 0.004,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0052559,
+      "tip_position": [
+        -0.022,
+        -0.0078,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.016,
+      "connector_penetration_by_aabb": true,
+      "digit": "ring",
+      "joint_limit_margin_m": 0.0,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0087992,
+      "tip_position": [
+        -0.022,
+        -0.0024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.0,
+      "connector_penetration_by_aabb": false,
+      "digit": "little",
+      "joint_limit_margin_m": 0.016,
+      "moves_toward_handle": null,
+      "signed_handle_surface_distance_m": 0.0098221,
+      "tip_position": [
+        -0.007,
+        -0.024,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.004,
+      "connector_penetration_by_aabb": false,
+      "digit": "little",
+      "joint_limit_margin_m": 0.012,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": 0.0045961,
+      "tip_position": [
+        -0.007,
+        -0.0186,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.008,
+      "connector_penetration_by_aabb": false,
+      "digit": "little",
+      "joint_limit_margin_m": 0.008,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0005,
+      "tip_position": [
+        -0.007,
+        -0.0132,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.012,
+      "connector_penetration_by_aabb": true,
+      "digit": "little",
+      "joint_limit_margin_m": 0.004,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0052559,
+      "tip_position": [
+        -0.007,
+        -0.0078,
+        0.0945
+      ]
+    },
+    {
+      "close_target_m": 0.016,
+      "connector_penetration_by_aabb": true,
+      "digit": "little",
+      "joint_limit_margin_m": 0.0,
+      "moves_toward_handle": true,
+      "signed_handle_surface_distance_m": -0.0087992,
+      "tip_position": [
+        -0.007,
+        -0.0024,
+        0.0945
+      ]
+    }
+  ]
+}
