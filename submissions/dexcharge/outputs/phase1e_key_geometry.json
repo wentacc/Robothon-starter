@@ -1,0 +1,76 @@
+{
+  "added_geom_names": [],
+  "connector_key_rail_bounds_mm": {
+    "x": [
+      16.0,
+      44.0
+    ],
+    "y": [
+      3.2,
+      6.4
+    ],
+    "z": [
+      6.2,
+      11.4
+    ]
+  },
+  "correct_key_contact_pairs": {},
+  "correct_orientation_minimum_geometric_clearance_mm": 8.9,
+  "diagnostic_block_geom_names": [],
+  "inverted_key_rail_bounds_mm": {
+    "x": [
+      16.0,
+      44.0
+    ],
+    "y": [
+      -6.4,
+      -3.2
+    ],
+    "z": [
+      -11.4,
+      -6.2
+    ]
+  },
+  "inverted_orientation_geometric_interference_mm": 0.7,
+  "normal_geom_name_hash": "4cfe89f7aba89707fef6d7d1db6996598883eae5e8ad796c809ab422407eef27",
+  "normal_model_counts": {
+    "nbody": 16,
+    "ngeom": 29,
+    "njnt": 12,
+    "nsensor": 38,
+    "nu": 6
+  },
+  "removed_geom_names": [],
+  "same_geometry_as_normal": true,
+  "socket_anti_rotation_rib_bounds_mm": {
+    "x": [
+      -6.0,
+      6.0
+    ],
+    "y": [
+      -8.3,
+      -5.7
+    ],
+    "z": [
+      -12.9,
+      -10.7
+    ]
+  },
+  "target_correct_clearance_mm": 0.5,
+  "target_inverted_interference_mm": 0.5,
+  "wrong_key_blocking_pairs": [
+    "connector_key_rail :: socket_anti_rotation_rib"
+  ],
+  "wrong_key_contact_pairs": {
+    "connector_key_rail :: socket_anti_rotation_rib": 1.3894003122183236,
+    "connector_key_rail :: socket_bottom_leadin": 2.387792418800777
+  },
+  "wrong_key_geom_name_hash": "4cfe89f7aba89707fef6d7d1db6996598883eae5e8ad796c809ab422407eef27",
+  "wrong_key_model_counts": {
+    "nbody": 16,
+    "ngeom": 29,
+    "njnt": 12,
+    "nsensor": 38,
+    "nu": 6
+  }
+}

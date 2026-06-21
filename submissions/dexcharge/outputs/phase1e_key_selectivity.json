@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "blocking_contact_pairs": [],
+      "failure_reason": "success",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "orientation": "correct",
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "repetition": 0,
+      "roll_error_deg": -0.0,
+      "seed": 0,
+      "success": true,
+      "yaw_error_deg": -0.0
+    },
+    {
+      "blocking_contact_pairs": [],
+      "failure_reason": "success",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "orientation": "correct",
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "repetition": 1,
+      "roll_error_deg": -0.0,
+      "seed": 1,
+      "success": true,
+      "yaw_error_deg": -0.0
+    },
+    {
+      "blocking_contact_pairs": [],
+      "failure_reason": "success",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.04181893,
+      "lateral_error_m": 0.00051445,
+      "orientation": "correct",
+      "peak_contact_force_n": 3.07039781,
+      "pitch_error_deg": -1.57187094,
+      "repetition": 2,
+      "roll_error_deg": -0.0,
+      "seed": 2,
+      "success": true,
+      "yaw_error_deg": -0.0
+    },
+    {
+      "blocking_contact_pairs": [],
+      "failure_reason": "success",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03272771,
+      "lateral_error_m": 0.00224366,
+      "orientation": "correct",
+      "peak_contact_force_n": 3.17823234,
+      "pitch_error_deg": -2.37375249,
+      "repetition": null,
+      "roll_error_deg": -0.51503765,
+      "seed": 101,
+      "success": true,
+      "yaw_error_deg": -0.3039802
+    },
+    {
+      "blocking_contact_pairs": [],
+      "failure_reason": "success",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03226791,
+      "lateral_error_m": 0.00242908,
+      "orientation": "correct",
+      "peak_contact_force_n": 11.75964599,
+      "pitch_error_deg": -1.27204897,
+      "repetition": null,
+      "roll_error_deg": -0.44470771,
+      "seed": 105,
+      "success": true,
+      "yaw_error_deg": -0.98974989
+    },
+    {
+      "blocking_contact_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "failure_reason": "insufficient_insertion_depth",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03038232,
+      "lateral_error_m": 0.00393517,
+      "orientation": "wrong_180deg_roll",
+      "peak_contact_force_n": 6.31307841,
+      "pitch_error_deg": 1.10296833,
+      "repetition": 0,
+      "roll_error_deg": 179.65219689,
+      "seed": 1000,
+      "success": false,
+      "yaw_error_deg": 5.54207531
+    },
+    {
+      "blocking_contact_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "failure_reason": "insufficient_insertion_depth",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03038232,
+      "lateral_error_m": 0.00393517,
+      "orientation": "wrong_180deg_roll",
+      "peak_contact_force_n": 6.31307841,
+      "pitch_error_deg": 1.10296833,
+      "repetition": 1,
+      "roll_error_deg": 179.65219689,
+      "seed": 1001,
+      "success": false,
+      "yaw_error_deg": 5.54207531
+    },
+    {
+      "blocking_contact_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "failure_reason": "insufficient_insertion_depth",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03038232,
+      "lateral_error_m": 0.00393517,
+      "orientation": "wrong_180deg_roll",
+      "peak_contact_force_n": 6.31307841,
+      "pitch_error_deg": 1.10296833,
+      "repetition": 2,
+      "roll_error_deg": 179.65219689,
+      "seed": 1002,
+      "success": false,
+      "yaw_error_deg": 5.54207531
+    },
+    {
+      "blocking_contact_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "failure_reason": "insufficient_insertion_depth",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.03037463,
+      "lateral_error_m": 0.00496207,
+      "orientation": "wrong_180deg_roll",
+      "peak_contact_force_n": 6.13591303,
+      "pitch_error_deg": 0.83860539,
+      "repetition": null,
+      "roll_error_deg": 179.88456609,
+      "seed": 101,
+      "success": false,
+      "yaw_error_deg": 5.3023707
+    },
+    {
+      "blocking_contact_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "failure_reason": "insufficient_insertion_depth",
+      "finite_state": true,
+      "hard_force_violation": false,
+      "insertion_depth_m": 0.02316567,
+      "lateral_error_m": 0.01177548,
+      "orientation": "wrong_180deg_roll",
+      "peak_contact_force_n": 15.6116756,
+      "pitch_error_deg": -2.31894943,
+      "repetition": null,
+      "roll_error_deg": -179.96680296,
+      "seed": 105,
+      "success": false,
+      "yaw_error_deg": 1.75752887
+    }
+  ],
+  "correct_zero_successes": 3,
+  "failure_reasons": [],
+  "status": "PASS",
+  "wrong_key_max_depth_m": 0.03038232,
+  "wrong_key_roll_error_deg_range": [
+    -179.96680296,
+    179.88456609
+  ],
+  "wrong_zero_successes": 0
+}

@@ -1,6 +1,6 @@
 # PHASE 1 ENGINEERING EVIDENCE — NOT FINAL SUBMISSION
 
-DexCharge Phase 1C is an auditable MuJoCo physics spine plus evidence-integrity repair for blind tactile EV connector mating. It uses a temporary development fixture, not a dexterous hand.
+DexCharge Phase 1E is an auditable MuJoCo physics spine with functional connector/socket keying for blind tactile EV connector mating. It uses a temporary development fixture, not a dexterous hand.
 
 1. Smoke test:
 
@@ -41,9 +41,11 @@ Current full evaluation:
 - Paired improvement: +9.
 - Hard force violations: 0.
 - Validation: PASS.
-- Wrong-key negative control: PASS, task success false, depth 0.02739141 m.
+- Roll gate: PASS, roll/pitch/yaw all limited to 2.5 degrees.
+- Functional wrong-key negative control: PASS, identical socket geometry, task success false, depth 0.03038232 m, blocking pair `connector_key_rail :: socket_anti_rotation_rib`.
+- Key selectivity: correct nominal 3/3, wrong-key nominal 0/3.
 - Directional calibration: left/right/top/bottom PASS.
 - Deterministic replay: all 16 tactile seeds PASS.
-- Demo seed: 105, baseline FAIL and tactile PASS on the same perturbation.
+- Demo seed: 105, baseline FAIL and tactile PASS on the same perturbation, with frames captured from the authoritative episode executions.
 
 The final failed tactile seeds are 112, 115, and 116. They are retained as regression targets for future work.

@@ -4,7 +4,7 @@ import json
 import time
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import mujoco
 import numpy as np
@@ -37,6 +37,8 @@ CONTROLLER_TYPES = {
     "OpenLoopBaseline": OpenLoopBaseline,
     "BlindTactileController": BlindTactileController,
 }
+
+StepObserver = Callable[[dict[str, Any]], None]
 
 
 def initialize_episode_state(model: mujoco.MjModel, data: mujoco.MjData) -> None:
@@ -106,6 +108,7 @@ def _success_candidate(metrics: dict[str, float], peak_force: float, cfg: Phase1
         finite
         and metrics["insertion_depth_m"] >= cfg.success.min_insertion_depth_m
         and metrics["lateral_error_m"] <= cfg.success.max_lateral_error_m
+        and abs(metrics["roll_error_deg"]) <= cfg.success.max_roll_error_deg
         and abs(metrics["pitch_error_deg"]) <= cfg.success.max_pitch_yaw_error_deg
         and abs(metrics["yaw_error_deg"]) <= cfg.success.max_pitch_yaw_error_deg
         and peak_force <= cfg.success.max_contact_force_n
@@ -121,6 +124,7 @@ def run_episode(
     output_variant_xml: str | Path | None = None,
     perturbation_override: Perturbation | None = None,
     scene_variant: SceneVariant | None = None,
+    step_observer: StepObserver | None = None,
 ) -> dict[str, Any]:
     cfg = config or load_config()
     perturbation = perturbation_override or perturbation_from_seed(seed, cfg.perturbation)
@@ -212,10 +216,30 @@ def run_episode(
                     "compliance": {k: round(float(v), 7) for k, v in compliance.items()},
                     "insertion_depth_m": round(metrics["insertion_depth_m"], 7),
                     "lateral_error_m": round(metrics["lateral_error_m"], 7),
+                    "roll_error_deg": round(metrics["roll_error_deg"], 5),
                     "pitch_error_deg": round(metrics["pitch_error_deg"], 5),
                     "yaw_error_deg": round(metrics["yaw_error_deg"], 5),
                     "peak_contact_force_step_n": round(contacts.peak_force_n, 6),
                     "contact_count": contacts.contact_count,
+                }
+            )
+        if step_observer is not None:
+            step_observer(
+                {
+                    "terminal": False,
+                    "model": model,
+                    "data": data,
+                    "step": step,
+                    "time_s": float(data.time),
+                    "controller_state": controller.state.value,
+                    "last_command": [float(v) for v in last_cmd],
+                    "metrics": {k: float(v) for k, v in metrics.items()},
+                    "touch": {k: float(v) for k, v in touches.items()},
+                    "compliance": {k: float(v) for k, v in compliance.items()},
+                    "peak_contact_force_n": float(peak_force),
+                    "recovery_count": int(controller.recovery_count),
+                    "soft_backoff_count": int(getattr(controller, "soft_backoff_count", 0)),
+                    "outcome": None,
                 }
             )
         if seated_hold_s >= cfg.simulation.settle_time_s:
@@ -243,6 +267,8 @@ def run_episode(
             reason = "insufficient_insertion_depth"
         elif final_metrics["lateral_error_m"] > cfg.success.max_lateral_error_m:
             reason = "lateral_error_too_high"
+        elif abs(final_metrics["roll_error_deg"]) > cfg.success.max_roll_error_deg:
+            reason = "roll_error_too_high"
         else:
             reason = "orientation_or_hold_failed"
 
@@ -271,6 +297,33 @@ def run_episode(
         "wall_runtime_s": round(float(wall_runtime_s), 6),
         "config_hash": cfg.hash,
     }
+    if step_observer is not None:
+        terminal_touches = touch_vector(model, data)
+        terminal_compliance = compliance_positions(model, data)
+        step_observer(
+            {
+                "terminal": True,
+                "model": model,
+                "data": data,
+                "step": int(round(float(data.time) / dt)),
+                "time_s": float(data.time),
+                "controller_state": controller.state.value,
+                "last_command": [float(v) for v in last_cmd],
+                "metrics": {k: float(v) for k, v in final_metrics.items()},
+                "touch": {k: float(v) for k, v in terminal_touches.items()},
+                "compliance": {k: float(v) for k, v in terminal_compliance.items()},
+                "peak_contact_force_n": float(peak_force),
+                "recovery_count": int(controller.recovery_count),
+                "soft_backoff_count": int(getattr(controller, "soft_backoff_count", 0)),
+                "outcome": {
+                    "success": bool(success),
+                    "failure_reason": record["failure_reason"],
+                    "completion_time_s": completion_time_s,
+                    "final_time_s": record["final_time_s"],
+                },
+                "record": record,
+            }
+        )
     return record
 
 

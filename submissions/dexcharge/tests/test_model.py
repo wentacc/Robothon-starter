@@ -10,9 +10,10 @@ from dexcharge import names
 from dexcharge.config import PROJECT_ROOT, load_config
 from dexcharge.episode import initialize_episode_state
 from dexcharge.scene import WRONG_KEY_SCENE, load_model, model_counts, new_data, validate_required_objects
-from dexcharge.sensors import finite_state, touch_vector
+from dexcharge.sensors import finite_state, socket_local_xyz_errors_deg, touch_vector
 from dexcharge.scene import id_for
 from dexcharge.diagnose import run_directional_touch_calibration, run_wrong_key_negative_control
+from dexcharge.keying import run_key_selectivity, variant_structure
 
 
 class ModelTests(unittest.TestCase):
@@ -79,7 +80,12 @@ class ModelTests(unittest.TestCase):
     def test_wrong_key_scene_rotates_connector_about_insertion_axis(self) -> None:
         normal = load_model()
         wrong = load_model(variant=WRONG_KEY_SCENE)
-        self.assertNotEqual(normal.ngeom, wrong.ngeom)
+        structure = variant_structure()
+        self.assertTrue(structure["same_geometry_as_normal"])
+        self.assertEqual(normal.ngeom, wrong.ngeom)
+        self.assertEqual(structure["added_geom_names"], [])
+        self.assertEqual(structure["removed_geom_names"], [])
+        self.assertEqual(structure["diagnostic_block_geom_names"], [])
         normal_data = new_data(normal)
         wrong_data = new_data(wrong)
         initialize_episode_state(normal, normal_data)
@@ -95,6 +101,48 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertFalse(result["task_success"])
         self.assertLess(result["insertion_depth_m"], 0.032)
+        self.assertTrue(result["same_geometry_as_normal"])
+        self.assertIn("connector_key_rail :: socket_anti_rotation_rib", result["blocking_contact_pairs"])
+
+    def test_key_selectivity_matrix(self) -> None:
+        result = run_key_selectivity(load_config())
+        self.assertEqual(result["status"], "PASS", result["failure_reasons"])
+        self.assertEqual(result["correct_zero_successes"], 3)
+        self.assertEqual(result["wrong_zero_successes"], 0)
+        self.assertLess(result["wrong_key_max_depth_m"], 0.032)
+
+    def test_socket_local_roll_pitch_yaw_metric(self) -> None:
+        def rx(deg: float) -> np.ndarray:
+            rad = np.deg2rad(deg)
+            c, s = np.cos(rad), np.sin(rad)
+            return np.array([[1, 0, 0], [0, c, -s], [0, s, c]], dtype=float)
+
+        def ry(deg: float) -> np.ndarray:
+            rad = np.deg2rad(deg)
+            c, s = np.cos(rad), np.sin(rad)
+            return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], dtype=float)
+
+        def rz(deg: float) -> np.ndarray:
+            rad = np.deg2rad(deg)
+            c, s = np.cos(rad), np.sin(rad)
+            return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]], dtype=float)
+
+        identity = np.eye(3)
+        for deg in (180.0, -180.0, 5.0, 2.0):
+            out = socket_local_xyz_errors_deg(identity, rx(deg))
+            self.assertAlmostEqual(abs(out["roll_error_deg"]), abs(deg), places=5)
+        self.assertAlmostEqual(socket_local_xyz_errors_deg(identity, ry(5.0))["pitch_error_deg"], 5.0, places=5)
+        self.assertAlmostEqual(socket_local_xyz_errors_deg(identity, rz(5.0))["yaw_error_deg"], 5.0, places=5)
+        combined = socket_local_xyz_errors_deg(identity, rx(2.0) @ ry(-1.0) @ rz(1.5))
+        self.assertAlmostEqual(combined["roll_error_deg"], 2.0, places=5)
+        self.assertAlmostEqual(combined["pitch_error_deg"], -1.0, places=5)
+        self.assertAlmostEqual(combined["yaw_error_deg"], 1.5, places=5)
+        socket = rz(20.0) @ ry(3.0)
+        connector = socket @ rx(2.0) @ ry(1.0) @ rz(-1.0)
+        shifted = socket_local_xyz_errors_deg(socket, connector)
+        self.assertAlmostEqual(shifted["roll_error_deg"], 2.0, places=5)
+        self.assertAlmostEqual(shifted["pitch_error_deg"], 1.0, places=5)
+        self.assertAlmostEqual(shifted["yaw_error_deg"], -1.0, places=5)
 
     def test_left_sensor_calibration(self) -> None:
         result = run_directional_touch_calibration("left")

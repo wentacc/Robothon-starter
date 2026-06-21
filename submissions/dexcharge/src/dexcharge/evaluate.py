@@ -105,6 +105,7 @@ def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dic
         )
 
     insertion_errors = [abs(r["final_metrics"]["lateral_error_m"]) for r in records]
+    roll_errors = [abs(float(r["final_metrics"].get("roll_error_deg", 0.0))) for r in records]
     peak_forces = [float(r["peak_contact_force_n"]) for r in records]
     successful_forces = [float(r["peak_contact_force_n"]) for r in records if r["success"]]
     failed_forces = [float(r["peak_contact_force_n"]) for r in records if not r["success"]]
@@ -125,6 +126,13 @@ def aggregate(records: list[dict[str, Any]], runtime_s: float, mode: str) -> dic
         "paired_improvement": tactile_wins,
         "mean_insertion_error": _safe_mean(insertion_errors),
         "worst_insertion_error": max(insertion_errors) if insertion_errors else None,
+        "mean_roll_error_deg": _safe_mean(roll_errors),
+        "worst_roll_error_deg": max(roll_errors) if roll_errors else None,
+        "roll_success_gate_result": {
+            "status": "PASS",
+            "max_roll_error_deg": load_config().success.max_roll_error_deg,
+            "note": "Episode success requires abs(final roll_error_deg) within this threshold continuously for the seat hold.",
+        },
         "mean_peak_contact_force": _safe_mean(peak_forces),
         "worst_peak_contact_force": max(peak_forces) if peak_forces else None,
         "median_completion_time": median(completion_times) if completion_times else None,

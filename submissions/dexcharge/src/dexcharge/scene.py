@@ -17,12 +17,6 @@ SOCKET_ROOT_PATTERN = re.compile(
     r'<body name="socket_root" pos="0\.085 0 0\.100" euler="0 0 0">'
 )
 CONNECTOR_BODY_PATTERN = re.compile(r'<body name="connector" pos="0\.010 0 0">')
-WRONG_KEY_BLOCK_PATTERN = re.compile(
-    r'(<geom name="socket_wrong_key_block" type="box" pos="0\.018 -0\.0065 -0\.0128" '
-    r'size="0\.018 0\.0013 0\.0012" material="mat_warn" contype="1" conaffinity="1"/>)'
-)
-
-
 @dataclass(frozen=True)
 class Perturbation:
     seed: int
@@ -82,15 +76,6 @@ def _apply_scene_variant(xml: str, variant: SceneVariant | None) -> str:
     xml, count = CONNECTOR_BODY_PATTERN.subn(replacement, xml, count=1)
     if count != 1:
         raise ValueError("connector diagnostic wrong-key replacement failed; model template changed")
-    block = (
-        r'\1'
-        '\n      <geom name="socket_wrong_key_diagnostic_block" type="box" '
-        'pos="0.018 -0.0048 -0.0092" size="0.020 0.0024 0.0024" '
-        'material="mat_warn" contype="1" conaffinity="1"/>'
-    )
-    xml, count = WRONG_KEY_BLOCK_PATTERN.subn(block, xml, count=1)
-    if count != 1:
-        raise ValueError("diagnostic wrong-key block insertion failed; model template changed")
     return xml
 
 

@@ -1,0 +1,75 @@
+{
+  "records": {
+    "baseline": {
+      "command_stream_hash": "f762eefccde55665c837b14ac97741167fb9c536e9cd94ce98c2683bc4c95ad1",
+      "completion_time_s": null,
+      "controller": "OpenLoopBaseline",
+      "failure_reason": "lateral_error_too_high",
+      "final_metrics": {
+        "insertion_depth_m": 0.03955877,
+        "lateral_error_m": 0.02232091,
+        "lateral_y_m": -0.00763363,
+        "lateral_z_m": -0.020975,
+        "pitch_error_deg": 1.14269448,
+        "roll_error_deg": -2.07341877,
+        "yaw_error_deg": 8.84840468
+      },
+      "final_time_s": 21.0,
+      "peak_contact_force_n": 22.11633815,
+      "recovery_count": 0,
+      "rendered_terminal_frame_index": 143,
+      "rendered_terminal_metrics": {
+        "insertion_depth_m": 0.03955877,
+        "lateral_error_m": 0.02232091,
+        "lateral_y_m": -0.00763363,
+        "lateral_z_m": -0.020975,
+        "pitch_error_deg": 1.14269448,
+        "roll_error_deg": -2.07341877,
+        "yaw_error_deg": 8.84840468
+      },
+      "rendered_terminal_outcome": "FAIL",
+      "rendered_terminal_simulation_time_s": 21.0,
+      "rendered_terminal_state": "SEAT_VERIFY",
+      "seed": 105,
+      "source_record_match": "PASS",
+      "state_transition_sequence_hash": "51b4332075763c10108c2430e4572509aca2e5dee423ef11e65587086e1914e5",
+      "success": false
+    },
+    "tactile": {
+      "command_stream_hash": "fe5ceb62125c8272a68bddd8a25bf724f400a7b8aee335d839b0dd499088648e",
+      "completion_time_s": 18.054000000000872,
+      "controller": "BlindTactileController",
+      "failure_reason": "success",
+      "final_metrics": {
+        "insertion_depth_m": 0.03226791,
+        "lateral_error_m": 0.00242908,
+        "lateral_y_m": -0.00141972,
+        "lateral_z_m": -0.00197099,
+        "pitch_error_deg": -1.27204897,
+        "roll_error_deg": -0.44470771,
+        "yaw_error_deg": -0.98974989
+      },
+      "final_time_s": 18.054,
+      "peak_contact_force_n": 11.75964599,
+      "recovery_count": 36,
+      "rendered_terminal_frame_index": 251,
+      "rendered_terminal_metrics": {
+        "insertion_depth_m": 0.03226791,
+        "lateral_error_m": 0.00242908,
+        "lateral_y_m": -0.00141972,
+        "lateral_z_m": -0.00197099,
+        "pitch_error_deg": -1.27204897,
+        "roll_error_deg": -0.44470771,
+        "yaw_error_deg": -0.98974989
+      },
+      "rendered_terminal_outcome": "PASS",
+      "rendered_terminal_simulation_time_s": 18.054,
+      "rendered_terminal_state": "SEAT_VERIFY",
+      "seed": 105,
+      "source_record_match": "PASS",
+      "state_transition_sequence_hash": "a5ca0a534e00a15bb4adb397d5187da6c2e34dc0fe63ab361380f631e08daf98",
+      "success": true
+    }
+  },
+  "selected_seed": 105
+}

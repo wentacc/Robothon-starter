@@ -32,6 +32,7 @@ class SimulationConfig:
 class SuccessConfig:
     min_insertion_depth_m: float
     max_lateral_error_m: float
+    max_roll_error_deg: float
     max_pitch_yaw_error_deg: float
     max_contact_force_n: float
 
@@ -107,6 +108,7 @@ def load_config(path: str | Path | None = None) -> Phase1Config:
         success=SuccessConfig(
             min_insertion_depth_m=float(suc["min_insertion_depth_m"]),
             max_lateral_error_m=float(suc["max_lateral_error_m"]),
+            max_roll_error_deg=float(suc.get("max_roll_error_deg", suc["max_pitch_yaw_error_deg"])),
             max_pitch_yaw_error_deg=float(suc["max_pitch_yaw_error_deg"]),
             max_contact_force_n=float(suc["max_contact_force_n"]),
         ),

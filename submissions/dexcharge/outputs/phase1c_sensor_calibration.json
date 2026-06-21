@@ -1,4 +1,5 @@
 {
+  "all_peak_contact_forces_below_hard_threshold": true,
   "criteria": {
     "dominance_ratio_min": 1.5,
     "expected_physical_contact_pair_required": true,
@@ -844,7 +845,7 @@
       "expected_sensor": "top",
       "failure_reason": "none",
       "max_touch_bottom_n": 0.0,
-      "max_touch_left_n": 3.24545836,
+      "max_touch_left_n": 0.0,
       "max_touch_right_n": 10.9873379,
       "max_touch_top_n": 85.38573579,
       "opposite_sensor": "bottom",
@@ -860,20 +861,16 @@
           "pair": "connector_nose_top_chamfer :: socket_top_wall_left"
         },
         {
-          "max_force_n": 31.91262631,
-          "pair": "connector_nose :: socket_top_leadin"
-        },
-        {
           "max_force_n": 15.93163996,
           "pair": "connector_nose :: socket_top_wall_left"
         },
         {
-          "max_force_n": 3.62847713,
-          "pair": "connector_nose :: socket_left_wall"
+          "max_force_n": 14.13181358,
+          "pair": "connector_nose :: socket_top_leadin"
         },
         {
-          "max_force_n": 2.35295731,
-          "pair": "connector_nose :: socket_left_leadin"
+          "max_force_n": 8.48576849,
+          "pair": "connector_key_rail :: socket_top_wall_key_channel"
         }
       ],
       "status": "PASS",
@@ -901,8 +898,8 @@
           "touch": {
             "bottom": 0.0,
             "left": 0.0,
-            "right": 0.0,
-            "top": 0.0
+            "right": 3.631315,
+            "top": 10.134872
           }
         },
         {
@@ -910,8 +907,8 @@
           "touch": {
             "bottom": 0.0,
             "left": 0.0,
-            "right": 0.0,
-            "top": 0.0
+            "right": 1.601699,
+            "top": 7.480148
           }
         },
         {
@@ -920,7 +917,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 7.041445
           }
         },
         {
@@ -929,7 +926,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 6.753909
           }
         },
         {
@@ -938,7 +935,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 6.529532
           }
         },
         {
@@ -947,7 +944,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 5.662327
+            "top": 6.336108
           }
         },
         {
@@ -956,7 +953,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 6.356348
           }
         },
         {
@@ -965,7 +962,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 6.155971
           }
         },
         {
@@ -974,7 +971,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.118637
+            "top": 4.31638
           }
         },
         {
@@ -983,7 +980,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 4.169101
           }
         },
         {
@@ -992,7 +989,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 3.948637
           }
         },
         {
@@ -1001,7 +998,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.105223
+            "top": 3.641681
           }
         },
         {
@@ -1010,7 +1007,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.0
+            "top": 3.355563
           }
         },
         {
@@ -1019,7 +1016,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.153569
+            "top": 0.0
           }
         },
         {
@@ -1037,7 +1034,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.100661
+            "top": 0.0
           }
         },
         {
@@ -1046,7 +1043,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.148358
+            "top": 0.0
           }
         },
         {
@@ -1055,7 +1052,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.086541
+            "top": 0.0
           }
         },
         {
@@ -1064,7 +1061,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.086655
+            "top": 0.747624
           }
         },
         {
@@ -1073,7 +1070,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.08207
+            "top": 0.0
           }
         },
         {
@@ -1082,7 +1079,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.082324
+            "top": 0.0
           }
         },
         {
@@ -1091,7 +1088,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.082189
+            "top": 0.340458
           }
         },
         {
@@ -1100,7 +1097,7 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.082106
+            "top": 0.0
           }
         },
         {
@@ -1109,12 +1106,16 @@
             "bottom": 0.0,
             "left": 0.0,
             "right": 0.0,
-            "top": 0.082
+            "top": 0.0
           }
         }
       ]
     }
   },
+  "hard_task_contact_threshold_n": 120.0,
+  "max_peak_contact_force_n": 71.66098681,
+  "normal_controller_force_evidence": false,
   "records_not_identical": true,
+  "scope": "diagnostic_only",
   "status": "PASS"
 }

@@ -2,7 +2,7 @@
   "baseline_attempts": 16,
   "baseline_success_rate": 0.25,
   "baseline_successes": 4,
-  "configuration_hash": "50b0ddecd9a8ebf8",
+  "configuration_hash": "7dc5bd781e775f97",
   "controller_information_firewall_test_result": {
     "note": "ControllerObservation contains no socket pose, perturbation, seed lookup, raw sensordata, or evaluator success fields.",
     "status": "PASS"
@@ -17,8 +17,9 @@
           "lateral_error_m": 0.00224366,
           "lateral_y_m": -0.00210548,
           "lateral_z_m": -0.00077523,
-          "pitch_error_deg": -2.37635791,
-          "yaw_error_deg": -0.2828797
+          "pitch_error_deg": -2.37375249,
+          "roll_error_deg": -0.51503765,
+          "yaw_error_deg": -0.3039802
         },
         "peak_contact_force_n": 3.17823234,
         "recovery_count": 5,
@@ -30,12 +31,13 @@
         "command_stream_hash": "fc43a956111bbd6808a6983be1f37c37e7e95e572e931f991af1c7aaad9d341b",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03614455,
-          "lateral_error_m": 0.00104505,
-          "lateral_y_m": 0.00016589,
-          "lateral_z_m": -0.0010318,
-          "pitch_error_deg": -1.31679448,
-          "yaw_error_deg": -2.46506468
+          "insertion_depth_m": 0.03614502,
+          "lateral_error_m": 0.00104351,
+          "lateral_y_m": 0.00016649,
+          "lateral_z_m": -0.00103014,
+          "pitch_error_deg": -1.30041635,
+          "roll_error_deg": -0.50534162,
+          "yaw_error_deg": -2.47496033
         },
         "peak_contact_force_n": 14.53358727,
         "recovery_count": 6,
@@ -47,14 +49,15 @@
         "command_stream_hash": "7d04e569a2d5baf28f12b6a8ecab401caeee6abdc2f765b8bb745875425b3347",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03976263,
-          "lateral_error_m": 0.00205835,
-          "lateral_y_m": 0.00129573,
+          "insertion_depth_m": 0.03976267,
+          "lateral_error_m": 0.00205834,
+          "lateral_y_m": 0.00129572,
           "lateral_z_m": 0.00159934,
-          "pitch_error_deg": -1.89500673,
-          "yaw_error_deg": 0.07551902
+          "pitch_error_deg": -1.89539929,
+          "roll_error_deg": -0.31718584,
+          "yaw_error_deg": 0.06496622
         },
-        "peak_contact_force_n": 2.15208308,
+        "peak_contact_force_n": 2.1526714,
         "recovery_count": 37,
         "seed": 103,
         "state_transition_sequence_hash": "827c8ba0775f3809289e5009da1944ec0716731bc9f01899117085b517036cf4",
@@ -68,8 +71,9 @@
           "lateral_error_m": 0.00216468,
           "lateral_y_m": -0.00060221,
           "lateral_z_m": -0.00207923,
-          "pitch_error_deg": 0.50315234,
-          "yaw_error_deg": 2.10894471
+          "pitch_error_deg": 0.50601064,
+          "roll_error_deg": 0.06837376,
+          "yaw_error_deg": 2.10826102
         },
         "peak_contact_force_n": 11.53078146,
         "recovery_count": 3,
@@ -85,8 +89,9 @@
           "lateral_error_m": 0.00242908,
           "lateral_y_m": -0.00141972,
           "lateral_z_m": -0.00197099,
-          "pitch_error_deg": -1.27950434,
-          "yaw_error_deg": -0.98009224
+          "pitch_error_deg": -1.27204897,
+          "roll_error_deg": -0.44470771,
+          "yaw_error_deg": -0.98974989
         },
         "peak_contact_force_n": 11.75964599,
         "recovery_count": 36,
@@ -95,17 +100,18 @@
         "success": true
       },
       {
-        "command_stream_hash": "bc12496eae39dca0df2203362983775cf56e31030079ef779b92a3a544ee7650",
+        "command_stream_hash": "94579d2f3695eb2a5c34224da4b7bdc5dfbae0c0933033cc0c7115a6b6255a49",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03964416,
-          "lateral_error_m": 0.00141928,
-          "lateral_y_m": -0.00085406,
-          "lateral_z_m": -0.00113355,
-          "pitch_error_deg": -0.23249771,
-          "yaw_error_deg": 0.73469852
+          "insertion_depth_m": 0.03962051,
+          "lateral_error_m": 0.00142158,
+          "lateral_y_m": -0.00085652,
+          "lateral_z_m": -0.00113457,
+          "pitch_error_deg": -0.22901482,
+          "roll_error_deg": -0.04034315,
+          "yaw_error_deg": 0.73286591
         },
-        "peak_contact_force_n": 14.38060142,
+        "peak_contact_force_n": 16.60913125,
         "recovery_count": 9,
         "seed": 106,
         "state_transition_sequence_hash": "23d2be5e7d4bd354bf0675adbf749189656a295ab3fd60de16fbbd0eb9667fda",
@@ -115,12 +121,13 @@
         "command_stream_hash": "489629f7a519d76b2264b98285e52d4100d63864f9a62464195ae106e81c186d",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03930315,
-          "lateral_error_m": 0.00024055,
-          "lateral_y_m": 7.719e-05,
-          "lateral_z_m": -0.00022783,
-          "pitch_error_deg": -2.46374348,
-          "yaw_error_deg": 1.59524212
+          "insertion_depth_m": 0.03930114,
+          "lateral_error_m": 0.00026804,
+          "lateral_y_m": 0.00014141,
+          "lateral_z_m": -0.0002277,
+          "pitch_error_deg": -2.4527043,
+          "roll_error_deg": 0.41245026,
+          "yaw_error_deg": 1.75213259
         },
         "peak_contact_force_n": 2.75994376,
         "recovery_count": 29,
@@ -136,8 +143,9 @@
           "lateral_error_m": 0.00125665,
           "lateral_y_m": -0.00099557,
           "lateral_z_m": -0.00076682,
-          "pitch_error_deg": -1.76322199,
-          "yaw_error_deg": 0.35263746
+          "pitch_error_deg": -1.76171859,
+          "roll_error_deg": 0.24725811,
+          "yaw_error_deg": 0.36007526
         },
         "peak_contact_force_n": 16.52242212,
         "recovery_count": 9,
@@ -153,8 +161,9 @@
           "lateral_error_m": 0.00171382,
           "lateral_y_m": 0.00055967,
           "lateral_z_m": -0.00161986,
-          "pitch_error_deg": -1.29938993,
-          "yaw_error_deg": 0.04288827
+          "pitch_error_deg": -1.29915192,
+          "roll_error_deg": 0.29552387,
+          "yaw_error_deg": 0.04957815
         },
         "peak_contact_force_n": 8.92732621,
         "recovery_count": 4,
@@ -170,8 +179,9 @@
           "lateral_error_m": 0.0022281,
           "lateral_y_m": -0.00169656,
           "lateral_z_m": -0.00144433,
-          "pitch_error_deg": -2.05739713,
-          "yaw_error_deg": 1.35790878
+          "pitch_error_deg": -2.06218334,
+          "roll_error_deg": -0.17820197,
+          "yaw_error_deg": 1.35062735
         },
         "peak_contact_force_n": 3.78612148,
         "recovery_count": 5,
@@ -187,8 +197,9 @@
           "lateral_error_m": 0.00169418,
           "lateral_y_m": 0.00083969,
           "lateral_z_m": 0.00147145,
-          "pitch_error_deg": -1.96465023,
-          "yaw_error_deg": -0.70049266
+          "pitch_error_deg": -1.96483406,
+          "roll_error_deg": 0.00303918,
+          "yaw_error_deg": -0.69997666
         },
         "peak_contact_force_n": 2.81583802,
         "recovery_count": 0,
@@ -197,20 +208,21 @@
         "success": true
       },
       {
-        "command_stream_hash": "bea9139c040a58407db4548feecd7c67ebcdc9eb03c5d64e6f6e9554a7fb9057",
-        "failure_reason": "lateral_error_too_high",
+        "command_stream_hash": "f7ef94be81a2d987f40b28397b8f0e2b3fb1e42178656012ef30e735105c283b",
+        "failure_reason": "insufficient_insertion_depth",
         "final_metrics": {
-          "insertion_depth_m": 0.03968047,
-          "lateral_error_m": 0.02042483,
-          "lateral_y_m": 0.01028781,
-          "lateral_z_m": -0.01764468,
-          "pitch_error_deg": 2.22098909,
-          "yaw_error_deg": -5.99999751
+          "insertion_depth_m": 0.01505195,
+          "lateral_error_m": 0.01285289,
+          "lateral_y_m": 0.00746081,
+          "lateral_z_m": -0.01046581,
+          "pitch_error_deg": -1.6179449,
+          "roll_error_deg": 10.04689791,
+          "yaw_error_deg": -2.55167718
         },
-        "peak_contact_force_n": 13.63840358,
-        "recovery_count": 51,
+        "peak_contact_force_n": 10.90248297,
+        "recovery_count": 42,
         "seed": 112,
-        "state_transition_sequence_hash": "a9e4e3b8f86a98c7dcedf0ea54d36428ecabd7fb5178e32afb1cf87ab6edc76a",
+        "state_transition_sequence_hash": "203b00169f14c0fe70f0e14f140d11f161cdd490d3f4af1a06ec82afccf01469",
         "success": false
       },
       {
@@ -221,8 +233,9 @@
           "lateral_error_m": 0.00139951,
           "lateral_y_m": 0.00122912,
           "lateral_z_m": -0.00066925,
-          "pitch_error_deg": -1.46596622,
-          "yaw_error_deg": -0.16025117
+          "pitch_error_deg": -1.4655717,
+          "roll_error_deg": -0.14159764,
+          "yaw_error_deg": -0.16382076
         },
         "peak_contact_force_n": 3.97424295,
         "recovery_count": 1,
@@ -231,17 +244,18 @@
         "success": true
       },
       {
-        "command_stream_hash": "18d0ccb8de991c55da7a16228bcd94f02a973f76e4c5acca8f8b59d2e26eb11d",
+        "command_stream_hash": "a9c673df564de738dbe1d666c81da1cef1eb242e6f3c2e97a80eaf9ba843e770",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.04072429,
-          "lateral_error_m": 0.00205028,
-          "lateral_y_m": -0.0006886,
-          "lateral_z_m": 0.00193119,
-          "pitch_error_deg": -2.21891729,
-          "yaw_error_deg": 1.13802463
+          "insertion_depth_m": 0.04084719,
+          "lateral_error_m": 0.00185062,
+          "lateral_y_m": -0.0006349,
+          "lateral_z_m": 0.0017383,
+          "pitch_error_deg": -2.08591885,
+          "roll_error_deg": -0.09641756,
+          "yaw_error_deg": 1.18625706
         },
-        "peak_contact_force_n": 2.35908678,
+        "peak_contact_force_n": 4.18348705,
         "recovery_count": 0,
         "seed": 114,
         "state_transition_sequence_hash": "36f83855f70480aa4ac30a65d4580fc27a48b123c76e7d2b3b0fe4c62e493ab3",
@@ -255,8 +269,9 @@
           "lateral_error_m": 0.00196289,
           "lateral_y_m": -0.00190508,
           "lateral_z_m": 0.00047284,
-          "pitch_error_deg": -4.43027053,
-          "yaw_error_deg": -2.48642941
+          "pitch_error_deg": -4.44943127,
+          "roll_error_deg": 0.34948109,
+          "yaw_error_deg": -2.45192858
         },
         "peak_contact_force_n": 4.51498715,
         "recovery_count": 51,
@@ -265,20 +280,21 @@
         "success": false
       },
       {
-        "command_stream_hash": "88805fafa1ff092d4df422a1c740258c09a6224dc4c43a22527a1ef521217219",
-        "failure_reason": "lateral_error_too_high",
+        "command_stream_hash": "4c67ef8e764dd0793b3083c110240ff94f8cd56cceef034aa33362be7e4ce804",
+        "failure_reason": "orientation_or_hold_failed",
         "final_metrics": {
-          "insertion_depth_m": 0.04181853,
-          "lateral_error_m": 0.01953743,
-          "lateral_y_m": 0.00854025,
-          "lateral_z_m": -0.017572,
-          "pitch_error_deg": -2.95728611,
-          "yaw_error_deg": -8.38257413
+          "insertion_depth_m": 0.03794385,
+          "lateral_error_m": 0.00202448,
+          "lateral_y_m": -0.0019515,
+          "lateral_z_m": 0.00053867,
+          "pitch_error_deg": -4.42018687,
+          "roll_error_deg": -1.11204441,
+          "yaw_error_deg": -7.03946648
         },
-        "peak_contact_force_n": 7.90855781,
-        "recovery_count": 51,
+        "peak_contact_force_n": 11.14296323,
+        "recovery_count": 38,
         "seed": 116,
-        "state_transition_sequence_hash": "a9e4e3b8f86a98c7dcedf0ea54d36428ecabd7fb5178e32afb1cf87ab6edc76a",
+        "state_transition_sequence_hash": "4c3d1b5fd78a3bf6de7e816977c3d99c0c9990841112fcae33103e6d1556259f",
         "success": false
       }
     ],
@@ -310,8 +326,9 @@
           "lateral_error_m": 0.00224366,
           "lateral_y_m": -0.00210548,
           "lateral_z_m": -0.00077523,
-          "pitch_error_deg": -2.37635791,
-          "yaw_error_deg": -0.2828797
+          "pitch_error_deg": -2.37375249,
+          "roll_error_deg": -0.51503765,
+          "yaw_error_deg": -0.3039802
         },
         "peak_contact_force_n": 3.17823234,
         "recovery_count": 5,
@@ -323,12 +340,13 @@
         "command_stream_hash": "fc43a956111bbd6808a6983be1f37c37e7e95e572e931f991af1c7aaad9d341b",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03614455,
-          "lateral_error_m": 0.00104505,
-          "lateral_y_m": 0.00016589,
-          "lateral_z_m": -0.0010318,
-          "pitch_error_deg": -1.31679448,
-          "yaw_error_deg": -2.46506468
+          "insertion_depth_m": 0.03614502,
+          "lateral_error_m": 0.00104351,
+          "lateral_y_m": 0.00016649,
+          "lateral_z_m": -0.00103014,
+          "pitch_error_deg": -1.30041635,
+          "roll_error_deg": -0.50534162,
+          "yaw_error_deg": -2.47496033
         },
         "peak_contact_force_n": 14.53358727,
         "recovery_count": 6,
@@ -340,14 +358,15 @@
         "command_stream_hash": "7d04e569a2d5baf28f12b6a8ecab401caeee6abdc2f765b8bb745875425b3347",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03976263,
-          "lateral_error_m": 0.00205835,
-          "lateral_y_m": 0.00129573,
+          "insertion_depth_m": 0.03976267,
+          "lateral_error_m": 0.00205834,
+          "lateral_y_m": 0.00129572,
           "lateral_z_m": 0.00159934,
-          "pitch_error_deg": -1.89500673,
-          "yaw_error_deg": 0.07551902
+          "pitch_error_deg": -1.89539929,
+          "roll_error_deg": -0.31718584,
+          "yaw_error_deg": 0.06496622
         },
-        "peak_contact_force_n": 2.15208308,
+        "peak_contact_force_n": 2.1526714,
         "recovery_count": 37,
         "seed": 103,
         "state_transition_sequence_hash": "827c8ba0775f3809289e5009da1944ec0716731bc9f01899117085b517036cf4",
@@ -361,8 +380,9 @@
           "lateral_error_m": 0.00216468,
           "lateral_y_m": -0.00060221,
           "lateral_z_m": -0.00207923,
-          "pitch_error_deg": 0.50315234,
-          "yaw_error_deg": 2.10894471
+          "pitch_error_deg": 0.50601064,
+          "roll_error_deg": 0.06837376,
+          "yaw_error_deg": 2.10826102
         },
         "peak_contact_force_n": 11.53078146,
         "recovery_count": 3,
@@ -378,8 +398,9 @@
           "lateral_error_m": 0.00242908,
           "lateral_y_m": -0.00141972,
           "lateral_z_m": -0.00197099,
-          "pitch_error_deg": -1.27950434,
-          "yaw_error_deg": -0.98009224
+          "pitch_error_deg": -1.27204897,
+          "roll_error_deg": -0.44470771,
+          "yaw_error_deg": -0.98974989
         },
         "peak_contact_force_n": 11.75964599,
         "recovery_count": 36,
@@ -388,17 +409,18 @@
         "success": true
       },
       {
-        "command_stream_hash": "bc12496eae39dca0df2203362983775cf56e31030079ef779b92a3a544ee7650",
+        "command_stream_hash": "94579d2f3695eb2a5c34224da4b7bdc5dfbae0c0933033cc0c7115a6b6255a49",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03964416,
-          "lateral_error_m": 0.00141928,
-          "lateral_y_m": -0.00085406,
-          "lateral_z_m": -0.00113355,
-          "pitch_error_deg": -0.23249771,
-          "yaw_error_deg": 0.73469852
+          "insertion_depth_m": 0.03962051,
+          "lateral_error_m": 0.00142158,
+          "lateral_y_m": -0.00085652,
+          "lateral_z_m": -0.00113457,
+          "pitch_error_deg": -0.22901482,
+          "roll_error_deg": -0.04034315,
+          "yaw_error_deg": 0.73286591
         },
-        "peak_contact_force_n": 14.38060142,
+        "peak_contact_force_n": 16.60913125,
         "recovery_count": 9,
         "seed": 106,
         "state_transition_sequence_hash": "23d2be5e7d4bd354bf0675adbf749189656a295ab3fd60de16fbbd0eb9667fda",
@@ -408,12 +430,13 @@
         "command_stream_hash": "489629f7a519d76b2264b98285e52d4100d63864f9a62464195ae106e81c186d",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.03930315,
-          "lateral_error_m": 0.00024055,
-          "lateral_y_m": 7.719e-05,
-          "lateral_z_m": -0.00022783,
-          "pitch_error_deg": -2.46374348,
-          "yaw_error_deg": 1.59524212
+          "insertion_depth_m": 0.03930114,
+          "lateral_error_m": 0.00026804,
+          "lateral_y_m": 0.00014141,
+          "lateral_z_m": -0.0002277,
+          "pitch_error_deg": -2.4527043,
+          "roll_error_deg": 0.41245026,
+          "yaw_error_deg": 1.75213259
         },
         "peak_contact_force_n": 2.75994376,
         "recovery_count": 29,
@@ -429,8 +452,9 @@
           "lateral_error_m": 0.00125665,
           "lateral_y_m": -0.00099557,
           "lateral_z_m": -0.00076682,
-          "pitch_error_deg": -1.76322199,
-          "yaw_error_deg": 0.35263746
+          "pitch_error_deg": -1.76171859,
+          "roll_error_deg": 0.24725811,
+          "yaw_error_deg": 0.36007526
         },
         "peak_contact_force_n": 16.52242212,
         "recovery_count": 9,
@@ -446,8 +470,9 @@
           "lateral_error_m": 0.00171382,
           "lateral_y_m": 0.00055967,
           "lateral_z_m": -0.00161986,
-          "pitch_error_deg": -1.29938993,
-          "yaw_error_deg": 0.04288827
+          "pitch_error_deg": -1.29915192,
+          "roll_error_deg": 0.29552387,
+          "yaw_error_deg": 0.04957815
         },
         "peak_contact_force_n": 8.92732621,
         "recovery_count": 4,
@@ -463,8 +488,9 @@
           "lateral_error_m": 0.0022281,
           "lateral_y_m": -0.00169656,
           "lateral_z_m": -0.00144433,
-          "pitch_error_deg": -2.05739713,
-          "yaw_error_deg": 1.35790878
+          "pitch_error_deg": -2.06218334,
+          "roll_error_deg": -0.17820197,
+          "yaw_error_deg": 1.35062735
         },
         "peak_contact_force_n": 3.78612148,
         "recovery_count": 5,
@@ -480,8 +506,9 @@
           "lateral_error_m": 0.00169418,
           "lateral_y_m": 0.00083969,
           "lateral_z_m": 0.00147145,
-          "pitch_error_deg": -1.96465023,
-          "yaw_error_deg": -0.70049266
+          "pitch_error_deg": -1.96483406,
+          "roll_error_deg": 0.00303918,
+          "yaw_error_deg": -0.69997666
         },
         "peak_contact_force_n": 2.81583802,
         "recovery_count": 0,
@@ -490,20 +517,21 @@
         "success": true
       },
       {
-        "command_stream_hash": "bea9139c040a58407db4548feecd7c67ebcdc9eb03c5d64e6f6e9554a7fb9057",
-        "failure_reason": "lateral_error_too_high",
+        "command_stream_hash": "f7ef94be81a2d987f40b28397b8f0e2b3fb1e42178656012ef30e735105c283b",
+        "failure_reason": "insufficient_insertion_depth",
         "final_metrics": {
-          "insertion_depth_m": 0.03968047,
-          "lateral_error_m": 0.02042483,
-          "lateral_y_m": 0.01028781,
-          "lateral_z_m": -0.01764468,
-          "pitch_error_deg": 2.22098909,
-          "yaw_error_deg": -5.99999751
+          "insertion_depth_m": 0.01505195,
+          "lateral_error_m": 0.01285289,
+          "lateral_y_m": 0.00746081,
+          "lateral_z_m": -0.01046581,
+          "pitch_error_deg": -1.6179449,
+          "roll_error_deg": 10.04689791,
+          "yaw_error_deg": -2.55167718
         },
-        "peak_contact_force_n": 13.63840358,
-        "recovery_count": 51,
+        "peak_contact_force_n": 10.90248297,
+        "recovery_count": 42,
         "seed": 112,
-        "state_transition_sequence_hash": "a9e4e3b8f86a98c7dcedf0ea54d36428ecabd7fb5178e32afb1cf87ab6edc76a",
+        "state_transition_sequence_hash": "203b00169f14c0fe70f0e14f140d11f161cdd490d3f4af1a06ec82afccf01469",
         "success": false
       },
       {
@@ -514,8 +542,9 @@
           "lateral_error_m": 0.00139951,
           "lateral_y_m": 0.00122912,
           "lateral_z_m": -0.00066925,
-          "pitch_error_deg": -1.46596622,
-          "yaw_error_deg": -0.16025117
+          "pitch_error_deg": -1.4655717,
+          "roll_error_deg": -0.14159764,
+          "yaw_error_deg": -0.16382076
         },
         "peak_contact_force_n": 3.97424295,
         "recovery_count": 1,
@@ -524,17 +553,18 @@
         "success": true
       },
       {
-        "command_stream_hash": "18d0ccb8de991c55da7a16228bcd94f02a973f76e4c5acca8f8b59d2e26eb11d",
+        "command_stream_hash": "a9c673df564de738dbe1d666c81da1cef1eb242e6f3c2e97a80eaf9ba843e770",
         "failure_reason": "success",
         "final_metrics": {
-          "insertion_depth_m": 0.04072429,
-          "lateral_error_m": 0.00205028,
-          "lateral_y_m": -0.0006886,
-          "lateral_z_m": 0.00193119,
-          "pitch_error_deg": -2.21891729,
-          "yaw_error_deg": 1.13802463
+          "insertion_depth_m": 0.04084719,
+          "lateral_error_m": 0.00185062,
+          "lateral_y_m": -0.0006349,
+          "lateral_z_m": 0.0017383,
+          "pitch_error_deg": -2.08591885,
+          "roll_error_deg": -0.09641756,
+          "yaw_error_deg": 1.18625706
         },
-        "peak_contact_force_n": 2.35908678,
+        "peak_contact_force_n": 4.18348705,
         "recovery_count": 0,
         "seed": 114,
         "state_transition_sequence_hash": "36f83855f70480aa4ac30a65d4580fc27a48b123c76e7d2b3b0fe4c62e493ab3",
@@ -548,8 +578,9 @@
           "lateral_error_m": 0.00196289,
           "lateral_y_m": -0.00190508,
           "lateral_z_m": 0.00047284,
-          "pitch_error_deg": -4.43027053,
-          "yaw_error_deg": -2.48642941
+          "pitch_error_deg": -4.44943127,
+          "roll_error_deg": 0.34948109,
+          "yaw_error_deg": -2.45192858
         },
         "peak_contact_force_n": 4.51498715,
         "recovery_count": 51,
@@ -558,43 +589,45 @@
         "success": false
       },
       {
-        "command_stream_hash": "88805fafa1ff092d4df422a1c740258c09a6224dc4c43a22527a1ef521217219",
-        "failure_reason": "lateral_error_too_high",
+        "command_stream_hash": "4c67ef8e764dd0793b3083c110240ff94f8cd56cceef034aa33362be7e4ce804",
+        "failure_reason": "orientation_or_hold_failed",
         "final_metrics": {
-          "insertion_depth_m": 0.04181853,
-          "lateral_error_m": 0.01953743,
-          "lateral_y_m": 0.00854025,
-          "lateral_z_m": -0.017572,
-          "pitch_error_deg": -2.95728611,
-          "yaw_error_deg": -8.38257413
+          "insertion_depth_m": 0.03794385,
+          "lateral_error_m": 0.00202448,
+          "lateral_y_m": -0.0019515,
+          "lateral_z_m": 0.00053867,
+          "pitch_error_deg": -4.42018687,
+          "roll_error_deg": -1.11204441,
+          "yaw_error_deg": -7.03946648
         },
-        "peak_contact_force_n": 7.90855781,
-        "recovery_count": 51,
+        "peak_contact_force_n": 11.14296323,
+        "recovery_count": 38,
         "seed": 116,
-        "state_transition_sequence_hash": "a9e4e3b8f86a98c7dcedf0ea54d36428ecabd7fb5178e32afb1cf87ab6edc76a",
+        "state_transition_sequence_hash": "4c3d1b5fd78a3bf6de7e816977c3d99c0c9990841112fcae33103e6d1556259f",
         "success": false
       }
     ],
     "status": "PASS"
   },
-  "evaluation_wall_clock_runtime_s": 24.786079,
+  "evaluation_wall_clock_runtime_s": 25.469552,
   "failed_rollout_force_statistics": {
     "count": 15,
     "max": 22.11633815,
-    "mean": 10.014158074,
+    "mean": 10.106011074000001,
     "min": 2.88115632
   },
   "finite_state_pass_count": 32,
-  "git_commit_sha": "35621a8d5d87d3a08c087289bc5c4a98358c9876",
+  "git_commit_sha": "908d7696d21fed370c8a89a77af47e23b6f9987a",
   "hard_threshold_violation_count": 0,
   "insertion_progress_statistics": {
     "count": 32,
     "max": 0.04248725,
-    "mean": 0.0369679759375,
-    "min": 0.03226184
+    "mean": 0.0353516871875,
+    "min": 0.01505195
   },
-  "mean_insertion_error": 0.0060972353125,
-  "mean_peak_contact_force": 8.44927773625,
+  "mean_insertion_error": 0.0051225190625,
+  "mean_peak_contact_force": 8.619006280625,
+  "mean_roll_error_deg": 0.9239556653125001,
   "median_completion_time": 5.435999999999623,
   "mode": "full",
   "model_counts": {
@@ -612,7 +645,7 @@
   "paired_improvement": 9,
   "paired_rows": [
     {
-      "baseline_depth_m": 0.03519883,
+      "baseline_depth_m": 0.03521408,
       "baseline_peak_force_n": 6.38861242,
       "baseline_reason": "success",
       "baseline_success": true,
@@ -625,12 +658,12 @@
       "tactile_win": false
     },
     {
-      "baseline_depth_m": 0.03248333,
-      "baseline_peak_force_n": 9.2649329,
-      "baseline_reason": "lateral_error_too_high",
+      "baseline_depth_m": 0.01585157,
+      "baseline_peak_force_n": 10.14424309,
+      "baseline_reason": "insufficient_insertion_depth",
       "baseline_success": false,
       "seed": 102,
-      "tactile_depth_m": 0.03614455,
+      "tactile_depth_m": 0.03614502,
       "tactile_peak_force_n": 14.53358727,
       "tactile_reason": "success",
       "tactile_recoveries": 6,
@@ -643,17 +676,17 @@
       "baseline_reason": "lateral_error_too_high",
       "baseline_success": false,
       "seed": 103,
-      "tactile_depth_m": 0.03976263,
-      "tactile_peak_force_n": 2.15208308,
+      "tactile_depth_m": 0.03976267,
+      "tactile_peak_force_n": 2.1526714,
       "tactile_reason": "success",
       "tactile_recoveries": 37,
       "tactile_success": true,
       "tactile_win": true
     },
     {
-      "baseline_depth_m": 0.03388175,
+      "baseline_depth_m": 0.0284754,
       "baseline_peak_force_n": 13.5032291,
-      "baseline_reason": "lateral_error_too_high",
+      "baseline_reason": "insufficient_insertion_depth",
       "baseline_success": false,
       "seed": 104,
       "tactile_depth_m": 0.03301001,
@@ -664,7 +697,7 @@
       "tactile_win": true
     },
     {
-      "baseline_depth_m": 0.0368862,
+      "baseline_depth_m": 0.03955877,
       "baseline_peak_force_n": 22.11633815,
       "baseline_reason": "lateral_error_too_high",
       "baseline_success": false,
@@ -682,8 +715,8 @@
       "baseline_reason": "orientation_or_hold_failed",
       "baseline_success": false,
       "seed": 106,
-      "tactile_depth_m": 0.03964416,
-      "tactile_peak_force_n": 14.38060142,
+      "tactile_depth_m": 0.03962051,
+      "tactile_peak_force_n": 16.60913125,
       "tactile_reason": "success",
       "tactile_recoveries": 9,
       "tactile_success": true,
@@ -695,7 +728,7 @@
       "baseline_reason": "orientation_or_hold_failed",
       "baseline_success": false,
       "seed": 107,
-      "tactile_depth_m": 0.03930315,
+      "tactile_depth_m": 0.03930114,
       "tactile_peak_force_n": 2.75994376,
       "tactile_reason": "success",
       "tactile_recoveries": 29,
@@ -703,9 +736,9 @@
       "tactile_win": true
     },
     {
-      "baseline_depth_m": 0.03249195,
+      "baseline_depth_m": 0.02853093,
       "baseline_peak_force_n": 8.70996429,
-      "baseline_reason": "lateral_error_too_high",
+      "baseline_reason": "insufficient_insertion_depth",
       "baseline_success": false,
       "seed": 108,
       "tactile_depth_m": 0.03642246,
@@ -729,7 +762,7 @@
       "tactile_win": true
     },
     {
-      "baseline_depth_m": 0.03453652,
+      "baseline_depth_m": 0.03453204,
       "baseline_peak_force_n": 9.31365816,
       "baseline_reason": "success",
       "baseline_success": true,
@@ -760,10 +793,10 @@
       "baseline_reason": "lateral_error_too_high",
       "baseline_success": false,
       "seed": 112,
-      "tactile_depth_m": 0.03968047,
-      "tactile_peak_force_n": 13.63840358,
-      "tactile_reason": "lateral_error_too_high",
-      "tactile_recoveries": 51,
+      "tactile_depth_m": 0.01505195,
+      "tactile_peak_force_n": 10.90248297,
+      "tactile_reason": "insufficient_insertion_depth",
+      "tactile_recoveries": 42,
       "tactile_success": false,
       "tactile_win": false
     },
@@ -786,8 +819,8 @@
       "baseline_reason": "success",
       "baseline_success": true,
       "seed": 114,
-      "tactile_depth_m": 0.04072429,
-      "tactile_peak_force_n": 2.35908678,
+      "tactile_depth_m": 0.04084719,
+      "tactile_peak_force_n": 4.18348705,
       "tactile_reason": "success",
       "tactile_recoveries": 0,
       "tactile_success": true,
@@ -812,10 +845,10 @@
       "baseline_reason": "lateral_error_too_high",
       "baseline_success": false,
       "seed": 116,
-      "tactile_depth_m": 0.04181853,
-      "tactile_peak_force_n": 7.90855781,
-      "tactile_reason": "lateral_error_too_high",
-      "tactile_recoveries": 51,
+      "tactile_depth_m": 0.03794385,
+      "tactile_peak_force_n": 11.14296323,
+      "tactile_reason": "orientation_or_hold_failed",
+      "tactile_recoveries": 38,
       "tactile_success": false,
       "tactile_win": false
     }
@@ -842,12 +875,17 @@
     4,
     5,
     0,
-    51,
+    42,
     1,
     0,
     51,
-    51
+    38
   ],
+  "roll_success_gate_result": {
+    "max_roll_error_deg": 2.5,
+    "note": "Episode success requires abs(final roll_error_deg) within this threshold continuously for the seat hold.",
+    "status": "PASS"
+  },
   "sensor_active_episodes": 15,
   "sensor_calibration_result": {
     "directions": {
@@ -858,21 +896,22 @@
     },
     "status": "PASS"
   },
-  "soft_threshold_reaction_count": 2,
+  "soft_threshold_reaction_count": 5,
   "successful_rollout_force_statistics": {
     "count": 17,
-    "max": 16.52242212,
-    "mean": 7.068500967647059,
-    "min": 2.15208308
+    "max": 16.60913125,
+    "mean": 7.306943227647059,
+    "min": 2.1526714
   },
   "tactile_attempts": 16,
   "tactile_success_rate": 0.8125,
   "tactile_successes": 13,
-  "total_recovery_events": 297,
-  "worst_insertion_error": 0.02297098,
+  "total_recovery_events": 275,
+  "worst_insertion_error": 0.02232091,
   "worst_peak_contact_force": 22.11633815,
+  "worst_roll_error_deg": 10.04689791,
   "wrong_key_negative_control_result": {
-    "insertion_depth_m": 0.02739141,
+    "insertion_depth_m": 0.03038232,
     "note": "Diagnostic-only wrong-key scene is recorded in outputs/phase1c_wrong_key_negative_control.json.",
     "status": "PASS",
     "task_success": false

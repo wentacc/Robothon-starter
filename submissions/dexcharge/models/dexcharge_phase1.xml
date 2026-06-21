@@ -85,7 +85,7 @@
                               <geom name="connector_nose" type="box" pos="0.032 0 0" size="0.014 0.0062 0.0062" material="mat_connector" contype="1" conaffinity="1"/>
                               <geom name="connector_nose_top_chamfer" type="box" pos="0.045 0 0.0047" euler="0 -0.32 0" size="0.006 0.0058 0.0013" material="mat_connector" contype="1" conaffinity="1"/>
                               <geom name="connector_nose_bottom_chamfer" type="box" pos="0.045 0 -0.0047" euler="0 0.32 0" size="0.006 0.0058 0.0013" material="mat_connector" contype="1" conaffinity="1"/>
-                              <geom name="connector_key_rail" type="box" pos="0.030 0.0048 0.0088" size="0.014 0.0016 0.0011" material="mat_key" contype="1" conaffinity="1"/>
+                              <geom name="connector_key_rail" type="box" pos="0.030 0.0048 0.0088" size="0.014 0.0016 0.0026" material="mat_key" contype="1" conaffinity="1"/>
                               <geom name="connector_orientation_marker" type="box" pos="0.002 -0.0104 0.0104" size="0.005 0.0012 0.0012" material="mat_key" contype="0" conaffinity="0"/>
                               <site name="connector_frame" pos="0 0 0" size="0.003" rgba="0 1 0 1"/>
                               <site name="connector_tip" pos="0.048 0 0" size="0.003" rgba="1 0 0 1"/>
@@ -119,7 +119,7 @@
       <geom name="socket_top_wall_left" type="capsule" fromto="-0.020 -0.0060 0.0122 0.052 -0.0060 0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
       <geom name="socket_top_wall_key_channel" type="capsule" fromto="-0.020 0.0078 0.0165 0.052 0.0078 0.0165" size="0.0015" material="mat_socket" contype="1" conaffinity="1"/>
       <geom name="socket_bottom_wall" type="capsule" fromto="-0.020 0 -0.0122 0.052 0 -0.0122" size="0.0020" material="mat_socket" contype="1" conaffinity="1"/>
-      <geom name="socket_wrong_key_block" type="box" pos="0.018 -0.0065 -0.0128" size="0.018 0.0013 0.0012" material="mat_warn" contype="1" conaffinity="1"/>
+      <geom name="socket_anti_rotation_rib" type="box" pos="0.000 -0.0070 -0.0118" size="0.0060 0.0013 0.0011" material="mat_warn" contype="1" conaffinity="1"/>
       <geom name="socket_seating_stop_top" type="box" pos="0.056 0 0.0165" size="0.0025 0.018 0.0022" material="mat_warn" contype="1" conaffinity="1"/>
       <geom name="socket_seating_stop_bottom" type="box" pos="0.056 0 -0.0165" size="0.0025 0.018 0.0022" material="mat_warn" contype="1" conaffinity="1"/>
       <geom name="socket_key_visual" type="box" pos="-0.032 0.0078 0.0145" size="0.010 0.004 0.001" material="mat_key" contype="0" conaffinity="0"/>

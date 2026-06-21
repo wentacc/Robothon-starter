@@ -1,6 +1,340 @@
 {
   "passed": true,
   "quality_gate_details": {
+    "demo_records": {
+      "records": {
+        "baseline": {
+          "command_stream_hash": "f762eefccde55665c837b14ac97741167fb9c536e9cd94ce98c2683bc4c95ad1",
+          "completion_time_s": null,
+          "controller": "OpenLoopBaseline",
+          "failure_reason": "lateral_error_too_high",
+          "final_metrics": {
+            "insertion_depth_m": 0.03955877,
+            "lateral_error_m": 0.02232091,
+            "lateral_y_m": -0.00763363,
+            "lateral_z_m": -0.020975,
+            "pitch_error_deg": 1.14269448,
+            "roll_error_deg": -2.07341877,
+            "yaw_error_deg": 8.84840468
+          },
+          "final_time_s": 21.0,
+          "peak_contact_force_n": 22.11633815,
+          "recovery_count": 0,
+          "rendered_terminal_frame_index": 143,
+          "rendered_terminal_metrics": {
+            "insertion_depth_m": 0.03955877,
+            "lateral_error_m": 0.02232091,
+            "lateral_y_m": -0.00763363,
+            "lateral_z_m": -0.020975,
+            "pitch_error_deg": 1.14269448,
+            "roll_error_deg": -2.07341877,
+            "yaw_error_deg": 8.84840468
+          },
+          "rendered_terminal_outcome": "FAIL",
+          "rendered_terminal_simulation_time_s": 21.0,
+          "rendered_terminal_state": "SEAT_VERIFY",
+          "seed": 105,
+          "source_record_match": "PASS",
+          "state_transition_sequence_hash": "51b4332075763c10108c2430e4572509aca2e5dee423ef11e65587086e1914e5",
+          "success": false
+        },
+        "tactile": {
+          "command_stream_hash": "fe5ceb62125c8272a68bddd8a25bf724f400a7b8aee335d839b0dd499088648e",
+          "completion_time_s": 18.054000000000872,
+          "controller": "BlindTactileController",
+          "failure_reason": "success",
+          "final_metrics": {
+            "insertion_depth_m": 0.03226791,
+            "lateral_error_m": 0.00242908,
+            "lateral_y_m": -0.00141972,
+            "lateral_z_m": -0.00197099,
+            "pitch_error_deg": -1.27204897,
+            "roll_error_deg": -0.44470771,
+            "yaw_error_deg": -0.98974989
+          },
+          "final_time_s": 18.054,
+          "peak_contact_force_n": 11.75964599,
+          "recovery_count": 36,
+          "rendered_terminal_frame_index": 251,
+          "rendered_terminal_metrics": {
+            "insertion_depth_m": 0.03226791,
+            "lateral_error_m": 0.00242908,
+            "lateral_y_m": -0.00141972,
+            "lateral_z_m": -0.00197099,
+            "pitch_error_deg": -1.27204897,
+            "roll_error_deg": -0.44470771,
+            "yaw_error_deg": -0.98974989
+          },
+          "rendered_terminal_outcome": "PASS",
+          "rendered_terminal_simulation_time_s": 18.054,
+          "rendered_terminal_state": "SEAT_VERIFY",
+          "seed": 105,
+          "source_record_match": "PASS",
+          "state_transition_sequence_hash": "a5ca0a534e00a15bb4adb397d5187da6c2e34dc0fe63ab361380f631e08daf98",
+          "success": true
+        }
+      },
+      "selected_seed": 105
+    },
+    "key_geometry": {
+      "added_geom_names": [],
+      "connector_key_rail_bounds_mm": {
+        "x": [
+          16.0,
+          44.0
+        ],
+        "y": [
+          3.2,
+          6.4
+        ],
+        "z": [
+          6.2,
+          11.4
+        ]
+      },
+      "correct_key_contact_pairs": {},
+      "correct_orientation_minimum_geometric_clearance_mm": 8.9,
+      "diagnostic_block_geom_names": [],
+      "inverted_key_rail_bounds_mm": {
+        "x": [
+          16.0,
+          44.0
+        ],
+        "y": [
+          -6.4,
+          -3.2
+        ],
+        "z": [
+          -11.4,
+          -6.2
+        ]
+      },
+      "inverted_orientation_geometric_interference_mm": 0.7,
+      "normal_geom_name_hash": "4cfe89f7aba89707fef6d7d1db6996598883eae5e8ad796c809ab422407eef27",
+      "normal_model_counts": {
+        "nbody": 16,
+        "ngeom": 29,
+        "njnt": 12,
+        "nsensor": 38,
+        "nu": 6
+      },
+      "removed_geom_names": [],
+      "same_geometry_as_normal": true,
+      "socket_anti_rotation_rib_bounds_mm": {
+        "x": [
+          -6.0,
+          6.0
+        ],
+        "y": [
+          -8.3,
+          -5.7
+        ],
+        "z": [
+          -12.9,
+          -10.7
+        ]
+      },
+      "target_correct_clearance_mm": 0.5,
+      "target_inverted_interference_mm": 0.5,
+      "wrong_key_blocking_pairs": [
+        "connector_key_rail :: socket_anti_rotation_rib"
+      ],
+      "wrong_key_contact_pairs": {
+        "connector_key_rail :: socket_anti_rotation_rib": 1.3894003122183236,
+        "connector_key_rail :: socket_bottom_leadin": 2.387792418800777
+      },
+      "wrong_key_geom_name_hash": "4cfe89f7aba89707fef6d7d1db6996598883eae5e8ad796c809ab422407eef27",
+      "wrong_key_model_counts": {
+        "nbody": 16,
+        "ngeom": 29,
+        "njnt": 12,
+        "nsensor": 38,
+        "nu": 6
+      }
+    },
+    "key_selectivity": {
+      "cases": [
+        {
+          "blocking_contact_pairs": [],
+          "failure_reason": "success",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.04181893,
+          "lateral_error_m": 0.00051445,
+          "orientation": "correct",
+          "peak_contact_force_n": 3.07039781,
+          "pitch_error_deg": -1.57187094,
+          "repetition": 0,
+          "roll_error_deg": -0.0,
+          "seed": 0,
+          "success": true,
+          "yaw_error_deg": -0.0
+        },
+        {
+          "blocking_contact_pairs": [],
+          "failure_reason": "success",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.04181893,
+          "lateral_error_m": 0.00051445,
+          "orientation": "correct",
+          "peak_contact_force_n": 3.07039781,
+          "pitch_error_deg": -1.57187094,
+          "repetition": 1,
+          "roll_error_deg": -0.0,
+          "seed": 1,
+          "success": true,
+          "yaw_error_deg": -0.0
+        },
+        {
+          "blocking_contact_pairs": [],
+          "failure_reason": "success",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.04181893,
+          "lateral_error_m": 0.00051445,
+          "orientation": "correct",
+          "peak_contact_force_n": 3.07039781,
+          "pitch_error_deg": -1.57187094,
+          "repetition": 2,
+          "roll_error_deg": -0.0,
+          "seed": 2,
+          "success": true,
+          "yaw_error_deg": -0.0
+        },
+        {
+          "blocking_contact_pairs": [],
+          "failure_reason": "success",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03272771,
+          "lateral_error_m": 0.00224366,
+          "orientation": "correct",
+          "peak_contact_force_n": 3.17823234,
+          "pitch_error_deg": -2.37375249,
+          "repetition": null,
+          "roll_error_deg": -0.51503765,
+          "seed": 101,
+          "success": true,
+          "yaw_error_deg": -0.3039802
+        },
+        {
+          "blocking_contact_pairs": [],
+          "failure_reason": "success",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03226791,
+          "lateral_error_m": 0.00242908,
+          "orientation": "correct",
+          "peak_contact_force_n": 11.75964599,
+          "pitch_error_deg": -1.27204897,
+          "repetition": null,
+          "roll_error_deg": -0.44470771,
+          "seed": 105,
+          "success": true,
+          "yaw_error_deg": -0.98974989
+        },
+        {
+          "blocking_contact_pairs": [
+            "connector_key_rail :: socket_anti_rotation_rib"
+          ],
+          "failure_reason": "insufficient_insertion_depth",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03038232,
+          "lateral_error_m": 0.00393517,
+          "orientation": "wrong_180deg_roll",
+          "peak_contact_force_n": 6.31307841,
+          "pitch_error_deg": 1.10296833,
+          "repetition": 0,
+          "roll_error_deg": 179.65219689,
+          "seed": 1000,
+          "success": false,
+          "yaw_error_deg": 5.54207531
+        },
+        {
+          "blocking_contact_pairs": [
+            "connector_key_rail :: socket_anti_rotation_rib"
+          ],
+          "failure_reason": "insufficient_insertion_depth",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03038232,
+          "lateral_error_m": 0.00393517,
+          "orientation": "wrong_180deg_roll",
+          "peak_contact_force_n": 6.31307841,
+          "pitch_error_deg": 1.10296833,
+          "repetition": 1,
+          "roll_error_deg": 179.65219689,
+          "seed": 1001,
+          "success": false,
+          "yaw_error_deg": 5.54207531
+        },
+        {
+          "blocking_contact_pairs": [
+            "connector_key_rail :: socket_anti_rotation_rib"
+          ],
+          "failure_reason": "insufficient_insertion_depth",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03038232,
+          "lateral_error_m": 0.00393517,
+          "orientation": "wrong_180deg_roll",
+          "peak_contact_force_n": 6.31307841,
+          "pitch_error_deg": 1.10296833,
+          "repetition": 2,
+          "roll_error_deg": 179.65219689,
+          "seed": 1002,
+          "success": false,
+          "yaw_error_deg": 5.54207531
+        },
+        {
+          "blocking_contact_pairs": [
+            "connector_key_rail :: socket_anti_rotation_rib"
+          ],
+          "failure_reason": "insufficient_insertion_depth",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.03037463,
+          "lateral_error_m": 0.00496207,
+          "orientation": "wrong_180deg_roll",
+          "peak_contact_force_n": 6.13591303,
+          "pitch_error_deg": 0.83860539,
+          "repetition": null,
+          "roll_error_deg": 179.88456609,
+          "seed": 101,
+          "success": false,
+          "yaw_error_deg": 5.3023707
+        },
+        {
+          "blocking_contact_pairs": [
+            "connector_key_rail :: socket_anti_rotation_rib"
+          ],
+          "failure_reason": "insufficient_insertion_depth",
+          "finite_state": true,
+          "hard_force_violation": false,
+          "insertion_depth_m": 0.02316567,
+          "lateral_error_m": 0.01177548,
+          "orientation": "wrong_180deg_roll",
+          "peak_contact_force_n": 15.6116756,
+          "pitch_error_deg": -2.31894943,
+          "repetition": null,
+          "roll_error_deg": -179.96680296,
+          "seed": 105,
+          "success": false,
+          "yaw_error_deg": 1.75752887
+        }
+      ],
+      "correct_zero_successes": 3,
+      "failure_reasons": [],
+      "status": "PASS",
+      "wrong_key_max_depth_m": 0.03038232,
+      "wrong_key_roll_error_deg_range": [
+        -179.96680296,
+        179.88456609
+      ],
+      "wrong_zero_successes": 0
+    },
     "raw_record_audit": {
       "baseline_successes": 4,
       "comparison_rows": 16,
@@ -11,11 +345,13 @@
       ],
       "finite_state_pass": 32,
       "hard_threshold_violations": 0,
+      "roll_metric_present": true,
       "rollout_records": 32,
       "tactile_successes": 13,
       "worst_peak_force_n": 22.11633815
     },
     "sensor_calibration": {
+      "all_peak_contact_forces_below_hard_threshold": true,
       "criteria": {
         "dominance_ratio_min": 1.5,
         "expected_physical_contact_pair_required": true,
@@ -861,7 +1197,7 @@
           "expected_sensor": "top",
           "failure_reason": "none",
           "max_touch_bottom_n": 0.0,
-          "max_touch_left_n": 3.24545836,
+          "max_touch_left_n": 0.0,
           "max_touch_right_n": 10.9873379,
           "max_touch_top_n": 85.38573579,
           "opposite_sensor": "bottom",
@@ -877,20 +1213,16 @@
               "pair": "connector_nose_top_chamfer :: socket_top_wall_left"
             },
             {
-              "max_force_n": 31.91262631,
-              "pair": "connector_nose :: socket_top_leadin"
-            },
-            {
               "max_force_n": 15.93163996,
               "pair": "connector_nose :: socket_top_wall_left"
             },
             {
-              "max_force_n": 3.62847713,
-              "pair": "connector_nose :: socket_left_wall"
+              "max_force_n": 14.13181358,
+              "pair": "connector_nose :: socket_top_leadin"
             },
             {
-              "max_force_n": 2.35295731,
-              "pair": "connector_nose :: socket_left_leadin"
+              "max_force_n": 8.48576849,
+              "pair": "connector_key_rail :: socket_top_wall_key_channel"
             }
           ],
           "status": "PASS",
@@ -918,8 +1250,8 @@
               "touch": {
                 "bottom": 0.0,
                 "left": 0.0,
-                "right": 0.0,
-                "top": 0.0
+                "right": 3.631315,
+                "top": 10.134872
               }
             },
             {
@@ -927,8 +1259,8 @@
               "touch": {
                 "bottom": 0.0,
                 "left": 0.0,
-                "right": 0.0,
-                "top": 0.0
+                "right": 1.601699,
+                "top": 7.480148
               }
             },
             {
@@ -937,7 +1269,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 7.041445
               }
             },
             {
@@ -946,7 +1278,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 6.753909
               }
             },
             {
@@ -955,7 +1287,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 6.529532
               }
             },
             {
@@ -964,7 +1296,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 5.662327
+                "top": 6.336108
               }
             },
             {
@@ -973,7 +1305,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 6.356348
               }
             },
             {
@@ -982,7 +1314,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 6.155971
               }
             },
             {
@@ -991,7 +1323,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.118637
+                "top": 4.31638
               }
             },
             {
@@ -1000,7 +1332,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 4.169101
               }
             },
             {
@@ -1009,7 +1341,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 3.948637
               }
             },
             {
@@ -1018,7 +1350,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.105223
+                "top": 3.641681
               }
             },
             {
@@ -1027,7 +1359,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.0
+                "top": 3.355563
               }
             },
             {
@@ -1036,7 +1368,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.153569
+                "top": 0.0
               }
             },
             {
@@ -1054,7 +1386,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.100661
+                "top": 0.0
               }
             },
             {
@@ -1063,7 +1395,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.148358
+                "top": 0.0
               }
             },
             {
@@ -1072,7 +1404,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.086541
+                "top": 0.0
               }
             },
             {
@@ -1081,7 +1413,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.086655
+                "top": 0.747624
               }
             },
             {
@@ -1090,7 +1422,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.08207
+                "top": 0.0
               }
             },
             {
@@ -1099,7 +1431,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.082324
+                "top": 0.0
               }
             },
             {
@@ -1108,7 +1440,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.082189
+                "top": 0.340458
               }
             },
             {
@@ -1117,7 +1449,7 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.082106
+                "top": 0.0
               }
             },
             {
@@ -1126,17 +1458,21 @@
                 "bottom": 0.0,
                 "left": 0.0,
                 "right": 0.0,
-                "top": 0.082
+                "top": 0.0
               }
             }
           ]
         }
       },
+      "hard_task_contact_threshold_n": 120.0,
+      "max_peak_contact_force_n": 71.66098681,
+      "normal_controller_force_evidence": false,
       "records_not_identical": true,
+      "scope": "diagnostic_only",
       "status": "PASS"
     },
     "wrong_key_negative_control": {
-      "insertion_depth_m": 0.02739141,
+      "insertion_depth_m": 0.03038232,
       "status": "PASS",
       "task_success": false
     }
@@ -1147,14 +1483,14 @@
   "unittest": {
     "command": "python -m unittest discover -s tests",
     "exit_code": 0,
-    "stderr": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 8.205s\n\nOK\n",
+    "stderr": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 19.077s\n\nOK\n",
     "stdout": ""
   },
   "video_status": {
     "decodable": true,
     "final_frame_nonblank": true,
     "first_frame_nonblank": true,
-    "frame_count": 324,
+    "frame_count": 300,
     "height": 544,
     "keyframes_exists": true,
     "keyframes_nonblank": true,
@@ -1164,24 +1500,36 @@
     ],
     "manifest": {
       "baseline_reason": "lateral_error_too_high",
-      "baseline_success": false,
-      "duration_s": 27.0,
+      "baseline_terminal_outcome": "FAIL",
+      "demo_records_sha256": "01a9cb8dda9e99ef5d9175018c5fbe359a81bfd5d66e76e5aea624043f272a33",
+      "duration_s": 25.0,
       "final_card_values": {
         "baseline_attempts": 16,
         "baseline_successes": 4,
         "paired_improvement": 9,
+        "roll_gate_deg": 2.5,
         "sensor_active_episodes": 15,
         "tactile_attempts": 16,
-        "tactile_successes": 13
+        "tactile_successes": 13,
+        "worst_peak_contact_force": 22.11633815
       },
       "fps": 12,
-      "frame_count": 324,
+      "frame_count": 300,
       "height": 544,
-      "keyframes_sha256": "6130e92d60549ff2a8e589a9f528c72c89f46d2801966dd1106e15380c198380",
-      "metrics_json_sha256": "2785063fd63b271a8a9414a96fa2402b27ec2f2eda0f39a48cc99cb47d267ed2",
+      "keyframes_sha256": "d6a3d574a4077cf007ea52eee6da1f2821d729dbeeecebe229de5908daff0867",
+      "metrics_json_sha256": "c1b73b8a0dba07a58c2efb06733add6f8a89af6ab7805a25063a37074abc0ab3",
+      "preterminal_outcome_displayed": false,
       "selected_seed": 105,
       "tactile_reason": "success",
-      "tactile_success": true,
+      "tactile_terminal_outcome": "PASS",
+      "terminal_frame_indexes": {
+        "baseline": 143,
+        "tactile": 251
+      },
+      "terminal_simulation_times": {
+        "baseline": 21.0,
+        "tactile": 18.054
+      },
       "true_perturbation": {
         "seed": 105,
         "socket_pitch_deg": 0.040226050618526576,
@@ -1191,7 +1539,7 @@
         "socket_yaw_rad": -0.08446078534520284,
         "socket_z_m": 0.00786335640770013
       },
-      "video_sha256": "4f917d170b4117b6200837cd740b1871bfbf20a97633320934520873ea98d941",
+      "video_sha256": "93b18a4ec5861bfc773aeb4a5a8b30ebbaa230c6d6b27491af45910f030418d5",
       "width": 960
     },
     "manifest_exists": true,
@@ -1199,7 +1547,7 @@
     "manifest_video_sha256_matches": true,
     "middle_frame_nonblank": true,
     "video_exists": true,
-    "video_size_bytes": 425060,
+    "video_size_bytes": 608061,
     "width": 960
   }
 }

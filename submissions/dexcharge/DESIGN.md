@@ -1,4 +1,4 @@
-# DexCharge Phase 1C Design
+# DexCharge Phase 1E Design
 
 ## Coordinate System
 
@@ -24,7 +24,11 @@ The actuated chain is:
 - Approximate final throat half-clearance is about `0.0102 m`.
 - Insertion tunnel length is about `0.072 m`.
 - Seating stop primitives are at socket-local X `0.056 m`.
-- The asymmetric key rail is a primitive collision geom on the connector; a mirror-space wrong-key block remains collision-enabled.
+- The asymmetric key rail is a primitive collision geom on the connector. Phase 1E replaces the ineffective lower wrong-key block with the permanent normal-socket `socket_anti_rotation_rib`.
+- `connector_key_rail` half-size is X `0.014 m`, Y `0.0016 m`, Z `0.0026 m`.
+- `socket_anti_rotation_rib` is socket-local at X `0.000 m`, Y `-0.0070 m`, Z `-0.0118 m`, half-size X `0.0060 m`, Y `0.0013 m`, Z `0.0011 m`.
+- Correct key-path clearance is `8.9 mm`; inverted-key geometric interference is `0.7 mm`.
+- The pre-Phase-1E block left about `1.7 mm` Z clearance to the inverted key rail, so the original key was non-exclusive.
 
 ## Collision Architecture
 
@@ -41,7 +45,8 @@ The evaluator derives task metrics from relative connector/socket frames:
 - `p_rel = R_socket^T * (p_connector_tip - p_socket_entrance)` for insertion depth.
 - Insertion depth is `p_rel.x`.
 - Lateral error is `sqrt(p_socket_frame_rel.y^2 + p_socket_frame_rel.z^2)`.
-- Orientation error is from `R_socket^T * R_connector`, reported as socket-local pitch and yaw.
+- Orientation error is from `R_socket^T * R_connector`, decomposed with the model's XYZ convention and reported as socket-local roll, pitch, and yaw.
+- Success requires `abs(roll_error_deg) <= 2.5`, `abs(pitch_error_deg) <= 2.5`, and `abs(yaw_error_deg) <= 2.5`.
 - Seat hold requires all success conditions to remain true for `0.25 s`.
 
 ## Controller Firewall
@@ -64,7 +69,7 @@ The controller performs a 25-point Y/Z raster over `{-8, -4, 0, +4, +8} mm`, add
 - Final full evaluation hard-threshold violations: `0`.
 - Worst recorded full-evaluation peak force: `22.11633815 N`.
 
-## Final Phase 1B Result
+## Final Phase 1E Result
 
 - Open-loop baseline: `4/16`.
 - Blind tactile controller: `13/16`.
@@ -76,14 +81,17 @@ The controller performs a 25-point Y/Z raster over `{-8, -4, 0, +4, +8} mm`, add
 
 The temporary `dev_fixture` is a Phase 1 development fixture only. It is not a dexterous hand and is not presented as the final competition embodiment.
 
-## Phase 1C Evidence Integrity Additions
+## Phase 1E Functional Keying And Evidence Linkage
 
-Phase 1C does not alter the normal `models/dexcharge_phase1.xml`, `configs/phase1.json`, controller behavior, perturbation envelope, or success criteria.
+Phase 1E intentionally alters the normal primitive geometry and evaluator while preserving the perturbation envelope, existing depth/lateral/pitch/yaw/hold/force thresholds, and controller behavior.
 
-- Wrong-key control: `SceneVariant(wrong_key=True)` is diagnostic-only. It compiles a connector rotated 180 degrees about +X before `mj_step`; the controller receives no flag. The task result is false, final depth is `0.02739141 m`, and the negative control status is `PASS`.
+- Wrong-key control: `SceneVariant(wrong_key=True)` compiles the same model with only the connector body rotated 180 degrees about +X before `mj_step`; the controller receives no flag. Normal and wrong-key variants have identical model counts, ordered geom names, and geom-name hashes.
+- Physical wrong-key rejection: wrong-key nominal success is `0/3`, max wrong-key depth is `0.03038232 m`, and blocking contact is `connector_key_rail :: socket_anti_rotation_rib`.
+- Semantic wrong-key rejection: `roll_error_deg` is approximately +/-180 degrees for the wrong-key cases and is now part of the success gate.
 - Four-direction touch calibration: each side uses a separate legal pre-step stage command and MuJoCo dynamics. PASS requires the expected touch sensor to be active, dominant, at least `1.5x` the opposite sensor, and supported by a physical contact pair for that side. Current left/right/top/bottom status is `PASS`.
+- Calibration scope: directional calibration is diagnostic-only. Touch outputs can aggregate normal force across multiple contacts, so calibration forces are not used as normal operating-force evidence.
 - Deterministic replay: all tactile seeds `101..116` are replayed twice. The comparison includes success, failure reason, final metrics, peak force, recovery count, state-transition sequence hash, and command-stream hash. Current status is `PASS`.
-- Demo narrative: seed `105` is selected because current paired evidence has baseline `FAIL` (`lateral_error_too_high`) and tactile `PASS` (`success`) under the same perturbation.
+- Demo narrative: seed `105` is selected because current paired evidence has baseline `FAIL` (`lateral_error_too_high`) and tactile `PASS` (`success`) under the same perturbation. The frames and terminal metrics are captured by a read-only observer attached to the same authoritative `run_episode` executions that produce `outputs/phase1_demo_records.json`.
 - Source integrity: validation performs a static AST/source scan for forbidden direct pose writes in Python sources. It is not a runtime teleport detector.
 
 ## Baseline Methodology

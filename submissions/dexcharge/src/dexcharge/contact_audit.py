@@ -62,6 +62,7 @@ def rollout_contact_audit(
                     "contact_pairs": rows,
                     "insertion_depth_m": round(float(metrics["insertion_depth_m"]), 6),
                     "lateral_error_m": round(float(metrics["lateral_error_m"]), 6),
+                    "roll_error_deg": round(float(metrics["roll_error_deg"]), 4),
                     "pitch_error_deg": round(float(metrics["pitch_error_deg"]), 4),
                     "yaw_error_deg": round(float(metrics["yaw_error_deg"]), 4),
                 }

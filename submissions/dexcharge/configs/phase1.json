@@ -16,6 +16,7 @@
   "success": {
     "min_insertion_depth_m": 0.032,
     "max_lateral_error_m": 0.0025,
+    "max_roll_error_deg": 2.5,
     "max_pitch_yaw_error_deg": 2.5,
     "max_contact_force_n": 120.0
   },

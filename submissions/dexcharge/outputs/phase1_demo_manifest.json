@@ -1,23 +1,35 @@
 {
   "baseline_reason": "lateral_error_too_high",
-  "baseline_success": false,
-  "duration_s": 27.0,
+  "baseline_terminal_outcome": "FAIL",
+  "demo_records_sha256": "01a9cb8dda9e99ef5d9175018c5fbe359a81bfd5d66e76e5aea624043f272a33",
+  "duration_s": 25.0,
   "final_card_values": {
     "baseline_attempts": 16,
     "baseline_successes": 4,
     "paired_improvement": 9,
+    "roll_gate_deg": 2.5,
     "sensor_active_episodes": 15,
     "tactile_attempts": 16,
-    "tactile_successes": 13
+    "tactile_successes": 13,
+    "worst_peak_contact_force": 22.11633815
   },
   "fps": 12,
-  "frame_count": 324,
+  "frame_count": 300,
   "height": 544,
-  "keyframes_sha256": "6130e92d60549ff2a8e589a9f528c72c89f46d2801966dd1106e15380c198380",
-  "metrics_json_sha256": "2785063fd63b271a8a9414a96fa2402b27ec2f2eda0f39a48cc99cb47d267ed2",
+  "keyframes_sha256": "d6a3d574a4077cf007ea52eee6da1f2821d729dbeeecebe229de5908daff0867",
+  "metrics_json_sha256": "c1b73b8a0dba07a58c2efb06733add6f8a89af6ab7805a25063a37074abc0ab3",
+  "preterminal_outcome_displayed": false,
   "selected_seed": 105,
   "tactile_reason": "success",
-  "tactile_success": true,
+  "tactile_terminal_outcome": "PASS",
+  "terminal_frame_indexes": {
+    "baseline": 143,
+    "tactile": 251
+  },
+  "terminal_simulation_times": {
+    "baseline": 21.0,
+    "tactile": 18.054
+  },
   "true_perturbation": {
     "seed": 105,
     "socket_pitch_deg": 0.040226050618526576,
@@ -27,6 +39,6 @@
     "socket_yaw_rad": -0.08446078534520284,
     "socket_z_m": 0.00786335640770013
   },
-  "video_sha256": "4f917d170b4117b6200837cd740b1871bfbf20a97633320934520873ea98d941",
+  "video_sha256": "93b18a4ec5861bfc773aeb4a5a8b30ebbaa230c6d6b27491af45910f030418d5",
   "width": 960
 }

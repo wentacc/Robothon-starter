@@ -95,6 +95,20 @@ def site_xmat(model: mujoco.MjModel, data: mujoco.MjData, site_name: str) -> np.
     return data.site_xmat[site_id].reshape(3, 3).copy()
 
 
+def socket_local_xyz_errors_deg(socket_rot: np.ndarray, connector_rot: np.ndarray) -> dict[str, float]:
+    """Return roll/pitch/yaw from R_socket.T @ R_connector using an XYZ convention."""
+
+    rel = socket_rot.T @ connector_rot
+    roll = math.degrees(math.atan2(-rel[1, 2], rel[2, 2]))
+    pitch = math.degrees(math.atan2(rel[0, 2], math.hypot(rel[0, 0], rel[0, 1])))
+    yaw = math.degrees(math.atan2(-rel[0, 1], rel[0, 0]))
+    return {
+        "roll_error_deg": roll,
+        "pitch_error_deg": pitch,
+        "yaw_error_deg": yaw,
+    }
+
+
 def insertion_metrics(model: mujoco.MjModel, data: mujoco.MjData) -> dict[str, float]:
     tip = site_pos(model, data, "connector_tip")
     entrance = site_pos(model, data, "socket_entrance")
@@ -109,16 +123,13 @@ def insertion_metrics(model: mujoco.MjModel, data: mujoco.MjData) -> dict[str, f
     lateral_y = float(np.dot(connector_rel, lateral_y_axis))
     lateral_z = float(np.dot(connector_rel, lateral_z_axis))
     lateral_error = math.hypot(lateral_y, lateral_z)
-    rel = socket_rot.T @ connector_rot
-    yaw_error = math.degrees(math.atan2(rel[1, 0], rel[0, 0]))
-    pitch_error = math.degrees(math.atan2(-rel[2, 0], math.hypot(rel[2, 1], rel[2, 2])))
+    orientation = socket_local_xyz_errors_deg(socket_rot, connector_rot)
     return {
         "insertion_depth_m": depth,
         "lateral_y_m": lateral_y,
         "lateral_z_m": lateral_z,
         "lateral_error_m": lateral_error,
-        "pitch_error_deg": pitch_error,
-        "yaw_error_deg": yaw_error,
+        **orientation,
     }
 
 

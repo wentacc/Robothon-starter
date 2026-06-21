@@ -12,6 +12,7 @@ import mujoco
 from .config import PROJECT_ROOT, load_config
 from .contact_audit import rollout_contact_audit
 from .episode import initialize_episode_state, run_episode, write_jsonl
+from .keying import key_geometry_report, key_root_cause_report, run_key_selectivity, wrong_key_negative_control
 from .scene import Perturbation, WRONG_KEY_SCENE, load_model, new_data, perturbation_from_seed
 from .sensors import contact_pair_rows, contact_summary, insertion_metrics, touch_vector
 
@@ -80,6 +81,7 @@ def _write_sweep(rows: list[dict[str, Any]]) -> None:
         "peak_contact_force_n",
         "insertion_depth_m",
         "lateral_error_m",
+        "roll_error_deg",
         "pitch_error_deg",
         "yaw_error_deg",
         "recovery_count",
@@ -197,9 +199,16 @@ def run_all_sensor_calibrations() -> dict[str, Any]:
         for record in records.values()
     ]
     distinct = len(set(compact)) == 4
-    status = "PASS" if distinct and all(record["status"] == "PASS" for record in records.values()) else "FAIL"
+    max_peak = max(float(record["peak_contact_force_n"]) for record in records.values())
+    below_hard = max_peak < 120.0
+    status = "PASS" if distinct and below_hard and all(record["status"] == "PASS" for record in records.values()) else "FAIL"
     return {
         "status": status,
+        "scope": "diagnostic_only",
+        "normal_controller_force_evidence": False,
+        "hard_task_contact_threshold_n": 120.0,
+        "all_peak_contact_forces_below_hard_threshold": below_hard,
+        "max_peak_contact_force_n": round(max_peak, 8),
         "records_not_identical": distinct,
         "criteria": {
             "expected_sensor_active_n": "> 0.001",
@@ -213,44 +222,7 @@ def run_all_sensor_calibrations() -> dict[str, Any]:
 
 def run_wrong_key_negative_control(cfg: Any, perturbation: Perturbation | None = None) -> dict[str, Any]:
     pert = perturbation or _p(9700)
-    record = run_episode(
-        seed=int(pert.seed),
-        controller_name="tactile",
-        config=cfg,
-        record_telemetry=False,
-        perturbation_override=pert,
-        scene_variant=WRONG_KEY_SCENE,
-    )
-    audit = rollout_contact_audit(
-        perturbation=pert,
-        controller_name="tactile",
-        config=cfg,
-        max_time_s=min(cfg.simulation.max_time_s, 8.0),
-        scene_variant=WRONG_KEY_SCENE,
-    )
-    depth = float(record["final_metrics"]["insertion_depth_m"])
-    task_success = bool(record["success"])
-    key_block_pairs = [
-        pair for pair in audit["pair_max_force_n"]
-        if "socket_wrong_key_block" in pair or "connector_key_rail" in pair
-    ]
-    negative_pass = (not task_success) and depth < cfg.success.min_insertion_depth_m and bool(key_block_pairs)
-    return {
-        "status": "PASS" if negative_pass else "FAIL",
-        "task_success": task_success,
-        "failure_reason": record["failure_reason"],
-        "insertion_depth_m": round(depth, 8),
-        "min_success_depth_m": cfg.success.min_insertion_depth_m,
-        "scene_variant": WRONG_KEY_SCENE.name,
-        "contact_evidence_pairs": key_block_pairs,
-        "peak_contact_force_n": record["peak_contact_force_n"],
-        "record": record,
-        "contact_audit": {
-            "peak_force_n": audit["peak_force_n"],
-            "pair_max_force_n": audit["pair_max_force_n"],
-            "peak_contact_rows": audit["peak_contact_rows"],
-        },
-    }
+    return wrong_key_negative_control(cfg, pert)
 
 
 def run_diagnostics() -> dict[str, Any]:
@@ -288,6 +260,7 @@ def run_diagnostics() -> dict[str, Any]:
                     "peak_contact_force_n": record["peak_contact_force_n"],
                     "insertion_depth_m": metrics["insertion_depth_m"],
                     "lateral_error_m": metrics["lateral_error_m"],
+                    "roll_error_deg": metrics["roll_error_deg"],
                     "pitch_error_deg": metrics["pitch_error_deg"],
                     "yaw_error_deg": metrics["yaw_error_deg"],
                     "recovery_count": record["recovery_count"],
@@ -307,6 +280,7 @@ def run_diagnostics() -> dict[str, Any]:
                 "peak_contact_force_n": record["peak_contact_force_n"],
                 "insertion_depth_m": "",
                 "lateral_error_m": "",
+                "roll_error_deg": "",
                 "pitch_error_deg": "",
                 "yaw_error_deg": "",
                 "recovery_count": "",
@@ -316,6 +290,9 @@ def run_diagnostics() -> dict[str, Any]:
             }
         )
     wrong_key_result = run_wrong_key_negative_control(cfg, _p(9700))
+    root_cause = key_root_cause_report()
+    key_geometry = key_geometry_report(cfg)
+    key_selectivity = run_key_selectivity(cfg)
     selected = {
         "zero": _p(9900),
         "seed_101": perturbation_from_seed(101, cfg.perturbation),
@@ -346,6 +323,9 @@ def run_diagnostics() -> dict[str, Any]:
     (OUTPUT_DIR / "phase1b_command_audit.json").write_text(json.dumps(command_audit, indent=2, sort_keys=True), encoding="utf-8")
     write_jsonl(OUTPUT_DIR / "phase1b_selected_traces.jsonl", selected_records)
     (OUTPUT_DIR / "phase1c_wrong_key_negative_control.json").write_text(json.dumps(wrong_key_result, indent=2, sort_keys=True), encoding="utf-8")
+    (OUTPUT_DIR / "phase1e_key_root_cause.json").write_text(json.dumps(root_cause, indent=2, sort_keys=True), encoding="utf-8")
+    (OUTPUT_DIR / "phase1e_key_geometry.json").write_text(json.dumps(key_geometry, indent=2, sort_keys=True), encoding="utf-8")
+    (OUTPUT_DIR / "phase1e_key_selectivity.json").write_text(json.dumps(key_selectivity, indent=2, sort_keys=True), encoding="utf-8")
     result = {
         "runtime_s": round(time.perf_counter() - start, 6),
         "cases": len(sweep_rows),
@@ -355,12 +335,16 @@ def run_diagnostics() -> dict[str, Any]:
             "insertion_depth_m": wrong_key_result["insertion_depth_m"],
         },
         "sensor_calibration_status": sensor_calibration["status"],
+        "key_selectivity_status": key_selectivity["status"],
         "outputs": [
             "outputs/phase1b_sweep.csv",
             "outputs/phase1b_contact_pairs.json",
             "outputs/phase1b_sensor_calibration.json",
             "outputs/phase1c_sensor_calibration.json",
             "outputs/phase1c_wrong_key_negative_control.json",
+            "outputs/phase1e_key_root_cause.json",
+            "outputs/phase1e_key_geometry.json",
+            "outputs/phase1e_key_selectivity.json",
             "outputs/phase1b_command_audit.json",
             "outputs/phase1b_selected_traces.jsonl",
         ],

@@ -1,0 +1,68 @@
+{
+  "connector_key_rail_yz_bounds_mm": {
+    "y": [
+      3.2,
+      6.4
+    ],
+    "z": [
+      6.2,
+      11.4
+    ]
+  },
+  "connector_nose_yz_bounds_mm": {
+    "y": [
+      -6.2,
+      6.2
+    ],
+    "z": [
+      -6.2,
+      6.2
+    ]
+  },
+  "key_rail_after_180deg_x_roll_yz_bounds_mm": {
+    "y": [
+      -6.4,
+      -3.2
+    ],
+    "z": [
+      -11.4,
+      -6.2
+    ]
+  },
+  "pre_phase1e_evaluator_ignored_roll": {
+    "episode_success_checked_roll": false,
+    "sensors_had_roll_error": false
+  },
+  "previous_block_clearance_to_inverted_key_mm": {
+    "z_gap": 0.2
+  },
+  "previous_block_overlap_with_inverted_key_mm": {
+    "y": 1.2,
+    "z": 0.0
+  },
+  "previous_socket_wrong_key_block_bounds_mm": {
+    "x": [
+      0.0,
+      36.0
+    ],
+    "y": [
+      -7.8,
+      -5.2
+    ],
+    "z": [
+      -14.0,
+      -11.6
+    ]
+  },
+  "socket_final_throat_bounds_mm": {
+    "y": [
+      -10.2,
+      10.2
+    ],
+    "z": [
+      -10.2,
+      10.2
+    ]
+  },
+  "why_previous_feature_did_not_block": "The old block had lateral overlap with the inverted key rail but sat below it; the Z intervals had 0.200 mm clearance instead of interference."
+}
