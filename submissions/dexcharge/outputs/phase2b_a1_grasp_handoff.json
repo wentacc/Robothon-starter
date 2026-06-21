@@ -1,0 +1,59 @@
+{
+  "attempts": 6,
+  "drops": 6,
+  "force_violations": 0,
+  "grasp_acquisitions": 6,
+  "grasp_handoffs": 6,
+  "nonzero_finger_command_handoffs": 6,
+  "phase": "phase2b_a1_grasp_handoff",
+  "rows": [
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3001
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3001
+    },
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3002
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3002
+    },
+    {
+      "controller": "HandHeldOpenLoopInsertionBaseline",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3003
+    },
+    {
+      "controller": "HandHeldTactileInsertionController",
+      "failure_reason": "insufficient_active_fingers",
+      "final_state": "PREINSERT_TRANSIT",
+      "grasp_acquired": true,
+      "handoff": true,
+      "seed": 3003
+    }
+  ]
+}

@@ -117,6 +117,14 @@ PY
   phase2b-diagnose)
     "$PY" -m dexcharge.bridge_diagnose
     ;;
+  phase2b-handoff-diagnose)
+    "$PY" -m dexcharge.bridge_diagnose root-cause
+    "$PY" -m dexcharge.bridge_diagnose reachability
+    "$PY" -m dexcharge.bridge_diagnose nose || true
+    ;;
+  phase2b-acquire)
+    "$PY" -m dexcharge.bridge_diagnose acquire
+    ;;
   phase2b-nominal)
     "$PY" -m dexcharge.bridge_evaluate nominal
     ;;
@@ -177,6 +185,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|phase2a-holdout|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all|phase2b-smoke|phase2b-parity|phase2b-diagnose|phase2b-nominal|phase2b-pilot|phase2b-demo|phase2b-validate|phase2b-all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|phase2a-holdout|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all|phase2b-smoke|phase2b-parity|phase2b-diagnose|phase2b-handoff-diagnose|phase2b-acquire|phase2b-nominal|phase2b-pilot|phase2b-demo|phase2b-validate|phase2b-all}"
     ;;
 esac

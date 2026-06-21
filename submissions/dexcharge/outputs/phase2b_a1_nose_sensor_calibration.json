@@ -1,0 +1,20 @@
+{
+  "bottom": {
+    "reason": "nominal seating gate not yet reliable",
+    "status": "not-run"
+  },
+  "left": {
+    "reason": "nominal seating gate not yet reliable",
+    "status": "not-run"
+  },
+  "passed": false,
+  "phase": "phase2b_a1_nose_sensor_calibration",
+  "right": {
+    "reason": "nominal seating gate not yet reliable",
+    "status": "not-run"
+  },
+  "top": {
+    "reason": "nominal seating gate not yet reliable",
+    "status": "not-run"
+  }
+}

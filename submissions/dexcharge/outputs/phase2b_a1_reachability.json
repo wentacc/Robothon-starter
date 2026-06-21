@@ -1,0 +1,37 @@
+{
+  "failure_reason": "insufficient_active_fingers",
+  "measured_final_insertion_depth_m": -0.05394223,
+  "measured_final_lateral_error_m": 0.05592839,
+  "measured_final_pitch_error_deg": 0.4845625,
+  "measured_final_roll_error_deg": 0.06242573,
+  "measured_final_yaw_error_deg": 0.93855377,
+  "peak_connector_socket_force_n": 0.0,
+  "phase": "phase2b_a1_reachability",
+  "solved_stage_targets": {
+    "bridge_contact_stage": [
+      0.08,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bridge_nominal_seat_stage": [
+      0.111,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bridge_preinsert_stage": [
+      0.05,
+      0.0,
+      0.055,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "status": "FAIL"
+}

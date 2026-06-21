@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "nominal_metric_counts": true,
+    "nominal_raw_count": true,
+    "success_counts": true
+  },
+  "status": "PASS"
+}

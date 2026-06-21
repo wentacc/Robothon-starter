@@ -4,7 +4,8 @@
   "simulation": {
     "timestep_s": 0.002,
     "control_dt_s": 0.02,
-    "max_time_s": 6.0
+    "max_time_s": 20.0,
+    "passive_settle_s": 0.50
   },
   "socket_perturbation": {
     "y_m": [-0.003, 0.003],
@@ -31,11 +32,13 @@
     "max_total_pad_force_n": 80.0
   },
   "controller": {
-    "preinsert_stage": [0.110, 0.0, 0.055, 0.0, 0.0, 0.0],
-    "guarded_contact_stage": [0.130, 0.0, 0.055, 0.0, 0.0, 0.0],
-    "seat_stage": [0.158, 0.0, 0.055, 0.0, 0.0, 0.0],
+    "bridge_preinsert_stage": [0.050, 0.0000, 0.0550, 0.0, 0.0, 0.000],
+    "bridge_contact_stage": [0.080, 0.0000, 0.0550, 0.0, 0.0, 0.000],
+    "bridge_nominal_seat_stage": [0.111, 0.0000, 0.0550, 0.0, 0.0, 0.000],
     "max_grip_recovery_attempts": 2,
     "max_insertion_retries": 2,
+    "bridge_grip_preload_m": 0.0010,
+    "bridge_grip_preload_rate_m": 0.00008,
     "soft_wrist_force_n": 35.0,
     "soft_connector_socket_force_n": 40.0,
     "stage_rate_limits": {

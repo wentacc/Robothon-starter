@@ -1,5 +1,5 @@
 {
-  "episode_failure_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+  "episode_failure_reason": "insufficient_active_fingers",
   "episode_finite": true,
   "episode_success": false,
   "model_parity_passed": true,

@@ -1,0 +1,71 @@
+{
+  "base_commit_defects": {
+    "drop_heuristic_was_socket_local_x_lt_minus_one": true,
+    "initial_ctrl_returns_zeros": true,
+    "minimum_active_fingers_measured_from_episode_start": true,
+    "only_stage_commands_changed": true,
+    "perturbation_fields_recorded_but_unused": true,
+    "phase2a_finger_closure_not_executed": true,
+    "six_second_runtime_insufficient": true,
+    "timer_only_progression": true
+  },
+  "base_initial_ctrl": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "current_connector_tip_socket_entrance_transform": [
+    0.077,
+    0.0,
+    0.055
+  ],
+  "current_preinsert_target": [
+    0.05,
+    0.0,
+    0.055,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_stage_qpos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "minimum_sim_time_estimate_s": {
+    "contact_and_insert": 3.0,
+    "phase2a_acquisition_to_hold": 4.36,
+    "preinsert_transit": 1.5,
+    "recommended_configured_max": 20.0,
+    "seat_verify": 0.4
+  },
+  "phase": "phase2b_a1_root_cause",
+  "proof_current_grasp_metric_can_pass_after_fix": "A1 tracks active fingers after handoff instead of all-episode minimum",
+  "proof_perturbation_application_status": "pickup perturbation is now passed into the legal Phase 2A free-joint initializer; socket variant support remains WIP for nonzero pilot"
+}

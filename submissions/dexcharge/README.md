@@ -245,11 +245,13 @@ Measured bridge status:
 - Phase 2B model parity: complete Phase 1E socket collision architecture is present, including `socket_anti_rotation_rib` and both seating stops.
 - Bridge connector remains a free body; connector-hand equality count is 0.
 - Nose touch sensors: 4 genuine MuJoCo touch sensors.
-- Phase 2B nominal result: open-loop 0/3, tactile 0/3.
+- Phase 2B-A1 handoff result: Phase 2A adaptive grasp acquisition 6/6, bridge handoff 6/6, nonzero 20-finger handoff commands 6/6.
+- Phase 2B-A1 nominal result: open-loop 0/3, tactile 0/3.
+- Phase 2B-A1 blocker: post-handoff grip is not yet load-bearing during bridge preinsert transit; `preinsert_reach_count` is 0/6 and the connector settles back into the cradle before insertion contact.
 - Phase 2B pilot: not run because nominal bridge insertion failed.
 - Phase 2B success video: not generated.
 
-Current blocker: the additive bridge controller does not yet transfer the verified free-body grasp into a valid hand-held insertion sequence. It runs finite and records evidence, but fails with `bridge_grasp_to_insertion_handoff_not_yet_valid`.
+Current blocker: the additive bridge now composes the frozen Phase 2A adaptive grasp controller and records real handoff commands, but the bridge `GripSupervisor` is not yet strong enough to retain the connector through preinsert transit. Nominal insertion fails with `insufficient_active_fingers`.
 
 Run bridge checks:
 
@@ -257,6 +259,8 @@ Run bridge checks:
 bash "submissions/dexcharge/run.sh" phase2a-holdout
 bash "submissions/dexcharge/run.sh" phase2b-smoke
 bash "submissions/dexcharge/run.sh" phase2b-parity
+bash "submissions/dexcharge/run.sh" phase2b-handoff-diagnose
+bash "submissions/dexcharge/run.sh" phase2b-acquire
 bash "submissions/dexcharge/run.sh" phase2b-nominal
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```

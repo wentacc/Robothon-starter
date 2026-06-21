@@ -38,11 +38,15 @@ class BridgeCommand:
 class _BridgeBase:
     controller_name = "BridgeBase"
 
-    def __init__(self, config: dict):
+    def __init__(self, config: dict, initial_ctrl: np.ndarray | None = None):
         self.config = config
-        self.state = "GRASP_ACQUIRE"
+        self.state = "GRASP_HANDOFF"
         self.history: list[str] = [self.state]
-        self._last_ctrl: np.ndarray | None = None
+        self._last_ctrl: np.ndarray | None = None if initial_ctrl is None else np.array(initial_ctrl, dtype=float)
+        self._handoff_finger_ctrl: np.ndarray | None = None if initial_ctrl is None else np.array(initial_ctrl[6:], dtype=float)
+        self._grip_preload = 0.0
+        self._state_enter_time = 0.0
+        self._retries = 0
         rate = config["controller"]["stage_rate_limits"]
         self._stage_limiter = RateLimiter(
             (
@@ -56,15 +60,35 @@ class _BridgeBase:
         )
 
     def initial_ctrl(self) -> np.ndarray:
-        return np.zeros(26, dtype=float)
+        if self._last_ctrl is None:
+            ctrl = np.zeros(26, dtype=float)
+            ctrl[:6] = np.array(self.config["controller"]["bridge_preinsert_stage"], dtype=float)
+            return ctrl
+        return self._last_ctrl.copy()
 
-    def _set_state(self, state: str) -> None:
+    def _set_state(self, state: str, obs: BridgeObservation) -> None:
         if state != self.state:
             self.state = state
+            self._state_enter_time = obs.time_s
             self.history.append(state)
 
     def _target_stage(self, key: str) -> np.ndarray:
         return np.array(self.config["controller"][key], dtype=float)
+
+    def _stage_converged(self, obs: BridgeObservation, target: np.ndarray) -> bool:
+        qpos = np.array(obs.stage_qpos[:6], dtype=float)
+        qvel = np.array(obs.stage_qvel[:6], dtype=float)
+        err = qpos - target
+        transl_ok = bool(np.max(np.abs(err[:3])) <= 0.003)
+        rot_ok = bool(np.max(np.abs(err[3:])) <= np.deg2rad(2.0))
+        vel_ok = bool(np.max(np.abs(qvel)) <= 0.035)
+        return transl_ok and rot_ok and vel_ok
+
+    def _active_fingers(self, obs: BridgeObservation) -> int:
+        return sum(1 for value in obs.fingertip_touch.values() if float(value) >= 0.05)
+
+    def _grip_ok(self, obs: BridgeObservation) -> bool:
+        return self._active_fingers(obs) >= 4 and float(obs.fingertip_touch.get("thumb", 0.0)) >= 0.05
 
     def step(self, obs: BridgeObservation) -> BridgeCommand:
         current = np.array(obs.stage_qpos[:6], dtype=float)
@@ -74,25 +98,94 @@ class _BridgeBase:
         else:
             ctrl = np.array(self._last_ctrl, dtype=float)
 
-        if obs.time_s < 1.0:
-            self._set_state("GRASP_ACQUIRE")
-            target = self._target_stage("preinsert_stage")
-        elif obs.time_s < 2.0:
-            self._set_state("LIFT_AND_TRANSPORT")
-            target = self._target_stage("preinsert_stage")
-        elif obs.time_s < 3.0:
-            self._set_state("PREINSERT_APPROACH")
-            target = self._target_stage("preinsert_stage")
-        elif obs.time_s < 4.0:
-            self._set_state("GUARDED_CONTACT")
-            target = self._target_stage("guarded_contact_stage")
+        preinsert = self._target_stage("bridge_preinsert_stage")
+        contact = self._target_stage("bridge_contact_stage")
+        seat = self._target_stage("bridge_nominal_seat_stage")
+        reason = "holding_handoff_grip"
+
+        if self.state == "GRASP_HANDOFF":
+            self._set_state("PREINSERT_TRANSIT", obs)
+            target = preinsert
+            reason = "handoff_snapshot_latched"
+        elif self.state == "PREINSERT_TRANSIT":
+            target = preinsert
+            if self._stage_converged(obs, preinsert) and self._grip_ok(obs):
+                self._set_state("PREINSERT_VERIFY", obs)
+                reason = "preinsert_stage_converged"
+        elif self.state == "PREINSERT_VERIFY":
+            target = preinsert
+            if not self._grip_ok(obs):
+                self._set_state("SAFE_WITHDRAW", obs)
+                reason = "weak_grip_before_contact"
+            elif obs.time_s - self._state_enter_time >= 0.25:
+                self._set_state("GUARDED_CONTACT", obs)
+                reason = "preinsert_hold_complete"
+        elif self.state == "GUARDED_CONTACT":
+            target = contact
+            if self._stage_converged(obs, contact):
+                self._set_state("INSERT", obs)
+                reason = "contact_stage_converged"
+        elif self.state == "INSERT":
+            target = seat
+            if not self._grip_ok(obs):
+                self._set_state("SAFE_WITHDRAW", obs)
+                reason = "weak_grip_during_insert"
+            elif self._stage_converged(obs, seat):
+                self._set_state("SEAT_VERIFY", obs)
+                reason = "seat_stage_converged"
+        elif self.state == "SEAT_VERIFY":
+            target = seat
+            if obs.time_s - self._state_enter_time >= 0.40:
+                self._set_state("COMPLETE", obs)
+                reason = "seat_verify_hold_complete"
+        elif self.state == "SAFE_WITHDRAW":
+            target = preinsert
+            if obs.time_s - self._state_enter_time >= 0.6:
+                self._set_state("FAIL", obs)
+                reason = "safe_withdraw_complete"
         else:
-            self._set_state("FAIL")
             target = current
+            reason = "terminal_state"
 
         ctrl[:6] = self._stage_limiter.apply(current, target)
+        self._apply_grip_supervisor(ctrl)
         self._last_ctrl = ctrl
-        return BridgeCommand(ctrl=ctrl, state=self.state, reason="commanded_stage_only_wip_bridge")
+        return BridgeCommand(ctrl=ctrl, state=self.state, reason=reason)
+
+    def _apply_grip_supervisor(self, ctrl: np.ndarray) -> None:
+        if self._handoff_finger_ctrl is None or self.state in {"COMPLETE", "FAIL"}:
+            return
+        max_preload = float(self.config["controller"].get("bridge_grip_preload_m", 0.0))
+        rate = float(self.config["controller"].get("bridge_grip_preload_rate_m", 0.0))
+        if max_preload <= 0.0 or rate <= 0.0:
+            return
+        self._grip_preload = min(max_preload, self._grip_preload + rate)
+        direction = np.array(
+            [
+                0.0,
+                -1.0,
+                0.0,
+                -1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0,
+            ],
+            dtype=float,
+        )
+        ctrl[6:] = self._handoff_finger_ctrl + direction * self._grip_preload
 
 
 class HandHeldOpenLoopInsertionBaseline(_BridgeBase):

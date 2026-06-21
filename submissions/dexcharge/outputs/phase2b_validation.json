@@ -7,26 +7,32 @@
     "cross_file_audit": true,
     "deterministic_replay": true,
     "frozen_source_hashes": true,
+    "grasp_handoff_6_of_6": true,
+    "nominal_no_drop_or_force_violation": false,
     "nominal_open_loop_3_of_3": false,
     "nominal_tactile_3_of_3": false,
     "nose_touch_sensors": true,
     "observation_firewall": true,
     "phase1_regression": true,
+    "phase2a_grasp_adapter": true,
     "phase2a_holdout": true,
     "phase2a_regression": true,
-    "pilot_no_drop_or_force_violation": true,
-    "pilot_tactile_6_of_8": false,
-    "pilot_tactile_only_wins": false,
+    "pickup_perturbation_application": true,
     "placeholder_uuid": true,
+    "preinsert_reach_6_of_6": false,
     "seating_stops_present": true,
+    "socket_perturbation_application": false,
+    "timer_only_scaffold_removed": true,
     "unit_tests": true,
-    "video_validation": true
+    "video_validation": true,
+    "zeroed_initialization_removed": true
   },
   "failures": [
+    "socket_perturbation_application",
+    "preinsert_reach_6_of_6",
     "nominal_open_loop_3_of_3",
     "nominal_tactile_3_of_3",
-    "pilot_tactile_6_of_8",
-    "pilot_tactile_only_wins"
+    "nominal_no_drop_or_force_violation"
   ],
   "frozen_source_hashes": {
     "files": {
@@ -115,15 +121,15 @@
     "status": "PASS"
   },
   "summary": {
-    "failure": "Phase 2B nominal and pilot insertion gates remain unsatisfied",
+    "failure": "Phase 2B-A1 nominal handoff/insertion gates remain unsatisfied",
+    "grasp_handoffs": 6,
     "nominal_open_loop_successes": 0,
     "nominal_tactile_successes": 0,
     "phase2a_holdout_successes": 31,
-    "pilot_open_loop_successes": 0,
-    "pilot_tactile_successes": 0
+    "preinsert_reach_count": 0
   },
   "unit_tests": {
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 30.048s\n\nOK\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 37.998s\n\nOK\n"
   }
 }

@@ -68,6 +68,19 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "tactile_attempts": len(tactile),
         "tactile_successes": sum(1 for row in tactile if row["success"]),
         "tactile_only_wins": sum(1 for row in comparison if row["tactile_only_win"]),
+        "grasp_acquisitions": sum(1 for row in records if row["metrics"].get("grasp_acquired")),
+        "grasp_handoffs": sum(1 for row in records if row["metrics"].get("handoff")),
+        "nonzero_finger_command_handoffs": sum(
+            1
+            for row in records
+            if row["metrics"].get("handoff")
+            and any(abs(float(v)) > 1e-7 for v in row["metrics"]["handoff"].get("command_hash_source", []))
+        ),
+        "preinsert_reach_count": sum(
+            1
+            for row in records
+            if any(item.get("state") == "PREINSERT_VERIFY" for item in row.get("state_timeline", []))
+        ),
         "tactile_drops": sum(1 for row in tactile if row["metrics"]["dropped"]),
         "grip_force_violations": sum(
             1
@@ -88,6 +101,11 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "worst_successful_pitch_error_deg": max((abs(row["metrics"]["pitch_error_deg"]) for row in success_tactile), default=None),
         "worst_successful_yaw_error_deg": max((abs(row["metrics"]["yaw_error_deg"]) for row in success_tactile), default=None),
         "minimum_successful_active_fingers": min((row["metrics"]["minimum_active_fingers"] for row in success_tactile), default=None),
+        "minimum_active_fingers_during_insertion": min(
+            (row["metrics"].get("minimum_active_fingers_during_insertion", 0) for row in success_tactile),
+            default=None,
+        ),
+        "minimum_seated_hold_s": min((row["metrics"]["seated_hold_s"] for row in success_tactile), default=None),
         "finite_state_count": sum(1 for row in records if row["metrics"]["finite_state"]),
         "deterministic_replay": _deterministic_replay(records),
         "cross_file_audit": "PASS",
@@ -125,12 +143,18 @@ def run_nominal() -> dict[str, Any]:
         rows.append(run_bridge_episode(seed=int(seed), controller_name="tactile", config=config, perturbation=pert))
     raw_path = OUTPUT_DIR / "phase2b_nominal_rollouts.jsonl"
     write_jsonl(raw_path, rows)
+    write_jsonl(OUTPUT_DIR / "phase2b_a1_nominal_rollouts.jsonl", rows)
+    write_jsonl(OUTPUT_DIR / "phase2b_a1_handoff_traces.jsonl", [trace for row in rows for trace in row.get("grasp_handoff_trace", [])])
     reloaded = _read_jsonl(raw_path)
     metrics = _aggregate(reloaded, "nominal", time.perf_counter() - start)
     metrics["passed"] = metrics["open_loop_successes"] == 3 and metrics["tactile_successes"] == 3
     metrics["failure"] = None if metrics["passed"] else "bridge nominal insertion gate failed"
     write_csv(OUTPUT_DIR / "phase2b_nominal_comparison.csv", metrics["comparison_rows"])
+    write_csv(OUTPUT_DIR / "phase2b_a1_nominal_comparison.csv", metrics["comparison_rows"])
     _write_json("phase2b_nominal_metrics.json", metrics)
+    _write_json("phase2b_a1_nominal_metrics.json", metrics)
+    _write_json("phase2b_a1_nominal_determinism.json", {"status": metrics["deterministic_replay"], "scope": "nominal_open_loop_and_tactile"})
+    run_cross_file_audit()
     return metrics
 
 
@@ -197,6 +221,7 @@ def run_cross_file_audit() -> dict[str, Any]:
     )
     audit = {"checks": checks, "status": "PASS" if all(checks.values()) else "FAIL"}
     _write_json("phase2b_cross_file_audit.json", audit)
+    _write_json("phase2b_a1_nominal_cross_file_audit.json", audit)
     determinism = {"status": nominal_metrics.get("deterministic_replay", "FAIL"), "scope": "nominal_bridge_records"}
     _write_json("phase2b_determinism.json", determinism)
     return audit

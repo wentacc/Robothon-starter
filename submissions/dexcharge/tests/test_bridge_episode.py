@@ -10,7 +10,9 @@ class BridgeEpisodeTests(unittest.TestCase):
         row = run_bridge_episode(seed=3001, controller_name="tactile", config=load_bridge_config(), record_telemetry=False)
         self.assertFalse(row["success"])
         self.assertTrue(row["metrics"]["finite_state"])
-        self.assertEqual(row["failure_reason"], "bridge_grasp_to_insertion_handoff_not_yet_valid")
+        self.assertTrue(row["metrics"]["grasp_acquired"])
+        self.assertIsNotNone(row["metrics"]["handoff"])
+        self.assertEqual(row["failure_reason"], "insufficient_active_fingers")
 
     def test_bridge_episode_deterministic_failure_record(self) -> None:
         cfg = load_bridge_config()

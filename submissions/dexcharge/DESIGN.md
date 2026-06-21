@@ -272,19 +272,23 @@ The combined model starts from the Phase 2A-R4 free connector, five-digit prisma
 
 Connector geometry parity is checked under one rigid frame offset of 3 mm in X, introduced by the Phase 2A handle frame. The connector remains a free body and there are no connector-hand equality constraints.
 
+The A1 bridge controller now composes the frozen Phase 2A adaptive grasp controller through `bridge_grasp_adapter.py`. It runs the real Phase 2A pickup and lift sequence to a stable HOLD, then latches the final 26-actuator command vector and hands the 20 finger commands to the bridge controller. The current measured handoff gate is 6/6 grasp acquisitions, 6/6 handoffs, and 6/6 nonzero finger-command handoffs.
+
 The bridge controller is organized around the intended supervisors:
 
 - `GripSupervisor`: sustain four fingers including thumb, monitor palm contact, and recover bounded grip loss.
 - `InsertionSupervisor`: use nose touch, wrist wrench, compliance, and stage state for guarded contact and blind alignment.
 
-The current implementation is a finite WIP scaffold. It exposes a firewall-safe `BridgeObservation` with no connector pose, socket pose, hidden perturbation, evaluator error, evaluator success, raw sensordata, or seed lookup. It does not yet achieve grasp-to-insertion handoff, nominal seating, or pilot insertion.
+The current implementation exposes a firewall-safe `BridgeObservation` with no connector pose, socket pose, hidden perturbation, evaluator error, evaluator success, raw sensordata, or seed lookup. The original timer-only scaffold and zeroed 26-actuator initialization are removed. Pickup perturbations are routed through the legal free-joint initializer, but socket perturbation model variants remain WIP and are not used for scoring in A1.
 
 Current measured bridge gate:
 
 - Nominal open-loop insertion: 0/3.
 - Nominal tactile insertion: 0/3.
-- Failure reason: `bridge_grasp_to_insertion_handoff_not_yet_valid`.
+- Grasp acquisition and handoff: 6/6.
+- Preinsert reach: 0/6.
+- Failure reason: `insufficient_active_fingers`.
 - Pilot seeds 301..308: not run after nominal gate failure.
 - Success video: not generated.
 
-Next engineering work is to compose the verified Phase 2A adaptive grasp acquisition into the bridge episode, retain the final safe grasp targets during preinsert transport, and then tune guarded hand-held insertion against the complete Phase 1E socket.
+Next engineering work is to make the bridge `GripSupervisor` load-bearing after handoff, retain at least four active fingertips including thumb through preinsert transit, then solve guarded nominal seating against the complete Phase 1E socket.

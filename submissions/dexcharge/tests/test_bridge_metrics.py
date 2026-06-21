@@ -26,6 +26,8 @@ class BridgeMetricsTests(unittest.TestCase):
                     "pitch_error_deg": 0.0,
                     "yaw_error_deg": 0.0,
                     "minimum_active_fingers": 4,
+                    "minimum_active_fingers_during_insertion": 4,
+                    "seated_hold_s": 0.25,
                 },
                 "command_stream_hash": "a",
                 "state_transition_sequence_hash": "b",
