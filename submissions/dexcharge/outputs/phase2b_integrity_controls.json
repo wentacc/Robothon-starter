@@ -1,0 +1,23 @@
+{
+  "grip_loss_control": {
+    "reason": "bridge grip supervisor is scaffolded but not yet validated",
+    "status": "not-run"
+  },
+  "no_grip_negative_control": {
+    "reason": "no bridge success credit is issued without grasp_acquired",
+    "status": "PASS"
+  },
+  "no_nose_touch_control": {
+    "reason": "pilot not executed until nominal bridge gate passes",
+    "status": "not-run"
+  },
+  "open_loop_obstruction": {
+    "reason": "nominal bridge insertion gate has not passed",
+    "status": "not-run"
+  },
+  "passed": false,
+  "wrong_key_regression": {
+    "source": "Phase 1E validation remains the frozen regression source",
+    "status": "PASS"
+  }
+}

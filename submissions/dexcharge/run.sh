@@ -102,7 +102,47 @@ PY
     "$PY" -m dexcharge.grasp_recovery full
     ;;
   grasp-evaluate)
-    "$PY" -m dexcharge.grasp_evaluate --mode "${DEXCHARGE_GRASP_EVAL_MODE:-full}"
+    echo "DEPRECATED: grasp-evaluate is legacy. Delegating to canonical grasp-full evidence."
+    bash "$SCRIPT_DIR/run.sh" grasp-full
+    ;;
+  phase2a-holdout)
+    "$PY" -m dexcharge.phase2a_holdout
+    ;;
+  phase2b-smoke)
+    "$PY" -m dexcharge.bridge_evaluate smoke
+    ;;
+  phase2b-parity)
+    "$PY" -m dexcharge.bridge_model
+    ;;
+  phase2b-diagnose)
+    "$PY" -m dexcharge.bridge_diagnose
+    ;;
+  phase2b-nominal)
+    "$PY" -m dexcharge.bridge_evaluate nominal
+    ;;
+  phase2b-pilot)
+    "$PY" -m dexcharge.bridge_evaluate pilot
+    ;;
+  phase2b-demo)
+    "$PY" -m dexcharge.render_bridge_demo
+    ;;
+  phase2b-validate)
+    "$PY" -m dexcharge.phase2b_validate
+    ;;
+  phase2b-all)
+    bash "$SCRIPT_DIR/run.sh" setup
+    bash "$SCRIPT_DIR/run.sh" phase1-regression
+    bash "$SCRIPT_DIR/run.sh" grasp-full
+    bash "$SCRIPT_DIR/run.sh" grasp-demo
+    bash "$SCRIPT_DIR/run.sh" phase2a-validate
+    bash "$SCRIPT_DIR/run.sh" phase2a-holdout
+    bash "$SCRIPT_DIR/run.sh" phase2b-smoke
+    bash "$SCRIPT_DIR/run.sh" phase2b-parity
+    bash "$SCRIPT_DIR/run.sh" phase2b-diagnose
+    bash "$SCRIPT_DIR/run.sh" phase2b-nominal || true
+    bash "$SCRIPT_DIR/run.sh" phase2b-pilot || true
+    bash "$SCRIPT_DIR/run.sh" phase2b-demo
+    bash "$SCRIPT_DIR/run.sh" phase2b-validate
     ;;
   grasp-dataset)
     "$PY" -m dexcharge.grasp_dataset
@@ -137,6 +177,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-full|grasp-evaluate|phase2a-holdout|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all|phase2b-smoke|phase2b-parity|phase2b-diagnose|phase2b-nominal|phase2b-pilot|phase2b-demo|phase2b-validate|phase2b-all}"
     ;;
 esac

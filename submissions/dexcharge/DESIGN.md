@@ -247,3 +247,44 @@ Measured R4 full evidence over seeds `201..216`:
 The authoritative Phase 2A demo uses seed `201` because fair baseline and no-tactile ablation fail while the adaptive tactile controller succeeds under the same hidden randomization. The displayed terminal outcomes and metrics come from telemetry-enabled authoritative executions and are checked against `outputs/phase2a_full_rollouts.jsonl`.
 
 Connector insertion with the hand remains Phase 2B work.
+
+## Phase 2B-A Bridge Design Status
+
+Phase 2B-A is additive. It introduces `models/dexcharge_phase2b_bridge.xml`, `configs/phase2b_bridge.json`, and `src/dexcharge/bridge_*` modules. Frozen Phase 1E and Phase 2A-R4 source files are not edited.
+
+The combined model starts from the Phase 2A-R4 free connector, five-digit prismatic tactile hand prototype, open palm support, cradle, six-axis stage, and passive wrist. It adds the complete Phase 1E keyed socket architecture:
+
+- `socket_left_leadin`
+- `socket_right_leadin`
+- `socket_top_leadin`
+- `socket_bottom_leadin`
+- `socket_left_wall`
+- `socket_right_wall`
+- `socket_top_wall_left`
+- `socket_top_wall_key_channel`
+- `socket_bottom_wall`
+- `socket_anti_rotation_rib`
+- `socket_seating_stop_top`
+- `socket_seating_stop_bottom`
+- `socket_frame`
+- `socket_entrance`
+- `socket_seat`
+
+Connector geometry parity is checked under one rigid frame offset of 3 mm in X, introduced by the Phase 2A handle frame. The connector remains a free body and there are no connector-hand equality constraints.
+
+The bridge controller is organized around the intended supervisors:
+
+- `GripSupervisor`: sustain four fingers including thumb, monitor palm contact, and recover bounded grip loss.
+- `InsertionSupervisor`: use nose touch, wrist wrench, compliance, and stage state for guarded contact and blind alignment.
+
+The current implementation is a finite WIP scaffold. It exposes a firewall-safe `BridgeObservation` with no connector pose, socket pose, hidden perturbation, evaluator error, evaluator success, raw sensordata, or seed lookup. It does not yet achieve grasp-to-insertion handoff, nominal seating, or pilot insertion.
+
+Current measured bridge gate:
+
+- Nominal open-loop insertion: 0/3.
+- Nominal tactile insertion: 0/3.
+- Failure reason: `bridge_grasp_to_insertion_handoff_not_yet_valid`.
+- Pilot seeds 301..308: not run after nominal gate failure.
+- Success video: not generated.
+
+Next engineering work is to compose the verified Phase 2A adaptive grasp acquisition into the bridge episode, retain the final safe grasp targets during preinsert transport, and then tune guarded hand-held insertion against the complete Phase 1E socket.

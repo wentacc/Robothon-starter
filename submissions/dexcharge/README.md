@@ -231,3 +231,32 @@ Phase 1E keeps the temporary fixture and deterministic controller, but corrects 
 ## Phase 2 Plan
 
 Next implement Phase 2B hand-held connector insertion using the verified free-body grasp and the Phase 1E socket/evaluator discipline.
+
+## Phase 2B-A Hand-Held Insertion Bridge Checkpoint
+
+This branch starts Phase 2B-A with additive files only. Phase 1E and Phase 2A-R4 source files are frozen by `outputs/phase2a_r4_frozen_manifest.json`; `phase2b-validate` checks those hashes.
+
+Measured bridge status:
+
+- Phase 1E regression: PASS.
+- Phase 2A-R4 full grasp regression: baseline 13/16, no-tactile-adaptation ablation 11/16, adaptive 16/16.
+- Phase 2A holdout seeds 1201..1232: adaptive 31/32, drops 0, hard force violations 0, deterministic replay PASS.
+- Seed 215 diagnostic 4.25 N tug: no drop, max tug-induced drift 0.33763 mm.
+- Phase 2B model parity: complete Phase 1E socket collision architecture is present, including `socket_anti_rotation_rib` and both seating stops.
+- Bridge connector remains a free body; connector-hand equality count is 0.
+- Nose touch sensors: 4 genuine MuJoCo touch sensors.
+- Phase 2B nominal result: open-loop 0/3, tactile 0/3.
+- Phase 2B pilot: not run because nominal bridge insertion failed.
+- Phase 2B success video: not generated.
+
+Current blocker: the additive bridge controller does not yet transfer the verified free-body grasp into a valid hand-held insertion sequence. It runs finite and records evidence, but fails with `bridge_grasp_to_insertion_handoff_not_yet_valid`.
+
+Run bridge checks:
+
+```bash
+bash "submissions/dexcharge/run.sh" phase2a-holdout
+bash "submissions/dexcharge/run.sh" phase2b-smoke
+bash "submissions/dexcharge/run.sh" phase2b-parity
+bash "submissions/dexcharge/run.sh" phase2b-nominal
+bash "submissions/dexcharge/run.sh" phase2b-validate
+```

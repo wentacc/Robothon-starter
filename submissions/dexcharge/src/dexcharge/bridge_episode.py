@@ -1,0 +1,298 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import math
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import mujoco
+import numpy as np
+
+from . import bridge_names, hand_names
+from .bridge_controller import (
+    BridgeObservation,
+    HandHeldOpenLoopInsertionBaseline,
+    HandHeldTactileInsertionController,
+)
+from .bridge_model import load_bridge_model
+from .bridge_sensors import bridge_contact_summary, nose_touches, socket_relative_metrics
+from .config import PROJECT_ROOT
+from .grasp_episode import initialize_episode_state, load_hand_config, nominal_randomization
+from .hand_sensors import (
+    actuator_forces,
+    compliance_positions,
+    compliance_velocities,
+    finite_state,
+    fingertip_touches,
+    palm_touch,
+    stage_positions,
+    stage_velocities,
+    wrist_wrench,
+)
+
+
+CONFIG_PATH = PROJECT_ROOT / "configs" / "phase2b_bridge.json"
+OUTPUT_DIR = PROJECT_ROOT / "outputs"
+
+
+CONTROLLER_TYPES = {
+    "open_loop": HandHeldOpenLoopInsertionBaseline,
+    "tactile": HandHeldTactileInsertionController,
+    bridge_names.OPEN_LOOP_CONTROLLER: HandHeldOpenLoopInsertionBaseline,
+    bridge_names.TACTILE_CONTROLLER: HandHeldTactileInsertionController,
+}
+
+
+@dataclass(frozen=True)
+class BridgeSocketPerturbation:
+    seed: int
+    socket_y_m: float = 0.0
+    socket_z_m: float = 0.0
+    socket_yaw_deg: float = 0.0
+    socket_pitch_deg: float = 0.0
+    socket_roll_deg: float = 0.0
+    connector_x_m: float = 0.0
+    connector_y_m: float = 0.0
+    connector_yaw_deg: float = 0.0
+
+    def to_record(self) -> dict[str, float | int]:
+        return asdict(self)
+
+
+def load_bridge_config() -> dict[str, Any]:
+    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def nominal_bridge_perturbation(seed: int) -> BridgeSocketPerturbation:
+    return BridgeSocketPerturbation(seed=seed)
+
+
+def pilot_bridge_perturbation(seed: int, config: dict[str, Any]) -> BridgeSocketPerturbation:
+    rng = np.random.default_rng(seed)
+    socket = config["socket_perturbation"]
+    pickup = config["pickup_randomization"]
+    return BridgeSocketPerturbation(
+        seed=seed,
+        socket_y_m=float(rng.uniform(*socket["y_m"])),
+        socket_z_m=float(rng.uniform(*socket["z_m"])),
+        socket_yaw_deg=float(rng.uniform(*socket["yaw_deg"])),
+        socket_pitch_deg=float(rng.uniform(*socket["pitch_deg"])),
+        socket_roll_deg=float(rng.uniform(*socket["roll_deg"])),
+        connector_x_m=float(rng.uniform(*pickup["connector_x_m"])),
+        connector_y_m=float(rng.uniform(*pickup["connector_y_m"])),
+        connector_yaw_deg=float(rng.uniform(*pickup["connector_yaw_deg"])),
+    )
+
+
+def make_bridge_observation(
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    state_name: str,
+    command_history_len: int,
+) -> BridgeObservation:
+    wrench = wrist_wrench(model, data)
+    act = actuator_forces(model, data)
+    finger_forces = tuple(float(act[f"act_{joint}"]) for joint in hand_names.FINGER_JOINTS)
+    return BridgeObservation(
+        time_s=float(data.time),
+        nominal_socket_task={
+            "insertion_axis": 1.0,
+            "min_insertion_depth_m": 0.032,
+            "max_lateral_error_m": 0.0025,
+        },
+        stage_qpos=stage_positions(model, data),
+        stage_qvel=stage_velocities(model, data),
+        compliance_qpos=compliance_positions(model, data),
+        compliance_qvel=compliance_velocities(model, data),
+        fingertip_touch=fingertip_touches(model, data),
+        palm_touch_n=palm_touch(model, data),
+        nose_touch=nose_touches(model, data),
+        wrist_force=wrench["force"],
+        wrist_torque=wrench["torque"],
+        actuator_force=finger_forces,
+        controller_state=state_name,
+        command_history_len=command_history_len,
+        finite=finite_state(data),
+    )
+
+
+def _controller_key(controller_name: str) -> str:
+    if controller_name in ("open_loop", bridge_names.OPEN_LOOP_CONTROLLER):
+        return bridge_names.OPEN_LOOP_CONTROLLER
+    if controller_name in ("tactile", bridge_names.TACTILE_CONTROLLER):
+        return bridge_names.TACTILE_CONTROLLER
+    raise KeyError(f"unknown bridge controller {controller_name}")
+
+
+def _stable_hash(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _success(metrics: dict[str, Any], success_cfg: dict[str, Any]) -> tuple[bool, str]:
+    if not metrics["finite_state"]:
+        return False, "nonfinite_state"
+    if not metrics["connector_free_body"]:
+        return False, "connector_not_free_body"
+    if metrics["connector_hand_equality_count"] != 0:
+        return False, "connector_hand_equality_present"
+    if not metrics["grasp_acquired"]:
+        return False, "grasp_acquisition_not_completed"
+    if metrics["minimum_active_fingers"] < 4:
+        return False, "insufficient_active_fingers"
+    if metrics["dropped"]:
+        return False, "connector_drop_or_floor_contact"
+    if metrics["insertion_depth_m"] < success_cfg["min_insertion_depth_m"]:
+        return False, "insufficient_insertion_depth"
+    if metrics["lateral_error_m"] > success_cfg["max_lateral_error_m"]:
+        return False, "lateral_error_exceeds_threshold"
+    if abs(metrics["roll_error_deg"]) > success_cfg["max_roll_error_deg"]:
+        return False, "roll_error_exceeds_threshold"
+    if abs(metrics["pitch_error_deg"]) > success_cfg["max_pitch_error_deg"]:
+        return False, "pitch_error_exceeds_threshold"
+    if abs(metrics["yaw_error_deg"]) > success_cfg["max_yaw_error_deg"]:
+        return False, "yaw_error_exceeds_threshold"
+    if metrics["seated_hold_s"] < success_cfg["min_seated_hold_s"]:
+        return False, "seated_hold_not_established"
+    if metrics["peak_connector_socket_force_n"] > success_cfg["max_connector_socket_force_n"]:
+        return False, "insertion_force_violation"
+    if metrics["peak_per_pad_force_n"] > success_cfg["max_fingertip_force_n"]:
+        return False, "grip_force_violation"
+    if metrics["peak_total_pad_force_n"] > success_cfg["max_total_pad_force_n"]:
+        return False, "total_pad_force_violation"
+    return True, "success"
+
+
+def run_bridge_episode(
+    *,
+    seed: int,
+    controller_name: str,
+    config: dict[str, Any] | None = None,
+    perturbation: BridgeSocketPerturbation | None = None,
+    record_telemetry: bool = True,
+) -> dict[str, Any]:
+    config = config or load_bridge_config()
+    perturbation = perturbation or nominal_bridge_perturbation(seed)
+    model = load_bridge_model()
+    data = mujoco.MjData(model)
+    hand_cfg = load_hand_config()
+    initialize_episode_state(model, data, hand_cfg, nominal_randomization(seed))
+    controller_cls = CONTROLLER_TYPES[controller_name]
+    controller = controller_cls(config)
+    data.ctrl[:] = controller.initial_ctrl()
+    mujoco.mj_forward(model, data)
+
+    dt = float(config["simulation"]["timestep_s"])
+    max_steps = int(float(config["simulation"]["max_time_s"]) / dt)
+    control_steps = max(1, int(float(config["simulation"]["control_dt_s"]) / dt))
+    state_timeline: list[dict[str, Any]] = []
+    commands: list[list[float]] = []
+    telemetry: list[dict[str, Any]] = []
+    peak_socket_force = 0.0
+    peak_pad_force = 0.0
+    peak_total_pad_force = 0.0
+    min_active_fingers = 5
+    dropped = False
+    seated_hold = 0.0
+    last_state = controller.state
+
+    for step in range(max_steps):
+        if step % control_steps == 0:
+            obs = make_bridge_observation(model, data, controller.state, len(commands))
+            command = controller.step(obs)
+            data.ctrl[:] = command.ctrl
+            commands.append([round(float(v), 8) for v in command.ctrl])
+            if command.state != last_state:
+                state_timeline.append({"time_s": round(float(data.time), 6), "state": command.state, "reason": command.reason})
+                last_state = command.state
+        mujoco.mj_step(model, data)
+        contacts = bridge_contact_summary(model, data)
+        pose_metrics = socket_relative_metrics(model, data)
+        active = sum(1 for value in fingertip_touches(model, data).values() if value > 0.05)
+        min_active_fingers = min(min_active_fingers, active)
+        peak_socket_force = max(peak_socket_force, float(contacts["connector_socket"]["peak_force_n"]))
+        peak_pad_force = max(peak_pad_force, max(float(v) for v in contacts["per_pad_contact_force"].values()))
+        peak_total_pad_force = max(peak_total_pad_force, float(contacts["total_actual_pad_contact_force_n"]))
+        dropped = dropped or bool(pose_metrics["connector_center_x_m"] < -1.0)
+        seat_ok = (
+            pose_metrics["insertion_depth_m"] >= config["success"]["min_insertion_depth_m"]
+            and pose_metrics["lateral_error_m"] <= config["success"]["max_lateral_error_m"]
+            and abs(pose_metrics["roll_error_deg"]) <= config["success"]["max_roll_error_deg"]
+            and abs(pose_metrics["pitch_error_deg"]) <= config["success"]["max_pitch_error_deg"]
+            and abs(pose_metrics["yaw_error_deg"]) <= config["success"]["max_yaw_error_deg"]
+        )
+        seated_hold = seated_hold + dt if seat_ok else 0.0
+        if record_telemetry and step % (control_steps * 5) == 0:
+            telemetry.append(
+                {
+                    "time_s": round(float(data.time), 6),
+                    "state": controller.state,
+                    "nose_touch": nose_touches(model, data),
+                    "fingertip_touch": fingertip_touches(model, data),
+                    "pose_metrics": pose_metrics,
+                    "connector_socket_force_n": contacts["connector_socket"]["peak_force_n"],
+                }
+            )
+        if controller.state == "FAIL" and float(data.time) > 4.2:
+            break
+
+    contacts = bridge_contact_summary(model, data)
+    pose_metrics = socket_relative_metrics(model, data)
+    metrics = {
+        "connector_free_body": True,
+        "connector_hand_equality_count": 0,
+        "grasp_acquired": min_active_fingers >= 4,
+        "minimum_active_fingers": int(min_active_fingers),
+        "dropped": dropped,
+        "finite_state": finite_state(data),
+        "insertion_depth_m": pose_metrics["insertion_depth_m"],
+        "lateral_error_m": pose_metrics["lateral_error_m"],
+        "roll_error_deg": pose_metrics["roll_error_deg"],
+        "pitch_error_deg": pose_metrics["pitch_error_deg"],
+        "yaw_error_deg": pose_metrics["yaw_error_deg"],
+        "seated_hold_s": round(seated_hold, 8),
+        "peak_connector_socket_force_n": round(peak_socket_force, 8),
+        "peak_per_pad_force_n": round(peak_pad_force, 8),
+        "peak_total_pad_force_n": round(peak_total_pad_force, 8),
+        "current_connector_socket_contacts": contacts["connector_socket"],
+        "current_nose_touch": nose_touches(model, data),
+    }
+    success, reason = _success(metrics, config["success"])
+    if reason == "grasp_acquisition_not_completed":
+        # This is the honest current blocker: the additive bridge exists and
+        # runs, but the bridge controller has not yet coupled Phase 2A grasp
+        # acquisition to Phase 1E insertion.
+        reason = "bridge_grasp_to_insertion_handoff_not_yet_valid"
+    return {
+        "seed": seed,
+        "controller": _controller_key(controller_name),
+        "success": success,
+        "failure_reason": reason,
+        "hidden_randomization": perturbation.to_record(),
+        "completion_time_s": round(float(data.time), 8),
+        "metrics": metrics,
+        "state_timeline": state_timeline,
+        "command_stream_hash": _stable_hash(commands),
+        "state_transition_sequence_hash": _stable_hash(state_timeline),
+        "telemetry": telemetry if record_telemetry else [],
+    }
+
+
+def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)

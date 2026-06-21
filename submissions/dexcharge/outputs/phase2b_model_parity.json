@@ -1,0 +1,333 @@
+{
+  "anti_rotation_rib_present": true,
+  "bridge_model_sha256": "e69781d09c35ce2ad06b0049986eb6c4ba47be9f0154cbaa4b8cbe3854d9817b",
+  "complete_phase1e_socket_parity": "PASS",
+  "connector_free_joint": "PASS",
+  "connector_geom_rows": {
+    "connector_body": {
+      "bridge": {
+        "pos": "0.015 0 0",
+        "size": "0.014 0.0090 0.0090",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "pos": "0.012 0 0",
+        "size": "0.014 0.0090 0.0090",
+        "type": "box"
+      }
+    },
+    "connector_handle": {
+      "bridge": {
+        "fromto": "-0.058 0 0 -0.006 0 0",
+        "size": "0.0118",
+        "type": "capsule"
+      },
+      "match": true,
+      "reference": {
+        "fromto": "-0.058 0 0 -0.006 0 0",
+        "size": "0.0118",
+        "type": "capsule"
+      }
+    },
+    "connector_key_rail": {
+      "bridge": {
+        "pos": "0.033 0.0048 0.0088",
+        "size": "0.014 0.0016 0.0026",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "pos": "0.030 0.0048 0.0088",
+        "size": "0.014 0.0016 0.0026",
+        "type": "box"
+      }
+    },
+    "connector_nose": {
+      "bridge": {
+        "pos": "0.035 0 0",
+        "size": "0.014 0.0062 0.0062",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "pos": "0.032 0 0",
+        "size": "0.014 0.0062 0.0062",
+        "type": "box"
+      }
+    },
+    "connector_nose_bottom_chamfer": {
+      "bridge": {
+        "euler": "0 0.32 0",
+        "pos": "0.048 0 -0.0047",
+        "size": "0.006 0.0058 0.0013",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "euler": "0 0.32 0",
+        "pos": "0.045 0 -0.0047",
+        "size": "0.006 0.0058 0.0013",
+        "type": "box"
+      }
+    },
+    "connector_nose_top_chamfer": {
+      "bridge": {
+        "euler": "0 -0.32 0",
+        "pos": "0.048 0 0.0047",
+        "size": "0.006 0.0058 0.0013",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "euler": "0 -0.32 0",
+        "pos": "0.045 0 0.0047",
+        "size": "0.006 0.0058 0.0013",
+        "type": "box"
+      }
+    },
+    "connector_shoulder": {
+      "bridge": {
+        "pos": "-0.001 0 0",
+        "size": "0.006 0.0135 0.0135",
+        "type": "box"
+      },
+      "match": true,
+      "reference": {
+        "pos": "-0.004 0 0",
+        "size": "0.006 0.0135 0.0135",
+        "type": "box"
+      }
+    }
+  },
+  "connector_geometry_parity": "PASS",
+  "connector_hand_equality_count": 0,
+  "connector_rigid_frame_offset_m": [
+    0.003,
+    0.0,
+    0.0
+  ],
+  "missing_required_objects": [],
+  "model_counts": {
+    "nbody": 42,
+    "neq": 0,
+    "ngeom": 61,
+    "njnt": 33,
+    "nsensor": 110,
+    "nu": 26
+  },
+  "model_path": "models/dexcharge_phase2b_bridge.xml",
+  "nose_touch_sensor_count": 4,
+  "passed": true,
+  "phase": "phase2b_model_parity",
+  "phase1_model_path": "models/dexcharge_phase1.xml",
+  "phase2a_model_path": "models/dexcharge_phase2a_hand.xml",
+  "phase2a_model_sha256": "573725a710c26da744678098a974cc0fbe82587649fe1cf1f6604ac8613ee11f",
+  "seating_stops_present": true,
+  "socket_geom_rows": {
+    "socket_anti_rotation_rib": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.000 -0.0070 -0.0118",
+        "size": "0.0060 0.0013 0.0011",
+        "type": "box"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.000 -0.0070 -0.0118",
+        "size": "0.0060 0.0013 0.0011",
+        "type": "box"
+      }
+    },
+    "socket_bottom_leadin": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0 -0.0225 -0.020 0 -0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0 -0.0225 -0.020 0 -0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_bottom_wall": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0 -0.0122 0.052 0 -0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0 -0.0122 0.052 0 -0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_left_leadin": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0.0225 0 -0.020 0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0.0225 0 -0.020 0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_left_wall": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0.0122 0 0.052 0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0.0122 0 0.052 0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_right_leadin": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 -0.0225 0 -0.020 -0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 -0.0225 0 -0.020 -0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_right_wall": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 -0.0122 0 0.052 -0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 -0.0122 0 0.052 -0.0122 0",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_seating_stop_bottom": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.056 0 -0.0165",
+        "size": "0.0025 0.018 0.0022",
+        "type": "box"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.056 0 -0.0165",
+        "size": "0.0025 0.018 0.0022",
+        "type": "box"
+      }
+    },
+    "socket_seating_stop_top": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.056 0 0.0165",
+        "size": "0.0025 0.018 0.0022",
+        "type": "box"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "pos": "0.056 0 0.0165",
+        "size": "0.0025 0.018 0.0022",
+        "type": "box"
+      }
+    },
+    "socket_top_leadin": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0 0.0225 -0.020 0 0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.044 0 0.0225 -0.020 0 0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    },
+    "socket_top_wall_key_channel": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0.0078 0.0165 0.052 0.0078 0.0165",
+        "size": "0.0015",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 0.0078 0.0165 0.052 0.0078 0.0165",
+        "size": "0.0015",
+        "type": "capsule"
+      }
+    },
+    "socket_top_wall_left": {
+      "bridge": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 -0.0060 0.0122 0.052 -0.0060 0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      },
+      "match": true,
+      "phase1": {
+        "conaffinity": "1",
+        "contype": "1",
+        "fromto": "-0.020 -0.0060 0.0122 0.052 -0.0060 0.0122",
+        "size": "0.0020",
+        "type": "capsule"
+      }
+    }
+  }
+}

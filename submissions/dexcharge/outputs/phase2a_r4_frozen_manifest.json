@@ -1,0 +1,27 @@
+{
+  "base_commit": "9e0cf04a8e50a931b06e72706278289547309e7d",
+  "current_commit": "9e0cf04a8e50a931b06e72706278289547309e7d",
+  "hashes": {
+    "configs/phase1.json": "160d1c7a0e3e21cffb418e3da43ee281a799a66cd23da810d58cc7f52fd476de",
+    "configs/phase2a_grasp.json": "e0fedca932b8955084b767cec297d1e707d0297cc30c090768a573746e541461",
+    "models/dexcharge_phase1.xml": "3874870f4956ed9191d4453481dbcf56f31a867cf4dc9d6bf2ce3a3ea1e84d67",
+    "models/dexcharge_phase2a_hand.xml": "573725a710c26da744678098a974cc0fbe82587649fe1cf1f6604ac8613ee11f",
+    "outputs/phase1_metrics.json": "c1b73b8a0dba07a58c2efb06733add6f8a89af6ab7805a25063a37074abc0ab3",
+    "outputs/phase2a_full_ablation_comparison.csv": "0cf9913e4556893abd2669f9244acc559e5418e43539cbcc2db2db1e18abdd0e",
+    "outputs/phase2a_full_comparison.csv": "93eff7e8c05ff874df90f644dee35701269ec19772df4228c022524e5ffe341f",
+    "outputs/phase2a_full_metrics.json": "f96c828e84c9310607965f6010f07b061e41f040e298be8cbef6a1bd2332a144",
+    "src/dexcharge/controller.py": "7055e8f937519c0bba2515d89b9ef3cca4391605f1147b778436284b828ab54f",
+    "src/dexcharge/episode.py": "e83f8a0f663e2b11fc3b6d049c673345763cf999248cfaffce9c55ff6c22141d",
+    "src/dexcharge/evaluate.py": "8c75ed0ffcbb81e48a8fed6433cd82c2965fadb6c496f627493fe8232fb46d8d",
+    "src/dexcharge/grasp_controller.py": "32eace43652035bf9823f7b437fb22f70b03df75e4a5414dff7b16ebaceaba0f",
+    "src/dexcharge/grasp_episode.py": "7507e021d5ee9e88eea3ad33ba951d9ad320d79eda32b47cf42398b2f28d997a",
+    "src/dexcharge/grasp_recovery.py": "876c30b30480405039eeabf54e5a8db94913963fed4bd76baf15158a1dcca7f0",
+    "src/dexcharge/hand_model.py": "6817d5e21794c60e76e398393b8a0887b37300d9740bdb7067a217f6788c3599",
+    "src/dexcharge/hand_sensors.py": "632f2a671a9a06059d8f8cb13a7f8526a6aea5ffff624875e5f768d092508345",
+    "src/dexcharge/phase2a_validate.py": "902eea1f4d304e0bb3672209431c3c93d742ba4d5a4069b6e57c9e002eaed962",
+    "src/dexcharge/sensors.py": "b0b67e1ec33021ff2154459f0cfa5e873c65d3c4b2311da719f2da7a7b2f4b76",
+    "src/dexcharge/validate.py": "677960baa3c0d82a0dc509ba41d29ed0ae691d3ee99b388012149fe45b0bbaa1"
+  },
+  "missing": [],
+  "scope": "phase2a_r4_frozen_manifest_for_phase2b_bridge"
+}

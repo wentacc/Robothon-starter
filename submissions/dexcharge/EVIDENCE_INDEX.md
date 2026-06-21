@@ -66,3 +66,18 @@
 | R4 raw JSONL/CSV/metrics cross-file audit | `bash "submissions/dexcharge/run.sh" grasp-full` | `src/dexcharge/grasp_recovery.py` | `outputs/phase2a_r4_cross_file_audit.json` | n/a |
 | Phase 2A-R4 validator enforces full gate | `bash "submissions/dexcharge/run.sh" phase2a-validate` | `src/dexcharge/phase2a_validate.py`, `tests/` | `outputs/phase2a_grasp_validation.json` | n/a |
 | Authoritative R4 demo uses baseline-fail/ablation-fail/adaptive-pass seed 201 | `bash "submissions/dexcharge/run.sh" grasp-demo` | `src/dexcharge/render_grasp_demo.py`, `src/dexcharge/grasp_episode.py` | `outputs/phase2a_demo_manifest.json`, `outputs/phase2a_demo_records.json`, `media/phase2a_grasp_demo.mp4`, `media/phase2a_grasp_keyframes.png` | full video |
+
+## Phase 2B-A Hand-Held Insertion Bridge Checkpoint
+
+| Claim | Command | Source | Output | Video |
+|---|---|---|---|---|
+| Phase 1E and Phase 2A-R4 source hashes frozen | `bash "submissions/dexcharge/run.sh" phase2b-validate` | `src/dexcharge/phase2b_validate.py` | `outputs/phase2a_r4_frozen_manifest.json`, `outputs/phase2b_validation.json` | n/a |
+| Phase 2A holdout characterization passes | `bash "submissions/dexcharge/run.sh" phase2a-holdout` | `src/dexcharge/phase2a_holdout.py` | `outputs/phase2a_r4_holdout_rollouts.jsonl`, `outputs/phase2a_r4_holdout_metrics.json`, `outputs/phase2a_r4_seed215_margin_stress.json` | n/a |
+| Legacy `grasp-evaluate` delegates to canonical full evaluator | `bash "submissions/dexcharge/run.sh" grasp-evaluate` | `run.sh` | stdout deprecation notice and `outputs/phase2a_full_metrics.json` | n/a |
+| Complete Phase 1E socket parity in bridge model | `bash "submissions/dexcharge/run.sh" phase2b-parity` | `models/dexcharge_phase2b_bridge.xml`, `src/dexcharge/bridge_model.py` | `outputs/phase2b_model_parity.json` | n/a |
+| Connector remains free and no hand equality exists | `bash "submissions/dexcharge/run.sh" phase2b-parity` | `models/dexcharge_phase2b_bridge.xml`, `tests/test_bridge_model.py` | `outputs/phase2b_model_parity.json` | n/a |
+| Four nose touch sensors exist | `bash "submissions/dexcharge/run.sh" phase2b-smoke` | `models/dexcharge_phase2b_bridge.xml`, `src/dexcharge/bridge_sensors.py` | `outputs/phase2b_smoke.json` | n/a |
+| Bridge observation firewall | `bash "submissions/dexcharge/run.sh" phase2b-validate` | `src/dexcharge/bridge_controller.py`, `src/dexcharge/phase2b_validate.py`, `tests/test_bridge_firewall.py` | `outputs/phase2b_validation.json` | n/a |
+| Nominal bridge result is an honest WIP failure | `bash "submissions/dexcharge/run.sh" phase2b-nominal` | `src/dexcharge/bridge_episode.py`, `src/dexcharge/bridge_evaluate.py` | `outputs/phase2b_nominal_rollouts.jsonl`, `outputs/phase2b_nominal_comparison.csv`, `outputs/phase2b_nominal_metrics.json` | n/a |
+| Pilot skipped after nominal gate failure | `bash "submissions/dexcharge/run.sh" phase2b-pilot` | `src/dexcharge/bridge_evaluate.py` | `outputs/phase2b_pilot_metrics.json` | n/a |
+| No success-claim bridge video generated | `bash "submissions/dexcharge/run.sh" phase2b-demo` | `src/dexcharge/render_bridge_demo.py` | `outputs/phase2b_demo_manifest.json`, `outputs/phase2b_demo_records.json` | not run |

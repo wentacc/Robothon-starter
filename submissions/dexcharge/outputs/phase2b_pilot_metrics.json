@@ -1,0 +1,17 @@
+{
+  "cross_file_audit": "SKIP",
+  "deterministic_replay": "SKIP",
+  "failed_tactile_seeds": [],
+  "grip_force_violations": 0,
+  "insertion_force_violations": 0,
+  "mode": "pilot",
+  "not_run": true,
+  "open_loop_attempts": 0,
+  "open_loop_successes": 0,
+  "passed": false,
+  "reason": "nominal bridge gate failed; pilot not executed",
+  "tactile_attempts": 0,
+  "tactile_drops": 0,
+  "tactile_only_wins": 0,
+  "tactile_successes": 0
+}

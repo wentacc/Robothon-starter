@@ -1,0 +1,7 @@
+{
+  "episode_failure_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+  "episode_finite": true,
+  "episode_success": false,
+  "model_parity_passed": true,
+  "passed": true
+}

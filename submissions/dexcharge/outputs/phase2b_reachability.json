@@ -1,0 +1,61 @@
+{
+  "compiled_model_verified": true,
+  "initial_connector_tip_world_m": [
+    0.051,
+    0.0,
+    0.1
+  ],
+  "limitation": "preinsert pose is geometric scaffolding only; hand-held insertion nominal gate has not passed",
+  "predicted_insertion_travel_m": 0.032,
+  "socket_entrance_world_m": [
+    0.128,
+    0.0,
+    0.155
+  ],
+  "socket_frame_world_m": [
+    0.16,
+    0.0,
+    0.155
+  ],
+  "stage_joint_limits": {
+    "stage_pitch": [
+      -0.16,
+      0.16
+    ],
+    "stage_roll": [
+      -0.18,
+      0.18
+    ],
+    "stage_x": [
+      -0.09,
+      0.24
+    ],
+    "stage_y": [
+      -0.02,
+      0.02
+    ],
+    "stage_yaw": [
+      -0.22,
+      0.22
+    ],
+    "stage_z": [
+      -0.02,
+      0.075
+    ]
+  },
+  "stage_preinsert_target": [
+    0.11,
+    0.0,
+    0.055,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "status": "WIP",
+  "tip_to_entrance_distance_m": 0.09462558,
+  "tip_to_entrance_vector_m": [
+    0.077,
+    0.0,
+    0.055
+  ]
+}

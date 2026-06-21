@@ -1,0 +1,66 @@
+{
+  "comparison_rows": [
+    {
+      "open_loop_depth_m": -0.07700985,
+      "open_loop_force_n": 0.0,
+      "open_loop_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "open_loop_success": false,
+      "seed": 3001,
+      "tactile_depth_m": -0.07700985,
+      "tactile_force_n": 0.0,
+      "tactile_only_win": false,
+      "tactile_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "tactile_success": false
+    },
+    {
+      "open_loop_depth_m": -0.07700985,
+      "open_loop_force_n": 0.0,
+      "open_loop_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "open_loop_success": false,
+      "seed": 3002,
+      "tactile_depth_m": -0.07700985,
+      "tactile_force_n": 0.0,
+      "tactile_only_win": false,
+      "tactile_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "tactile_success": false
+    },
+    {
+      "open_loop_depth_m": -0.07700985,
+      "open_loop_force_n": 0.0,
+      "open_loop_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "open_loop_success": false,
+      "seed": 3003,
+      "tactile_depth_m": -0.07700985,
+      "tactile_force_n": 0.0,
+      "tactile_only_win": false,
+      "tactile_reason": "bridge_grasp_to_insertion_handoff_not_yet_valid",
+      "tactile_success": false
+    }
+  ],
+  "cross_file_audit": "PASS",
+  "deterministic_replay": "PASS",
+  "evaluation_wall_clock_runtime_s": 1.270027,
+  "failed_tactile_seeds": [
+    3001,
+    3002,
+    3003
+  ],
+  "failure": "bridge nominal insertion gate failed",
+  "finite_state_count": 6,
+  "grip_force_violations": 0,
+  "insertion_force_violations": 0,
+  "minimum_successful_active_fingers": null,
+  "mode": "nominal",
+  "open_loop_attempts": 3,
+  "open_loop_successes": 0,
+  "passed": false,
+  "tactile_attempts": 3,
+  "tactile_drops": 0,
+  "tactile_only_wins": 0,
+  "tactile_successes": 0,
+  "worst_successful_insertion_force_n": null,
+  "worst_successful_lateral_error_mm": null,
+  "worst_successful_pitch_error_deg": null,
+  "worst_successful_roll_error_deg": null,
+  "worst_successful_yaw_error_deg": null
+}
