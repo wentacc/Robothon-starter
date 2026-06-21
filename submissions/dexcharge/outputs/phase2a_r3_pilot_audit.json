@@ -1,0 +1,182 @@
+{
+  "records": [
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.00814115,
+      "peak_actual_pad_force_n": 1.224808,
+      "premature_tug_requests": 0,
+      "seed": 201,
+      "success": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.00940993,
+      "peak_actual_pad_force_n": 1.072721,
+      "premature_tug_requests": 0,
+      "seed": 201,
+      "success": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "orientation_slip",
+      "failure_reason": "orientation_drift_too_high",
+      "final_total_drift_m": 0.00755305,
+      "peak_actual_pad_force_n": 1.072997,
+      "premature_tug_requests": 0,
+      "seed": 202,
+      "success": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "success",
+      "failure_reason": "success",
+      "final_total_drift_m": 0.00334124,
+      "peak_actual_pad_force_n": 1.074983,
+      "premature_tug_requests": 0,
+      "seed": 202,
+      "success": true
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "success",
+      "failure_reason": "success",
+      "final_total_drift_m": 0.00096069,
+      "peak_actual_pad_force_n": 1.0905,
+      "premature_tug_requests": 0,
+      "seed": 203,
+      "success": true
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "success",
+      "failure_reason": "success",
+      "final_total_drift_m": 0.00181119,
+      "peak_actual_pad_force_n": 1.082999,
+      "premature_tug_requests": 0,
+      "seed": 203,
+      "success": true
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.00829045,
+      "peak_actual_pad_force_n": 1.372522,
+      "premature_tug_requests": 0,
+      "seed": 204,
+      "success": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.01093698,
+      "peak_actual_pad_force_n": 1.241754,
+      "premature_tug_requests": 0,
+      "seed": 204,
+      "success": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "success",
+      "failure_reason": "success",
+      "final_total_drift_m": 0.00095716,
+      "peak_actual_pad_force_n": 1.053023,
+      "premature_tug_requests": 0,
+      "seed": 205,
+      "success": true
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.00837912,
+      "peak_actual_pad_force_n": 1.04811,
+      "premature_tug_requests": 0,
+      "seed": 205,
+      "success": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "micro_lift",
+      "failure_reason": "insufficient_lift_height",
+      "final_total_drift_m": 0.16779377,
+      "peak_actual_pad_force_n": 0.689654,
+      "premature_tug_requests": 0,
+      "seed": 206,
+      "success": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "micro_lift",
+      "failure_reason": "insufficient_lift_height",
+      "final_total_drift_m": 0.19166584,
+      "peak_actual_pad_force_n": 1.154959,
+      "premature_tug_requests": 0,
+      "seed": 206,
+      "success": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "success",
+      "failure_reason": "success",
+      "final_total_drift_m": 0.00432182,
+      "peak_actual_pad_force_n": 1.293223,
+      "premature_tug_requests": 0,
+      "seed": 207,
+      "success": true
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "transport_slip",
+      "failure_reason": "translation_drift_too_high",
+      "final_total_drift_m": 0.00806653,
+      "peak_actual_pad_force_n": 1.445308,
+      "premature_tug_requests": 0,
+      "seed": 207,
+      "success": false
+    },
+    {
+      "controller": "OpenLoopGraspBaseline",
+      "failure_class": "tug_ordering",
+      "failure_reason": "premature_tug_request",
+      "final_total_drift_m": 0.00210626,
+      "peak_actual_pad_force_n": 1.086876,
+      "premature_tug_requests": 1,
+      "seed": 208,
+      "success": false
+    },
+    {
+      "controller": "AdaptiveTactileGraspController",
+      "failure_class": "tug_ordering",
+      "failure_reason": "premature_tug_request",
+      "final_total_drift_m": 0.00159062,
+      "peak_actual_pad_force_n": 1.07555,
+      "premature_tug_requests": 2,
+      "seed": 208,
+      "success": false
+    }
+  ],
+  "schema_version": 1,
+  "scope": "phase2a_r3_pre_tuning_forensic_audit_from_r2_code",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208
+  ],
+  "summary": {
+    "adaptive_drops": 1,
+    "adaptive_successes": 2,
+    "baseline_successes": 3,
+    "hard_force_violations": 0
+  }
+}

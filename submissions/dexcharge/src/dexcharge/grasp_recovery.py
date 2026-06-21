@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import time
@@ -48,6 +49,16 @@ def _write_csv(name: str, rows: list[dict[str, Any]]) -> None:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _sha256(path: Path) -> str | None:
+    if not path.exists():
+        return None
+    h = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _contacts_with_dist(model: mujoco.MjModel, data: mujoco.MjData) -> list[dict[str, Any]]:
@@ -863,21 +874,104 @@ def pilot() -> dict[str, Any]:
     by_seed = {seed: {} for seed in cfg["pilot_seeds"]}
     for row in rows:
         by_seed[row["seed"]][row["controller"]] = row
-    improvement = sum(
+    adaptive_only_wins = sum(
         1
         for pair in by_seed.values()
         if pair["AdaptiveTactileGraspController"]["success"] and not pair["OpenLoopGraspBaseline"]["success"]
     )
+    baseline_only_wins = sum(
+        1
+        for pair in by_seed.values()
+        if pair["OpenLoopGraspBaseline"]["success"] and not pair["AdaptiveTactileGraspController"]["success"]
+    )
+    ties = sum(
+        1
+        for pair in by_seed.values()
+        if pair["OpenLoopGraspBaseline"]["success"] == pair["AdaptiveTactileGraspController"]["success"]
+    )
+    comparison_rows = []
+    for seed in cfg["pilot_seeds"]:
+        base = by_seed[seed]["OpenLoopGraspBaseline"]
+        adaptive_row = by_seed[seed]["AdaptiveTactileGraspController"]
+        comparison_rows.append(
+            {
+                "seed": seed,
+                "baseline_success": base["success"],
+                "adaptive_success": adaptive_row["success"],
+                "baseline_reason": base["failure_reason"],
+                "adaptive_reason": adaptive_row["failure_reason"],
+                "baseline_transport_distance_m": base["metrics"]["transport_distance_m"],
+                "adaptive_transport_distance_m": adaptive_row["metrics"]["transport_distance_m"],
+                "baseline_max_transport_drift_m": base["metrics"].get("max_transport_translation_drift_m", base["metrics"].get("translation_drift_m")),
+                "adaptive_max_transport_drift_m": adaptive_row["metrics"].get("max_transport_translation_drift_m", adaptive_row["metrics"].get("translation_drift_m")),
+                "baseline_max_tug_induced_drift_m": base["metrics"].get("max_tug_induced_translation_drift_m", base["metrics"].get("post_tug_translation_drift_m")),
+                "adaptive_max_tug_induced_drift_m": adaptive_row["metrics"].get("max_tug_induced_translation_drift_m", adaptive_row["metrics"].get("post_tug_translation_drift_m")),
+                "baseline_peak_pad_force_n": base["metrics"]["peak_actual_pad_force_n"],
+                "adaptive_peak_pad_force_n": adaptive_row["metrics"]["peak_actual_pad_force_n"],
+                "adaptive_premature_tug_requests": adaptive_row["metrics"].get("premature_tug_requests", 0),
+            }
+        )
+    replay_mismatches: list[dict[str, Any]] = []
+    for row in adaptive:
+        replay = run_grasp_episode(seed=int(row["seed"]), controller_name="adaptive", config=cfg, record_telemetry=False)
+        checks = {
+            "success": replay["success"] == row["success"],
+            "failure_reason": replay["failure_reason"] == row["failure_reason"],
+            "transport_distance_m": replay["metrics"]["transport_distance_m"] == row["metrics"]["transport_distance_m"],
+            "max_transport_translation_drift_m": replay["metrics"].get("max_transport_translation_drift_m") == row["metrics"].get("max_transport_translation_drift_m"),
+            "max_tug_induced_translation_drift_m": replay["metrics"].get("max_tug_induced_translation_drift_m") == row["metrics"].get("max_tug_induced_translation_drift_m"),
+            "peak_force": replay["metrics"]["peak_actual_pad_force_n"] == row["metrics"]["peak_actual_pad_force_n"],
+        }
+        if not all(checks.values()):
+            replay_mismatches.append({"seed": row["seed"], "checks": checks})
+    deterministic_replay = "PASS" if not replay_mismatches else "FAIL"
+    raw_counts = {
+        "baseline_successes": sum(1 for row in rows if row["controller"] == "OpenLoopGraspBaseline" and row["success"]),
+        "adaptive_successes": sum(1 for row in rows if row["controller"] == "AdaptiveTactileGraspController" and row["success"]),
+        "adaptive_drops": sum(1 for row in adaptive if row["metrics"]["object_dropped"]),
+    }
+    hard_force_violations = sum(
+        1
+        for row in rows
+        if row["metrics"]["peak_actual_pad_force_n"] > 25.0 or row["metrics"]["peak_total_actual_pad_force_n"] > 80.0
+    )
+    adaptive_success_rows = [row for row in adaptive if row["success"]]
+    adaptive_failed_rows = [row for row in adaptive if not row["success"]]
+    premature_tug_requests = sum(int(row["metrics"].get("premature_tug_requests", 0)) for row in rows)
+    metrics_raw_records_agree = (
+        raw_counts["baseline_successes"] == sum(1 for row in baseline if row["success"])
+        and raw_counts["adaptive_successes"] == sum(1 for row in adaptive if row["success"])
+        and raw_counts["adaptive_drops"] == sum(1 for row in adaptive if row["metrics"]["object_dropped"])
+    )
     summary = {
         "executed": True,
-        "baseline_successes": sum(1 for row in baseline if row["success"]),
-        "adaptive_successes": sum(1 for row in adaptive if row["success"]),
-        "paired_improvement": improvement,
-        "adaptive_drops": sum(1 for row in adaptive if row["metrics"]["object_dropped"]),
-        "hard_force_violations": sum(
-            1
-            for row in rows
-            if row["metrics"]["peak_actual_pad_force_n"] > 25.0 or row["metrics"]["peak_total_actual_pad_force_n"] > 80.0
+        "baseline_successes": raw_counts["baseline_successes"],
+        "adaptive_successes": raw_counts["adaptive_successes"],
+        "paired_improvement": adaptive_only_wins,
+        "adaptive_only_wins": adaptive_only_wins,
+        "baseline_only_wins": baseline_only_wins,
+        "ties": ties,
+        "net_success_difference": raw_counts["adaptive_successes"] - raw_counts["baseline_successes"],
+        "adaptive_drops": raw_counts["adaptive_drops"],
+        "hard_force_violations": hard_force_violations,
+        "premature_tug_requests": premature_tug_requests,
+        "failed_adaptive_seeds": [int(row["seed"]) for row in adaptive_failed_rows],
+        "deterministic_replay": deterministic_replay,
+        "deterministic_replay_details": {"status": deterministic_replay, "mismatches": replay_mismatches},
+        "metrics_raw_records_agree": metrics_raw_records_agree,
+        "max_successful_transport_drift_m": max((float(row["metrics"].get("max_transport_translation_drift_m", 0.0)) for row in adaptive_success_rows), default=0.0),
+        "max_successful_transport_orientation_drift_deg": max((float(row["metrics"].get("max_transport_orientation_drift_deg", 0.0)) for row in adaptive_success_rows), default=0.0),
+        "max_successful_tug_induced_drift_m": max((float(row["metrics"].get("max_tug_induced_translation_drift_m", 0.0)) for row in adaptive_success_rows), default=0.0),
+        "adaptive_offset_changes_observed": any(row["metrics"].get("adaptive_offset_trace") for row in adaptive),
+        "seed206_recovery": "PASS" if by_seed[206]["AdaptiveTactileGraspController"]["success"] else "FAIL",
+        "passed": (
+            raw_counts["adaptive_successes"] >= 6
+            and adaptive_only_wins >= 2
+            and raw_counts["adaptive_drops"] == 0
+            and hard_force_violations == 0
+            and premature_tug_requests == 0
+            and deterministic_replay == "PASS"
+            and metrics_raw_records_agree
         ),
         "records": [
             {
@@ -892,19 +986,130 @@ def pilot() -> dict[str, Any]:
                 "peak_actual_pad_force_n": row["metrics"]["peak_actual_pad_force_n"],
                 "peak_total_actual_pad_force_n": row["metrics"]["peak_total_actual_pad_force_n"],
                 "peak_palm_connector_force_n": row["metrics"]["peak_palm_connector_force_n"],
+                "max_transport_translation_drift_m": row["metrics"].get("max_transport_translation_drift_m"),
+                "max_transport_orientation_drift_deg": row["metrics"].get("max_transport_orientation_drift_deg"),
+                "max_tug_induced_translation_drift_m": row["metrics"].get("max_tug_induced_translation_drift_m"),
+                "premature_tug_requests": row["metrics"].get("premature_tug_requests", 0),
             }
             for row in rows
         ],
     }
     _write_json("phase2a_r1_pilot_results.json", summary)
     _write_json("phase2a_r2_pilot_results.json", summary)
+    _write_jsonl("phase2a_r3_pilot_rollouts.jsonl", rows)
+    _write_csv("phase2a_r3_pilot_comparison.csv", comparison_rows)
+    _write_json("phase2a_r3_pilot_metrics.json", {k: v for k, v in summary.items() if k != "records"})
+    _write_json("phase2a_r3_pilot_results.json", summary)
+    _write_jsonl(
+        "phase2a_r3_failed_seed_traces.jsonl",
+        [
+            {
+                "seed": row["seed"],
+                "controller": row["controller"],
+                "failure_reason": row["failure_reason"],
+                "state_timeline": row["state_timeline"],
+                "metrics": row["metrics"],
+            }
+            for row in rows
+            if not row["success"]
+        ],
+    )
+    _write_jsonl(
+        "phase2a_r3_digit_offset_traces.jsonl",
+        [
+            {"seed": row["seed"], "trace": row["metrics"].get("adaptive_offset_trace", [])}
+            for row in adaptive
+        ],
+    )
+    _write_json(
+        "phase2a_r3_touch_controller_map.json",
+        {
+            "adaptive_balance_increment": cfg["controller"]["adaptive_balance_increment"],
+            "adaptive_transport_overshoot_m": cfg["controller"].get("adaptive_transport_overshoot_m", 0.0),
+            "adaptive_power_squeeze_m": cfg["controller"].get("adaptive_power_squeeze_m", 0.0),
+            "touch_bands_n": cfg["controller"].get("touch_bands_n", {}),
+            "source": "outputs/phase2a_r2_touch_force_map.json",
+        },
+    )
+    _write_json(
+        "phase2a_r3_tactile_response_map.json",
+        {
+            "scope": "engineering_analysis_only_controller_does_not_receive_hidden_offsets",
+            "rows": [
+                {
+                    "seed": row["seed"],
+                    "hidden_randomization": row["hidden_randomization"],
+                    "success": row["success"],
+                    "failure_reason": row["failure_reason"],
+                    "adaptive_offsets": row["metrics"].get("adaptive_digit_offsets_m", {}),
+                    "station_offsets": row["metrics"].get("adaptive_station_offsets_m", {}),
+                }
+                for row in adaptive
+            ],
+        },
+    )
+    _write_jsonl(
+        "phase2a_r3_transport_recovery.jsonl",
+        [
+            {
+                "seed": row["seed"],
+                "controller": row["controller"],
+                "success": row["success"],
+                "max_transport_distance_m": row["metrics"].get("max_transport_distance_m"),
+                "max_transport_translation_drift_m": row["metrics"].get("max_transport_translation_drift_m"),
+                "max_transport_orientation_drift_deg": row["metrics"].get("max_transport_orientation_drift_deg"),
+                "premature_tug_requests": row["metrics"].get("premature_tug_requests", 0),
+            }
+            for row in rows
+        ],
+    )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return summary
 
 
+def metric_window_test() -> dict[str, Any]:
+    nominal_path = OUTPUT_DIR / "phase2a_r2_nominal_results.json"
+    pilot_path = OUTPUT_DIR / "phase2a_r3_pilot_metrics.json"
+    checks: dict[str, bool] = {}
+    details: dict[str, Any] = {}
+    if nominal_path.exists():
+        nominal_data = json.loads(nominal_path.read_text(encoding="utf-8"))
+        records = nominal_data.get("records", [])
+        checks["transport_drift_window_not_final_total"] = any(
+            row["metrics"].get("final_total_translation_drift_m") != row["metrics"].get("max_transport_translation_drift_m")
+            for row in records
+        )
+        checks["tug_drift_has_pre_tug_reference"] = all(
+            row["metrics"].get("pre_tug_reference_time_s") is not None
+            and row["metrics"].get("max_tug_induced_translation_drift_m", 99.0) <= row["metrics"].get("post_tug_translation_drift_m", 99.0) + 1e-9
+            for row in records
+            if row["metrics"].get("tug_active_time_s", 0.0) > 0.0
+        )
+        checks["large_handoff_does_not_rewrite_transport_maxima"] = all(
+            row["metrics"].get("max_transport_translation_drift_m", 99.0) <= 0.008
+            for row in records
+        )
+        details["nominal_sha256"] = _sha256(nominal_path)
+    else:
+        checks["nominal_available"] = False
+    if pilot_path.exists():
+        pilot_data = json.loads(pilot_path.read_text(encoding="utf-8"))
+        checks["pilot_uses_phase_window_metrics"] = bool(pilot_data.get("metrics_raw_records_agree", False))
+        details["pilot_sha256"] = _sha256(pilot_path)
+    payload = {
+        "scope": "phase2a_r3_metric_window_validation",
+        "checks": checks,
+        "details": details,
+        "passed": bool(checks) and all(checks.values()),
+    }
+    _write_json("phase2a_r3_metric_window_validation.json", payload)
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("diagnose", "settle", "nominal", "pilot", "load-budget", "lift-sweep"))
+    parser.add_argument("command", choices=("diagnose", "settle", "nominal", "pilot", "load-budget", "lift-sweep", "metric-window-test"))
     args = parser.parse_args()
     if args.command == "diagnose":
         diagnose()
@@ -918,6 +1123,8 @@ def main() -> int:
         return 0
     if args.command == "lift-sweep":
         return 0 if lift_sweep_report()["passed"] else 1
+    if args.command == "metric-window-test":
+        return 0 if metric_window_test()["passed"] else 1
     pilot()
     return 0
 

@@ -7,33 +7,33 @@
   "baseline_successes": 3,
   "comparison_rows": [
     {
-      "adaptive_lift_m": 0.0530999,
+      "adaptive_lift_m": 0.05352399,
       "adaptive_reason": "success",
       "adaptive_success": true,
       "adaptive_tug_survived": true,
-      "baseline_lift_m": 0.05317369,
+      "baseline_lift_m": 0.05326988,
       "baseline_reason": "success",
       "baseline_success": true,
       "baseline_tug_survived": true,
       "seed": 1000
     },
     {
-      "adaptive_lift_m": 0.0530999,
+      "adaptive_lift_m": 0.05352399,
       "adaptive_reason": "success",
       "adaptive_success": true,
       "adaptive_tug_survived": true,
-      "baseline_lift_m": 0.05317369,
+      "baseline_lift_m": 0.05326988,
       "baseline_reason": "success",
       "baseline_success": true,
       "baseline_tug_survived": true,
       "seed": 1001
     },
     {
-      "adaptive_lift_m": 0.0530999,
+      "adaptive_lift_m": 0.05352399,
       "adaptive_reason": "success",
       "adaptive_success": true,
       "adaptive_tug_survived": true,
-      "baseline_lift_m": 0.05317369,
+      "baseline_lift_m": 0.05326988,
       "baseline_reason": "success",
       "baseline_success": true,
       "baseline_tug_survived": true,
@@ -45,9 +45,9 @@
     "status": "PASS"
   },
   "gate": "phase2a_r2_nominal",
-  "max_actual_pad_force_n": 1.102471,
-  "max_palm_connector_force_n": 5.495331,
-  "max_total_actual_pad_force_n": 2.141505,
+  "max_actual_pad_force_n": 1.102486,
+  "max_palm_connector_force_n": 5.468761,
+  "max_total_actual_pad_force_n": 2.231131,
   "metrics_raw_records_agree": true,
   "micro_lift_pass": {
     "15mm": true,

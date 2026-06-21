@@ -7,22 +7,37 @@ from typing import Any
 import numpy as np
 
 from .config import PROJECT_ROOT
-from .grasp_evaluate import evaluate
+from .grasp_episode import load_hand_config, run_grasp_episode
+from .grasp_recovery import pilot
 
 
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
 def _load_rollouts() -> list[dict[str, Any]]:
-    path = OUTPUT_DIR / "phase2a_grasp_rollouts.jsonl"
+    path = OUTPUT_DIR / "phase2a_r3_pilot_rollouts.jsonl"
     if not path.exists():
-        evaluate("quick")
+        pilot()
     rows = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
                 rows.append(json.loads(line))
-    return rows
+    if all(row.get("telemetry") for row in rows):
+        return rows
+    cfg = load_hand_config()
+    telemetry_rows: list[dict[str, Any]] = []
+    for row in rows:
+        controller_name = "baseline" if row["controller"] == "OpenLoopGraspBaseline" else "adaptive"
+        telemetry_rows.append(
+            run_grasp_episode(
+                seed=int(row["seed"]),
+                controller_name=controller_name,
+                config=cfg,
+                record_telemetry=True,
+            )
+        )
+    return telemetry_rows
 
 
 def build_dataset() -> dict[str, Any]:

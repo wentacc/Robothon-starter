@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+import imageio.v2 as imageio
 import numpy as np
 
 from .config import PROJECT_ROOT
@@ -77,6 +79,98 @@ def _load_json(name: str) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _sha256(name: str) -> str | None:
+    path = PROJECT_ROOT / "outputs" / name
+    if not path.exists():
+        return None
+    return _sha256_path(path)
+
+
+def _sha256_path(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _summary(payload: dict[str, Any] | None, keys: list[str]) -> dict[str, Any] | None:
+    if payload is None:
+        return None
+    return {key: payload.get(key) for key in keys}
+
+
+def _nonblank(frame: np.ndarray) -> bool:
+    return bool(np.asarray(frame).std() > 1.0)
+
+
+def validate_demo_video(r3_pilot: dict[str, Any] | None) -> dict[str, Any]:
+    manifest_path = PROJECT_ROOT / "outputs" / "phase2a_demo_manifest.json"
+    records_path = PROJECT_ROOT / "outputs" / "phase2a_demo_records.json"
+    video_path = PROJECT_ROOT / "media" / "phase2a_grasp_demo.mp4"
+    keyframes_path = PROJECT_ROOT / "media" / "phase2a_grasp_keyframes.png"
+    result: dict[str, Any] = {
+        "passed": False,
+        "checks": {},
+        "reason": None,
+    }
+    if not (manifest_path.exists() and records_path.exists() and video_path.exists() and keyframes_path.exists()):
+        result["reason"] = "missing demo manifest, records, video, or keyframes"
+        return result
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    records = json.loads(records_path.read_text(encoding="utf-8"))
+    checks: dict[str, bool] = {}
+    checks["pilot_passed"] = bool(r3_pilot and r3_pilot.get("passed", False))
+    checks["selected_seed_has_pair"] = int(manifest.get("selected_seed", -1)) in {201, 202, 203, 204, 205, 206, 207, 208}
+    checks["checkpoint_status_pass"] = manifest.get("checkpoint_status") == "PASS"
+    checks["baseline_terminal_fail"] = manifest.get("baseline_terminal_outcome") == "FAIL"
+    checks["adaptive_terminal_pass"] = manifest.get("adaptive_terminal_outcome") == "PASS"
+    checks["source_record_match"] = manifest.get("source_record_match") == "PASS" and all(row.get("source_record_match") == "PASS" for row in records)
+    checks["metrics_hash_match"] = manifest.get("metrics_json_sha256") == _sha256_path(PROJECT_ROOT / "outputs" / "phase2a_r3_pilot_metrics.json")
+    checks["records_hash_match"] = manifest.get("demo_records_sha256") == _sha256_path(records_path)
+    checks["video_hash_match"] = manifest.get("video", {}).get("sha256") == _sha256_path(video_path)
+    checks["keyframes_hash_match"] = manifest.get("keyframes", {}).get("sha256") == _sha256_path(keyframes_path)
+    checks["final_card_matches_metrics"] = bool(
+        r3_pilot
+        and manifest.get("final_card_values", {}).get("baseline_successes") == r3_pilot.get("baseline_successes")
+        and manifest.get("final_card_values", {}).get("adaptive_successes") == r3_pilot.get("adaptive_successes")
+        and manifest.get("final_card_values", {}).get("adaptive_only_wins") == r3_pilot.get("adaptive_only_wins")
+        and manifest.get("final_card_values", {}).get("hard_force_violations") == r3_pilot.get("hard_force_violations")
+    )
+    try:
+        reader = imageio.get_reader(video_path)
+        meta = reader.get_meta_data()
+        frame_count = int(manifest.get("video", {}).get("frame_count", 0))
+        first = reader.get_data(0)
+        middle = reader.get_data(max(0, frame_count // 2))
+        final = reader.get_data(max(0, frame_count - 1))
+        reader.close()
+        checks["video_decodes"] = True
+        checks["video_nonblank"] = _nonblank(first) and _nonblank(middle) and _nonblank(final)
+        checks["video_shape_matches"] = (
+            int(first.shape[1]) == int(manifest.get("video", {}).get("width"))
+            and int(first.shape[0]) == int(manifest.get("video", {}).get("height"))
+            and float(meta.get("fps", manifest.get("video", {}).get("fps"))) > 0.0
+        )
+    except Exception as exc:  # pragma: no cover - diagnostic path
+        checks["video_decodes"] = False
+        checks["video_nonblank"] = False
+        checks["video_shape_matches"] = False
+        result["reason"] = str(exc)
+    result["checks"] = checks
+    result["manifest_summary"] = {
+        "selected_seed": manifest.get("selected_seed"),
+        "baseline_terminal_outcome": manifest.get("baseline_terminal_outcome"),
+        "adaptive_terminal_outcome": manifest.get("adaptive_terminal_outcome"),
+        "frame_count": manifest.get("video", {}).get("frame_count"),
+        "duration_s": manifest.get("video", {}).get("duration_s"),
+    }
+    result["passed"] = all(checks.values())
+    if not result["passed"] and result["reason"] is None:
+        result["reason"] = "one or more video checks failed"
+    return result
+
+
 def validate_phase2a() -> dict[str, Any]:
     source_issues = scan_source()
     tests = run_unittest()
@@ -87,6 +181,9 @@ def validate_phase2a() -> dict[str, Any]:
     calibration = _load_json("phase2a_sensor_calibration.json")
     nominal = _load_json("phase2a_r2_nominal_results.json") or _load_json("phase2a_r1_nominal_results.json")
     pilot = _load_json("phase2a_r2_pilot_results.json") or _load_json("phase2a_r1_pilot_results.json")
+    r3_pilot = _load_json("phase2a_r3_pilot_metrics.json")
+    metric_windows = _load_json("phase2a_r3_metric_window_validation.json")
+    video = validate_demo_video(r3_pilot)
     load_budget = _load_json("phase2a_r2_load_budget.json")
     lift_sweep = _load_json("phase2a_r2_lift_sweep.json")
     palm = _load_json("phase2a_r2_palm_geometry.json")
@@ -149,32 +246,77 @@ def validate_phase2a() -> dict[str, Any]:
             failures.append("nominal metrics/raw agreement failed")
         if not all(nominal.get("micro_lift_pass", {}).values()):
             failures.append("one or more micro-lift stages failed")
+    if metric_windows is None or not metric_windows.get("passed", False):
+        failures.append("R3 metric-window validation missing or failed")
     if joint_semantics is None or joint_semantics.get("joint_model") != "20-DOF five-digit prismatic tactile hand prototype":
         failures.append("joint semantics disclosure missing")
-    if pilot is not None and pilot.get("executed", False):
-        if pilot.get("adaptive_successes", 0) < 0:
-            failures.append("pilot metrics malformed")
+    if r3_pilot is None:
+        failures.append("missing R3 pilot metrics")
+    else:
+        if not r3_pilot.get("executed", False):
+            failures.append("R3 pilot was not executed")
+        if r3_pilot.get("adaptive_successes", 0) < 6:
+            failures.append("adaptive pilot success count below 6/8")
+        if r3_pilot.get("adaptive_only_wins", 0) < 2:
+            failures.append("adaptive-only pilot wins below 2")
+        if r3_pilot.get("adaptive_drops", 99) != 0:
+            failures.append("adaptive pilot drops occurred")
+        if r3_pilot.get("hard_force_violations", 99) != 0:
+            failures.append("pilot hard-force violations occurred")
+        if r3_pilot.get("premature_tug_requests", 99) != 0:
+            failures.append("pilot premature tug requests occurred")
+        if r3_pilot.get("deterministic_replay") != "PASS":
+            failures.append("pilot deterministic replay failed")
+        if not r3_pilot.get("metrics_raw_records_agree", False):
+            failures.append("pilot raw/CSV/metrics agreement failed")
+        if not r3_pilot.get("adaptive_offset_changes_observed", False):
+            failures.append("adaptive offset changes were not observed")
+    if not video.get("passed", False):
+        failures.append(f"authoritative demo video validation failed: {video.get('reason')}")
+    cfg_path = PROJECT_ROOT / "configs" / "phase2a_grasp.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    if float(cfg.get("controller", {}).get("adaptive_balance_increment", 0.0)) <= 0.0:
+        failures.append("adaptive_balance_increment is zero")
     dataset_path = PROJECT_ROOT / "outputs" / "phase2a_dataset.npz"
     dataset_status = {"exists": dataset_path.exists(), "finite": False, "size_bytes": dataset_path.stat().st_size if dataset_path.exists() else 0}
     if dataset_path.exists():
         data = np.load(dataset_path)
         dataset_status["finite"] = bool(np.isfinite(data["observations"]).all() and np.isfinite(data["actions"]).all())
+    artifact_hashes = {
+        name: _sha256(name)
+        for name in [
+            "phase2a_r2_nominal_results.json",
+            "phase2a_r3_metric_window_validation.json",
+            "phase2a_r3_pilot_metrics.json",
+            "phase2a_r3_pilot_comparison.csv",
+            "phase2a_r3_pilot_rollouts.jsonl",
+        ]
+    }
     result = {
         "source_integrity_issues": source_issues,
-        "unittest": tests,
+        "unittest": {
+            "command": tests["command"],
+            "exit_code": tests["exit_code"],
+            "stdout_tail": tests["stdout"][-2000:],
+            "stderr_tail": tests["stderr"][-4000:],
+        },
         "quality_gate_failures": failures,
         "dataset_status": dataset_status,
-        "phase1_regression": phase1,
-        "settle": settle,
-        "fingertip_layout": layout,
-        "sensor_calibration": calibration,
-        "nominal": nominal,
-        "pilot": pilot,
-        "load_budget": load_budget,
-        "lift_sweep": lift_sweep,
-        "palm_geometry": palm,
-        "joint_semantics": joint_semantics,
-        "validator_scope": "Phase 2A-R2 load-bearing nominal power grasp; full 16-seed randomized gate intentionally deferred",
+        "video_validation": video,
+        "phase1_regression": _summary(phase1, ["passed", "baseline_successes", "tactile_successes", "paired_improvement"]),
+        "settle": _summary(settle, ["passed", "successes", "attempts", "peak_settle_contact_force_n", "floor_contact_count"]),
+        "fingertip_layout": _summary(layout, ["passed", "touch_site_overlap_pairs", "minimum_non_thumb_station_separation_mm", "precontact_clearance_range_mm"]),
+        "sensor_calibration": _summary(calibration, ["all_passed", "max_calibration_contact_force_n"]),
+        "nominal": _summary(nominal, ["passed", "baseline_successes", "adaptive_successes", "nominal_tug_successes", "premature_tug_requests", "nominal_deterministic_replay", "metrics_raw_records_agree"]),
+        "metric_windows": _summary(metric_windows, ["passed", "checks"]),
+        "pilot": _summary(r3_pilot, ["executed", "passed", "baseline_successes", "adaptive_successes", "adaptive_only_wins", "baseline_only_wins", "adaptive_drops", "hard_force_violations", "premature_tug_requests", "failed_adaptive_seeds", "deterministic_replay", "metrics_raw_records_agree", "max_successful_transport_drift_m", "max_successful_transport_orientation_drift_deg", "max_successful_tug_induced_drift_m", "seed206_recovery"]),
+        "load_budget": _summary(load_budget, ["vertical_load_reserve", "combined_tug_load_reserve", "prelift_total_pad_normal_n", "prelift_palm_support_n"]),
+        "lift_sweep": _summary(lift_sweep, ["passed", "stage_pass"]),
+        "palm_geometry": _summary(palm, ["palm_support_geometry", "palm_only_negative_control"]),
+        "joint_semantics": _summary(joint_semantics, ["joint_model", "anthropomorphic_claim_allowed"]),
+        "artifact_hashes": artifact_hashes,
+        "observation_firewall": "PASS" if not source_issues else "FAIL",
+        "validator_scope": "Phase 2A-R3 tactile centering pilot gate; full 16-seed randomized gate intentionally deferred",
         "passed": not source_issues and tests["exit_code"] == 0 and not failures,
     }
     out = PROJECT_ROOT / "outputs" / "phase2a_grasp_validation.json"

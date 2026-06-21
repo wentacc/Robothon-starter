@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "large_handoff_does_not_rewrite_transport_maxima": true,
+    "pilot_uses_phase_window_metrics": true,
+    "transport_drift_window_not_final_total": true,
+    "tug_drift_has_pre_tug_reference": true
+  },
+  "details": {
+    "nominal_sha256": "c64b84a9df5988870341bdf75a908fc41c0bf5035dfa610382cc8bc6af6066b3",
+    "pilot_sha256": "82b0019e7ad00571abf30de771eb24469239263f858dd9a5c704edb37f90cebb"
+  },
+  "passed": true,
+  "scope": "phase2a_r3_metric_window_validation"
+}

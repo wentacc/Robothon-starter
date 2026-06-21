@@ -1,0 +1,24 @@
+{
+  "base_commit": "f368081871e52cb6150977bc19ce451faabe954f",
+  "phase": "phase2a_r3_pre_tuning_archive",
+  "r2_pilot_summary": {
+    "adaptive_drops": 1,
+    "adaptive_successes": 2,
+    "baseline_successes": 3,
+    "executed": true,
+    "hard_force_violations": 0,
+    "paired_improvement": 1
+  },
+  "schema_version": 1,
+  "sha256": {
+    "configs/phase2a_grasp.json": "0c2e7cf468d11d217d61fd73bd6f447116115bcedb0a83b2fde52eb4aea15624",
+    "models/dexcharge_phase2a_hand.xml": "973ce12507e330dd2ef8d7f31dc846c62177f35cedef883a896e1ea41ab2912a",
+    "outputs/phase2a_r2_nominal_metrics.json": "a6ff7e5e0a97f49cfaf700948db5337d73fb4b51a290caf72271867e028a6d3c",
+    "outputs/phase2a_r2_pilot_results.json": "df569a3b3408593dbe155424f25feb52fa0ee182af655fdb446c9c2bf62b7dca",
+    "src/dexcharge/grasp_controller.py": "d82b02f0f80adc6e694e7d44a850dfd537a24ae611eefebab2b7e64a3542c47e",
+    "src/dexcharge/grasp_episode.py": "9b310768363215e4d495d9b32780f4967c39cbef8f6e252cb3c3b4b922e412fe",
+    "src/dexcharge/grasp_recovery.py": "22fd271688b2a22b4b62ebc6dbbd338734b20c287fec9cecdb0ea7f41182de7f",
+    "src/dexcharge/phase2a_validate.py": "0068ad1bc06f04c24d3baed826b6f30b957c33c9e74e3804ce39478e7c829873"
+  },
+  "timestamp_utc": "2026-06-21T14:56:09Z"
+}

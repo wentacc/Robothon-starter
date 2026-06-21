@@ -8,7 +8,7 @@
       "failure_reason": "success",
       "seed": 1000,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     },
     {
@@ -16,7 +16,7 @@
       "failure_reason": "success",
       "seed": 1000,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     },
     {
@@ -24,7 +24,7 @@
       "failure_reason": "success",
       "seed": 1001,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     },
     {
@@ -32,7 +32,7 @@
       "failure_reason": "success",
       "seed": 1001,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     },
     {
@@ -40,7 +40,7 @@
       "failure_reason": "success",
       "seed": 1002,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     },
     {
@@ -48,7 +48,7 @@
       "failure_reason": "success",
       "seed": 1002,
       "success": true,
-      "tug_active_time_s": 0.36,
+      "tug_active_time_s": 0.3,
       "tug_survived": true
     }
   ],

@@ -249,17 +249,17 @@ def _success_failure_reason(metrics: dict[str, Any], success_cfg: dict[str, floa
         return "insufficient_lift_height"
     if metrics["cradle_clear_time_s"] < success_cfg["min_cradle_clear_time_s"]:
         return "cradle_contact_after_lift"
-    if metrics["transport_distance_m"] < success_cfg["min_transport_distance_m"]:
+    if metrics.get("max_transport_distance_m", metrics["transport_distance_m"]) < success_cfg["min_transport_distance_m"]:
         return "insufficient_transport"
     if metrics.get("premature_tug_requests", 0) > 0:
         return "premature_tug_request"
-    if metrics["translation_drift_m"] > success_cfg["max_translation_drift_m"]:
+    if metrics["max_transport_translation_drift_m"] > success_cfg["max_translation_drift_m"]:
         return "translation_drift_too_high"
-    if metrics["orientation_drift_deg"] > success_cfg["max_orientation_drift_deg"]:
+    if metrics["max_transport_orientation_drift_deg"] > success_cfg["max_orientation_drift_deg"]:
         return "orientation_drift_too_high"
     if not metrics["tug_survived"]:
         return "tug_not_survived"
-    if metrics["post_tug_translation_drift_m"] > success_cfg["max_post_tug_translation_drift_m"]:
+    if metrics["max_tug_induced_translation_drift_m"] > success_cfg["max_post_tug_translation_drift_m"]:
         return "post_tug_drift_too_high"
     if metrics["object_dropped"]:
         return "object_dropped"
@@ -339,6 +339,8 @@ def run_grasp_episode(
     post_tug_drift = 0.0
     reference = make_reference(model, data)
     initial_connector_pos = list(reference["initial_connector_pos"])
+    grasp_reference: dict[str, Any] | None = None
+    pre_tug_reference: dict[str, Any] | None = None
     latest_pose_metrics = relative_pose_metrics(model, data, reference)
     latest_active_fingers: list[str] = []
     latest_floor_contact = False
@@ -363,6 +365,19 @@ def run_grasp_episode(
     sample_stream: list[dict[str, Any]] = []
     contact_rows: list[dict[str, Any]] = []
     tug_samples: list[dict[str, Any]] = []
+    tug_prereq_control_ticks = 0
+    tug_started = False
+    max_transport_translation_drift = 0.0
+    final_transport_translation_drift = 0.0
+    max_transport_orientation_drift = 0.0
+    final_transport_orientation_drift = 0.0
+    max_transport_distance = 0.0
+    final_transport_distance = 0.0
+    max_tug_induced_translation_drift = 0.0
+    final_tug_induced_translation_drift = 0.0
+    max_tug_induced_orientation_drift = 0.0
+    reference_capture_time_s: float | None = None
+    pre_tug_reference_time_s: float | None = None
     last_state: GraspState | None = None
     start = time.perf_counter()
 
@@ -403,13 +418,22 @@ def run_grasp_episode(
         tug_prereq = (
             latest_pose_metrics["lift_height_m"] >= float(success_cfg["min_lift_height_m"])
             and cradle_clear_time >= float(success_cfg["min_cradle_clear_time_s"])
-            and latest_pose_metrics["transport_distance_m"] >= float(success_cfg["min_transport_distance_m"])
+            and max(max_transport_distance, latest_pose_metrics["transport_distance_m"]) >= float(success_cfg["min_transport_distance_m"])
             and len(latest_active_fingers) >= 4
             and "thumb" in latest_active_fingers
             and not latest_floor_contact
         )
-        tug_active = tug_requested and tug_prereq
-        if tug_requested and not tug_prereq:
+        if step % control_steps == 0:
+            if tug_requested and tug_prereq:
+                tug_prereq_control_ticks += 1
+            elif not tug_requested:
+                tug_prereq_control_ticks = 0
+        if tug_requested and tug_prereq and tug_prereq_control_ticks >= 2 and pre_tug_reference is None:
+            pre_tug_reference = make_reference(model, data)
+            pre_tug_reference["initial_connector_pos"] = initial_connector_pos
+            pre_tug_reference_time_s = now
+        tug_active = tug_requested and tug_prereq and tug_prereq_control_ticks >= 2 and tug_active_time < float(success_cfg["tug_duration_s"])
+        if tug_requested and not tug_started and not tug_prereq:
             premature_tug_requests += 1
             if len(premature_tug_events) < 8:
                 premature_tug_events.append(
@@ -424,6 +448,7 @@ def run_grasp_episode(
                 )
         tug_vector = apply_tug_disturbance(model, data, active=tug_active, force_n=tug_force)
         if tug_active:
+            tug_started = True
             tug_samples.append({"time_s": round(now, 5), "force_n": [round(float(v), 7) for v in tug_vector]})
         mujoco.mj_step(model, data)
 
@@ -482,7 +507,11 @@ def run_grasp_episode(
             tug_active_time += dt
             if len(active_fingers) >= 4 and "thumb" in active_fingers and not object_dropped:
                 tug_survived_time += dt
-            post_tug_drift = pose_metrics["translation_drift_m"]
+            tug_metrics = relative_pose_metrics(model, data, pre_tug_reference or reference)
+            post_tug_drift = tug_metrics["translation_drift_m"]
+            final_tug_induced_translation_drift = tug_metrics["translation_drift_m"]
+            max_tug_induced_translation_drift = max(max_tug_induced_translation_drift, tug_metrics["translation_drift_m"])
+            max_tug_induced_orientation_drift = max(max_tug_induced_orientation_drift, tug_metrics["orientation_drift_deg"])
         stage_z = float(stage_positions(model, data)[2])
         for key, target_z in micro_lift_targets.items():
             if stage_z >= target_z * 0.92:
@@ -519,6 +548,17 @@ def run_grasp_episode(
                 "active_finger_count": len(active_fingers),
                 "wrist": wrist_wrench(model, data),
                 "metrics": pose_metrics,
+                "transport_window": {
+                    "max_translation_drift_m": round(max_transport_translation_drift, 8),
+                    "final_translation_drift_m": round(final_transport_translation_drift, 8),
+                    "max_orientation_drift_deg": round(max_transport_orientation_drift, 8),
+                    "final_orientation_drift_deg": round(final_transport_orientation_drift, 8),
+                },
+                "tug_window": {
+                    "max_induced_translation_drift_m": round(max_tug_induced_translation_drift, 8),
+                    "final_induced_translation_drift_m": round(final_tug_induced_translation_drift, 8),
+                    "max_induced_orientation_drift_deg": round(max_tug_induced_orientation_drift, 8),
+                },
                 "cradle_contact": audit.connector_cradle_contact,
                 "actual_pad_force": audit.per_pad_contact_force,
                 "total_actual_pad_force_n": audit.total_actual_pad_contact_force_n,
@@ -531,12 +571,34 @@ def run_grasp_episode(
             sample_stream.append(sample)
             if audit.pairs:
                 contact_rows.append({"time_s": round(float(data.time), 5), "pairs": audit.pairs[:8]})
-        if not grasp_reference_captured and controller.state in {GraspState.LIFT, GraspState.HOLD, GraspState.TRANSPORT}:
+        if (
+            not grasp_reference_captured
+            and controller.state in {GraspState.HOLD, GraspState.TRANSPORT}
+            and pose_metrics["lift_height_m"] >= float(success_cfg["min_lift_height_m"])
+            and cradle_clear_time >= 0.20
+            and len(active_fingers) >= 4
+            and "thumb" in active_fingers
+            and not audit.connector_cradle_contact
+            and not floor_contact
+        ):
             reference = make_reference(model, data)
             reference["initial_connector_pos"] = initial_connector_pos
+            grasp_reference = reference
             grasp_reference_captured = True
+            reference_capture_time_s = float(data.time)
+        if grasp_reference_captured and controller.state in {GraspState.TRANSPORT, GraspState.TRANSPORT_VERIFY} and not tug_started:
+            transport_metrics = relative_pose_metrics(model, data, grasp_reference or reference)
+            final_transport_distance = transport_metrics["transport_distance_m"]
+            max_transport_distance = max(max_transport_distance, final_transport_distance)
+            final_transport_translation_drift = transport_metrics["translation_drift_m"]
+            final_transport_orientation_drift = transport_metrics["orientation_drift_deg"]
+            max_transport_translation_drift = max(max_transport_translation_drift, final_transport_translation_drift)
+            max_transport_orientation_drift = max(max_transport_orientation_drift, final_transport_orientation_drift)
+        if controller.state in {GraspState.COMPLETE, GraspState.FAIL}:
+            break
 
     final_pose = relative_pose_metrics(model, data, reference)
+    final_total_pose = relative_pose_metrics(model, data, grasp_reference or reference)
     metrics: dict[str, Any] = {
         "free_body": True,
         "has_connector_hand_equality": _has_connector_hand_equality(model),
@@ -548,9 +610,23 @@ def run_grasp_episode(
         "per_digit_max_continuous_contact_s": {k: round(v, 6) for k, v in max_contact_time.items()},
         "lift_height_m": final_pose["lift_height_m"],
         "cradle_clear_time_s": round(cradle_clear_time, 6),
-        "transport_distance_m": final_pose["transport_distance_m"],
-        "translation_drift_m": final_pose["translation_drift_m"],
-        "orientation_drift_deg": final_pose["orientation_drift_deg"],
+        "transport_distance_m": round(max_transport_distance if grasp_reference_captured else final_pose["transport_distance_m"], 8),
+        "max_transport_distance_m": round(max_transport_distance, 8),
+        "final_transport_distance_m": round(final_transport_distance, 8),
+        "final_total_transport_distance_m": final_pose["transport_distance_m"],
+        "translation_drift_m": round(max_transport_translation_drift, 8),
+        "orientation_drift_deg": round(max_transport_orientation_drift, 8),
+        "max_transport_translation_drift_m": round(max_transport_translation_drift, 8),
+        "final_transport_translation_drift_m": round(final_transport_translation_drift, 8),
+        "max_transport_orientation_drift_deg": round(max_transport_orientation_drift, 8),
+        "final_transport_orientation_drift_deg": round(final_transport_orientation_drift, 8),
+        "max_tug_induced_translation_drift_m": round(max_tug_induced_translation_drift, 8),
+        "final_tug_induced_translation_drift_m": round(final_tug_induced_translation_drift, 8),
+        "max_tug_induced_orientation_drift_deg": round(max_tug_induced_orientation_drift, 8),
+        "final_total_translation_drift_m": final_total_pose["translation_drift_m"],
+        "final_total_orientation_drift_deg": final_total_pose["orientation_drift_deg"],
+        "grasp_reference_time_s": None if reference_capture_time_s is None else round(reference_capture_time_s, 6),
+        "pre_tug_reference_time_s": None if pre_tug_reference_time_s is None else round(pre_tug_reference_time_s, 6),
         "tug_active_time_s": round(tug_active_time, 6),
         "tug_survived": tug_survived_time >= float(success_cfg["tug_duration_s"]),
         "tug_survived_time_s": round(tug_survived_time, 6),
@@ -580,6 +656,9 @@ def run_grasp_episode(
         "cradle_contact_final": contact_audit(model, data).connector_cradle_contact,
         "micro_lift_stages": micro_lift_status,
         "tug_samples": tug_samples,
+        "adaptive_digit_offsets_m": getattr(controller, "digit_offsets", {}),
+        "adaptive_station_offsets_m": getattr(controller, "station_offsets", {}),
+        "adaptive_offset_trace": getattr(controller, "offset_trace", [])[-120:],
     }
     reason = _success_failure_reason(metrics, success_cfg)
     success = reason == "success"

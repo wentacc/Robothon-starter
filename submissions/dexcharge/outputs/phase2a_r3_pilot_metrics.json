@@ -1,0 +1,28 @@
+{
+  "adaptive_drops": 0,
+  "adaptive_offset_changes_observed": true,
+  "adaptive_only_wins": 2,
+  "adaptive_successes": 7,
+  "baseline_only_wins": 1,
+  "baseline_successes": 6,
+  "deterministic_replay": "PASS",
+  "deterministic_replay_details": {
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "executed": true,
+  "failed_adaptive_seeds": [
+    205
+  ],
+  "hard_force_violations": 0,
+  "max_successful_transport_drift_m": 0.00207967,
+  "max_successful_transport_orientation_drift_deg": 6.02189781,
+  "max_successful_tug_induced_drift_m": 0.00604793,
+  "metrics_raw_records_agree": true,
+  "net_success_difference": 1,
+  "paired_improvement": 2,
+  "passed": true,
+  "premature_tug_requests": 0,
+  "seed206_recovery": "PASS",
+  "ties": 5
+}

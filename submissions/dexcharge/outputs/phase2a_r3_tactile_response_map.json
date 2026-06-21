@@ -1,0 +1,261 @@
+{
+  "rows": [
+    {
+      "adaptive_offsets": {
+        "index": 0.00072,
+        "little": 0.00072,
+        "middle": 0.00072,
+        "ring": 0.00072,
+        "thumb": -0.0003199999999999999
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.3527585853998007,
+        "connector_pitch_deg": 0.27592318023636997,
+        "connector_pitch_rad": 0.004815767977698402,
+        "connector_roll_deg": 0.5522202794829052,
+        "connector_roll_rad": 0.009638062073259984,
+        "connector_x_m": 0.001962934979516607,
+        "connector_y_m": 0.0002197999672041251,
+        "connector_yaw_deg": -0.09326921051335191,
+        "connector_yaw_rad": -0.0016278548141937014,
+        "friction_multiplier": 0.930277575346648,
+        "seed": 201
+      },
+      "seed": 201,
+      "station_offsets": {
+        "index": 0.0007840000000000001,
+        "little": -0.0007840000000000001,
+        "middle": 0.0007840000000000001,
+        "ring": -0.0007840000000000001,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.0005600000000000001,
+        "little": 0.00064,
+        "middle": 0.00064,
+        "ring": 0.00064,
+        "thumb": -0.0006399999999999999
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.3416198432875663,
+        "connector_pitch_deg": 0.562475042350459,
+        "connector_pitch_rad": 0.009817041449310055,
+        "connector_roll_deg": -0.5987220263670133,
+        "connector_roll_rad": -0.010449670664316686,
+        "connector_x_m": -0.0006148500003050308,
+        "connector_y_m": -0.00033806455215354593,
+        "connector_yaw_deg": 2.526041068611608,
+        "connector_yaw_rad": 0.04408773368786855,
+        "friction_multiplier": 1.0127021636486548,
+        "seed": 202
+      },
+      "seed": 202,
+      "station_offsets": {
+        "index": 0.0007840000000000001,
+        "little": -0.0007840000000000001,
+        "middle": 0.0007840000000000001,
+        "ring": -0.0007840000000000001,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.00088,
+        "little": 0.00064,
+        "middle": 0.0008,
+        "ring": 0.00072,
+        "thumb": -0.0004799999999999999
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.4006977579665177,
+        "connector_pitch_deg": -0.8070622816845727,
+        "connector_pitch_rad": -0.014085894084053722,
+        "connector_roll_deg": -0.5489790153548353,
+        "connector_roll_rad": -0.009581491342298382,
+        "connector_x_m": 0.0011237721976990645,
+        "connector_y_m": -0.0009341518279028365,
+        "connector_yaw_deg": -3.30044102114059,
+        "connector_yaw_rad": -0.05760356258678707,
+        "friction_multiplier": 1.0236498878263036,
+        "seed": 203
+      },
+      "seed": 203,
+      "station_offsets": {
+        "index": 0.0009800000000000002,
+        "little": -0.0009800000000000002,
+        "middle": 0.0009800000000000002,
+        "ring": -0.0009800000000000002,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.0005600000000000001,
+        "little": 0.0008,
+        "middle": 0.00072,
+        "ring": 0.00072,
+        "thumb": -0.00056
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.3082376634075682,
+        "connector_pitch_deg": -0.8259374076007676,
+        "connector_pitch_rad": -0.014415327178019834,
+        "connector_roll_deg": -1.468967069775561,
+        "connector_roll_rad": -0.02563831197095682,
+        "connector_x_m": 0.0001457403709567311,
+        "connector_y_m": 0.0018718506478185948,
+        "connector_yaw_deg": 0.9487630486726825,
+        "connector_yaw_rad": 0.016559039020597525,
+        "friction_multiplier": 0.9117685715366668,
+        "seed": 204
+      },
+      "seed": 204,
+      "station_offsets": {
+        "index": 0.000224,
+        "little": -0.000224,
+        "middle": 0.000224,
+        "ring": -0.000224,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.0008,
+        "little": 0.0005600000000000001,
+        "middle": 0.00072,
+        "ring": 0.00064,
+        "thumb": -0.00056
+      },
+      "failure_reason": "tug_not_survived",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.2989305292401901,
+        "connector_pitch_deg": -0.9288279042497537,
+        "connector_pitch_rad": -0.016211105113556834,
+        "connector_roll_deg": -0.2435813827436809,
+        "connector_roll_rad": -0.004251297125437731,
+        "connector_x_m": 0.001632742460387855,
+        "connector_y_m": -0.001631638235602922,
+        "connector_yaw_deg": 2.5846790101693164,
+        "connector_yaw_rad": 0.04511115883464257,
+        "friction_multiplier": 0.9925180284908008,
+        "seed": 205
+      },
+      "seed": 205,
+      "station_offsets": {
+        "index": 0.0009520000000000003,
+        "little": -0.0009520000000000003,
+        "middle": 0.0009520000000000003,
+        "ring": -0.0009520000000000003,
+        "thumb": 0.0
+      },
+      "success": false
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.00064,
+        "little": 0.00064,
+        "middle": 0.00064,
+        "ring": 0.00064,
+        "thumb": -0.0007199999999999999
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.2949695147514621,
+        "connector_pitch_deg": -0.5344424927297973,
+        "connector_pitch_rad": -0.00932778116070082,
+        "connector_roll_deg": 1.1742654138828161,
+        "connector_roll_rad": 0.020494797764549072,
+        "connector_x_m": 0.0014480376360338427,
+        "connector_y_m": -0.0006693772426358018,
+        "connector_yaw_deg": 3.9766352031170946,
+        "connector_yaw_rad": 0.06940537744510678,
+        "friction_multiplier": 1.0696106568981878,
+        "seed": 206
+      },
+      "seed": 206,
+      "station_offsets": {
+        "index": 0.0008400000000000001,
+        "little": -0.0008400000000000001,
+        "middle": 0.0008400000000000001,
+        "ring": -0.0008400000000000001,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.00064,
+        "little": 0.00072,
+        "middle": 0.00064,
+        "ring": 0.00072,
+        "thumb": -0.00056
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.3471322292251468,
+        "connector_pitch_deg": 0.226313461421747,
+        "connector_pitch_rad": 0.0039499150433946525,
+        "connector_roll_deg": 0.9335854149175243,
+        "connector_roll_rad": 0.016294139338908185,
+        "connector_x_m": -0.0008949735983213603,
+        "connector_y_m": -3.105806896251706e-05,
+        "connector_yaw_deg": 3.071000704162725,
+        "connector_yaw_rad": 0.053599073618703884,
+        "friction_multiplier": 1.0683653318586264,
+        "seed": 207
+      },
+      "seed": 207,
+      "station_offsets": {
+        "index": 0.0006439999999999999,
+        "little": -0.0006439999999999999,
+        "middle": 0.0006439999999999999,
+        "ring": -0.0006439999999999999,
+        "thumb": 0.0
+      },
+      "success": true
+    },
+    {
+      "adaptive_offsets": {
+        "index": 0.0008,
+        "little": 0.0008,
+        "middle": 0.0008,
+        "ring": 0.0008,
+        "thumb": -0.0004799999999999999
+      },
+      "failure_reason": "success",
+      "hidden_randomization": {
+        "connector_mass_kg": 0.39060148906427095,
+        "connector_pitch_deg": 0.14319095273081905,
+        "connector_pitch_rad": 0.0024991535842203583,
+        "connector_roll_deg": 1.279721430392648,
+        "connector_roll_rad": 0.02233535246868314,
+        "connector_x_m": 0.0018168886656788877,
+        "connector_y_m": 0.001091600272591591,
+        "connector_yaw_deg": -2.3390377574874046,
+        "connector_yaw_rad": -0.04082391019661986,
+        "friction_multiplier": 1.0697914065178808,
+        "seed": 208
+      },
+      "seed": 208,
+      "station_offsets": {
+        "index": 0.000756,
+        "little": -0.000756,
+        "middle": 0.000756,
+        "ring": -0.000756,
+        "thumb": 0.0
+      },
+      "success": true
+    }
+  ],
+  "scope": "engineering_analysis_only_controller_does_not_receive_hidden_offsets"
+}

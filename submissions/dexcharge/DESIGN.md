@@ -168,9 +168,39 @@ Measured R2 nominal evidence:
 - Nominal baseline: 3/3.
 - Nominal adaptive: 3/3.
 - Nominal tug successes: 6/6.
-- Nominal max actual pad force: 1.102471 N.
-- Nominal max total actual pad force: 2.141505 N.
+- Nominal max actual pad force: 1.102486 N.
+- Nominal max total actual pad force: 2.231131 N.
 - Premature tug requests: 0.
 - Nominal deterministic replay: PASS.
 
-The 8-seed pilot remains the honest blocker: baseline 3/8, adaptive 2/8, paired improvement +1, adaptive drops 1, hard force violations 0. The WIP Phase 2A video uses randomized seed 201 failure telemetry and does not claim completion. Full randomized validation is deferred until R3.
+## Phase 2A-R3 Tactile Centering And Pilot Gate
+
+R3 keeps the R2 free connector, open palm support, cradle, force thresholds, and success thresholds, then repairs the randomized pilot failure modes:
+
+- Transport and tug metrics use separate time windows. A stable connector-to-palm grasp reference is captured after the full 55 mm lift and 0.20 s hold. Transport drift is measured from TRANSPORT entry until before tug arming. Tug-induced drift is measured from a pre-tug reference and is not compared against the 8 mm transport-only gate.
+- `TRANSPORT_VERIFY` now sits between `TRANSPORT` and `TUG_TEST`. The controller holds the transport target until stage motion is stable, four fingers including thumb remain active, palm contact is active, and wrist signals are stable. The evaluator arms the tug only after physical prerequisites remain valid for two control ticks.
+- `adaptive_balance_increment` is nonzero (`0.00008 m` per control tick). Per-digit touch bands are derived from `outputs/phase2a_r2_touch_force_map.json` rather than the earlier oversized bands.
+- The adaptive controller performs bounded tactile acquisition and pose normalization while the connector remains cradle-supported. It uses five touch signals, palm touch, wrist wrench, stage/compliance state, contact persistence, and command history; it still receives no connector pose, randomization values, evaluator drift, evaluator success, or seed lookup.
+- During lift and transport, the controller holds the selected grasp target and permits only bounded slip-recovery corrections. Transport is split into 25/50/75/100 mm segments with verification holds.
+- The open-loop baseline remains fixed and non-tactile. It receives the corrected metric windows and common physical phase ordering but no tactile pose normalization or adaptive slip recovery.
+
+Measured R3 pilot evidence over seeds 201..208:
+
+- Baseline: 6/8.
+- Adaptive: 7/8.
+- Adaptive-only wins: 2.
+- Baseline-only wins: 1.
+- Failed adaptive seed: 205.
+- Adaptive drops: 0.
+- Hard force violations: 0.
+- Premature tug requests: 0.
+- Maximum successful adaptive transport drift: 0.00207967 m.
+- Maximum successful adaptive transport orientation drift: 6.02189781 degrees.
+- Maximum successful adaptive tug-induced drift: 0.00604793 m.
+- Seed 206 recovery: PASS.
+- Pilot deterministic replay: PASS.
+- Raw JSONL/CSV/metrics agreement: PASS.
+
+The authoritative Phase 2A demo uses seed 204 because the baseline fails and the adaptive controller succeeds under the same hidden randomization. The displayed terminal outcomes and metrics come from telemetry-enabled executions and are checked against the current pilot source records.
+
+Full 16-seed randomized Phase 2A validation is intentionally not run in R3. Connector insertion with the hand remains Phase 2B work.

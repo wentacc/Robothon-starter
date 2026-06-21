@@ -1,0 +1,9 @@
+seed,baseline_success,adaptive_success,baseline_reason,adaptive_reason,baseline_transport_distance_m,adaptive_transport_distance_m,baseline_max_transport_drift_m,adaptive_max_transport_drift_m,baseline_max_tug_induced_drift_m,adaptive_max_tug_induced_drift_m,baseline_peak_pad_force_n,adaptive_peak_pad_force_n,adaptive_premature_tug_requests
+201,True,True,success,success,0.10493767,0.11041802,0.00055519,0.0006555,0.00079792,0.00046444,1.104526,1.054325,0
+202,True,True,success,success,0.1048716,0.11476992,0.00056803,0.00108576,0.00135133,0.00077503,1.137801,1.083275,0
+203,True,True,success,success,0.10336149,0.10910547,0.00051567,0.00207967,0.00071654,0.00049135,1.082432,1.081428,0
+204,False,True,tug_not_survived,success,0.10489199,0.10945268,0.00062168,0.00070626,0.00956029,0.00604793,1.372522,1.058607,0
+205,True,False,success,tug_not_survived,0.10281969,0.10957653,0.00206199,0.00161313,0.00101289,0.0,1.06533,1.052131,0
+206,False,True,insufficient_transport,success,0.09967584,0.10745576,0.00654087,0.00055195,0.0,0.00018362,0.66348,0.820756,0
+207,True,True,success,success,0.10542868,0.10978621,0.00062352,0.00088524,0.00124672,0.00069621,1.216779,1.08511,0
+208,True,True,success,success,0.10325437,0.10941609,0.00075333,0.00075071,0.00075329,0.00182133,1.101291,1.07075,0

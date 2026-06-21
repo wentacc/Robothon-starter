@@ -1,0 +1,28 @@
+{
+  "adaptive_balance_increment": 8e-05,
+  "adaptive_power_squeeze_m": 0.0012,
+  "adaptive_transport_overshoot_m": 0.006,
+  "source": "outputs/phase2a_r2_touch_force_map.json",
+  "touch_bands_n": {
+    "index": [
+      0.076121,
+      0.380607
+    ],
+    "little": [
+      0.101818,
+      0.509089
+    ],
+    "middle": [
+      0.084503,
+      0.422515
+    ],
+    "ring": [
+      0.094537,
+      0.472684
+    ],
+    "thumb": [
+      0.123112,
+      0.615563
+    ]
+  }
+}

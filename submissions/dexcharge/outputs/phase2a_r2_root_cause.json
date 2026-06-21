@@ -353,67 +353,67 @@
       "hand_adaptive_initial_contact_pose": {
         "digits": {
           "index": {
-            "handle_surface_distance_m": -0.0085823,
+            "handle_surface_distance_m": -0.0089477,
             "pad_center": [
               -0.056,
-              -0.0029,
+              -0.002,
               0.0945
             ],
             "site_center": [
               -0.056,
-              -0.0029,
+              -0.002,
               0.0945
             ]
           },
           "little": {
-            "handle_surface_distance_m": -0.0085823,
+            "handle_surface_distance_m": -0.0089477,
             "pad_center": [
               -0.016,
-              -0.0029,
+              -0.002,
               0.0945
             ],
             "site_center": [
               -0.016,
-              -0.0029,
+              -0.002,
               0.0945
             ]
           },
           "middle": {
-            "handle_surface_distance_m": -0.0085823,
+            "handle_surface_distance_m": -0.0089477,
             "pad_center": [
               -0.044,
-              -0.0029,
+              -0.002,
               0.0945
             ],
             "site_center": [
               -0.044,
-              -0.0029,
+              -0.002,
               0.0945
             ]
           },
           "ring": {
-            "handle_surface_distance_m": -0.0085823,
+            "handle_surface_distance_m": -0.0089477,
             "pad_center": [
               -0.03,
-              -0.0029,
+              -0.002,
               0.0945
             ],
             "site_center": [
               -0.03,
-              -0.0029,
+              -0.002,
               0.0945
             ]
           },
           "thumb": {
-            "handle_surface_distance_m": -0.0085823,
+            "handle_surface_distance_m": -0.0089477,
             "pad_center": [
               -0.034,
-              0.0029,
+              0.002,
               0.1055
             ],
             "site_center": [
               -0.034,
-              0.0029,
+              0.002,
               0.1055
             ]
           }
@@ -1924,7 +1924,7 @@
     "no_side_walls_hooks_loops_or_undercuts": true,
     "palm_only_negative_control": {
       "failure_reason": "thumb_contact_not_sustained",
-      "lift_height_m": 0.0,
+      "lift_height_m": 9.81e-06,
       "passed": true,
       "success": false,
       "tug_survived": false

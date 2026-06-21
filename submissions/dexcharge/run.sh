@@ -89,6 +89,9 @@ PY
   grasp-lift-sweep)
     "$PY" -m dexcharge.grasp_recovery lift-sweep
     ;;
+  grasp-metric-window-test)
+    "$PY" -m dexcharge.grasp_recovery metric-window-test
+    ;;
   grasp-nominal)
     "$PY" -m dexcharge.grasp_recovery nominal
     ;;
@@ -128,6 +131,6 @@ PY
     bash "$SCRIPT_DIR/run.sh" validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-nominal|grasp-pilot|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
+    echo "usage: bash run.sh {setup|diagnose|smoke|evaluate|demo|validate|all|phase1-regression|grasp-settle-test|hand-smoke|grasp-diagnose|grasp-load-budget|grasp-lift-sweep|grasp-metric-window-test|grasp-nominal|grasp-pilot|grasp-evaluate|grasp-dataset|grasp-demo|phase2a-validate|phase2a-all}"
     ;;
 esac

@@ -1,0 +1,17 @@
+seed,controller,success,failure_reason,failure_class,premature_tug_requests,peak_actual_pad_force_n,final_total_drift_m
+201,OpenLoopGraspBaseline,False,translation_drift_too_high,transport_slip,0,1.224808,0.00814115
+201,AdaptiveTactileGraspController,False,translation_drift_too_high,transport_slip,0,1.072721,0.00940993
+202,OpenLoopGraspBaseline,False,orientation_drift_too_high,orientation_slip,0,1.072997,0.00755305
+202,AdaptiveTactileGraspController,True,success,success,0,1.074983,0.00334124
+203,OpenLoopGraspBaseline,True,success,success,0,1.0905,0.00096069
+203,AdaptiveTactileGraspController,True,success,success,0,1.082999,0.00181119
+204,OpenLoopGraspBaseline,False,translation_drift_too_high,transport_slip,0,1.372522,0.00829045
+204,AdaptiveTactileGraspController,False,translation_drift_too_high,transport_slip,0,1.241754,0.01093698
+205,OpenLoopGraspBaseline,True,success,success,0,1.053023,0.00095716
+205,AdaptiveTactileGraspController,False,translation_drift_too_high,transport_slip,0,1.04811,0.00837912
+206,OpenLoopGraspBaseline,False,insufficient_lift_height,micro_lift,0,0.689654,0.16779377
+206,AdaptiveTactileGraspController,False,insufficient_lift_height,micro_lift,0,1.154959,0.19166584
+207,OpenLoopGraspBaseline,True,success,success,0,1.293223,0.00432182
+207,AdaptiveTactileGraspController,False,translation_drift_too_high,transport_slip,0,1.445308,0.00806653
+208,OpenLoopGraspBaseline,False,premature_tug_request,tug_ordering,1,1.086876,0.00210626
+208,AdaptiveTactileGraspController,False,premature_tug_request,tug_ordering,2,1.07555,0.00159062

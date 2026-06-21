@@ -23,6 +23,7 @@ class GraspState(str, Enum):
     LIFT = "LIFT"
     HOLD = "HOLD"
     TRANSPORT = "TRANSPORT"
+    TRANSPORT_VERIFY = "TRANSPORT_VERIFY"
     TUG_TEST = "TUG_TEST"
     HANDOFF_READY = "HANDOFF_READY"
     SAFE_LOWER = "SAFE_LOWER"
@@ -105,6 +106,7 @@ class BaseGraspController:
         self.retry_count = 0
         self.last_event = ""
         self.micro_lift_index = 0
+        self.transport_segment_index = 0
 
     def reset(self) -> None:
         self.state = GraspState.HOME
@@ -114,6 +116,7 @@ class BaseGraspController:
         self.retry_count = 0
         self.last_event = ""
         self.micro_lift_index = 0
+        self.transport_segment_index = 0
 
     def _transition(self, state: GraspState, obs: GraspObservation, event: str) -> None:
         if state != self.state:
@@ -188,9 +191,45 @@ class BaseGraspController:
     def _micro_lift_complete(self, obs: GraspObservation) -> bool:
         return self.micro_lift_index >= 3 and self._stage_converged(obs, tuple(self.config["stage_lift"])) and self._elapsed(obs) >= 1.35
 
+    def _transport_target(self, obs: GraspObservation) -> tuple[float, ...]:
+        lift = np.array(self.config["stage_lift"], dtype=float)
+        final = np.array(self._transport_final_stage(), dtype=float)
+        fractions = (0.25, 0.50, 0.75, 1.0)
+        idx = min(self.transport_segment_index, len(fractions) - 1)
+        target = lift + (final - lift) * fractions[idx]
+        if self._stage_converged(obs, tuple(target)) and self._elapsed(obs) >= 0.16 * (idx + 1):
+            self.transport_segment_index = min(self.transport_segment_index + 1, len(fractions) - 1)
+            target = lift + (final - lift) * fractions[self.transport_segment_index]
+        return tuple(float(v) for v in target)
+
+    def _transport_complete(self, obs: GraspObservation) -> bool:
+        return (
+            self.transport_segment_index >= 3
+            and self._stage_converged(obs, self._transport_final_stage())
+            and self._elapsed(obs) >= 0.72
+        )
+
+    def _transport_verify_ok(self, obs: GraspObservation) -> bool:
+        return (
+            self._stage_converged(obs, self._transport_final_stage())
+            and self.active_fingers(obs) >= 4
+            and obs.fingertip_touch["thumb"] >= self._touch_low("thumb")
+            and self._palm_loaded(obs)
+            and max(abs(v) for v in obs.stage_qvel) <= float(self.config["stage_velocity_tolerance"])
+        )
+
+    def _transport_final_stage(self) -> tuple[float, ...]:
+        return tuple(self.config["stage_transport"])
+
 
 class OpenLoopGraspBaseline(BaseGraspController):
     name = "OpenLoopGraspBaseline"
+
+    def _transport_verify_ok(self, obs: GraspObservation) -> bool:
+        return (
+            super()._transport_verify_ok(obs)
+            and obs.wrist_force[2] >= float(self.config.get("baseline_transport_wrist_min_n", 0.0))
+        )
 
     def step(self, obs: GraspObservation) -> GraspCommand:
         event = ""
@@ -254,15 +293,22 @@ class OpenLoopGraspBaseline(BaseGraspController):
             else:
                 event = self._fail_if_timeout(obs, 0.7, "lift_timeout")
         elif self.state == GraspState.HOLD and self._elapsed(obs) >= 0.40:
+            self.transport_segment_index = 0
             self._transition(GraspState.TRANSPORT, obs, "hold_complete")
             event = self.last_event
         elif self.state == GraspState.TRANSPORT:
-            if self._stage_converged(obs, stage_transport):
-                self._transition(GraspState.TUG_TEST, obs, "transport_converged")
+            if self._transport_complete(obs):
+                self._transition(GraspState.TRANSPORT_VERIFY, obs, "transport_segments_complete")
                 event = self.last_event
             else:
-                event = self._fail_if_timeout(obs, 2.8, "transport_timeout")
-        elif self.state == GraspState.TUG_TEST and self._elapsed(obs) >= 0.34:
+                event = self._fail_if_timeout(obs, 6.2, "transport_timeout")
+        elif self.state == GraspState.TRANSPORT_VERIFY:
+            if self._elapsed(obs) >= 1.65 and self._transport_verify_ok(obs):
+                self._transition(GraspState.TUG_TEST, obs, "transport_stability_verified")
+                event = self.last_event
+            else:
+                event = self._fail_if_timeout(obs, 2.2, "transport_verify_timeout")
+        elif self.state == GraspState.TUG_TEST and self._elapsed(obs) >= 0.70:
             self._transition(GraspState.HANDOFF_READY, obs, "tug_window_complete")
             event = self.last_event
         elif self.state == GraspState.HANDOFF_READY:
@@ -281,7 +327,7 @@ class OpenLoopGraspBaseline(BaseGraspController):
         elif self.state == GraspState.PREGRASP:
             fingers = precontact
             stage = stage_pregrasp
-        elif self.state in {GraspState.FINGER_CONTACT, GraspState.GRASP_VERIFY, GraspState.LOAD_VERIFY, GraspState.MICRO_LIFT, GraspState.LIFT, GraspState.HOLD, GraspState.TRANSPORT, GraspState.TUG_TEST, GraspState.HANDOFF_READY, GraspState.COMPLETE}:
+        elif self.state in {GraspState.FINGER_CONTACT, GraspState.GRASP_VERIFY, GraspState.LOAD_VERIFY, GraspState.MICRO_LIFT, GraspState.LIFT, GraspState.HOLD, GraspState.TRANSPORT, GraspState.TRANSPORT_VERIFY, GraspState.TUG_TEST, GraspState.HANDOFF_READY, GraspState.COMPLETE}:
             fingers = contact
             if self.state == GraspState.LOAD_VERIFY:
                 stage = stage_load_verify
@@ -289,7 +335,9 @@ class OpenLoopGraspBaseline(BaseGraspController):
                 stage = self._micro_lift_target(obs)
             elif self.state in {GraspState.LIFT, GraspState.HOLD}:
                 stage = stage_lift
-            elif self.state in {GraspState.TRANSPORT, GraspState.TUG_TEST}:
+            elif self.state == GraspState.TRANSPORT:
+                stage = self._transport_target(obs)
+            elif self.state in {GraspState.TRANSPORT_VERIFY, GraspState.TUG_TEST}:
                 stage = stage_transport
             elif self.state in {GraspState.HANDOFF_READY, GraspState.COMPLETE}:
                 stage = stage_handoff
@@ -307,30 +355,89 @@ class AdaptiveTactileGraspController(BaseGraspController):
     def __init__(self, config: dict[str, Any]):
         super().__init__(config)
         self.digit_offsets = {digit: 0.0 for digit in hand_names.DIGITS}
+        self.station_offsets = {digit: 0.0 for digit in hand_names.DIGITS}
+        self.stage_bias = np.zeros(6, dtype=float)
         self.contact_confirm_s = 0.0
+        self.offset_trace: list[dict[str, Any]] = []
 
     def reset(self) -> None:
         super().reset()
         self.digit_offsets = {digit: 0.0 for digit in hand_names.DIGITS}
+        self.station_offsets = {digit: 0.0 for digit in hand_names.DIGITS}
+        self.stage_bias = np.zeros(6, dtype=float)
         self.contact_confirm_s = 0.0
+        self.offset_trace = []
 
-    def _balanced_fingers(self, obs: GraspObservation) -> np.ndarray:
-        target = pose(self.config, "hand_adaptive_initial_contact_pose").copy()
-        threshold = float(self.config["touch_threshold_n"])
+    def _balanced_fingers(self, obs: GraspObservation, *, adapt: bool) -> np.ndarray:
+        target = pose(self.config, "hand_baseline_contact_pose").copy()
         inc = float(self.config["adaptive_balance_increment"])
-        for digit, touch in obs.fingertip_touch.items():
-            low = self._touch_low(digit)
-            high = self._touch_high(digit)
-            if touch < low:
-                self.digit_offsets[digit] = min(0.0035, self.digit_offsets[digit] + inc)
-            elif touch > high:
-                self.digit_offsets[digit] = max(-0.0020, self.digit_offsets[digit] - inc)
+        if adapt:
+            for digit, touch in obs.fingertip_touch.items():
+                low = self._touch_low(digit)
+                high = self._touch_high(digit)
+                before = self.digit_offsets[digit]
+                if touch < low:
+                    self.digit_offsets[digit] = min(0.0055, self.digit_offsets[digit] + inc)
+                elif touch > high:
+                    self.digit_offsets[digit] = max(-0.0008, self.digit_offsets[digit] - inc)
+                if self.digit_offsets[digit] != before:
+                    self.offset_trace.append(
+                        {
+                            "time_s": round(obs.time_s, 5),
+                            "digit": digit,
+                            "touch_n": round(float(touch), 6),
+                            "offset_m": round(float(self.digit_offsets[digit]), 7),
+                        }
+                    )
+            front = obs.fingertip_touch["index"] + obs.fingertip_touch["middle"]
+            rear = obs.fingertip_touch["ring"] + obs.fingertip_touch["little"]
+            station_inc = inc * 0.35
+            if abs(front - rear) > 0.04:
+                direction = 1.0 if rear > front else -1.0
+                for digit in ("index", "middle"):
+                    self.station_offsets[digit] = float(np.clip(self.station_offsets[digit] + direction * station_inc, -0.0025, 0.0025))
+                for digit in ("ring", "little"):
+                    self.station_offsets[digit] = float(np.clip(self.station_offsets[digit] - direction * station_inc, -0.0025, 0.0025))
+                self.stage_bias[5] = float(np.clip(self.stage_bias[5] + direction * np.deg2rad(0.04), -np.deg2rad(4.5), np.deg2rad(4.5)))
+            thumb = obs.fingertip_touch["thumb"]
+            nonthumb = sum(obs.fingertip_touch[d] for d in ("index", "middle", "ring", "little")) / 4.0
+            if abs(thumb - nonthumb) > 0.08:
+                self.stage_bias[1] = float(np.clip(self.stage_bias[1] + (1.0 if thumb > nonthumb else -1.0) * inc * 0.25, -0.0035, 0.0035))
         for digit in hand_names.DIGITS:
             sl = digit_slice(digit)
             sign = -1.0 if digit == "thumb" else 1.0
+            target[sl.start] += self.station_offsets[digit]
             target[sl.start + 1] += sign * self.digit_offsets[digit] * 0.72
             target[sl.start + 3] += sign * self.digit_offsets[digit] * 0.28
         return target
+
+    def _biased_stage(self, base: tuple[float, ...], *, allow_pose_bias: bool) -> tuple[float, ...]:
+        if not allow_pose_bias:
+            return base
+        target = np.array(base, dtype=float) + self.stage_bias
+        target[0] = float(np.clip(target[0], base[0] - 0.0025, base[0] + 0.0025))
+        target[1] = float(np.clip(target[1], base[1] - 0.0035, base[1] + 0.0035))
+        target[3] = float(np.clip(target[3], base[3] - np.deg2rad(2.0), base[3] + np.deg2rad(2.0)))
+        target[4] = float(np.clip(target[4], base[4] - np.deg2rad(2.0), base[4] + np.deg2rad(2.0)))
+        target[5] = float(np.clip(target[5], base[5] - np.deg2rad(4.5), base[5] + np.deg2rad(4.5)))
+        return tuple(float(v) for v in target)
+
+    def _transport_final_stage(self) -> tuple[float, ...]:
+        target = np.array(self.config["stage_transport"], dtype=float)
+        target[0] += float(self.config.get("adaptive_transport_overshoot_m", 0.0))
+        return tuple(float(v) for v in target)
+
+    def _power_grasp_fingers(self, fingers: np.ndarray) -> np.ndarray:
+        target = fingers.copy()
+        boost = float(self.config.get("adaptive_power_squeeze_m", 0.0))
+        if boost <= 0.0:
+            return target
+        for digit in hand_names.DIGITS:
+            sl = digit_slice(digit)
+            sign = -1.0 if digit == "thumb" else 1.0
+            target[sl.start + 1] += sign * boost
+            target[sl.start + 3] += sign * boost * 0.55
+        return np.clip(target, -0.016, 0.016)
 
     def step(self, obs: GraspObservation) -> GraspCommand:
         event = ""
@@ -420,18 +527,25 @@ class AdaptiveTactileGraspController(BaseGraspController):
             else:
                 event = self._fail_if_timeout(obs, 0.7, "lift_timeout")
         elif self.state == GraspState.HOLD and self._elapsed(obs) >= 0.40:
+            self.transport_segment_index = 0
             self._transition(GraspState.TRANSPORT, obs, "hold_complete")
             event = self.last_event
         elif self.state == GraspState.TRANSPORT:
             if active < 3 and self._elapsed(obs) > 0.30:
                 self._transition(GraspState.SAFE_LOWER, obs, "lost_grip_during_transport")
                 event = self.last_event
-            elif self._stage_converged(obs, stage_transport):
-                self._transition(GraspState.TUG_TEST, obs, "transport_converged")
+            elif self._transport_complete(obs):
+                self._transition(GraspState.TRANSPORT_VERIFY, obs, "transport_segments_complete")
                 event = self.last_event
             else:
-                event = self._fail_if_timeout(obs, 2.8, "transport_timeout")
-        elif self.state == GraspState.TUG_TEST and self._elapsed(obs) >= 0.34:
+                event = self._fail_if_timeout(obs, 6.2, "transport_timeout")
+        elif self.state == GraspState.TRANSPORT_VERIFY:
+            if self._elapsed(obs) >= 1.65 and self._transport_verify_ok(obs):
+                self._transition(GraspState.TUG_TEST, obs, "transport_stability_verified")
+                event = self.last_event
+            else:
+                event = self._fail_if_timeout(obs, 2.2, "transport_verify_timeout")
+        elif self.state == GraspState.TUG_TEST and self._elapsed(obs) >= 0.70:
             self._transition(GraspState.HANDOFF_READY, obs, "tug_window_complete")
             event = self.last_event
         elif self.state == GraspState.HANDOFF_READY:
@@ -443,7 +557,27 @@ class AdaptiveTactileGraspController(BaseGraspController):
                 self._transition(GraspState.FAIL, obs, "safe_lower_complete")
                 event = self.last_event
 
-        adaptive = self._balanced_fingers(obs)
+        adapt_offsets = self.state in {
+            GraspState.THUMB_OPPOSITION,
+            GraspState.FINGER_CONTACT,
+            GraspState.CONTACT_CONFIRM,
+            GraspState.FORCE_BALANCE,
+            GraspState.LOAD_VERIFY,
+        }
+        adaptive = self._balanced_fingers(obs, adapt=adapt_offsets)
+        if self.state in {
+            GraspState.LOAD_VERIFY,
+            GraspState.GRASP_VERIFY,
+            GraspState.MICRO_LIFT,
+            GraspState.LIFT,
+            GraspState.HOLD,
+            GraspState.TRANSPORT,
+            GraspState.TRANSPORT_VERIFY,
+            GraspState.TUG_TEST,
+            GraspState.HANDOFF_READY,
+            GraspState.COMPLETE,
+        }:
+            adaptive = self._power_grasp_fingers(adaptive)
         fingers = home
         stage = stage_home
         if self.state == GraspState.APPROACH_CRADLE:
@@ -452,7 +586,7 @@ class AdaptiveTactileGraspController(BaseGraspController):
         elif self.state == GraspState.PREGRASP:
             fingers = precontact
             stage = stage_pregrasp
-        elif self.state in {GraspState.THUMB_OPPOSITION, GraspState.FINGER_CONTACT, GraspState.CONTACT_CONFIRM, GraspState.FORCE_BALANCE, GraspState.LOAD_VERIFY, GraspState.GRASP_VERIFY, GraspState.MICRO_LIFT, GraspState.LIFT, GraspState.HOLD, GraspState.TRANSPORT, GraspState.TUG_TEST, GraspState.HANDOFF_READY, GraspState.COMPLETE}:
+        elif self.state in {GraspState.THUMB_OPPOSITION, GraspState.FINGER_CONTACT, GraspState.CONTACT_CONFIRM, GraspState.FORCE_BALANCE, GraspState.LOAD_VERIFY, GraspState.GRASP_VERIFY, GraspState.MICRO_LIFT, GraspState.LIFT, GraspState.HOLD, GraspState.TRANSPORT, GraspState.TRANSPORT_VERIFY, GraspState.TUG_TEST, GraspState.HANDOFF_READY, GraspState.COMPLETE}:
             fingers = adaptive
             if self.state == GraspState.LOAD_VERIFY:
                 stage = stage_load_verify
@@ -460,12 +594,14 @@ class AdaptiveTactileGraspController(BaseGraspController):
                 stage = self._micro_lift_target(obs)
             elif self.state in {GraspState.LIFT, GraspState.HOLD}:
                 stage = stage_lift
-            elif self.state in {GraspState.TRANSPORT, GraspState.TUG_TEST}:
-                stage = stage_transport
+            elif self.state == GraspState.TRANSPORT:
+                stage = self._transport_target(obs)
+            elif self.state in {GraspState.TRANSPORT_VERIFY, GraspState.TUG_TEST}:
+                stage = self._transport_final_stage()
             elif self.state in {GraspState.HANDOFF_READY, GraspState.COMPLETE}:
                 stage = stage_handoff
             else:
-                stage = stage_pregrasp
+                stage = self._biased_stage(stage_pregrasp, allow_pose_bias=True)
         elif self.state == GraspState.SAFE_LOWER:
             fingers = precontact
             stage = stage_pregrasp

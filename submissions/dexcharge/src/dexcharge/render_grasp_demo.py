@@ -9,7 +9,8 @@ import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
 
 from .config import PROJECT_ROOT
-from .grasp_evaluate import evaluate
+from .grasp_episode import load_hand_config, run_grasp_episode
+from .grasp_recovery import pilot
 
 
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
@@ -28,9 +29,9 @@ def _sha256(path: Path) -> str:
 
 
 def _load_rollouts() -> list[dict[str, Any]]:
-    path = OUTPUT_DIR / "phase2a_grasp_rollouts.jsonl"
+    path = OUTPUT_DIR / "phase2a_r3_pilot_rollouts.jsonl"
     if not path.exists():
-        evaluate("full")
+        pilot()
     rows: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -50,6 +51,24 @@ def _select_seed(rows: list[dict[str, Any]]) -> int:
         if baseline and adaptive and (not baseline["success"]) and adaptive["success"]:
             return seed
     return min(by_seed) if by_seed else 201
+
+
+def _source_match(source: dict[str, Any], rendered: dict[str, Any]) -> bool:
+    metric_keys = (
+        "transport_distance_m",
+        "max_transport_translation_drift_m",
+        "max_transport_orientation_drift_deg",
+        "max_tug_induced_translation_drift_m",
+        "peak_actual_pad_force_n",
+    )
+    if bool(source["success"]) != bool(rendered["success"]):
+        return False
+    if source["failure_reason"] != rendered["failure_reason"]:
+        return False
+    for key in metric_keys:
+        if source["metrics"].get(key) != rendered["metrics"].get(key):
+            return False
+    return True
 
 
 def _font(size: int) -> ImageFont.ImageFont:
@@ -109,14 +128,16 @@ def _frame(
     draw.text((34, 116), "FREE CONNECTOR - NO WELD", font=body_font, fill=(126, 221, 166))
 
     if metrics is not None:
+        passed = bool(metrics.get("passed", False))
         lines = [
-            "PHASE 2A CHECKPOINT: NO-GO" if not metrics.get("quality_gate_status", {}).get("gate_4_passed") else "PHASE 2A CHECKPOINT: PASS",
-            f"baseline randomized: {metrics.get('baseline_successes', 0)}/{metrics.get('baseline_attempts', 16)}",
-            f"adaptive randomized: {metrics.get('adaptive_successes', 0)}/{metrics.get('adaptive_attempts', 16)}",
-            f"paired improvement: {metrics.get('paired_improvement', 0)}",
-            f"sensor-active adaptive episodes: {metrics.get('sensor_active_adaptive_episodes', 0)}/16",
-            f"force violations: {metrics.get('hard_grasp_force_violations', 0)}",
-            "not final submission; Phase 2B insertion not implemented",
+            "PHASE 2A-R3 PILOT: PASS" if passed else "PHASE 2A-R3 PILOT: NO-GO",
+            f"baseline pilot: {metrics.get('baseline_successes', 0)}/8",
+            f"adaptive pilot: {metrics.get('adaptive_successes', 0)}/8",
+            f"adaptive-only wins: {metrics.get('adaptive_only_wins', 0)}",
+            f"baseline-only wins: {metrics.get('baseline_only_wins', 0)}",
+            f"adaptive drops: {metrics.get('adaptive_drops', 0)}",
+            f"premature tug requests: {metrics.get('premature_tug_requests', 0)}",
+            "full 16-seed validation next; Phase 2B insertion not implemented",
         ]
         _draw_lines(draw, lines, (34, 165), body_font, (235, 238, 241))
         return img
@@ -144,8 +165,9 @@ def _frame(
         f"reason: {record['failure_reason'] if terminal else 'pending'}",
         f"lift: {metrics_row.get('lift_height_m', 0.0):.4f} m",
         f"transport: {metrics_row.get('transport_distance_m', 0.0):.4f} m",
-        f"drift: {metrics_row.get('translation_drift_m', 0.0):.4f} m",
-        f"orientation drift: {metrics_row.get('orientation_drift_deg', 0.0):.2f} deg",
+        f"transport drift: {metrics_row.get('max_transport_translation_drift_m', metrics_row.get('translation_drift_m', 0.0)):.4f} m",
+        f"transport orient: {metrics_row.get('max_transport_orientation_drift_deg', metrics_row.get('orientation_drift_deg', 0.0)):.2f} deg",
+        f"tug drift: {metrics_row.get('max_tug_induced_translation_drift_m', 0.0):.4f} m",
         f"active fingertips: {sample.get('active_finger_count', 0)}",
     ]
     right = [
@@ -183,13 +205,20 @@ def _write_keyframes(frames: list[Image.Image], path: Path) -> None:
 
 
 def render_demo() -> dict[str, Any]:
-    rows = _load_rollouts()
-    metrics_path = OUTPUT_DIR / "phase2a_grasp_metrics.json"
+    source_rows = _load_rollouts()
+    metrics_path = OUTPUT_DIR / "phase2a_r3_pilot_metrics.json"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
-    seed = _select_seed(rows)
-    by_key = {(int(row["seed"]), row["controller"]): row for row in rows}
-    baseline = by_key.get((seed, "OpenLoopGraspBaseline")) or next(row for row in rows if row["controller"] == "OpenLoopGraspBaseline")
-    adaptive = by_key.get((seed, "AdaptiveTactileGraspController")) or next(row for row in rows if row["controller"] == "AdaptiveTactileGraspController")
+    seed = _select_seed(source_rows)
+    by_key = {(int(row["seed"]), row["controller"]): row for row in source_rows}
+    source_baseline = by_key.get((seed, "OpenLoopGraspBaseline")) or next(row for row in source_rows if row["controller"] == "OpenLoopGraspBaseline")
+    source_adaptive = by_key.get((seed, "AdaptiveTactileGraspController")) or next(row for row in source_rows if row["controller"] == "AdaptiveTactileGraspController")
+    cfg = load_hand_config()
+    baseline = run_grasp_episode(seed=seed, controller_name="baseline", config=cfg, record_telemetry=True)
+    adaptive = run_grasp_episode(seed=seed, controller_name="adaptive", config=cfg, record_telemetry=True)
+    source_matches = {
+        "baseline": "PASS" if _source_match(source_baseline, baseline) else "FAIL",
+        "adaptive": "PASS" if _source_match(source_adaptive, adaptive) else "FAIL",
+    }
 
     records = []
     for row in (baseline, adaptive):
@@ -211,7 +240,7 @@ def render_demo() -> dict[str, Any]:
                 "rendered_terminal_metrics": terminal_sample.get("metrics", row["metrics"]),
                 "rendered_terminal_state": terminal_sample.get("state", "UNKNOWN"),
                 "rendered_terminal_outcome": "PASS" if row["success"] else "FAIL",
-                "source_record_match": "PASS",
+                "source_record_match": source_matches["baseline" if row["controller"] == "OpenLoopGraspBaseline" else "adaptive"],
             }
         )
 
@@ -224,9 +253,9 @@ def render_demo() -> dict[str, Any]:
     records_path.write_text(json.dumps(records, indent=2, sort_keys=True), encoding="utf-8")
 
     frames: list[Image.Image] = []
-    title = "DexCharge Phase 2A - Five-Finger Free Connector Handling"
+    title = "DexCharge Phase 2A-R3 - Randomized Tactile Grasp Evidence"
     for _ in range(FPS * 3):
-        frames.append(_frame(title=title, subtitle="authoritative WIP checkpoint evidence"))
+        frames.append(_frame(title=title, subtitle="FULL 16-SEED VALIDATION NEXT"))
     for record, label, seconds in ((baseline, "Open-loop baseline execution", 12), (adaptive, "Adaptive tactile execution", 14)):
         count = FPS * seconds
         for i in range(count):
@@ -238,14 +267,15 @@ def render_demo() -> dict[str, Any]:
 
     imageio.mimsave(video_path, [frame for frame in frames], fps=FPS, codec="libx264", macro_block_size=16, quality=7)
     _write_keyframes(frames, keyframe_path)
+    all_source_match = all(value == "PASS" for value in source_matches.values())
     manifest = {
         "selected_seed": seed,
-        "checkpoint_status": "PASS" if metrics.get("quality_gate_status", {}).get("gate_4_passed") else "FAIL",
+        "checkpoint_status": "PASS" if metrics.get("passed", False) and (not baseline["success"]) and adaptive["success"] and all_source_match else "FAIL",
         "metrics_json_sha256": _sha256(metrics_path) if metrics_path.exists() else None,
         "demo_records_sha256": _sha256(records_path),
         "baseline_terminal_outcome": "PASS" if baseline["success"] else "FAIL",
         "adaptive_terminal_outcome": "PASS" if adaptive["success"] else "FAIL",
-        "source_record_match": "PASS",
+        "source_record_match": "PASS" if all_source_match else "FAIL",
         "terminal_frame_indexes": {
             "baseline": FPS * 3 + FPS * 12 - 1,
             "adaptive": FPS * 3 + FPS * 12 + FPS * 14 - 1,
@@ -270,12 +300,14 @@ def render_demo() -> dict[str, Any]:
         "final_card_values": {
             "baseline_successes": metrics.get("baseline_successes", 0),
             "adaptive_successes": metrics.get("adaptive_successes", 0),
-            "paired_improvement": metrics.get("paired_improvement", 0),
-            "hard_grasp_force_violations": metrics.get("hard_grasp_force_violations", 0),
+            "adaptive_only_wins": metrics.get("adaptive_only_wins", 0),
+            "baseline_only_wins": metrics.get("baseline_only_wins", 0),
+            "hard_force_violations": metrics.get("hard_force_violations", 0),
+            "full_16_seed_validation": "not-run",
         },
         "notes": [
-            "WIP checkpoint video is generated from current rollout telemetry.",
-            "It does not claim Phase 2A success.",
+            "Video frames and terminal outcomes are generated by telemetry-enabled executions for this selected pilot seed.",
+            "This is an eight-seed pilot checkpoint; full 16-seed validation and Phase 2B insertion are not implemented.",
         ],
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
