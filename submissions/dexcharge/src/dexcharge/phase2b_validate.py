@@ -114,6 +114,15 @@ def validate() -> dict[str, Any]:
     a3_thresholds = _load_json("phase2b_a3_contact_threshold_audit.json")
     a3_response = _load_json("phase2b_a3_tactile_response_map.json")
     a3_integrity = _load_json("phase2b_a3_integrity_controls.json")
+    a4_contact = _load_json("phase2b_a4_contact_calibrate.json")
+    a4_seat = _load_json("phase2b_a4_common_seat_calibration.json")
+    a4_contact_detection = _load_json("phase2b_a4_contact_detection_calibration.json")
+    a4_contact_acquisition = _load_json("phase2b_a4_contact_acquisition.json")
+    a4_observability = _load_json("phase2b_a4_observability_audit.json")
+    a4_progress = _load_json("phase2b_a4_progress_estimator.json")
+    a4_axis = _load_json("phase2b_a4_axis_sweep.json")
+    a4_integrity = _load_json("phase2b_a4_integrity_controls.json")
+    a4_score = _load_json("phase2b_a4_score_readiness.json")
     a2_cross = _load_json("phase2b_a2_nominal_cross_file_audit.json")
     a1_root = _load_json("phase2b_a1_root_cause.json")
     perturbation = _load_json("phase2b_a2_perturbation_validation.json")
@@ -128,6 +137,18 @@ def validate() -> dict[str, Any]:
     episode_source = (PROJECT_ROOT / "src" / "dexcharge" / "bridge_episode.py").read_text(encoding="utf-8")
     config_text = (PROJECT_ROOT / "configs" / "phase2b_bridge.json").read_text(encoding="utf-8")
     expected_activation = {"thumb": 0.05, "index": 0.018, "middle": 0.02, "ring": 0.022, "little": 0.024}
+    pilot_raw = [
+        json.loads(line)
+        for line in (OUTPUT_DIR / "phase2b_pilot_rollouts.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ] if (OUTPUT_DIR / "phase2b_pilot_rollouts.jsonl").exists() else []
+    false_complete_count = sum(
+        1
+        for row in pilot_raw
+        if row.get("metrics", {}).get("final_state") == "COMPLETE"
+        and not row.get("success")
+        and float(row.get("metrics", {}).get("seated_hold_s", 0.0)) <= 0.0
+    )
 
     checks = {
         "phase1_regression": bool(phase1.get("passed")),
@@ -197,6 +218,25 @@ def validate() -> dict[str, Any]:
         "controller_complete_state_required": "controller_did_not_reach_complete" in episode_source
         and "seat_verify_not_entered" in episode_source,
         "tactile_response_map": a3_response.get("status") == "PASS" and len(a3_response.get("records", [])) == 21,
+        "common_seat_calibration": a4_seat.get("status") == "PASS"
+        and a4_seat.get("baseline_and_tactile_share_target") is True,
+        "precontact_wrench_baseline": a4_contact_detection.get("status") == "PASS"
+        and a4_contact_detection.get("uses_delta_wrist_force") is True
+        and a4_contact_detection.get("uses_absolute_wrist_norm") is False,
+        "absolute_wrist_false_contact_removed": "wrist_norm > 0.8" not in controller_source
+        and "wrist_force_norm_n" not in controller_source,
+        "contact_acquisition": a4_contact_acquisition.get("status") == "PASS",
+        "nose_observability": a4_observability.get("status") == "PASS",
+        "translation_hypothesis_search": (OUTPUT_DIR / "phase2b_a4_translation_search.jsonl").exists()
+        and bool(pilot.get("translation_align_used")),
+        "rotation_hypothesis_search": (OUTPUT_DIR / "phase2b_a4_rotation_search.jsonl").exists()
+        and bool(pilot.get("rotation_align_used")),
+        "fixed_orientation_bias_removed": "0.0012" not in controller_source and "fixed_positive_pitch" not in controller_source,
+        "progress_estimator": a4_progress.get("status") == "PASS",
+        "sensor_gated_axial_search": "sensor_gated_axial_insert" in controller_source,
+        "jam_backoff_functional": bool(pilot.get("jam_backoff_used")) and a4_integrity.get("intentional_jam", {}).get("status") == "PASS",
+        "false_complete_rejected": false_complete_count == 0,
+        "axis_sweep": a4_axis.get("status") == "PASS",
         "contact_localize_used": bool(pilot.get("contact_localize_used")),
         "translation_align_used": bool(pilot.get("translation_align_used")),
         "rotation_align_used": bool(pilot.get("rotation_align_used")),
@@ -213,6 +253,8 @@ def validate() -> dict[str, Any]:
         "cross_file_audit": a3_cross.get("status") == "PASS",
         "deterministic_replay": pilot.get("deterministic_replay") == "PASS",
         "integrity_controls": bool(a3_integrity.get("passed")),
+        "a4_integrity_controls": bool(a4_integrity.get("passed")),
+        "score_readiness": a4_score.get("status") == "PASS",
         "placeholder_uuid": "00000000-0000-0000-0000-000000000000" in (PROJECT_ROOT / "registration.json").read_text(encoding="utf-8"),
         "unit_tests": tests["exit_code"] == 0,
         "video_validation": True,
@@ -233,9 +275,15 @@ def validate() -> dict[str, Any]:
             "pilot_open_loop_successes": pilot.get("open_loop_successes"),
             "pilot_tactile_successes": pilot.get("tactile_successes"),
             "pilot_failed_tactile_seeds": pilot.get("failed_tactile_seeds"),
+            "false_complete_count": false_complete_count,
+            "a4_axis_sweep": {
+                "passed": a4_axis.get("passed"),
+                "total": a4_axis.get("total"),
+                "status": a4_axis.get("status"),
+            },
             "grasp_handoffs": nominal.get("grasp_handoffs"),
             "preinsert_reach_count": nominal.get("preinsert_reach_count"),
-            "failure": "Phase 2B-A3 randomized tactile pilot gates remain unsatisfied" if failures else None,
+            "failure": "Phase 2B-A4 validation gates remain unsatisfied" if failures else None,
         },
     }
     _write_json("phase2b_validation.json", payload)

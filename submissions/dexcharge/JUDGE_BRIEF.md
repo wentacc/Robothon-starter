@@ -1,6 +1,6 @@
-# PHASE 2B-A3 RANDOMIZED HAND-HELD INSERTION PILOT - REVIEW CHECKPOINT
+# PHASE 2B-A4 CONTACT-CONDITIONED SEAT - REVIEW CHECKPOINT
 
-This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion, Phase 2A-R4 free-body grasp evidence, and Phase 2B-A2 nominal bridge. It then runs the first randomized Phase 2B pilot on seeds 301..308. The pilot currently fails and is a NO-GO for first-score submission.
+This branch is not an official contest PR branch. It preserves the verified Phase 1E fixture insertion, Phase 2A-R4 free-body grasp evidence, and Phase 2B-A2 nominal bridge. It adds contact-conditioned blind tactile insertion recovery on seeds 301..308. The randomized pilot now reaches 7/8 tactile success, but the checkpoint remains a NO-GO because the A4 axis sweep is 9/17 and false-complete cleanup is incomplete.
 
 DexCharge Phase 1E remains the verified fixture-based insertion baseline. Phase 2A-R4 is an experimental free-body grasp checkpoint with a procedural five-digit MuJoCo hand. It does not perform connector insertion.
 
@@ -65,13 +65,16 @@ Review focus:
 - Measured preinsert tip gap is 15.30679..16.91933 mm.
 - Nominal open-loop insertion is 3/3 and nominal tactile insertion is 3/3.
 - Four nose-touch calibration cases PASS.
-- Phase 2B-A3 pilot was run on seeds 301..308.
-- Pilot open-loop insertion: 0/8.
-- Pilot tactile insertion: 0/8.
-- Tactile-only wins: 0.
+- Phase 2B-A4 pilot was run on seeds 301..308.
+- Pilot open-loop insertion: 3/8.
+- Pilot tactile insertion: 7/8.
+- Tactile-only wins: 4.
 - Pilot drops and force violations: 0.
 - Exact pilot replay and cross-file audit: PASS.
-- Phase 2B-A3 validator: FAIL on `pilot_tactile_gate` and `pilot_tactile_only_wins`.
+- Contact-conditioned search removes the old absolute wrist-norm trigger and the fixed orientation bias; `JAM_BACKOFF` is physically exercised.
+- A4 axis sweep: 9/17.
+- False-complete count: 6 rows still reach `COMPLETE` with zero true seated hold and are rejected by validation.
+- Phase 2B-A4 validator: FAIL on `axis_sweep`, `false_complete_rejected`, and `score_readiness`.
 - No Phase 2B success video is generated.
 
 Bridge review commands:
@@ -86,6 +89,8 @@ bash "submissions/dexcharge/run.sh" phase2b-handoff-diagnose
 bash "submissions/dexcharge/run.sh" phase2b-acquire
 bash "submissions/dexcharge/run.sh" phase2b-nominal
 bash "submissions/dexcharge/run.sh" phase2b-tactile-map
+bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate
+bash "submissions/dexcharge/run.sh" phase2b-axis-sweep
 bash "submissions/dexcharge/run.sh" phase2b-pilot
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```

@@ -1,0 +1,9 @@
+seed,open_loop_success,tactile_success,open_loop_reason,tactile_reason,tactile_depth_mm,tactile_lateral_error_mm,tactile_roll_error_deg,tactile_pitch_error_deg,tactile_yaw_error_deg
+301,False,True,lateral_error_exceeds_threshold,success,40.18658,1.87277,-2.249979,-0.485522,-1.228198
+302,True,True,success,success,32.84828,1.59252,0.018102,-0.488,-0.602395
+303,True,True,success,success,32.41942,1.51728,-1.440734,0.50397,-1.44811
+304,False,True,lateral_error_exceeds_threshold,success,32.77819,1.21795,0.015471,-1.818033,-1.344633
+305,False,True,lateral_error_exceeds_threshold,success,32.57954,1.29331,-0.119502,-1.65963,-1.515471
+306,False,True,lateral_error_exceeds_threshold,success,39.59245,1.73871,-1.213899,-1.145654,-0.812961
+307,False,False,lateral_error_exceeds_threshold,pitch_error_exceeds_threshold,32.88032,1.05205,0.910688,-2.521296,-1.700538
+308,True,True,success,success,32.44776,2.2575,-0.331097,-0.332275,0.775941

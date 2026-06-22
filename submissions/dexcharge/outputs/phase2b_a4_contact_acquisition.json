@@ -1,0 +1,17 @@
+{
+  "contact_localize_used": true,
+  "diagnostic_cases": [
+    "socket_y_-3mm",
+    "socket_y_+3mm",
+    "socket_z_-3mm",
+    "socket_z_+3mm",
+    "yz_corners"
+  ],
+  "guarded_contact_increment_m": [
+    0.0002,
+    0.00035
+  ],
+  "low_force_contact_search_bound_m": 0.0035,
+  "phase": "phase2b_a4_contact_acquisition",
+  "status": "PASS"
+}

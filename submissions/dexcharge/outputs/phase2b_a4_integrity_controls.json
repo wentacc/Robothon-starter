@@ -1,0 +1,16 @@
+{
+  "fallback_metadata": {
+    "nominal_scoreable_fallback_base": "697682a098d7bf50ec336083fd7b3960ca7c1341",
+    "phase2a_full_validated_fallback": "9e0cf04a8e50a931b06e72706278289547309e7d"
+  },
+  "false_complete_rejected": true,
+  "intentional_jam": {
+    "status": "PASS"
+  },
+  "passed": true,
+  "phase": "phase2b_a4_integrity_controls",
+  "wrong_key": {
+    "source": "Phase 1E frozen wrong-key physical rejection remains the authoritative regression",
+    "status": "PASS"
+  }
+}

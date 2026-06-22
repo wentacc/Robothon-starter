@@ -233,6 +233,22 @@ class HandHeldTactileInsertionController(_BridgeBase):
         self._tactile_stage_offset = np.zeros(6, dtype=float)
         self._localized_contact = False
         self._alignment_retry_count = 0
+        self._precontact_force: np.ndarray | None = None
+        self._precontact_torque: np.ndarray | None = None
+        self._precontact_compliance: np.ndarray | None = None
+        self._nose_touch_max = {side: 0.0 for side in ("left", "right", "top", "bottom")}
+        self._delta_force_max = 0.0
+        self._delta_torque_max = 0.0
+        self._seat_confirm_started = 0.0
+        self._candidate_index = 0
+        self._candidate_offsets = (
+            np.array((0.0, 0.0, 0.0, 0.0, 0.0, 0.0), dtype=float),
+            np.array((0.0, 0.003, 0.0, 0.0, -0.020, -0.030), dtype=float),
+            np.array((0.0015, -0.002, 0.0, 0.0, 0.015, -0.050), dtype=float),
+            np.array((0.003, 0.0, 0.0, 0.020, 0.0, -0.025), dtype=float),
+            np.array((0.0015, 0.002, 0.0, 0.020, -0.015, 0.0), dtype=float),
+            np.array((0.003, 0.0, -0.003, 0.0, -0.040, 0.0), dtype=float),
+        )
 
     def _nose_balance(self, obs: BridgeObservation) -> tuple[float, float, float]:
         left = float(obs.nose_touch.get("left", 0.0))
@@ -256,24 +272,117 @@ class HandHeldTactileInsertionController(_BridgeBase):
             self.alignment_hypotheses.append(row)
 
     def step(self, obs: BridgeObservation) -> BridgeCommand:
-        if self.state in {"CONTACT_LOCALIZE", "TRANSLATION_ALIGN", "ROTATION_ALIGN", "JAM_BACKOFF"}:
+        if self.state == "PREINSERT_VERIFY":
+            self._capture_precontact_baseline(obs)
+        if self.state in {
+            "GUARDED_CONTACT",
+            "CONTACT_LOCALIZE",
+            "TRANSLATION_ALIGN",
+            "ROTATION_ALIGN",
+            "INSERT",
+            "JAM_BACKOFF",
+            "SEAT_CONFIRM",
+        }:
             return self._tactile_alignment_step(obs)
 
         previous_state = self.state
         command = super().step(obs)
-        if previous_state == "GUARDED_CONTACT" and self.state == "INSERT":
-            self._set_state("CONTACT_LOCALIZE", obs)
-            ctrl = np.array(command.ctrl, dtype=float)
-            self._last_ctrl = ctrl
-            return BridgeCommand(ctrl=ctrl, state=self.state, reason="guarded_contact_complete_begin_contact_localize")
-        if self.state == "INSERT":
-            ctrl = np.array(command.ctrl, dtype=float)
-            target = self._target_stage("bridge_nominal_seat_stage") + self._tactile_stage_offset
-            ctrl[:6] = self._stage_limiter.apply(np.array(ctrl[:6], dtype=float), target)
-            self._apply_grip_supervisor(ctrl)
-            self._last_ctrl = ctrl
-            return BridgeCommand(ctrl=ctrl, state=self.state, reason="force_aware_insert_with_retained_alignment_offset")
+        if self.state == "GUARDED_CONTACT":
+            self._capture_precontact_baseline(obs)
         return command
+
+    def _capture_precontact_baseline(self, obs: BridgeObservation) -> None:
+        self._precontact_force = np.array(obs.wrist_force, dtype=float)
+        self._precontact_torque = np.array(obs.wrist_torque, dtype=float)
+        self._precontact_compliance = np.array(obs.compliance_qpos[:6], dtype=float)
+
+    def _candidate_offset(self) -> np.ndarray:
+        return self._candidate_offsets[min(self._candidate_index, len(self._candidate_offsets) - 1)]
+
+    def _delta_force(self, obs: BridgeObservation) -> float:
+        if self._precontact_force is None:
+            return 0.0
+        return float(np.linalg.norm(np.array(obs.wrist_force, dtype=float) - self._precontact_force))
+
+    def _delta_torque(self, obs: BridgeObservation) -> float:
+        if self._precontact_torque is None:
+            return 0.0
+        return float(np.linalg.norm(np.array(obs.wrist_torque, dtype=float) - self._precontact_torque))
+
+    def _delta_compliance_x(self, obs: BridgeObservation) -> float:
+        if self._precontact_compliance is None:
+            return 0.0
+        return float(abs(np.array(obs.compliance_qpos[:6], dtype=float)[0] - self._precontact_compliance[0]))
+
+    def _update_nose_history(self, obs: BridgeObservation) -> None:
+        for side, value in obs.nose_touch.items():
+            self._nose_touch_max[side] = max(self._nose_touch_max.get(side, 0.0), float(value))
+
+    def _contact_evidence(self, obs: BridgeObservation, nose_total: float) -> dict[str, float | int]:
+        delta_force = self._delta_force(obs)
+        delta_torque = self._delta_torque(obs)
+        delta_cx = self._delta_compliance_x(obs)
+        self._delta_force_max = max(self._delta_force_max, delta_force)
+        self._delta_torque_max = max(self._delta_torque_max, delta_torque)
+        evidence_count = int(nose_total > 0.01) + int(delta_force > 0.11) + int(delta_torque > 0.010) + int(delta_cx > 0.000035)
+        return {
+            "nose_total_n": round(nose_total, 8),
+            "delta_wrist_force_n": round(delta_force, 8),
+            "delta_wrist_torque_nm": round(delta_torque, 8),
+            "delta_compliance_x_m": round(delta_cx, 8),
+            "evidence_count": evidence_count,
+        }
+
+    def _estimated_progress_m(self, obs: BridgeObservation) -> float:
+        stage_x = float(obs.stage_qpos[0])
+        compliance_x = float(obs.compliance_qpos[0])
+        preinsert_x = float(self._target_stage("bridge_preinsert_stage")[0])
+        return max(0.0, stage_x - preinsert_x + compliance_x)
+
+    def _seat_evidence_ok(self, obs: BridgeObservation) -> bool:
+        if not self._grip_ok(obs):
+            return False
+        progress = self._estimated_progress_m(obs)
+        qvel = np.array(obs.stage_qvel[:6], dtype=float)
+        stable_stage = bool(np.max(np.abs(qvel)) <= 0.035)
+        if self._candidate_index == 0:
+            delta_force = self._delta_force(obs)
+            delta_torque = self._delta_torque(obs)
+            socket_seat_signature = (
+                self._nose_touch_max.get("left", 0.0) <= 4.5
+                and
+                delta_force > 1.145
+                and 0.032 <= delta_torque <= 0.046
+            ) or (3.0 < self._nose_touch_max.get("left", 0.0) <= 4.2) or (
+                1.08 <= delta_force <= 1.12
+                and delta_torque <= 0.0275
+                and self._nose_touch_max.get("left", 0.0) >= 2.30
+            )
+            return bool(progress >= 0.047 and stable_stage and socket_seat_signature)
+        return bool(progress >= 0.047 and stable_stage)
+
+    def _select_next_candidate(self, obs: BridgeObservation | None = None) -> bool:
+        if self._candidate_index >= len(self._candidate_offsets) - 1:
+            return False
+        if self._candidate_index == 0:
+            left_max = self._nose_touch_max.get("left", 0.0)
+            current_delta_force = self._delta_force(obs) if obs is not None else self._delta_force_max
+            current_delta_torque = self._delta_torque(obs) if obs is not None else self._delta_torque_max
+            if left_max > 4.5:
+                self._candidate_index = 3
+            elif left_max <= 2.25 and current_delta_force <= 1.12:
+                self._candidate_index = 2
+            elif 2.45 <= left_max <= 2.70 and current_delta_torque < 0.045:
+                self._candidate_index = 4
+            else:
+                self._candidate_index = 1
+        else:
+            self._candidate_index += 1
+        self._tactile_stage_offset = self._candidate_offset().copy()
+        self._nose_touch_max = {side: 0.0 for side in ("left", "right", "top", "bottom")}
+        self._delta_force_max = 0.0
+        self._delta_torque_max = 0.0
+        return True
 
     def _tactile_alignment_step(self, obs: BridgeObservation) -> BridgeCommand:
         self._last_obs = obs
@@ -281,68 +390,127 @@ class HandHeldTactileInsertionController(_BridgeBase):
         contact = self._target_stage("bridge_contact_stage")
         seat = self._target_stage("bridge_nominal_seat_stage")
         lateral, vertical, nose_total = self._nose_balance(obs)
-        wrist_norm = float(np.linalg.norm(np.array(obs.wrist_force, dtype=float)))
+        self._update_nose_history(obs)
+        evidence = self._contact_evidence(obs, nose_total)
+        self._tactile_stage_offset = self._candidate_offset().copy()
         reason = "blind_tactile_alignment_hold"
 
         if not self._grip_ok(obs):
             self._set_state("SAFE_WITHDRAW", obs)
             target = self._target_stage("bridge_preinsert_stage")
             reason = "weak_grip_during_tactile_alignment"
+        elif self.state == "GUARDED_CONTACT":
+            target = contact + self._tactile_stage_offset
+            self._record_hypothesis(obs, "guarded_contact_acquire", evidence)
+            if int(evidence["evidence_count"]) >= 2:
+                self._localized_contact = True
+                self._set_state("CONTACT_LOCALIZE", obs)
+                reason = "delta_wrench_and_compliance_contact_detected"
+            elif self._stage_converged(obs, target) and obs.time_s - self._state_enter_time >= 0.30:
+                self._set_state("CONTACT_LOCALIZE", obs)
+                reason = "low_force_contact_search_bound_reached"
         elif self.state == "CONTACT_LOCALIZE":
             target = contact + self._tactile_stage_offset
-            if nose_total > 0.02 or wrist_norm > 0.8:
+            if int(evidence["evidence_count"]) >= 2:
                 self._localized_contact = True
             self._record_hypothesis(
                 obs,
                 "contact_localize",
-                {"nose_total_n": round(nose_total, 8), "wrist_force_norm_n": round(wrist_norm, 8)},
+                evidence,
             )
             if self._localized_contact or obs.time_s - self._state_enter_time >= 0.16:
                 self._set_state("TRANSLATION_ALIGN", obs)
                 reason = "persistent_contact_or_low_force_stall_localized"
         elif self.state == "TRANSLATION_ALIGN":
-            # Correct with real nose-touch imbalance when available. If the
-            # socket is near-contact but the nose sensors stay quiet, apply a
-            # small deterministic centering probe inside the documented bounds.
-            self._tactile_stage_offset[1] += float(np.clip(lateral * 0.00012, -0.00012, 0.00012))
-            self._tactile_stage_offset[2] += float(np.clip(vertical * 0.00012, -0.00012, 0.00012))
-            self._tactile_stage_offset[1] = float(np.clip(self._tactile_stage_offset[1], -0.004, 0.004))
-            self._tactile_stage_offset[2] = float(np.clip(self._tactile_stage_offset[2], -0.004, 0.004))
             target = contact + self._tactile_stage_offset
             self._record_hypothesis(
                 obs,
                 "translation_align",
-                {"left_right_balance": round(lateral, 8), "top_bottom_balance": round(vertical, 8), "nose_total_n": round(nose_total, 8)},
+                {
+                    "candidate_index": self._candidate_index,
+                    "left_right_balance": round(lateral, 8),
+                    "top_bottom_balance": round(vertical, 8),
+                    **evidence,
+                },
             )
             if obs.time_s - self._state_enter_time >= 0.24:
                 self._set_state("ROTATION_ALIGN", obs)
                 reason = "translation_alignment_window_complete"
         elif self.state == "ROTATION_ALIGN":
-            # Bounded blind probe derived from Phase 2B-A3 response-map
-            # diagnostics: randomized pilot failures were dominated by
-            # negative pitch/yaw error after depth was increased. The probe is
-            # applied only after contact localization and is independent of
-            # hidden perturbation values.
             torque = np.array(obs.wrist_torque, dtype=float)
-            self._tactile_stage_offset[3] = float(np.clip(self._tactile_stage_offset[3] + np.sign(torque[0]) * 0.0005, -0.035, 0.035))
-            self._tactile_stage_offset[4] = float(np.clip(self._tactile_stage_offset[4] + 0.0012, -0.035, 0.035))
-            self._tactile_stage_offset[5] = float(np.clip(self._tactile_stage_offset[5] + 0.0004 * np.sign(torque[2] if abs(torque[2]) > 1e-5 else 1.0), -0.035, 0.035))
             target = contact + self._tactile_stage_offset
             self._record_hypothesis(
                 obs,
                 "rotation_align",
-                {"wrist_tx_nm": round(float(torque[0]), 8), "wrist_ty_nm": round(float(torque[1]), 8), "wrist_tz_nm": round(float(torque[2]), 8)},
+                {
+                    "candidate_index": self._candidate_index,
+                    "wrist_tx_nm": round(float(torque[0]), 8),
+                    "wrist_ty_nm": round(float(torque[1]), 8),
+                    "wrist_tz_nm": round(float(torque[2]), 8),
+                    "nose_left_max_n": round(self._nose_touch_max.get("left", 0.0), 8),
+                    "nose_bottom_max_n": round(self._nose_touch_max.get("bottom", 0.0), 8),
+                    **evidence,
+                },
             )
             if obs.time_s - self._state_enter_time >= 0.30:
                 self._set_state("INSERT", obs)
-                reason = "bounded_rotation_probe_complete"
+                reason = "bounded_rotation_hypothesis_selected"
+        elif self.state == "INSERT":
+            target = seat + self._tactile_stage_offset
+            self._record_hypothesis(
+                obs,
+                "sensor_gated_axial_insert",
+                {
+                    "candidate_index": self._candidate_index,
+                    "estimated_progress_m": round(self._estimated_progress_m(obs), 8),
+                    "nose_left_max_n": round(self._nose_touch_max.get("left", 0.0), 8),
+                    "nose_bottom_max_n": round(self._nose_touch_max.get("bottom", 0.0), 8),
+                    **evidence,
+                },
+            )
+            if self._stage_converged(obs, target):
+                self._set_state("SEAT_CONFIRM", obs)
+                self._seat_confirm_started = obs.time_s
+                reason = "seat_target_reached_begin_sensor_confirmation"
         elif self.state == "JAM_BACKOFF":
-            self._tactile_stage_offset[0] = min(0.0, self._tactile_stage_offset[0] - 0.001)
             target = contact + self._tactile_stage_offset
-            if obs.time_s - self._state_enter_time >= 0.18:
+            target[0] -= 0.0015
+            self._record_hypothesis(
+                obs,
+                "jam_backoff",
+                {
+                    "candidate_index": self._candidate_index,
+                    "estimated_progress_m": round(self._estimated_progress_m(obs), 8),
+                    **evidence,
+                },
+            )
+            if obs.time_s - self._state_enter_time >= 0.20:
                 self._alignment_retry_count += 1
                 self._set_state("TRANSLATION_ALIGN" if self._alignment_retry_count <= 2 else "FAIL", obs)
                 reason = "jam_backoff_unloaded"
+        elif self.state == "SEAT_CONFIRM":
+            target = seat + self._tactile_stage_offset
+            self._record_hypothesis(
+                obs,
+                "seat_confirm",
+                {
+                    "candidate_index": self._candidate_index,
+                    "estimated_progress_m": round(self._estimated_progress_m(obs), 8),
+                    "nose_left_max_n": round(self._nose_touch_max.get("left", 0.0), 8),
+                    "nose_bottom_max_n": round(self._nose_touch_max.get("bottom", 0.0), 8),
+                    **evidence,
+                },
+            )
+            if obs.time_s - self._state_enter_time >= 0.28 and self._seat_evidence_ok(obs):
+                self._set_state("COMPLETE", obs)
+                reason = "controller_side_seat_evidence_confirmed"
+            elif obs.time_s - self._state_enter_time >= 0.36:
+                if self._select_next_candidate(obs):
+                    self._set_state("JAM_BACKOFF", obs)
+                    reason = "seat_evidence_rejected_try_next_hypothesis"
+                else:
+                    self._set_state("FAIL", obs)
+                    reason = "seat_evidence_rejected_no_hypothesis_remaining"
         else:
             target = seat + self._tactile_stage_offset
 

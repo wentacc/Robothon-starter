@@ -248,7 +248,7 @@ The authoritative Phase 2A demo uses seed `201` because fair baseline and no-tac
 
 Connector insertion with the hand remains Phase 2B work.
 
-## Phase 2B-A2/A3 Bridge Design Status
+## Phase 2B-A2/A4 Bridge Design Status
 
 Phase 2B-A2 is additive. It uses `models/dexcharge_phase2b_bridge.xml`, `configs/phase2b_bridge.json`, and `src/dexcharge/bridge_*` modules. Frozen Phase 1E and Phase 2A-R4 source files are not edited.
 
@@ -297,12 +297,15 @@ Measured A2 bridge gate:
 - Worst successful connector/socket force: 1.62629506 N.
 - Nose sensor calibration: left/right/top/bottom all PASS.
 - Deterministic replay and cross-file audit: PASS.
-- A3 pilot seeds 301..308: open-loop 0/8 and tactile 0/8.
-- A3 tactile-only wins: 0; baseline-only wins: 0.
-- A3 pilot drops, grip-force violations, and insertion-force violations: 0.
-- A3 exact perturbation deterministic replay and raw/CSV/metrics cross-file audit: PASS.
-- A3 tactile state-machine names `CONTACT_LOCALIZE`, `TRANSLATION_ALIGN`, and `ROTATION_ALIGN` are now executed and logged. `JAM_BACKOFF` is defined but was not triggered in the current pilot.
-- A3 response-map diagnostics show that several randomized cases have quiet or ambiguous nose-touch signals before final depth/orientation gates fail.
-- Success video: not generated because the A3 randomized pilot gate failed.
+- A4 pilot seeds 301..308: open-loop 3/8 and tactile 7/8.
+- A4 tactile-only wins: 4; baseline-only wins: 0.
+- A4 pilot drops, grip-force violations, and insertion-force violations: 0.
+- A4 exact perturbation deterministic replay and raw/CSV/metrics cross-file audit: PASS.
+- A4 replaces the old absolute wrist-force contact trigger with a preinsert wrench/compliance baseline. Contact localization uses persistent evidence from nose touch, delta wrist force, delta wrist torque, and compliance-X change.
+- A4 removes the fixed positive-pitch orientation bias. The tactile controller now executes bounded stage hypotheses for translation, rotation, and sensor-gated axial insertion, and `JAM_BACKOFF` is physically exercised.
+- The common nominal seat target is shared by open-loop and tactile controllers. It preserves nominal 3/3 + 3/3 and pilot 7/8, but its nominal true-depth margin remains small at about 33.20 mm rather than the requested 35-36 mm calibration target.
+- A4 axis sweep status is 9/17. Failing diagnostics are dominated by endpoint/corner yaw, depth, and controller-completion cases.
+- False-complete cleanup is not finished: 6 pilot rows still end in `COMPLETE` with zero true seated hold; the validator rejects them.
+- Success video: not generated because A4 score readiness remains NO-GO.
 
-Next engineering work is to improve physically observable blind insertion progress and orientation correction before rerunning the same seeds 301..308. Holdout seeds 309..324 remain untouched.
+Next engineering work is to eliminate false-complete states, improve endpoint/corner sweep recovery, and only then rerun the same seeds 301..308. Holdout seeds 309..324 remain untouched.

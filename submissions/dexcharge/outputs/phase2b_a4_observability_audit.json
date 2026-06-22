@@ -1,0 +1,360 @@
+{
+  "phase": "phase2b_a4_observability_audit",
+  "quiet_nose_cases": [],
+  "records": [
+    {
+      "connector_socket_contacts": {
+        "contact_count": 0,
+        "pairs": [],
+        "peak_force_n": 0.0,
+        "total_force_n": 0.0
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 1.7108809950454746,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 301,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 2,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.34592389,
+              -0.93817885,
+              0.01253399
+            ],
+            "normal_force_n": 0.56686592,
+            "point": [
+              0.13839208,
+              0.01099697,
+              0.15613993
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.51088853,
+              -0.85958393,
+              0.01041021
+            ],
+            "normal_force_n": 0.41798676,
+            "point": [
+              0.1383907,
+              0.01101524,
+              0.15613695
+            ]
+          }
+        ],
+        "peak_force_n": 0.56686592,
+        "total_force_n": 0.98485269
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.4371563207033953,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 302,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 2,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.36473195,
+              -0.93108726,
+              0.00686413
+            ],
+            "normal_force_n": 0.82511378,
+            "point": [
+              0.13828192,
+              0.00830426,
+              0.15446037
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.66779935,
+              -0.74433038,
+              0.00403798
+            ],
+            "normal_force_n": 0.25194829,
+            "point": [
+              0.13829786,
+              0.00836606,
+              0.15445863
+            ]
+          }
+        ],
+        "peak_force_n": 0.82511378,
+        "total_force_n": 1.07706208
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.3577897187024495,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 303,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 2,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.40563613,
+              -0.9140271,
+              0.00371241
+            ],
+            "normal_force_n": 0.50938816,
+            "point": [
+              0.13907677,
+              0.01116232,
+              0.15734404
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.54824413,
+              -0.83631768,
+              -0.00105131
+            ],
+            "normal_force_n": 0.39251205,
+            "point": [
+              0.13907647,
+              0.01117685,
+              0.15733477
+            ]
+          }
+        ],
+        "peak_force_n": 0.50938816,
+        "total_force_n": 0.90190022
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.1696267934509663,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 304,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 2,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.39965411,
+              -0.91658944,
+              0.01184884
+            ],
+            "normal_force_n": 0.60878487,
+            "point": [
+              0.13887326,
+              0.0120123,
+              0.15594861
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.60683763,
+              -0.79481853,
+              0.00340505
+            ],
+            "normal_force_n": 0.34413585,
+            "point": [
+              0.13887762,
+              0.01204177,
+              0.15593534
+            ]
+          }
+        ],
+        "peak_force_n": 0.60878487,
+        "total_force_n": 0.95292072
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.0280196460504705,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 305,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 3,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.05052882,
+              -0.99871893,
+              -0.00271002
+            ],
+            "normal_force_n": 0.19197347,
+            "point": [
+              0.14036551,
+              0.00828542,
+              0.15448535
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.05052882,
+              -0.99871893,
+              -0.00271002
+            ],
+            "normal_force_n": 0.19197347,
+            "point": [
+              0.14036551,
+              0.00828542,
+              0.15448535
+            ]
+          },
+          {
+            "geom1": "socket_top_wall_left",
+            "geom2": "connector_body",
+            "normal": [
+              -0.01959094,
+              0.00370414,
+              -0.99980122
+            ],
+            "normal_force_n": 0.08923842,
+            "point": [
+              0.14529647,
+              -0.00840529,
+              0.16414869
+            ]
+          }
+        ],
+        "peak_force_n": 0.19197347,
+        "total_force_n": 0.47318536
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 3.0352676190329655,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 306,
+      "success": true
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 2,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.37960162,
+              -0.92508484,
+              -0.01098379
+            ],
+            "normal_force_n": 0.45163674,
+            "point": [
+              0.13899097,
+              0.01089413,
+              0.15628163
+            ]
+          },
+          {
+            "geom1": "socket_left_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.4178382,
+              -0.90844474,
+              -0.0118062
+            ],
+            "normal_force_n": 0.44594578,
+            "point": [
+              0.13898962,
+              0.01089566,
+              0.15627888
+            ]
+          }
+        ],
+        "peak_force_n": 0.45163674,
+        "total_force_n": 0.89758252
+      },
+      "failure_reason": "pitch_error_exceeds_threshold",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.393164776898754,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 307,
+      "success": false
+    },
+    {
+      "connector_socket_contacts": {
+        "contact_count": 1,
+        "pairs": [
+          {
+            "geom1": "socket_left_leadin",
+            "geom2": "connector_body",
+            "normal": [
+              -0.36051162,
+              -0.93262984,
+              0.01526278
+            ],
+            "normal_force_n": 0.97029331,
+            "point": [
+              0.13790671,
+              0.01118018,
+              0.15516912
+            ]
+          }
+        ],
+        "peak_force_n": 0.97029331,
+        "total_force_n": 0.97029331
+      },
+      "failure_reason": "success",
+      "nose_touch_max_n": {
+        "bottom": 0.0,
+        "left": 2.9228303873571484,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "seed": 308,
+      "success": true
+    }
+  ],
+  "status": "PASS"
+}

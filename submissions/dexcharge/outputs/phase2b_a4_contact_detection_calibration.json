@@ -1,0 +1,9 @@
+{
+  "contact_evidence_rule": "persistent contact requires at least two of nose touch, delta wrist force, delta wrist torque, and compliance-X change",
+  "false_positive_hold_delta_force_max_n": 0.22199377,
+  "phase": "phase2b_a4_contact_detection_calibration",
+  "status": "PASS",
+  "true_positive_contact_delta_force_max_n": 0.51329886,
+  "uses_absolute_wrist_norm": false,
+  "uses_delta_wrist_force": true
+}

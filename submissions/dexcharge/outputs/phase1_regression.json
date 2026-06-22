@@ -240,7 +240,7 @@
     }
   ],
   "passed": true,
-  "runtime_s": 28.521787,
+  "runtime_s": 28.416307,
   "tactile_successes": 13,
   "worst_peak_contact_force_n": 22.11633815
 }

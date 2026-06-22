@@ -1,25 +1,34 @@
 {
   "checks": {
+    "a4_integrity_controls": true,
+    "absolute_wrist_false_contact_removed": true,
     "anti_rotation_rib_present": true,
+    "axis_sweep": false,
     "calibrated_active_finger_thresholds": true,
+    "common_seat_calibration": true,
     "complete_phase1e_socket_parity": true,
     "connector_free_joint": true,
     "connector_hand_equality": true,
+    "contact_acquisition": true,
     "contact_localize_used": true,
     "controller_complete_state_required": true,
     "cross_file_audit": true,
     "deterministic_replay": true,
+    "false_complete_rejected": false,
+    "fixed_orientation_bias_removed": true,
     "frozen_source_hashes": true,
     "grasp_handoff_6_of_6": true,
     "handoff_load_verify": true,
     "handoff_micro_transit_6_of_6": true,
     "integrity_controls": true,
     "jam_backoff_defined": true,
+    "jam_backoff_functional": true,
     "measured_reachability": true,
     "measured_transform_calibration": true,
     "nominal_no_drop_or_force_violation": true,
     "nominal_open_loop_3_of_3": true,
     "nominal_tactile_3_of_3": true,
+    "nose_observability": true,
     "nose_sensor_calibration": true,
     "nose_touch_sensors": true,
     "observation_firewall": true,
@@ -31,16 +40,21 @@
     "pilot_baseline_only_wins": true,
     "pilot_no_drop_or_force_violation": true,
     "pilot_successes_complete": true,
-    "pilot_tactile_gate": false,
-    "pilot_tactile_only_wins": false,
+    "pilot_tactile_gate": true,
+    "pilot_tactile_only_wins": true,
     "placeholder_uuid": true,
     "post_handoff_no_cradle_recontact": true,
+    "precontact_wrench_baseline": true,
     "preinsert_reach_6_of_6": true,
     "preinsert_tip_gap_12_to_18mm": true,
+    "progress_estimator": true,
     "rotation_align_used": true,
+    "rotation_hypothesis_search": true,
+    "score_readiness": false,
     "seating_stops_present": true,
     "segmented_preinsert_sweep": true,
     "sensor_driven_grip_supervisor": true,
+    "sensor_gated_axial_search": true,
     "socket_perturbation_application": true,
     "stationary_connector_palm_drift_bounded": true,
     "stationary_handoff_hold_6_of_6": true,
@@ -48,14 +62,16 @@
     "tactile_response_map": true,
     "timer_only_scaffold_removed": true,
     "translation_align_used": true,
+    "translation_hypothesis_search": true,
     "uniform_preload_removed": true,
     "unit_tests": true,
     "video_validation": true,
     "zeroed_initialization_removed": true
   },
   "failures": [
-    "pilot_tactile_gate",
-    "pilot_tactile_only_wins"
+    "false_complete_rejected",
+    "axis_sweep",
+    "score_readiness"
   ],
   "frozen_source_hashes": {
     "files": {
@@ -144,27 +160,26 @@
     "status": "PASS"
   },
   "summary": {
-    "failure": "Phase 2B-A3 randomized tactile pilot gates remain unsatisfied",
+    "a4_axis_sweep": {
+      "passed": 9,
+      "status": "FAIL",
+      "total": 17
+    },
+    "failure": "Phase 2B-A4 validation gates remain unsatisfied",
+    "false_complete_count": 6,
     "grasp_handoffs": 6,
     "nominal_open_loop_successes": 3,
     "nominal_tactile_successes": 3,
     "phase2a_holdout_successes": 31,
     "pilot_failed_tactile_seeds": [
-      301,
-      302,
-      303,
-      304,
-      305,
-      306,
-      307,
-      308
+      307
     ],
-    "pilot_open_loop_successes": 0,
-    "pilot_tactile_successes": 0,
+    "pilot_open_loop_successes": 3,
+    "pilot_tactile_successes": 7,
     "preinsert_reach_count": 6
   },
   "unit_tests": {
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 33.749s\n\nOK\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.843s\n\nOK\n"
   }
 }

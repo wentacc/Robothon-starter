@@ -1,0 +1,133 @@
+{
+  "base_commit": "3538f57b1e2ea28156671638d8848f7e159f5d8b",
+  "compact_metrics": {
+    "phase1_regression.json": {
+      "ablation_successes": null,
+      "adaptive_successes": null,
+      "baseline_only_wins": null,
+      "baseline_successes": 4,
+      "cross_file_audit": null,
+      "deterministic_replay": {
+        "first": [
+          [
+            101,
+            true,
+            "success"
+          ],
+          [
+            102,
+            true,
+            "success"
+          ],
+          [
+            103,
+            true,
+            "success"
+          ],
+          [
+            104,
+            true,
+            "success"
+          ]
+        ],
+        "second": [
+          [
+            101,
+            true,
+            "success"
+          ],
+          [
+            102,
+            true,
+            "success"
+          ],
+          [
+            103,
+            true,
+            "success"
+          ],
+          [
+            104,
+            true,
+            "success"
+          ]
+        ],
+        "status": "PASS"
+      },
+      "failed_tactile_seeds": null,
+      "minimum_seated_hold_s": null,
+      "open_loop_successes": null,
+      "passed": true,
+      "tactile_only_wins": null,
+      "tactile_successes": 13,
+      "worst_successful_insertion_force_n": null
+    },
+    "phase2a_full_metrics.json": {
+      "ablation_successes": 11,
+      "adaptive_successes": 16,
+      "baseline_only_wins": 0,
+      "baseline_successes": 13,
+      "cross_file_audit": "PASS",
+      "deterministic_replay": "PASS",
+      "failed_tactile_seeds": null,
+      "minimum_seated_hold_s": null,
+      "open_loop_successes": null,
+      "passed": true,
+      "tactile_only_wins": null,
+      "tactile_successes": null,
+      "worst_successful_insertion_force_n": null
+    },
+    "phase2b_nominal_metrics.json": {
+      "ablation_successes": null,
+      "adaptive_successes": null,
+      "baseline_only_wins": 0,
+      "baseline_successes": null,
+      "cross_file_audit": "PASS",
+      "deterministic_replay": "PASS",
+      "failed_tactile_seeds": [],
+      "minimum_seated_hold_s": 0.402,
+      "open_loop_successes": 3,
+      "passed": true,
+      "tactile_only_wins": 0,
+      "tactile_successes": 3,
+      "worst_successful_insertion_force_n": 3.77277113
+    },
+    "phase2b_pilot_metrics.json": {
+      "ablation_successes": null,
+      "adaptive_successes": null,
+      "baseline_only_wins": 0,
+      "baseline_successes": null,
+      "cross_file_audit": "PASS",
+      "deterministic_replay": "PASS",
+      "failed_tactile_seeds": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "minimum_seated_hold_s": null,
+      "open_loop_successes": 0,
+      "passed": false,
+      "tactile_only_wins": 0,
+      "tactile_successes": 0,
+      "worst_successful_insertion_force_n": null
+    }
+  },
+  "hashes": {
+    "configs/phase2b_bridge.json": "b0d36238a6b9da6d1e8a0b64c02f55c702b299d37538d607cb33691c2f8fdf01",
+    "outputs/phase1_regression.json": "111f2836c3fa6ba944517ed3c993acb08bfc33d32b3b1c9142e5d1fcfe393cdb",
+    "outputs/phase2a_full_metrics.json": "586d55bd9ddbc3ad33a75fb82e4cf1e52cf0e16a95af66439294d4b71f7f50cb",
+    "outputs/phase2a_grasp_validation.json": "2e27990daac376902ddeb2b657541fdc6a1c970af50c0c43c9835e7647bd8e1f",
+    "outputs/phase2b_nominal_metrics.json": "82850c330b73b8adbd5c2ecd65cbdf8534513b015df80be90a9dfdee4f99e689",
+    "outputs/phase2b_pilot_metrics.json": "5a7e30cd3952bf117aa1ad5875d6df1fe2e20fad288f7e4a57f925bee8a92a6a",
+    "outputs/phase2b_pilot_rollouts.jsonl": "c30e23922934e7444e38bef723b12d1171b248038e0fdea11a19e7909cb194b3",
+    "src/dexcharge/bridge_controller.py": "a6d602a71f339482588c34e53f0e6b0830fa93958e4de2e2ce68724406e38515",
+    "src/dexcharge/bridge_episode.py": "ab91517930ae223082d97f5a2007c71b7e9c7607458712d1c95895e5a28415a9",
+    "src/dexcharge/bridge_evaluate.py": "4371ac7971d619f045cba5b6ae0aa0b8d7a59fa654542b03f4339118b1299c25"
+  },
+  "phase": "phase2b_a3_before_a4"
+}

@@ -33,8 +33,8 @@
   },
   "controller": {
     "bridge_preinsert_stage": [0.062, 0.0000, 0.0550, 0.0, 0.0, 0.090],
-    "bridge_contact_stage": [0.080, 0.0000, 0.0550, 0.0, 0.0, 0.090],
-    "bridge_nominal_seat_stage": [0.114, 0.0000, 0.0550, 0.0, 0.0, 0.090],
+    "bridge_contact_stage": [0.080, -0.0030, 0.0580, 0.0, 0.040, 0.210],
+    "bridge_nominal_seat_stage": [0.117, -0.0030, 0.0580, 0.0, 0.040, 0.210],
     "evaluator_touch_activation_n": {
       "thumb": 0.05,
       "index": 0.018,

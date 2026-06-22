@@ -232,9 +232,9 @@ Phase 1E keeps the temporary fixture and deterministic controller, but corrects 
 
 Next implement Phase 2B hand-held connector insertion using the verified free-body grasp and the Phase 1E socket/evaluator discipline.
 
-## Phase 2B-A3 Randomized Pilot Checkpoint
+## Phase 2B-A4 Contact-Conditioned Seat Checkpoint
 
-This branch preserves the Phase 2B-A2 nominal bridge and adds the first randomized bridge pilot on seeds 301..308. It does not add a latch, does not run holdout seeds 309..324, and does not claim Phase 2B completion. Phase 1E and Phase 2A-R4 source files remain frozen by `outputs/phase2a_r4_frozen_manifest.json`; `phase2b-validate` checks those hashes.
+This branch preserves the Phase 2B-A2 nominal bridge and repairs contact-conditioned blind tactile insertion on seeds 301..308. It does not add a latch, does not run holdout seeds 309..324, and does not claim Phase 2B completion. Phase 1E and Phase 2A-R4 source files remain frozen by `outputs/phase2a_r4_frozen_manifest.json`; `phase2b-validate` checks those hashes.
 
 Measured bridge status:
 
@@ -256,12 +256,14 @@ Measured bridge status:
 - Four physical nose-touch calibration cases PASS.
 - Socket perturbations are applied through compiled model variants before `MjData` creation; pickup perturbations use the legal free-joint initializer.
 - Deterministic replay and raw/CSV/metrics cross-file audit: PASS.
-- Phase 2B-A3 pilot seeds 301..308: open-loop 0/8, tactile 0/8.
-- Tactile-only wins: 0; baseline-only wins: 0.
+- A4 contact-conditioned pilot seeds 301..308: open-loop 3/8, tactile 7/8.
+- Tactile-only wins: 4; baseline-only wins: 0.
 - Pilot drops, grip-force violations, and insertion-force violations: 0.
 - Exact pilot replay and raw/CSV/metrics cross-file audit: PASS.
-- Failure blocker: randomized hand-held insertion still misses the depth/orientation/seated-hold gates. The response map shows weak or ambiguous nose-touch/wrist observability in several perturbed cases.
-- Phase 2B success video: not generated because the pilot gate failed.
+- A4 axis sweep: 9/17. Several endpoint and corner diagnostics still fail on yaw, depth, or controller completion.
+- False-complete cleanup remains incomplete: 6 pilot rows still end in `COMPLETE` with zero true seated hold and are rejected by the validator.
+- Score readiness: FAIL / NO-GO. Recommended fallback remains the A2 nominal bridge or the Phase 2A-R4 full grasp result.
+- Phase 2B success video: not generated; `phase2b-demo` reports `video_validation: not-run`.
 
 Run bridge checks:
 
@@ -275,6 +277,8 @@ bash "submissions/dexcharge/run.sh" phase2b-handoff-diagnose
 bash "submissions/dexcharge/run.sh" phase2b-acquire
 bash "submissions/dexcharge/run.sh" phase2b-nominal
 bash "submissions/dexcharge/run.sh" phase2b-tactile-map
+bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate
+bash "submissions/dexcharge/run.sh" phase2b-axis-sweep
 bash "submissions/dexcharge/run.sh" phase2b-pilot
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```

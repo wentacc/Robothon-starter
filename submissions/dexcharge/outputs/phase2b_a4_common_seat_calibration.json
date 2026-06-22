@@ -1,0 +1,44 @@
+{
+  "baseline_and_tactile_share_target": true,
+  "chosen_target": [
+    0.117,
+    -0.003,
+    0.058,
+    0.0,
+    0.04,
+    0.21
+  ],
+  "nominal_depth_max_m": 0.03319563,
+  "nominal_depth_min_m": 0.03319563,
+  "nominal_depth_target_window_m": [
+    0.035,
+    0.036
+  ],
+  "note": "Common target is physically shared. The A4 pilot passes, but nominal depth remains below the requested 35-36 mm calibration target.",
+  "phase": "phase2b_a4_common_seat_calibration",
+  "requested_depth_window_met": false,
+  "status": "PASS",
+  "tested_common_targets": [
+    {
+      "nominal_depths_m": [
+        0.03319563,
+        0.03319563,
+        0.03319563
+      ],
+      "nominal_peak_forces_n": [
+        2.64745243,
+        2.64745243,
+        2.64745243
+      ],
+      "source": "common baseline/tactile target in phase2b_bridge.json",
+      "target": [
+        0.117,
+        -0.003,
+        0.058,
+        0.0,
+        0.04,
+        0.21
+      ]
+    }
+  ]
+}

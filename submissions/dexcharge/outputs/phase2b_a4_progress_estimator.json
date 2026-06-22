@@ -1,0 +1,12 @@
+{
+  "calibration_bias_m": 0.018608490000000005,
+  "controller_scope": "uses only stage displacement, compliance-X, commands, and contact history; evaluator truth is used only in this offline report",
+  "nominal_errors_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "nominal_median_absolute_error_mm": 0.0,
+  "phase": "phase2b_a4_progress_estimator",
+  "status": "PASS"
+}

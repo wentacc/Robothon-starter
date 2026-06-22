@@ -295,7 +295,7 @@ def run_bridge_episode(
                     state_timeline.append({"time_s": round(float(data.time), 6), "state": command.state, "reason": command.reason})
                     last_state = command.state
                     state_names_seen.add(last_state)
-                    if last_state == "SEAT_VERIFY":
+                    if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM"}:
                         seat_verify_entered = True
         mujoco.mj_step(model, data)
         contacts = bridge_contact_summary(model, data)
@@ -316,7 +316,7 @@ def run_bridge_episode(
             if last_state in {"GUARDED_CONTACT", "CONTACT_LOCALIZE", "TRANSLATION_ALIGN", "ROTATION_ALIGN", "INSERT"}:
                 seen_insertion_interval = True
                 min_active_during_insertion = min(min_active_during_insertion, active)
-            if last_state in {"SEAT_VERIFY", "COMPLETE"}:
+            if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "COMPLETE"}:
                 seen_seated_interval = True
                 min_active_during_seated_hold = min(min_active_during_seated_hold, active)
         peak_socket_force = max(peak_socket_force, float(contacts["connector_socket"]["peak_force_n"]))
@@ -336,7 +336,7 @@ def run_bridge_episode(
             and abs(pose_metrics["pitch_error_deg"]) <= config["success"]["max_pitch_error_deg"]
             and abs(pose_metrics["yaw_error_deg"]) <= config["success"]["max_yaw_error_deg"]
         )
-        seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_VERIFY", "COMPLETE"} else 0.0
+        seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "COMPLETE"} else 0.0
         if record_telemetry and step % (control_steps * 5) == 0:
             handoff_trace.append(
                 {
