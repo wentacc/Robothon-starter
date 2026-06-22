@@ -1,0 +1,6 @@
+{
+  "failure": "true physical negative/baseline/positive probe commands are not integrated yet",
+  "physical_probe_rows": 0,
+  "probe_rows": 255,
+  "status": "FAIL"
+}

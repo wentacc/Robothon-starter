@@ -1,0 +1,10 @@
+{
+  "measured_metrics": {
+    "axis": 7,
+    "development": 0,
+    "nominal": 3
+  },
+  "no_self_awarded_score": true,
+  "status": "FAIL",
+  "strongest_current_signal": "official 82.7 fallback remains protected; V19 stricter Gate R not yet passed"
+}

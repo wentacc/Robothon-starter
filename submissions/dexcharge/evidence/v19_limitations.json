@@ -1,0 +1,9 @@
+{
+  "axis_tactile": "7/17",
+  "charging_handshake": "not-run",
+  "gate_r_failed": true,
+  "latch": "not-run",
+  "proof_load": "not-run",
+  "reason": "Gate R failed before latch/proof/handshake work",
+  "true_physical_probe_search": "FAIL"
+}

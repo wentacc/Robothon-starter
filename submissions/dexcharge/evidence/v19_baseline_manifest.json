@@ -1,0 +1,270 @@
+{
+  "behavior_and_evidence_hashes": {
+    "configs/phase1.json": {
+      "sha256": "160d1c7a0e3e21cffb418e3da43ee281a799a66cd23da810d58cc7f52fd476de"
+    },
+    "configs/phase2a_grasp.json": {
+      "sha256": "e0fedca932b8955084b767cec297d1e707d0297cc30c090768a573746e541461"
+    },
+    "configs/phase2b_bridge.json": {
+      "sha256": "ae608c9d8d35856f05180cedfdbdfa09c1293e7ecf38f5267bd2388b24b80623"
+    },
+    "evidence/demo_manifest.json": {
+      "sha256": "76e036f93a71c17804af50190595b948b0157ad36f9a8507c289036c6db4392b"
+    },
+    "evidence/demo_records.json": {
+      "sha256": "bc7972836a02fdaa84450c51f0eb8bac500380096c6aa40c7b21a26a746c83ed"
+    },
+    "evidence/metrics.json": {
+      "sha256": "94b30f049280d9b8b3bc13f1c72379632c7b79514816776165d50b179e44f54b"
+    },
+    "evidence/validation.json": {
+      "sha256": "f93d3e1c85d6e7cc128c0c1df4f2d292afb49a69c96876137bee2ce9700dce73"
+    },
+    "media/demo.mp4": {
+      "sha256": "d63f7a810490d4d0cb441b362fce95943b7e5db3494ddf5deec0fd56f3be0afc"
+    },
+    "media/keyframes.png": {
+      "sha256": "9e87e3b4e9b02c1441f7423625a11e5102e08461574ffe755b7ff9d804ae6505"
+    },
+    "models/dexcharge_phase1.xml": {
+      "sha256": "3874870f4956ed9191d4453481dbcf56f31a867cf4dc9d6bf2ce3a3ea1e84d67"
+    },
+    "models/dexcharge_phase2a_hand.xml": {
+      "sha256": "573725a710c26da744678098a974cc0fbe82587649fe1cf1f6604ac8613ee11f"
+    },
+    "models/dexcharge_phase2b_bridge.xml": {
+      "sha256": "e69781d09c35ce2ad06b0049986eb6c4ba47be9f0154cbaa4b8cbe3854d9817b"
+    },
+    "src/dexcharge/bridge_controller.py": {
+      "sha256": "8c2fd5c469acd738f155ede32491f7b8cfa3edfce981b068bb4ec9223d2d24d7"
+    },
+    "src/dexcharge/bridge_episode.py": {
+      "sha256": "5fdc7a5dd619180b7d9554a83279ffd3179d9e7243b316438afcbecb03e54e16"
+    },
+    "src/dexcharge/bridge_evaluate.py": {
+      "sha256": "2a6dd8596173b6b10c5777ef98541b96e46cbfb9cb458d54ebea437f8a321487"
+    },
+    "src/dexcharge/bridge_grasp_adapter.py": {
+      "sha256": "f67788ee78e99a08afe1fa704c8d62082c598e4611731bcf22816eaa077cc45f"
+    },
+    "src/dexcharge/bridge_grip_supervisor.py": {
+      "sha256": "427fa381e3f780f465d5db7df5e2cc3498aa3c213b4a66a71c2587f12b67e302"
+    },
+    "src/dexcharge/bridge_model.py": {
+      "sha256": "cb91ce13adadf322c11c20f163995e68bfd9a876e8a73082617e1957b5ceff9c"
+    },
+    "src/dexcharge/bridge_sensors.py": {
+      "sha256": "992bdbf047e37ba29d8979f4aa03118a970088c7d0728d99e3b2104861c01737"
+    },
+    "src/dexcharge/controller.py": {
+      "sha256": "7055e8f937519c0bba2515d89b9ef3cca4391605f1147b778436284b828ab54f"
+    },
+    "src/dexcharge/episode.py": {
+      "sha256": "e83f8a0f663e2b11fc3b6d049c673345763cf999248cfaffce9c55ff6c22141d"
+    },
+    "src/dexcharge/evaluate.py": {
+      "sha256": "8c75ed0ffcbb81e48a8fed6433cd82c2965fadb6c496f627493fe8232fb46d8d"
+    },
+    "src/dexcharge/grasp_controller.py": {
+      "sha256": "32eace43652035bf9823f7b437fb22f70b03df75e4a5414dff7b16ebaceaba0f"
+    },
+    "src/dexcharge/grasp_episode.py": {
+      "sha256": "69c1e0d7ff6cda08642d9ebabad8ad344f197cf831b7e736028640d95dc9610b"
+    },
+    "src/dexcharge/grasp_recovery.py": {
+      "sha256": "ea5e85d973d60493b5cf5590ca53e5fe0e0ae32bc6cb0cd07a20df0c193eced7"
+    },
+    "src/dexcharge/hand_model.py": {
+      "sha256": "6817d5e21794c60e76e398393b8a0887b37300d9740bdb7067a217f6788c3599"
+    },
+    "src/dexcharge/hand_sensors.py": {
+      "sha256": "632f2a671a9a06059d8f8cb13a7f8526a6aea5ffff624875e5f768d092508345"
+    },
+    "src/dexcharge/keying.py": {
+      "sha256": "1bb5c922afae5223a4a59fe02a8790c58748fb455c8f671b73e94ca2d781b45c"
+    },
+    "src/dexcharge/phase2a_validate.py": {
+      "sha256": "902eea1f4d304e0bb3672209431c3c93d742ba4d5a4069b6e57c9e002eaed962"
+    },
+    "src/dexcharge/sensors.py": {
+      "sha256": "b0b67e1ec33021ff2154459f0cfa5e873c65d3c4b2311da719f2da7a7b2f4b76"
+    },
+    "src/dexcharge/validate.py": {
+      "sha256": "7c9a2b8010c14e1dcf33db36f5d88d16c52eb65f21395eb1d820709965f762bc"
+    }
+  },
+  "canonical_metrics": {
+    "free_body_grasp": {
+      "adaptive_drops": 0,
+      "adaptive_tactile": "16/16",
+      "baseline": "13/16",
+      "continuous_4n_tug": "16/16",
+      "cross_file_audit": "PASS",
+      "deterministic_replay": "PASS",
+      "hard_force_violations": 0,
+      "holdout": "31/32",
+      "holdout_drops": 0,
+      "no_tactile_adaptation_ablation": "11/16"
+    },
+    "hand_held_insertion": {
+      "baseline_only_wins": 0,
+      "drops": 0,
+      "failed_tactile_seeds": [
+        307
+      ],
+      "false_controller_seat_claims": 0,
+      "grip_force_violations": 0,
+      "insertion_force_violations": 0,
+      "minimum_successful_seated_hold_s": 0.282,
+      "nominal_deterministic_replay": "PASS",
+      "nominal_open_loop": "3/3",
+      "nominal_tactile": "3/3",
+      "pilot_cross_file_audit": "PASS",
+      "pilot_deterministic_replay": "PASS",
+      "pilot_open_loop": "3/8",
+      "pilot_tactile": "7/8",
+      "tactile_only_wins": 4,
+      "worst_successful_insertion_force_n": 7.8784746,
+      "worst_successful_lateral_error_mm": 2.2575,
+      "worst_successful_pitch_error_deg": 1.81803296,
+      "worst_successful_roll_error_deg": 2.24997875,
+      "worst_successful_yaw_error_deg": 1.51547128
+    },
+    "limitations": {
+      "axis_stress_result": "9/17",
+      "controller_type": "deterministic non-learned bounded sensor-conditioned hypothesis library; not learned control and not a general coordinate optimizer",
+      "failed_axis_cases": [
+        {
+          "case": "y_neg_3mm",
+          "depth_mm": 39.88368,
+          "lateral_error_mm": 0.66041,
+          "pitch_error_deg": -0.08415194,
+          "reason": "yaw_error_exceeds_threshold",
+          "roll_error_deg": 0.35629624,
+          "seed": 4301,
+          "yaw_error_deg": -3.66653126
+        },
+        {
+          "case": "z_neg_3mm",
+          "depth_mm": 32.12937,
+          "lateral_error_mm": 2.14642,
+          "pitch_error_deg": 0.4659796,
+          "reason": "controller_did_not_reach_terminal_state",
+          "roll_error_deg": -0.33553099,
+          "seed": 4303,
+          "yaw_error_deg": -2.4672092
+        },
+        {
+          "case": "z_pos_3mm",
+          "depth_mm": 31.80148,
+          "lateral_error_mm": 1.47991,
+          "pitch_error_deg": -1.55583803,
+          "reason": "insufficient_insertion_depth",
+          "roll_error_deg": -1.00916057,
+          "seed": 4304,
+          "yaw_error_deg": -2.52044516
+        },
+        {
+          "case": "yaw_neg_3",
+          "depth_mm": 32.98918,
+          "lateral_error_mm": 2.72078,
+          "pitch_error_deg": -1.45580339,
+          "reason": "lateral_error_exceeds_threshold",
+          "roll_error_deg": -1.06168849,
+          "seed": 4309,
+          "yaw_error_deg": 1.15061649
+        },
+        {
+          "case": "yaw_pos_3",
+          "depth_mm": 34.76651,
+          "lateral_error_mm": 2.37762,
+          "pitch_error_deg": -1.2112474,
+          "reason": "yaw_error_exceeds_threshold",
+          "roll_error_deg": -0.9268929,
+          "seed": 4310,
+          "yaw_error_deg": -7.32751675
+        },
+        {
+          "case": "corner_yneg_zneg",
+          "depth_mm": 31.11646,
+          "lateral_error_mm": 2.52272,
+          "pitch_error_deg": 0.2151214,
+          "reason": "controller_did_not_reach_terminal_state",
+          "roll_error_deg": 0.17349544,
+          "seed": 4311,
+          "yaw_error_deg": -4.27360759
+        },
+        {
+          "case": "corner_yneg_zpos",
+          "depth_mm": 31.79693,
+          "lateral_error_mm": 2.33198,
+          "pitch_error_deg": -0.75251613,
+          "reason": "insufficient_insertion_depth",
+          "roll_error_deg": -0.46626702,
+          "seed": 4312,
+          "yaw_error_deg": -1.43630048
+        },
+        {
+          "case": "corner_ypos_zneg",
+          "depth_mm": 30.23699,
+          "lateral_error_mm": 3.70246,
+          "pitch_error_deg": -0.94134344,
+          "reason": "controller_did_not_reach_terminal_state",
+          "roll_error_deg": -1.89908656,
+          "seed": 4313,
+          "yaw_error_deg": -2.93082544
+        }
+      ],
+      "failed_pilot_tactile_seed": [
+        307
+      ],
+      "hand_semantics": "20-DOF five-digit prismatic tactile prototype, not an anatomical hinge hand",
+      "insertion_pilot_scope": "eight paired randomized seeds, 301-308; no insertion holdout seeds are claimed",
+      "nominal_depth_note": "nominal common physical depth is approximately 33.2 mm, above the 32 mm success threshold and below the abandoned 35-36.5 mm engineering target",
+      "pilot_result_is_separate_from_stress_diagnostic": true,
+      "post_insertion": "no latch, unplug test, or post-insertion proof load in this release",
+      "seat_confidence_limitation": "controller-side seat confidence is not calibrated across every failed extreme-axis diagnostic"
+    },
+    "phase1_fixture_keyed_insertion_regression": {
+      "baseline": "4/16",
+      "deterministic_replay": "PASS",
+      "paired_improvement": 9,
+      "tactile": "13/16"
+    },
+    "physics_integrity": {
+      "complete_keyed_socket_parity": "PASS",
+      "connector_free_body": true,
+      "connector_hand_equality_count": 0,
+      "observation_firewall": "PASS",
+      "runtime_teleport": false,
+      "wrong_key_physical_rejection": "PASS"
+    },
+    "project": "DexCharge",
+    "reproducibility": {
+      "grasp_deterministic_replay": "PASS",
+      "insertion_pilot_cross_file_audit": "PASS",
+      "insertion_pilot_deterministic_replay": "PASS"
+    },
+    "robot": {
+      "actuated_finger_joints": 20,
+      "connector_nose_touch_sensors": 4,
+      "description": "20-DOF five-digit prismatic tactile prototype",
+      "fingertip_touch_sensors": 5
+    },
+    "successful_run_bounds": {
+      "minimum_successful_seated_hold_s": 0.282,
+      "worst_successful_insertion_force_n": 7.8784746,
+      "worst_successful_lateral_error_mm": 2.2575,
+      "worst_successful_pitch_error_deg": 1.81803296,
+      "worst_successful_roll_error_deg": 2.24997875,
+      "worst_successful_yaw_error_deg": 1.51547128
+    },
+    "task": "Blind tactile EV connector handling and mating"
+  },
+  "official_fallback_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "official_pr": 338,
+  "official_pr_not_modified": true,
+  "registration_mode": "registered",
+  "status": "PASS"
+}

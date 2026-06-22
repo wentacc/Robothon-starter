@@ -1,0 +1,18 @@
+{
+  "complete_ten_stage_success": "not-run",
+  "credited_by_timer_alone": false,
+  "failure": "Gate R failed before latch/proof/handshake work",
+  "stages": [
+    "SENSOR_SELF_CHECK",
+    "FREE_CONNECTOR_PICKUP",
+    "GRASP_QUALIFICATION",
+    "TRANSPORT",
+    "CONTACT_ACQUISITION",
+    "TACTILE_MULTI_AXIS_ALIGNMENT",
+    "KEYED_INSERTION",
+    "MECHANICAL_LATCH",
+    "EIGHT_NEWTON_PROOF_LOAD",
+    "CHARGING_HANDSHAKE_CONFIRMATION"
+  ],
+  "status": "FAIL"
+}

@@ -1,0 +1,5 @@
+{
+  "actual_mujoco_frame_fraction": "not-run",
+  "reason": "Gate C did not pass; V19 actual MuJoCo video intentionally not generated",
+  "status": "not-run"
+}

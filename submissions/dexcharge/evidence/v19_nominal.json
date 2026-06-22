@@ -1,0 +1,59 @@
+{
+  "ablation_successes": 3,
+  "attempts": 9,
+  "comparison_rows": [
+    {
+      "ablation_reason": "success",
+      "ablation_success": true,
+      "open_loop_reason": "success",
+      "open_loop_success": true,
+      "seed": 3001,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_reason": "success",
+      "tactile_success": true
+    },
+    {
+      "ablation_reason": "success",
+      "ablation_success": true,
+      "open_loop_reason": "success",
+      "open_loop_success": true,
+      "seed": 3002,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_reason": "success",
+      "tactile_success": true
+    },
+    {
+      "ablation_reason": "success",
+      "ablation_success": true,
+      "open_loop_reason": "success",
+      "open_loop_success": true,
+      "seed": 3003,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_reason": "success",
+      "tactile_success": true
+    }
+  ],
+  "contact_acquisition_count": 3,
+  "cross_file_audit": "PASS",
+  "deterministic_replay": "PASS",
+  "drops": 0,
+  "failed_tactile_seeds": [],
+  "false_seat_claims": 0,
+  "finite_state_count": 9,
+  "grip_force_violations": 0,
+  "insertion_force_violations": 0,
+  "jam_backoff_count": 0,
+  "mode": "nominal",
+  "not_run": false,
+  "not_run_reason": null,
+  "open_loop_successes": 3,
+  "raw_record_hash": "7ab42868e45fc1cabe4f2c6d495a07d353184af9528e7ea392de110e073f3176",
+  "runtime_s": 19.978182,
+  "status": "PASS",
+  "tactile_only_wins_vs_ablation": 0,
+  "tactile_only_wins_vs_open_loop": 0,
+  "tactile_successes": 3
+}

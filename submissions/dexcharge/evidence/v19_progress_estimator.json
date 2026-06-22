@@ -1,0 +1,13 @@
+{
+  "calibration_seeds": [
+    3001,
+    3002,
+    3003
+  ],
+  "status": "DIAGNOSTIC",
+  "validation_sets": [
+    "axis",
+    "development when Gate R axis passes",
+    "holdout only after freeze"
+  ]
+}

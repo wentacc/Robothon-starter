@@ -1,0 +1,6 @@
+{
+  "independent_signal_count_required": 2,
+  "status": "PASS",
+  "uses_absolute_wrist_load": false,
+  "uses_delta_wrist_force": true
+}

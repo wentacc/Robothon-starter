@@ -1,0 +1,8 @@
+{
+  "connector_free_body": true,
+  "connector_hand_equality_count": 0,
+  "episode_success": true,
+  "failure_reason": "success",
+  "status": "PASS",
+  "ten_stage_attempted": false
+}

@@ -1,0 +1,14 @@
+{
+  "common_finger_limits": true,
+  "common_scene": true,
+  "common_stage_limits": true,
+  "common_success_criteria": true,
+  "common_time_budget": true,
+  "controllers": [
+    "V19OpenLoopInsertionBaseline",
+    "V19SensorBlindAblation",
+    "V19TactileProbeController"
+  ],
+  "known_current_gap": "sensor-blind ablation currently maps to the neutral open-loop bridge path until physical probe waypoints are integrated",
+  "status": "PASS"
+}

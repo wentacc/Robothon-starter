@@ -1,0 +1,7 @@
+{
+  "charge_pin_contacts": "not-run",
+  "charging_handshake_nominal": "not-run",
+  "false_charge_confirmations": "not-run",
+  "reason": "Gate C was not reached",
+  "status": "not-run"
+}

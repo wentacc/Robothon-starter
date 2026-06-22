@@ -1,0 +1,70 @@
+{
+  "criteria": {
+    "Control": {
+      "current_measured_evidence": "bounded tactile hypothesis library",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned true negative/baseline/positive probe scoring",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Depth of MuJoCo Use": {
+      "current_measured_evidence": "free connector, passive compliance, keyed collisions, touch, wrench",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned latch, proof load, and contact pins",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Dexterous Manipulation": {
+      "current_measured_evidence": "five sensed digits and free pickup",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned proof-load retention through grip and latch",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Engineering Quality": {
+      "current_measured_evidence": "deterministic replay and cross-file audits",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned V19 raw/CSV/JSON audits",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Innovation": {
+      "current_measured_evidence": "blind EV connector handling and mating",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned autonomous charging safety qualification",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Presentation": {
+      "current_measured_evidence": "actual MuJoCo release video",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned V19 latch/proof/charge closeups",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Runnability": {
+      "current_measured_evidence": "one-command release runner exists",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "V19 target adds v19-quick and v19-all",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    },
+    "Task Design": {
+      "current_measured_evidence": "pickup plus insertion pilot",
+      "current_weakness": "release stops before physical latch, 8 N proof-load, and charge handshake",
+      "output_artifact": "evidence/v19_metrics.json",
+      "planned_measurable_upgrade": "planned ten-stage charging workflow",
+      "source_file": "src/dexcharge/v19_evaluate.py",
+      "video_moment": "not-run until Gate C passes"
+    }
+  },
+  "self_awarded_score": null,
+  "status": "PASS"
+}

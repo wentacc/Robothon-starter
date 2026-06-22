@@ -1,0 +1,58 @@
+{
+  "program": "DexCharge V19 Autonomy Cell",
+  "official_fallback_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "nominal_seeds": [3001, 3002, 3003],
+  "axis_cases": {
+    "y_m": [-0.0035, 0.0035],
+    "z_m": [-0.0035, 0.0035],
+    "roll_deg": [-2.0, 2.0],
+    "pitch_deg": [-2.0, 2.0],
+    "yaw_deg": [-4.0, 4.0],
+    "corner_yz_m": 0.0035
+  },
+  "development_seeds": [
+    401, 402, 403, 404, 405, 406, 407, 408,
+    409, 410, 411, 412, 413, 414, 415, 416,
+    417, 418, 419, 420, 421, 422, 423, 424,
+    425, 426, 427, 428, 429, 430, 431, 432
+  ],
+  "holdout_seeds": [
+    1401, 1402, 1403, 1404, 1405, 1406, 1407, 1408,
+    1409, 1410, 1411, 1412, 1413, 1414, 1415, 1416
+  ],
+  "pickup_randomization": {
+    "connector_x_m": [-0.0010, 0.0010],
+    "connector_y_m": [-0.0015, 0.0015],
+    "connector_yaw_deg": [-2.0, 2.0]
+  },
+  "socket_randomization": {
+    "y_m": [-0.0035, 0.0035],
+    "z_m": [-0.0035, 0.0035],
+    "roll_deg": [-2.0, 2.0],
+    "pitch_deg": [-2.0, 2.0],
+    "yaw_deg": [-4.0, 4.0]
+  },
+  "probe_search": {
+    "translation_scales_m": [0.0005, 0.0010, 0.0020],
+    "rotation_scales_deg": [0.5, 1.0, 2.0],
+    "max_yz_correction_m": 0.0035,
+    "max_roll_pitch_correction_deg": 3.0,
+    "max_yaw_correction_deg": 5.0,
+    "hold_time_s": [0.10, 0.16],
+    "minimum_improvement_margin": 0.04
+  },
+  "proof_load": {
+    "force_n": 8.0,
+    "duration_s": 0.50,
+    "expected_samples_at_dt_0p002": 250
+  },
+  "gate_r": {
+    "axis_tactile_successes": 17,
+    "development_tactile_min_successes": 30,
+    "development_tactile_only_wins_vs_open_loop": 8,
+    "development_net_advantage_vs_open_loop": 8,
+    "development_tactile_only_wins_vs_ablation": 6,
+    "development_net_advantage_vs_ablation": 6,
+    "holdout_tactile_min_successes": 14
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "artifacts": {
+    "evidence/v19_axis.json": "4e0c679c493aea77052c03dc3aad94d57b315ef5f0ed33cd23c3ba1b5c7aaaa3",
+    "evidence/v19_development.json": "c48b294e51fdc9e2e21a3c2de30b7576001a5e29933ffbd085311cb37becc7e2",
+    "evidence/v19_metrics.json": "548e2f867f19c2608bdaa4f65b3e011af96d08916d7ec69f3d967497d34440fc",
+    "evidence/v19_nominal.json": "58c69f28de020aeaa81d1e64981140229ebabce168af58df15ae29be1e832eaf",
+    "evidence/v19_probe_search.json": "3608a94ab842963d56020051b1b41d5018ec4e5b120518f9a048761ec93d9900",
+    "outputs/v19_probe_trace.jsonl": "f371324435d47dbd4f917216dca00070bcdd0dca571f20dfaf3e36b8e31ebace"
+  },
+  "status": "FAIL"
+}

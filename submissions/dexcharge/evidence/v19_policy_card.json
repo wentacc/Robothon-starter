@@ -1,0 +1,12 @@
+{
+  "action_space": "data.ctrl only",
+  "allowed_observations": "stage, compliance, finger touch, palm touch, nose touch, wrist wrench, actuator forces, controller history",
+  "controller_family": [
+    "V19OpenLoopInsertionBaseline",
+    "V19SensorBlindAblation",
+    "V19TactileProbeController"
+  ],
+  "controller_type": "deterministic, non-learned",
+  "forbidden_observations": "connector pose, socket pose, hidden perturbation, evaluator depth/error/success, seed lookup, MjModel, MjData",
+  "status": "PASS"
+}

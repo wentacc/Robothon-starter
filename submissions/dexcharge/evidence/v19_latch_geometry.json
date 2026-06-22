@@ -1,0 +1,7 @@
+{
+  "bilateral_latch_nominal": "not-run",
+  "latch_negative_controls": "not-run",
+  "passive_latch_model": "not-run",
+  "reason": "Gate R robust insertion did not pass",
+  "status": "not-run"
+}

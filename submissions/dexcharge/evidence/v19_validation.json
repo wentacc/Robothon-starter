@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "axis_17_of_17": false,
+    "development_30_of_32": false,
+    "drops_zero": true,
+    "false_seat_claims_zero": false,
+    "force_violations_zero": true,
+    "holdout_14_of_16": false,
+    "no_seed_lookup_or_raw_data": true,
+    "nominal_open_loop_3_of_3": true,
+    "nominal_tactile_3_of_3": true,
+    "observation_firewall": true,
+    "official_fallback_manifest": true,
+    "official_pr_338_unchanged": true,
+    "ten_stage_task_suite": false,
+    "true_probe_physical_rows": false
+  },
+  "coordinate_probe_count": 255,
+  "failure": "Gate R failed at axis: 7/17",
+  "physical_coordinate_probe_count": 0,
+  "source_scan": {
+    "hits": [],
+    "status": "PASS"
+  },
+  "status": "NOT_READY",
+  "target_90_signal_ready": "FAIL"
+}
