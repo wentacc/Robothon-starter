@@ -1,0 +1,14 @@
+{
+  "concepts": {
+    "controller_believes_seat_evidence_valid": "controller_claimed_seat true only for SEAT_CONFIRMED",
+    "controller_finished_issuing_commands": "controller_terminal_state in ATTEMPT_FINISHED, SEAT_CONFIRMED, FAIL",
+    "evaluator_declares_physical_task_success": "evaluator_success computed from physical bridge metrics"
+  },
+  "failed_rows_with_success_claim_state": [],
+  "false_controller_seat_claims": 0,
+  "phase": "phase2b_a5_terminal_contract",
+  "rows_checked": 22,
+  "status": "PASS",
+  "successful_open_loop_neutral_terminal": true,
+  "successful_tactile_claims_seat": true
+}

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "authoritative_video": false,
+    "axis_sweep_17_of_17": false,
+    "common_seat_calibration": false,
+    "contact_acquisition": false,
+    "coordinate_search": false,
+    "cross_file_audit": true,
+    "deterministic_replay": true,
+    "false_seat_claims_zero": true,
+    "frozen_regressions": true,
+    "nominal_3_plus_3": true,
+    "pilot_gate": true,
+    "progress_estimator_validation": true,
+    "terminal_contract": true
+  },
+  "failure": "A5 release-hardening gates remain unsatisfied",
+  "phase": "phase2b_a5_score_readiness",
+  "status": "FAIL"
+}

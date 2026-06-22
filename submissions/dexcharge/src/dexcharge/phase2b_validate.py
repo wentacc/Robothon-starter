@@ -123,6 +123,14 @@ def validate() -> dict[str, Any]:
     a4_axis = _load_json("phase2b_a4_axis_sweep.json")
     a4_integrity = _load_json("phase2b_a4_integrity_controls.json")
     a4_score = _load_json("phase2b_a4_score_readiness.json")
+    a5_terminal = _load_json("phase2b_a5_terminal_contract.json")
+    a5_seat = _load_json("phase2b_a5_seat_monitor_calibration.json")
+    a5_common = _load_json("phase2b_a5_common_seat_calibration.json")
+    a5_contact = _load_json("phase2b_a5_contact_acquisition.json")
+    a5_search = _load_json("phase2b_a5_search_summary.json")
+    a5_progress = _load_json("phase2b_a5_progress_estimator.json")
+    a5_axis = _load_json("phase2b_a5_axis_sweep.json")
+    a5_score = _load_json("phase2b_a5_score_readiness.json")
     a2_cross = _load_json("phase2b_a2_nominal_cross_file_audit.json")
     a1_root = _load_json("phase2b_a1_root_cause.json")
     perturbation = _load_json("phase2b_a2_perturbation_validation.json")
@@ -142,13 +150,19 @@ def validate() -> dict[str, Any]:
         for line in (OUTPUT_DIR / "phase2b_pilot_rollouts.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     ] if (OUTPUT_DIR / "phase2b_pilot_rollouts.jsonl").exists() else []
-    false_complete_count = sum(
+    legacy_false_complete_count = sum(
         1
         for row in pilot_raw
         if row.get("metrics", {}).get("final_state") == "COMPLETE"
         and not row.get("success")
         and float(row.get("metrics", {}).get("seated_hold_s", 0.0)) <= 0.0
     )
+    false_seat_claim_count = sum(
+        1
+        for row in pilot_raw
+        if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")
+    )
+    false_complete_count = legacy_false_complete_count + false_seat_claim_count
 
     checks = {
         "phase1_regression": bool(phase1.get("passed")),
@@ -215,28 +229,33 @@ def validate() -> dict[str, Any]:
         "calibrated_active_finger_thresholds": a3_thresholds.get("calibrated_active_finger_thresholds") == expected_activation
         and "value > 0.05" not in episode_source
         and ">= 0.05" not in controller_source,
-        "controller_complete_state_required": "controller_did_not_reach_complete" in episode_source
-        and "seat_verify_not_entered" in episode_source,
+        "controller_complete_state_required": "controller_did_not_reach_terminal_state" in episode_source
+        and "controller_claimed_seat" in episode_source,
         "tactile_response_map": a3_response.get("status") == "PASS" and len(a3_response.get("records", [])) == 21,
-        "common_seat_calibration": a4_seat.get("status") == "PASS"
-        and a4_seat.get("baseline_and_tactile_share_target") is True,
+        "terminal_contract": a5_terminal.get("status") == "PASS",
+        "open_loop_neutral_terminal": a5_terminal.get("successful_open_loop_neutral_terminal") is True,
+        "tactile_continuous_seat_monitor": a5_seat.get("status") == "PASS",
+        "common_seat_calibration": a5_common.get("status") == "PASS"
+        and a5_common.get("baseline_and_tactile_share_target") is True,
         "precontact_wrench_baseline": a4_contact_detection.get("status") == "PASS"
         and a4_contact_detection.get("uses_delta_wrist_force") is True
         and a4_contact_detection.get("uses_absolute_wrist_norm") is False,
         "absolute_wrist_false_contact_removed": "wrist_norm > 0.8" not in controller_source
         and "wrist_force_norm_n" not in controller_source,
-        "contact_acquisition": a4_contact_acquisition.get("status") == "PASS",
+        "contact_acquisition": a5_contact.get("status") == "PASS",
         "nose_observability": a4_observability.get("status") == "PASS",
-        "translation_hypothesis_search": (OUTPUT_DIR / "phase2b_a4_translation_search.jsonl").exists()
+        "coupled_candidate_lookup_removed": a5_search.get("coupled_candidate_lookup_removed") is True,
+        "coordinate_search": a5_search.get("status") == "PASS",
+        "translation_hypothesis_search": (OUTPUT_DIR / "phase2b_a5_coordinate_search.jsonl").exists()
         and bool(pilot.get("translation_align_used")),
-        "rotation_hypothesis_search": (OUTPUT_DIR / "phase2b_a4_rotation_search.jsonl").exists()
+        "rotation_hypothesis_search": (OUTPUT_DIR / "phase2b_a5_coordinate_search.jsonl").exists()
         and bool(pilot.get("rotation_align_used")),
         "fixed_orientation_bias_removed": "0.0012" not in controller_source and "fixed_positive_pitch" not in controller_source,
-        "progress_estimator": a4_progress.get("status") == "PASS",
+        "progress_estimator": a5_progress.get("status") == "PASS",
         "sensor_gated_axial_search": "sensor_gated_axial_insert" in controller_source,
         "jam_backoff_functional": bool(pilot.get("jam_backoff_used")) and a4_integrity.get("intentional_jam", {}).get("status") == "PASS",
         "false_complete_rejected": false_complete_count == 0,
-        "axis_sweep": a4_axis.get("status") == "PASS",
+        "axis_sweep": a5_axis.get("status") == "PASS",
         "contact_localize_used": bool(pilot.get("contact_localize_used")),
         "translation_align_used": bool(pilot.get("translation_align_used")),
         "rotation_align_used": bool(pilot.get("rotation_align_used")),
@@ -254,7 +273,7 @@ def validate() -> dict[str, Any]:
         "deterministic_replay": pilot.get("deterministic_replay") == "PASS",
         "integrity_controls": bool(a3_integrity.get("passed")),
         "a4_integrity_controls": bool(a4_integrity.get("passed")),
-        "score_readiness": a4_score.get("status") == "PASS",
+        "score_readiness": a5_score.get("status") == "PASS",
         "placeholder_uuid": "00000000-0000-0000-0000-000000000000" in (PROJECT_ROOT / "registration.json").read_text(encoding="utf-8"),
         "unit_tests": tests["exit_code"] == 0,
         "video_validation": True,
@@ -276,14 +295,15 @@ def validate() -> dict[str, Any]:
             "pilot_tactile_successes": pilot.get("tactile_successes"),
             "pilot_failed_tactile_seeds": pilot.get("failed_tactile_seeds"),
             "false_complete_count": false_complete_count,
-            "a4_axis_sweep": {
-                "passed": a4_axis.get("passed"),
-                "total": a4_axis.get("total"),
-                "status": a4_axis.get("status"),
+            "false_controller_seat_claims": false_seat_claim_count,
+            "a5_axis_sweep": {
+                "passed": a5_axis.get("passed"),
+                "total": a5_axis.get("total"),
+                "status": a5_axis.get("status"),
             },
             "grasp_handoffs": nominal.get("grasp_handoffs"),
             "preinsert_reach_count": nominal.get("preinsert_reach_count"),
-            "failure": "Phase 2B-A4 validation gates remain unsatisfied" if failures else None,
+            "failure": "Phase 2B-A5 release-hardening gates remain unsatisfied" if failures else None,
         },
     }
     _write_json("phase2b_validation.json", payload)

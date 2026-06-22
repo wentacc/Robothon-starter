@@ -127,7 +127,20 @@ def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float) -> di
         "finite_state_count": sum(1 for row in records if row["metrics"]["finite_state"]),
         "deterministic_replay": _deterministic_replay(records),
         "cross_file_audit": "PASS",
-        "tactile_complete_successes": sum(1 for row in tactile if row["success"] and row["metrics"].get("final_state") == "COMPLETE"),
+        "false_controller_seat_claims": sum(
+            1 for row in records if row["metrics"].get("controller_claimed_seat") and not row["success"]
+        ),
+        "open_loop_neutral_terminal": all(
+            row["metrics"].get("controller_terminal_state") in {"ATTEMPT_FINISHED", "FAIL"}
+            and not row["metrics"].get("controller_claimed_seat", False)
+            for row in open_loop
+        ),
+        "tactile_complete_successes": sum(
+            1 for row in tactile if row["success"] and row["metrics"].get("controller_claimed_seat")
+        ),
+        "tactile_seat_claim_successes": sum(
+            1 for row in tactile if row["success"] and row["metrics"].get("controller_terminal_state") == "SEAT_CONFIRMED"
+        ),
         "contact_localize_used": any(row["metrics"].get("contact_localize_used") for row in tactile),
         "translation_align_used": any(row["metrics"].get("translation_align_used") for row in tactile),
         "rotation_align_used": any(row["metrics"].get("rotation_align_used") for row in tactile),
@@ -256,6 +269,7 @@ def run_pilot() -> dict[str, Any]:
         and metrics["deterministic_replay"] == "PASS"
         and metrics["cross_file_audit"] == "PASS"
         and metrics["tactile_complete_successes"] == metrics["tactile_successes"]
+        and metrics["false_controller_seat_claims"] == 0
     )
     _write_json("phase2b_pilot_metrics.json", metrics)
     _write_json("phase2b_a3_pilot_metrics.json", metrics)
@@ -308,7 +322,21 @@ def run_pilot_cross_file_audit(records: list[dict[str, Any]] | None = None, metr
                 and not any(row["controller"] == bridge_names.OPEN_LOOP_CONTROLLER and row["success"] for row in by_seed[seed])
             )
         ),
-        "success_requires_complete": all(not row["success"] or row["metrics"].get("final_state") == "COMPLETE" for row in raw),
+        "success_terminal_contract": all(
+            (not row["success"])
+            or (
+                row["metrics"].get("controller_terminal_state") in {"ATTEMPT_FINISHED", "SEAT_CONFIRMED"}
+                and (
+                    row["controller"] == bridge_names.OPEN_LOOP_CONTROLLER
+                    or row["metrics"].get("controller_claimed_seat") is True
+                )
+            )
+            for row in raw
+        ),
+        "no_failed_seat_claims": all(
+            row["success"] or not row["metrics"].get("controller_claimed_seat", False)
+            for row in raw
+        ),
         "success_requires_seat_verify": all(not row["success"] or row["metrics"].get("seat_verify_entered") for row in raw),
     }
     audit = {

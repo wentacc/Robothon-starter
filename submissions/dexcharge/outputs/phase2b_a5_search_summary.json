@@ -1,0 +1,8 @@
+{
+  "axis_separated_positive_negative_probes": false,
+  "coordinate_probe_count": 4036,
+  "coupled_candidate_lookup_removed": false,
+  "failure": "legacy coupled candidate search remains in use",
+  "phase": "phase2b_a5_search_summary",
+  "status": "FAIL"
+}

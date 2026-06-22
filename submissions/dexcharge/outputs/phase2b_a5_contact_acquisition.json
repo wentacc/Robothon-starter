@@ -1,0 +1,85 @@
+{
+  "cases_checked": [
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 301,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 302,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 303,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 304,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 305,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 306,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 307,
+      "success": false
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 308,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 3001,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 3002,
+      "success": true
+    },
+    {
+      "contact_localize_used": true,
+      "max_contact_evidence_count": 3,
+      "physical_contact_or_honest_failure": true,
+      "seed": 3003,
+      "success": true
+    }
+  ],
+  "phase": "phase2b_a5_contact_acquisition",
+  "source_a4_status": "PASS",
+  "status": "FAIL",
+  "timer_or_waypoint_escape_present": true
+}

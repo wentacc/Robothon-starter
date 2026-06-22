@@ -4,11 +4,12 @@
     "csv_row_count": true,
     "metric_counts": true,
     "no_duplicate_rows": true,
+    "no_failed_seat_claims": true,
     "paired_hidden_physics_identical": true,
     "raw_count": true,
     "seed_set": true,
-    "success_requires_complete": true,
-    "success_requires_seat_verify": true
+    "success_requires_seat_verify": true,
+    "success_terminal_contract": true
   },
   "csv_path": "outputs/phase2b_pilot_comparison.csv",
   "metrics_path": "outputs/phase2b_pilot_metrics.json",

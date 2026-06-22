@@ -20,7 +20,7 @@
     "AdaptiveTactileGraspController"
   ],
   "cross_file_audit": "PASS",
-  "cross_file_audit_sha256": "637140b1bfd881f715265c9b0b67a71c65605beb7ac94fc198978a13b4d87902",
+  "cross_file_audit_sha256": "edca2e59f94e557fdd82c434b06ec91dea9f81590acb2c786dab9466890ad6e5",
   "determinism_sha256": "e4919c49a0eb8a3b9c2224bbd5c54267d1cd2740275d764058b18babfc5d8e79",
   "deterministic_replay": "PASS",
   "executed": true,
@@ -35,9 +35,9 @@
   "max_successful_transport_orientation_drift_deg": 7.40130367,
   "max_successful_tug_induced_drift_m": 0.00995916,
   "passed": true,
-  "raw_rollouts_sha256": "40c30aba5ce9d7f9e142a444444189d51be8539ff093fcafbc91cd07c8900856",
+  "raw_rollouts_sha256": "9e9d3604f499237d0e4d90a1eebb515b4597afe08396f70f864096859f6ed2de",
   "recovery_event_count": 19,
-  "runtime_s": 145.911973,
+  "runtime_s": 145.783508,
   "scope": "phase2a_r4_full_randomized_validation",
   "seed205_recovery": "PASS",
   "seeds": [

@@ -1,0 +1,14 @@
+{
+  "axis_sweep_validation_mae_mm": 0.320349999999997,
+  "bias_m": 0.018608490000000005,
+  "calibration_set": "nominal seeds 3001-3003",
+  "nominal_calibration_mae_mm": 0.0,
+  "phase": "phase2b_a5_progress_estimator",
+  "pilot_validation_mae_mm": 0.5153999999999958,
+  "status": "PASS",
+  "validation_sets": [
+    "17 axis-sweep cases",
+    "pilot seeds 301-308"
+  ],
+  "worst_validation_error_mm": 3.0443999999999956
+}

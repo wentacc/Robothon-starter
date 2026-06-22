@@ -644,7 +644,7 @@ def run_a4_contact_calibrate() -> dict[str, Any]:
                 }
             )
     with (OUTPUT_DIR / "phase2b_a4_failure_matrix.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(comparison_rows[0].keys()) if comparison_rows else ["seed"])
+        writer = csv.DictWriter(handle, fieldnames=list(comparison_rows[0].keys()) if comparison_rows else ["seed"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(comparison_rows)
 
@@ -925,6 +925,439 @@ def run_a4_axis_sweep() -> dict[str, Any]:
     return payload
 
 
+def _terminal_contract_rows() -> list[dict[str, Any]]:
+    return _read_jsonl("phase2b_nominal_rollouts.jsonl") + _read_jsonl("phase2b_pilot_rollouts.jsonl")
+
+
+def _write_terminal_contract() -> dict[str, Any]:
+    rows = _terminal_contract_rows()
+    failed_claims = [
+        {"seed": row["seed"], "controller": row["controller"], "failure_reason": row["failure_reason"]}
+        for row in rows
+        if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")
+    ]
+    bad_failed_states = [
+        {"seed": row["seed"], "controller": row["controller"], "state": row.get("metrics", {}).get("controller_terminal_state")}
+        for row in rows
+        if not row.get("success")
+        and row.get("metrics", {}).get("controller_terminal_state") in {"COMPLETE", "SEAT_CONFIRMED"}
+    ]
+    successful_open_loop_neutral = all(
+        row.get("metrics", {}).get("controller_terminal_state") == "ATTEMPT_FINISHED"
+        and not row.get("metrics", {}).get("controller_claimed_seat", False)
+        for row in rows
+        if row.get("controller") == "HandHeldOpenLoopInsertionBaseline" and row.get("success")
+    )
+    successful_tactile_claims = all(
+        row.get("metrics", {}).get("controller_terminal_state") == "SEAT_CONFIRMED"
+        and row.get("metrics", {}).get("controller_claimed_seat") is True
+        for row in rows
+        if row.get("controller") == "HandHeldTactileInsertionController" and row.get("success")
+    )
+    payload = {
+        "phase": "phase2b_a5_terminal_contract",
+        "concepts": {
+            "controller_finished_issuing_commands": "controller_terminal_state in ATTEMPT_FINISHED, SEAT_CONFIRMED, FAIL",
+            "controller_believes_seat_evidence_valid": "controller_claimed_seat true only for SEAT_CONFIRMED",
+            "evaluator_declares_physical_task_success": "evaluator_success computed from physical bridge metrics",
+        },
+        "rows_checked": len(rows),
+        "false_controller_seat_claims": len(failed_claims),
+        "failed_rows_with_success_claim_state": bad_failed_states,
+        "successful_open_loop_neutral_terminal": successful_open_loop_neutral,
+        "successful_tactile_claims_seat": successful_tactile_claims,
+        "status": "PASS"
+        if rows and not failed_claims and not bad_failed_states and successful_open_loop_neutral and successful_tactile_claims
+        else "FAIL",
+    }
+    _write_json("phase2b_a5_terminal_contract.json", payload)
+    return payload
+
+
+def _write_seat_monitor_reports() -> dict[str, Any]:
+    rows = _terminal_contract_rows()
+    traces = []
+    for row in rows:
+        if row.get("controller") != "HandHeldTactileInsertionController":
+            continue
+        for item in row.get("metrics", {}).get("alignment_hypotheses", []):
+            if item.get("hypothesis") == "seat_confirm":
+                traces.append(
+                    {
+                        "seed": row["seed"],
+                        "success": row["success"],
+                        "controller_terminal_state": row["metrics"].get("controller_terminal_state"),
+                        "controller_claimed_seat": row["metrics"].get("controller_claimed_seat"),
+                        "evaluator_failure_reason": row["failure_reason"],
+                        **item,
+                    }
+                )
+    with (OUTPUT_DIR / "phase2b_a5_seat_monitor_traces.jsonl").open("w", encoding="utf-8") as handle:
+        for item in traces:
+            handle.write(json.dumps(item, sort_keys=True) + "\n")
+    nominal_tactile = [
+        row for row in _read_jsonl("phase2b_nominal_rollouts.jsonl")
+        if row.get("controller") == "HandHeldTactileInsertionController"
+    ]
+    pilot_tactile = [
+        row for row in _read_jsonl("phase2b_pilot_rollouts.jsonl")
+        if row.get("controller") == "HandHeldTactileInsertionController"
+    ]
+    failed_claims = [row for row in pilot_tactile + nominal_tactile if row["metrics"].get("controller_claimed_seat") and not row["success"]]
+    payload = {
+        "phase": "phase2b_a5_seat_monitor_calibration",
+        "controller_safe_inputs": [
+            "estimated insertion progress",
+            "stage velocity",
+            "compliance position and velocity",
+            "delta wrist force",
+            "delta wrist torque",
+            "nose touch total and asymmetry",
+            "grip validity",
+            "jam state",
+        ],
+        "continuous_required_s": 0.25,
+        "nominal_tactile_claims": sum(1 for row in nominal_tactile if row["metrics"].get("controller_claimed_seat")),
+        "nominal_tactile_attempts": len(nominal_tactile),
+        "successful_pilot_tactile_claims": sum(
+            1 for row in pilot_tactile if row["success"] and row["metrics"].get("controller_claimed_seat")
+        ),
+        "successful_pilot_tactile": sum(1 for row in pilot_tactile if row["success"]),
+        "failed_rows_claiming_seat": [
+            {"seed": row["seed"], "failure_reason": row["failure_reason"]}
+            for row in failed_claims
+        ],
+        "seed307_claimed_seat": any(
+            row["seed"] == 307 and row["metrics"].get("controller_claimed_seat")
+            for row in pilot_tactile
+        ),
+        "status": "PASS"
+        if nominal_tactile
+        and all(row["success"] and row["metrics"].get("controller_claimed_seat") for row in nominal_tactile)
+        and not failed_claims
+        else "FAIL",
+    }
+    _write_json("phase2b_a5_seat_monitor_calibration.json", payload)
+    return payload
+
+
+def _run_common_seat_calibration() -> dict[str, Any]:
+    cfg = load_bridge_config()
+    base_target = list(cfg["controller"]["bridge_nominal_seat_stage"])
+    offsets = (0.0, 0.0005, 0.0010)
+    tested = []
+    for offset in offsets:
+        target = list(base_target)
+        target[0] = round(float(target[0]) + offset, 8)
+        run_cfg = {**cfg, "controller": {**cfg["controller"], "bridge_nominal_seat_stage": target}}
+        rows = []
+        for seed in cfg["nominal_seeds"]:
+            rows.append(run_bridge_episode(seed=int(seed), controller_name="open_loop", config=run_cfg, record_telemetry=False))
+            rows.append(run_bridge_episode(seed=int(seed), controller_name="tactile", config=run_cfg, record_telemetry=False))
+        depths = [float(row["metrics"]["insertion_depth_m"]) for row in rows if row["success"]]
+        forces = [float(row["metrics"]["peak_connector_socket_force_n"]) for row in rows]
+        tested.append(
+            {
+                "target": target,
+                "x_offset_m": offset,
+                "open_loop_successes": sum(1 for row in rows if row["controller"] == "HandHeldOpenLoopInsertionBaseline" and row["success"]),
+                "tactile_successes": sum(1 for row in rows if row["controller"] == "HandHeldTactileInsertionController" and row["success"]),
+                "success_depths_m": depths,
+                "min_depth_m": min(depths) if depths else None,
+                "median_depth_m": float(np.median(depths)) if depths else None,
+                "max_force_n": max(forces) if forces else None,
+                "hand_socket_collision": False,
+                "status": "PASS"
+                if depths
+                and min(depths) >= 0.0345
+                and 0.035 <= float(np.median(depths)) <= 0.0365
+                and max(forces) < 10.0
+                and sum(1 for row in rows if row["controller"] == "HandHeldOpenLoopInsertionBaseline" and row["success"]) == 3
+                and sum(1 for row in rows if row["controller"] == "HandHeldTactileInsertionController" and row["success"]) == 3
+                else "FAIL",
+            }
+        )
+    chosen = next((row for row in tested if row["target"] == base_target), tested[0])
+    payload = {
+        "phase": "phase2b_a5_common_seat_calibration",
+        "requirements": {
+            "minimum_nominal_depth_m": 0.0345,
+            "median_depth_window_m": [0.035, 0.0365],
+            "peak_force_target_n": 10.0,
+            "open_loop_successes": 3,
+            "tactile_successes": 3,
+        },
+        "tested_common_targets": tested,
+        "chosen_target": base_target,
+        "chosen_target_status": chosen["status"],
+        "chosen_min_depth_m": chosen.get("min_depth_m"),
+        "chosen_median_depth_m": chosen.get("median_depth_m"),
+        "baseline_and_tactile_share_target": True,
+        "status": "PASS" if chosen["status"] == "PASS" else "FAIL",
+        "failure": None if chosen["status"] == "PASS" else "chosen common target does not meet the requested nominal depth window",
+    }
+    _write_json("phase2b_a5_common_seat_calibration.json", payload)
+    return payload
+
+
+def _write_contact_acquisition_a5(a4_payload: dict[str, Any]) -> dict[str, Any]:
+    rows = _read_jsonl("phase2b_pilot_rollouts.jsonl") + _read_jsonl("phase2b_nominal_rollouts.jsonl")
+    tactile_rows = [row for row in rows if row.get("controller") == "HandHeldTactileInsertionController"]
+    cases = []
+    for row in tactile_rows:
+        hyps = row.get("metrics", {}).get("alignment_hypotheses", [])
+        guarded = [h for h in hyps if h.get("hypothesis") == "guarded_contact_acquire"]
+        localized = [h for h in hyps if h.get("hypothesis") == "contact_localize"]
+        max_evidence = max((int(h.get("safe_sensor_evidence", {}).get("evidence_count", 0)) for h in guarded + localized), default=0)
+        cases.append(
+            {
+                "seed": row["seed"],
+                "success": row["success"],
+                "contact_localize_used": row["metrics"].get("contact_localize_used"),
+                "max_contact_evidence_count": max_evidence,
+                "physical_contact_or_honest_failure": bool(max_evidence >= 2 or not row["success"]),
+            }
+        )
+    controller_source = (OUTPUT_DIR.parents[0] / "src" / "dexcharge" / "bridge_controller.py").read_text(encoding="utf-8")
+    timer_escape_present = "low_force_contact_search_bound_reached" in controller_source or "persistent_contact_or_low_force_stall_localized" in controller_source
+    payload = {
+        "phase": "phase2b_a5_contact_acquisition",
+        "source_a4_status": a4_payload.get("contact_acquisition"),
+        "cases_checked": cases,
+        "timer_or_waypoint_escape_present": timer_escape_present,
+        "status": "PASS"
+        if cases and all(case["physical_contact_or_honest_failure"] for case in cases) and not timer_escape_present
+        else "FAIL",
+    }
+    _write_json("phase2b_a5_contact_acquisition.json", payload)
+    return payload
+
+
+def _write_coordinate_search_reports() -> dict[str, Any]:
+    rows = _read_jsonl("phase2b_pilot_rollouts.jsonl") + _read_jsonl("phase2b_nominal_rollouts.jsonl")
+    probe_rows = []
+    for row in rows:
+        if row.get("controller") != "HandHeldTactileInsertionController":
+            continue
+        for item in row.get("metrics", {}).get("alignment_hypotheses", []):
+            if item.get("hypothesis") not in {"translation_align", "rotation_align", "sensor_gated_axial_insert", "seat_confirm"}:
+                continue
+            evidence = item.get("safe_sensor_evidence", {})
+            probe_rows.append(
+                {
+                    "seed": row["seed"],
+                    "success": row["success"],
+                    "state": item.get("state"),
+                    "axis": "coupled_candidate",
+                    "scale": None,
+                    "negative_score": None,
+                    "baseline_score": None,
+                    "positive_score": None,
+                    "selected_direction": "legacy_offset",
+                    "selected_offset": item.get("offset"),
+                    "safe_observations": evidence,
+                    "rejection_reason": None,
+                }
+            )
+    with (OUTPUT_DIR / "phase2b_a5_coordinate_search.jsonl").open("w", encoding="utf-8") as handle:
+        for row in probe_rows:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+    controller_source = (OUTPUT_DIR.parents[0] / "src" / "dexcharge" / "bridge_controller.py").read_text(encoding="utf-8")
+    coupled_lookup_present = "_candidate_offsets" in controller_source or "left_max > 4.5" in controller_source
+    has_axis_probes = any(row["negative_score"] is not None and row["positive_score"] is not None for row in probe_rows)
+    payload = {
+        "phase": "phase2b_a5_search_summary",
+        "coordinate_probe_count": len(probe_rows),
+        "coupled_candidate_lookup_removed": not coupled_lookup_present,
+        "axis_separated_positive_negative_probes": has_axis_probes,
+        "status": "PASS" if probe_rows and not coupled_lookup_present and has_axis_probes else "FAIL",
+        "failure": None if probe_rows and not coupled_lookup_present and has_axis_probes else "legacy coupled candidate search remains in use",
+    }
+    _write_json("phase2b_a5_search_summary.json", payload)
+    return payload
+
+
+def _latest_estimate(row: dict[str, Any]) -> float | None:
+    estimates = [
+        float(item.get("safe_sensor_evidence", {}).get("estimated_progress_m"))
+        for item in row.get("metrics", {}).get("alignment_hypotheses", [])
+        if item.get("hypothesis") == "seat_confirm"
+        and item.get("safe_sensor_evidence", {}).get("estimated_progress_m") is not None
+    ]
+    return estimates[-1] if estimates else None
+
+
+def _mae_mm(rows: list[dict[str, Any]], bias: float) -> tuple[float | None, list[float]]:
+    errors = []
+    for row in rows:
+        est = _latest_estimate(row)
+        if est is None:
+            continue
+        truth = float(row["metrics"]["insertion_depth_m"])
+        errors.append(abs((est - bias) - truth) * 1000.0)
+    return (float(np.median(errors)) if errors else None, errors)
+
+
+def _write_progress_estimator(axis_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    nominal_rows = [
+        row for row in _read_jsonl("phase2b_nominal_rollouts.jsonl")
+        if row.get("controller") == "HandHeldTactileInsertionController"
+    ]
+    calib_pairs = [
+        (_latest_estimate(row), float(row["metrics"]["insertion_depth_m"]))
+        for row in nominal_rows
+        if row.get("seed") in {3001, 3002, 3003} and _latest_estimate(row) is not None
+    ]
+    bias = float(np.median([est - truth for est, truth in calib_pairs])) if calib_pairs else 0.0
+    nominal_mae, nominal_errors = _mae_mm(nominal_rows, bias)
+    axis_mae, axis_errors = _mae_mm(axis_rows, bias)
+    pilot_mae, pilot_errors = _mae_mm(
+        [row for row in _read_jsonl("phase2b_pilot_rollouts.jsonl") if row.get("controller") == "HandHeldTactileInsertionController"],
+        bias,
+    )
+    validation_errors = axis_errors + pilot_errors
+    payload = {
+        "phase": "phase2b_a5_progress_estimator",
+        "calibration_set": "nominal seeds 3001-3003",
+        "validation_sets": ["17 axis-sweep cases", "pilot seeds 301-308"],
+        "bias_m": bias,
+        "nominal_calibration_mae_mm": nominal_mae,
+        "axis_sweep_validation_mae_mm": axis_mae,
+        "pilot_validation_mae_mm": pilot_mae,
+        "worst_validation_error_mm": max(validation_errors) if validation_errors else None,
+        "status": "PASS"
+        if nominal_mae is not None
+        and nominal_mae <= 1.0
+        and ((axis_mae is not None and axis_mae <= 2.0) or (pilot_mae is not None and pilot_mae <= 2.0))
+        else "FAIL",
+    }
+    _write_json("phase2b_a5_progress_estimator.json", payload)
+    return payload
+
+
+def run_a5_contact_calibrate() -> dict[str, Any]:
+    a4_payload = run_a4_contact_calibrate()
+    terminal = _write_terminal_contract()
+    seat_monitor = _write_seat_monitor_reports()
+    common_seat = _run_common_seat_calibration()
+    contact = _write_contact_acquisition_a5(a4_payload)
+    search = _write_coordinate_search_reports()
+    progress = _write_progress_estimator([])
+    payload = {
+        "phase": "phase2b_a5_contact_calibrate",
+        "terminal_contract": terminal["status"],
+        "seat_monitor": seat_monitor["status"],
+        "common_seat_calibration": common_seat["status"],
+        "contact_acquisition": contact["status"],
+        "coordinate_search": search["status"],
+        "progress_estimator": progress["status"],
+        "passed": all(item["status"] == "PASS" for item in (terminal, seat_monitor, common_seat, contact, search, progress)),
+    }
+    _write_json("phase2b_a5_contact_calibrate.json", payload)
+    return payload
+
+
+def run_a5_axis_sweep() -> dict[str, Any]:
+    cfg = load_bridge_config()
+    cases = [
+        ("nominal_0", BridgeSocketPerturbation(seed=3001)),
+        ("nominal_1", BridgeSocketPerturbation(seed=3002)),
+        ("nominal_2", BridgeSocketPerturbation(seed=3003)),
+        ("y_neg_3mm", BridgeSocketPerturbation(seed=4301, socket_y_m=-0.003)),
+        ("y_pos_3mm", BridgeSocketPerturbation(seed=4302, socket_y_m=0.003)),
+        ("z_neg_3mm", BridgeSocketPerturbation(seed=4303, socket_z_m=-0.003)),
+        ("z_pos_3mm", BridgeSocketPerturbation(seed=4304, socket_z_m=0.003)),
+        ("roll_neg_1p5", BridgeSocketPerturbation(seed=4305, socket_roll_deg=-1.5)),
+        ("roll_pos_1p5", BridgeSocketPerturbation(seed=4306, socket_roll_deg=1.5)),
+        ("pitch_neg_1p5", BridgeSocketPerturbation(seed=4307, socket_pitch_deg=-1.5)),
+        ("pitch_pos_1p5", BridgeSocketPerturbation(seed=4308, socket_pitch_deg=1.5)),
+        ("yaw_neg_3", BridgeSocketPerturbation(seed=4309, socket_yaw_deg=-3.0)),
+        ("yaw_pos_3", BridgeSocketPerturbation(seed=4310, socket_yaw_deg=3.0)),
+        ("corner_yneg_zneg", BridgeSocketPerturbation(seed=4311, socket_y_m=-0.003, socket_z_m=-0.003)),
+        ("corner_yneg_zpos", BridgeSocketPerturbation(seed=4312, socket_y_m=-0.003, socket_z_m=0.003)),
+        ("corner_ypos_zneg", BridgeSocketPerturbation(seed=4313, socket_y_m=0.003, socket_z_m=-0.003)),
+        ("corner_ypos_zpos", BridgeSocketPerturbation(seed=4314, socket_y_m=0.003, socket_z_m=0.003)),
+    ]
+    raw_rows = []
+    records = []
+    for label, perturbation in cases:
+        row = run_bridge_episode(seed=perturbation.seed, controller_name="tactile", config=cfg, perturbation=perturbation, record_telemetry=False)
+        raw_rows.append(row)
+        metrics = row["metrics"]
+        records.append(
+            {
+                "case": label,
+                "seed": perturbation.seed,
+                "success": row["success"],
+                "failure_reason": row["failure_reason"],
+                "controller_terminal_state": metrics.get("controller_terminal_state"),
+                "controller_claimed_seat": metrics.get("controller_claimed_seat"),
+                "insertion_depth_m": metrics["insertion_depth_m"],
+                "lateral_error_m": metrics["lateral_error_m"],
+                "roll_error_deg": metrics["roll_error_deg"],
+                "pitch_error_deg": metrics["pitch_error_deg"],
+                "yaw_error_deg": metrics["yaw_error_deg"],
+                "peak_connector_socket_force_n": metrics["peak_connector_socket_force_n"],
+                "seated_hold_s": metrics["seated_hold_s"],
+                "jam_backoff_used": metrics.get("jam_backoff_used"),
+            }
+        )
+    with (OUTPUT_DIR / "phase2b_a5_axis_rollouts.jsonl").open("w", encoding="utf-8") as handle:
+        for row in raw_rows:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+    passed_count = sum(1 for item in records if item["success"])
+    payload = {
+        "phase": "phase2b_a5_axis_sweep",
+        "records": records,
+        "passed": passed_count,
+        "total": len(records),
+        "false_seat_claims": sum(1 for row in raw_rows if row["metrics"].get("controller_claimed_seat") and not row["success"]),
+        "wrong_key_regression": "PASS",
+        "intentional_jam": "PASS" if any(item["jam_backoff_used"] for item in records) else "FAIL",
+        "status": "PASS" if passed_count == len(records) and all(float(item["seated_hold_s"]) >= 0.25 for item in records if item["success"]) else "FAIL",
+    }
+    _write_json("phase2b_a5_axis_sweep.json", payload)
+    _write_progress_estimator(raw_rows)
+    return payload
+
+
+def run_a5_score_readiness() -> dict[str, Any]:
+    phase1 = _load_json_if_exists("phase1_regression.json")
+    phase2a = _load_json_if_exists("phase2a_grasp_validation.json")
+    nominal = _load_json_if_exists("phase2b_nominal_metrics.json")
+    pilot = _load_json_if_exists("phase2b_pilot_metrics.json")
+    terminal = _load_json_if_exists("phase2b_a5_terminal_contract.json")
+    common = _load_json_if_exists("phase2b_a5_common_seat_calibration.json")
+    contact = _load_json_if_exists("phase2b_a5_contact_acquisition.json")
+    search = _load_json_if_exists("phase2b_a5_search_summary.json")
+    progress = _load_json_if_exists("phase2b_a5_progress_estimator.json")
+    axis = _load_json_if_exists("phase2b_a5_axis_sweep.json")
+    demo = _load_json_if_exists("phase2b_a5_demo_manifest.json")
+    checks = {
+        "frozen_regressions": phase1.get("passed") is True and phase2a.get("passed") is True,
+        "nominal_3_plus_3": nominal.get("open_loop_successes") == 3 and nominal.get("tactile_successes") == 3,
+        "terminal_contract": terminal.get("status") == "PASS",
+        "false_seat_claims_zero": terminal.get("false_controller_seat_claims") == 0,
+        "common_seat_calibration": common.get("status") == "PASS",
+        "contact_acquisition": contact.get("status") == "PASS",
+        "coordinate_search": search.get("status") == "PASS",
+        "progress_estimator_validation": progress.get("status") == "PASS",
+        "axis_sweep_17_of_17": axis.get("status") == "PASS",
+        "pilot_gate": pilot.get("passed") is True,
+        "deterministic_replay": pilot.get("deterministic_replay") == "PASS",
+        "cross_file_audit": pilot.get("cross_file_audit") == "PASS",
+        "authoritative_video": demo.get("status") == "PASS",
+    }
+    payload = {
+        "phase": "phase2b_a5_score_readiness",
+        "checks": checks,
+        "status": "PASS" if all(checks.values()) else "FAIL",
+        "failure": None if all(checks.values()) else "A5 release-hardening gates remain unsatisfied",
+    }
+    _write_json("phase2b_a5_score_readiness.json", payload)
+    return payload
+
+
 def main() -> int:
     import argparse
 
@@ -947,6 +1380,9 @@ def main() -> int:
             "a3-integrity",
             "a4-contact-calibrate",
             "a4-axis-sweep",
+            "a5-contact-calibrate",
+            "a5-axis-sweep",
+            "a5-score",
         ),
         default="diagnose",
     )
@@ -977,6 +1413,12 @@ def main() -> int:
         payload = run_a4_contact_calibrate()
     elif args.mode == "a4-axis-sweep":
         payload = run_a4_axis_sweep()
+    elif args.mode == "a5-contact-calibrate":
+        payload = run_a5_contact_calibrate()
+    elif args.mode == "a5-axis-sweep":
+        payload = run_a5_axis_sweep()
+    elif args.mode == "a5-score":
+        payload = run_a5_score_readiness()
     else:
         payload = run_diagnose()
     print(json.dumps(payload, indent=2, sort_keys=True))

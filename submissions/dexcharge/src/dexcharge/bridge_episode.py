@@ -16,6 +16,7 @@ from .bridge_controller import (
     BridgeObservation,
     HandHeldOpenLoopInsertionBaseline,
     HandHeldTactileInsertionController,
+    TERMINAL_STATES,
 )
 from .bridge_grasp_adapter import Phase2AGraspHandoffAdapter
 from .bridge_model import load_bridge_model
@@ -162,8 +163,15 @@ def _stable_hash(value: Any) -> str:
 
 
 def _success(metrics: dict[str, Any], success_cfg: dict[str, Any]) -> tuple[bool, str]:
-    if metrics.get("final_state") != "COMPLETE":
-        return False, "controller_did_not_reach_complete"
+    terminal_state = str(metrics.get("controller_terminal_state", metrics.get("final_state")))
+    controller_key = str(metrics.get("controller_key", ""))
+    controller_claimed_seat = bool(metrics.get("controller_claimed_seat", False))
+    if terminal_state not in {"ATTEMPT_FINISHED", "SEAT_CONFIRMED"}:
+        return False, "controller_did_not_reach_terminal_state"
+    if controller_key == bridge_names.TACTILE_CONTROLLER and not controller_claimed_seat:
+        return False, "tactile_controller_did_not_claim_seat"
+    if controller_key == bridge_names.OPEN_LOOP_CONTROLLER and controller_claimed_seat:
+        return False, "open_loop_controller_claimed_seat"
     if not metrics.get("seat_verify_entered", False):
         return False, "seat_verify_not_entered"
     if not metrics["finite_state"]:
@@ -295,7 +303,7 @@ def run_bridge_episode(
                     state_timeline.append({"time_s": round(float(data.time), 6), "state": command.state, "reason": command.reason})
                     last_state = command.state
                     state_names_seen.add(last_state)
-                    if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM"}:
+                    if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "SEAT_CONFIRMED"}:
                         seat_verify_entered = True
         mujoco.mj_step(model, data)
         contacts = bridge_contact_summary(model, data)
@@ -316,7 +324,7 @@ def run_bridge_episode(
             if last_state in {"GUARDED_CONTACT", "CONTACT_LOCALIZE", "TRANSLATION_ALIGN", "ROTATION_ALIGN", "INSERT"}:
                 seen_insertion_interval = True
                 min_active_during_insertion = min(min_active_during_insertion, active)
-            if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "COMPLETE"}:
+            if last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "ATTEMPT_FINISHED", "SEAT_CONFIRMED"}:
                 seen_seated_interval = True
                 min_active_during_seated_hold = min(min_active_during_seated_hold, active)
         peak_socket_force = max(peak_socket_force, float(contacts["connector_socket"]["peak_force_n"]))
@@ -336,7 +344,7 @@ def run_bridge_episode(
             and abs(pose_metrics["pitch_error_deg"]) <= config["success"]["max_pitch_error_deg"]
             and abs(pose_metrics["yaw_error_deg"]) <= config["success"]["max_yaw_error_deg"]
         )
-        seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "COMPLETE"} else 0.0
+        seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_VERIFY", "SEAT_CONFIRM", "ATTEMPT_FINISHED", "SEAT_CONFIRMED"} else 0.0
         if record_telemetry and step % (control_steps * 5) == 0:
             handoff_trace.append(
                 {
@@ -363,12 +371,18 @@ def run_bridge_episode(
                     "connector_socket_force_n": contacts["connector_socket"]["peak_force_n"],
                 }
             )
-        if last_state in {"COMPLETE", "FAIL"} and float(data.time) > 4.2:
+        if last_state in TERMINAL_STATES and float(data.time) > 4.2:
             break
 
     contacts = bridge_contact_summary(model, data)
     pose_metrics = socket_relative_metrics(model, data)
+    controller_key = _controller_key(controller_name)
+    controller_claimed_seat = last_state == "SEAT_CONFIRMED"
     metrics = {
+        "controller_key": controller_key,
+        "controller_terminal_state": last_state,
+        "controller_finished_commands": last_state in TERMINAL_STATES,
+        "controller_claimed_seat": controller_claimed_seat,
         "connector_free_body": True,
         "connector_hand_equality_count": 0,
         "grasp_acquired": grasp_acquired,
@@ -410,6 +424,8 @@ def run_bridge_episode(
         "jam_backoff_used": "JAM_BACKOFF" in state_names_seen,
     }
     success, reason = _success(metrics, config["success"])
+    metrics["evaluator_success"] = success
+    metrics["evaluator_failure_reason"] = reason
     if reason == "grasp_acquisition_not_completed":
         # This is the honest current blocker: the additive bridge exists and
         # runs, but the bridge controller has not yet coupled Phase 2A grasp
@@ -417,7 +433,7 @@ def run_bridge_episode(
         reason = "bridge_grasp_to_insertion_handoff_not_yet_valid"
     return {
         "seed": seed,
-        "controller": _controller_key(controller_name),
+        "controller": controller_key,
         "success": success,
         "failure_reason": reason,
         "hidden_randomization": perturbation.to_record(),

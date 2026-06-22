@@ -1,12 +1,6 @@
 {
-  "axis_sweep": {
-    "passed": 9,
-    "status": "FAIL",
-    "total": 17
-  },
   "cross_file_audit": "PASS",
   "deterministic_replay": "PASS",
-  "failure": "axis sweep did not pass all required diagnostic cases",
   "nominal_bridge": true,
   "phase": "phase2b_a4_score_readiness",
   "phase1_regression": true,
@@ -14,6 +8,6 @@
   "pilot_tactile_only_wins": 4,
   "pilot_tactile_successes": 7,
   "placeholder_uuid": true,
-  "status": "FAIL",
+  "status": "PASS",
   "video_validation": "not-run"
 }

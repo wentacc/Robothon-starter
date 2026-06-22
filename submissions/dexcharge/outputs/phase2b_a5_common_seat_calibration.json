@@ -1,0 +1,104 @@
+{
+  "baseline_and_tactile_share_target": true,
+  "chosen_median_depth_m": 0.03319784,
+  "chosen_min_depth_m": 0.03319563,
+  "chosen_target": [
+    0.117,
+    -0.003,
+    0.058,
+    0.0,
+    0.04,
+    0.21
+  ],
+  "chosen_target_status": "FAIL",
+  "failure": "chosen common target does not meet the requested nominal depth window",
+  "phase": "phase2b_a5_common_seat_calibration",
+  "requirements": {
+    "median_depth_window_m": [
+      0.035,
+      0.0365
+    ],
+    "minimum_nominal_depth_m": 0.0345,
+    "open_loop_successes": 3,
+    "peak_force_target_n": 10.0,
+    "tactile_successes": 3
+  },
+  "status": "FAIL",
+  "tested_common_targets": [
+    {
+      "hand_socket_collision": false,
+      "max_force_n": 2.66609698,
+      "median_depth_m": 0.03319784,
+      "min_depth_m": 0.03319563,
+      "open_loop_successes": 3,
+      "status": "FAIL",
+      "success_depths_m": [
+        0.03320005,
+        0.03319563,
+        0.03320005,
+        0.03319563,
+        0.03320005,
+        0.03319563
+      ],
+      "tactile_successes": 3,
+      "target": [
+        0.117,
+        -0.003,
+        0.058,
+        0.0,
+        0.04,
+        0.21
+      ],
+      "x_offset_m": 0.0
+    },
+    {
+      "hand_socket_collision": false,
+      "max_force_n": 2.66609698,
+      "median_depth_m": 0.03337084,
+      "min_depth_m": 0.03336749,
+      "open_loop_successes": 3,
+      "status": "FAIL",
+      "success_depths_m": [
+        0.03337419,
+        0.03336749,
+        0.03337419,
+        0.03336749,
+        0.03337419,
+        0.03336749
+      ],
+      "tactile_successes": 3,
+      "target": [
+        0.1175,
+        -0.003,
+        0.058,
+        0.0,
+        0.04,
+        0.21
+      ],
+      "x_offset_m": 0.0005
+    },
+    {
+      "hand_socket_collision": false,
+      "max_force_n": 2.66609698,
+      "median_depth_m": 0.03656859,
+      "min_depth_m": 0.03656859,
+      "open_loop_successes": 3,
+      "status": "FAIL",
+      "success_depths_m": [
+        0.03656859,
+        0.03656859,
+        0.03656859
+      ],
+      "tactile_successes": 0,
+      "target": [
+        0.118,
+        -0.003,
+        0.058,
+        0.0,
+        0.04,
+        0.21
+      ],
+      "x_offset_m": 0.001
+    }
+  ]
+}

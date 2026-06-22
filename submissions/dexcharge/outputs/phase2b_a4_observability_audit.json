@@ -276,43 +276,58 @@
     },
     {
       "connector_socket_contacts": {
-        "contact_count": 2,
+        "contact_count": 3,
         "pairs": [
           {
             "geom1": "socket_left_leadin",
             "geom2": "connector_body",
             "normal": [
-              -0.37960162,
-              -0.92508484,
-              -0.01098379
+              -0.37954386,
+              -0.92515885,
+              -0.00524927
             ],
-            "normal_force_n": 0.45163674,
+            "normal_force_n": 0.67172541,
             "point": [
-              0.13899097,
-              0.01089413,
-              0.15628163
+              0.13790105,
+              0.01135897,
+              0.15630977
             ]
           },
           {
-            "geom1": "socket_left_wall",
+            "geom1": "socket_bottom_leadin",
             "geom2": "connector_body",
             "normal": [
-              -0.4178382,
-              -0.90844474,
-              -0.0118062
+              -0.37498659,
+              0.01640602,
+              0.92688505
             ],
-            "normal_force_n": 0.44594578,
+            "normal_force_n": 0.62147482,
             "point": [
-              0.13898962,
-              0.01089566,
-              0.15627888
+              0.13852553,
+              0.00032406,
+              0.14586167
+            ]
+          },
+          {
+            "geom1": "socket_bottom_wall",
+            "geom2": "connector_body",
+            "normal": [
+              -0.61765176,
+              0.01367677,
+              0.78633279
+            ],
+            "normal_force_n": 0.28139462,
+            "point": [
+              0.13853264,
+              0.00033029,
+              0.14582201
             ]
           }
         ],
-        "peak_force_n": 0.45163674,
-        "total_force_n": 0.89758252
+        "peak_force_n": 0.67172541,
+        "total_force_n": 1.57459485
       },
-      "failure_reason": "pitch_error_exceeds_threshold",
+      "failure_reason": "controller_did_not_reach_terminal_state",
       "nose_touch_max_n": {
         "bottom": 0.0,
         "left": 2.393164776898754,

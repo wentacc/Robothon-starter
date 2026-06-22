@@ -98,3 +98,16 @@
 | A4 axis sweep and integrity controls | `bash "submissions/dexcharge/run.sh" phase2b-axis-sweep` | `src/dexcharge/bridge_diagnose.py`, `src/dexcharge/bridge_episode.py` | `outputs/phase2b_a4_axis_sweep.json`, `outputs/phase2b_a4_integrity_controls.json` | n/a |
 | A4 validator and score readiness | `bash "submissions/dexcharge/run.sh" phase2b-validate` | `src/dexcharge/phase2b_validate.py` | `outputs/phase2b_validation.json`, `outputs/phase2b_a4_score_readiness.json` | n/a |
 | No Phase 2B success video generated | `bash "submissions/dexcharge/run.sh" phase2b-demo` | `src/dexcharge/render_bridge_demo.py` | `outputs/phase2b_demo_manifest.json`; A4 score readiness failed | not run |
+
+## Phase 2B-A5 Release-Hardening Evidence
+
+| Claim | Command | Source | Output | Video |
+|---|---|---|---|---|
+| Terminal semantics separate controller finish, controller seat claim, and evaluator success | `bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate` | `src/dexcharge/bridge_controller.py`, `src/dexcharge/bridge_episode.py` | `outputs/phase2b_a5_terminal_contract.json` | n/a |
+| Pilot false controller seat claims are zero | `bash "submissions/dexcharge/run.sh" phase2b-pilot` | `src/dexcharge/bridge_evaluate.py`, `src/dexcharge/bridge_episode.py` | `outputs/phase2b_pilot_metrics.json`, `outputs/phase2b_a5_terminal_contract.json` | n/a |
+| Continuous tactile seat-monitor evidence is reported | `bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate` | `src/dexcharge/bridge_controller.py`, `src/dexcharge/bridge_diagnose.py` | `outputs/phase2b_a5_seat_monitor_calibration.json`, `outputs/phase2b_a5_seat_monitor_traces.jsonl` | n/a |
+| Common physical seat target calibration remains NO-GO | `bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate` | `src/dexcharge/bridge_diagnose.py`, `configs/phase2b_bridge.json` | `outputs/phase2b_a5_common_seat_calibration.json` | n/a |
+| Coordinate-search evidence is disclosed and currently FAIL | `bash "submissions/dexcharge/run.sh" phase2b-contact-calibrate` | `src/dexcharge/bridge_controller.py`, `src/dexcharge/bridge_diagnose.py` | `outputs/phase2b_a5_coordinate_search.jsonl`, `outputs/phase2b_a5_search_summary.json` | n/a |
+| Out-of-sample progress-estimator validation is reported | `bash "submissions/dexcharge/run.sh" phase2b-axis-sweep` | `src/dexcharge/bridge_diagnose.py` | `outputs/phase2b_a5_progress_estimator.json` | n/a |
+| Axis sweep remains 9/17 and is the main release blocker | `bash "submissions/dexcharge/run.sh" phase2b-axis-sweep` | `src/dexcharge/bridge_diagnose.py`, `src/dexcharge/bridge_episode.py` | `outputs/phase2b_a5_axis_sweep.json`, `outputs/phase2b_a5_axis_rollouts.jsonl` | n/a |
+| A5 score readiness is FAIL / NO-GO | `bash "submissions/dexcharge/run.sh" phase2b-validate` | `src/dexcharge/phase2b_validate.py`, `src/dexcharge/bridge_diagnose.py` | `outputs/phase2b_validation.json`, `outputs/phase2b_a5_score_readiness.json` | not run |

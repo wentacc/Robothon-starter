@@ -94,3 +94,22 @@ bash "submissions/dexcharge/run.sh" phase2b-axis-sweep
 bash "submissions/dexcharge/run.sh" phase2b-pilot
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```
+
+## Phase 2B-A5 Release-Hardening Result
+
+A5 is intentionally reported as FAIL / NO-GO. It improves evidence integrity but does not create a first-score release candidate.
+
+- Frozen Phase 1E and Phase 2A-R4 regressions: PASS.
+- Nominal bridge: open-loop 3/3 and tactile 3/3.
+- Pilot seeds 301..308: open-loop 3/8 and tactile 7/8.
+- Tactile-only wins: 4; baseline-only wins: 0.
+- Pilot drops and force violations: 0.
+- Terminal contract: PASS. False controller seat claims in the pilot are 0.
+- Common-seat calibration: FAIL because the shared target does not meet the requested 35-36.5 mm physical depth window.
+- Coordinate search: FAIL because coupled candidate offsets remain.
+- Contact acquisition: FAIL because timeout/waypoint escape logic is still present.
+- Axis sweep: 9/17.
+- Score readiness: FAIL.
+- Video: not generated.
+
+Recommended scoring fallback: A2 nominal bridge if a nominal bridge artifact is acceptable, otherwise Phase 2A-R4 full randomized grasp.

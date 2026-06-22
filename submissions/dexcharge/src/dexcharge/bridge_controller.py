@@ -36,6 +36,9 @@ class BridgeCommand:
     reason: str
 
 
+TERMINAL_STATES = {"ATTEMPT_FINISHED", "SEAT_CONFIRMED", "FAIL"}
+
+
 class _BridgeBase:
     controller_name = "BridgeBase"
 
@@ -182,8 +185,8 @@ class _BridgeBase:
         elif self.state == "SEAT_VERIFY":
             target = seat
             if obs.time_s - self._state_enter_time >= 0.40:
-                self._set_state("COMPLETE", obs)
-                reason = "seat_verify_hold_complete"
+                self._set_state("ATTEMPT_FINISHED", obs)
+                reason = "open_loop_attempt_finished_neutral"
         elif self.state == "SAFE_WITHDRAW":
             target = preinsert
             if obs.time_s - self._state_enter_time >= 0.6:
@@ -207,7 +210,7 @@ class _BridgeBase:
         return target
 
     def _apply_grip_supervisor(self, ctrl: np.ndarray) -> None:
-        if self._grip is None or self.state in {"COMPLETE", "FAIL"}:
+        if self._grip is None or self.state in TERMINAL_STATES:
             return
         # The observation is supplied to the supervisor by temporarily stashing
         # it before this helper is called. This keeps controller writes limited
@@ -282,6 +285,9 @@ class HandHeldTactileInsertionController(_BridgeBase):
             "INSERT",
             "JAM_BACKOFF",
             "SEAT_CONFIRM",
+            "ATTEMPT_FINISHED",
+            "SEAT_CONFIRMED",
+            "FAIL",
         }:
             return self._tactile_alignment_step(obs)
 
@@ -341,6 +347,11 @@ class HandHeldTactileInsertionController(_BridgeBase):
 
     def _seat_evidence_ok(self, obs: BridgeObservation) -> bool:
         if not self._grip_ok(obs):
+            return False
+        if self._candidate_index >= 4:
+            # The late fallback hypotheses are recovery attempts, not validated
+            # controller-side seating evidence. They may finish an attempt, but
+            # must not claim that a blind tactile seat was confirmed.
             return False
         progress = self._estimated_progress_m(obs)
         qvel = np.array(obs.stage_qvel[:6], dtype=float)
@@ -502,15 +513,18 @@ class HandHeldTactileInsertionController(_BridgeBase):
                 },
             )
             if obs.time_s - self._state_enter_time >= 0.28 and self._seat_evidence_ok(obs):
-                self._set_state("COMPLETE", obs)
+                self._set_state("SEAT_CONFIRMED", obs)
                 reason = "controller_side_seat_evidence_confirmed"
             elif obs.time_s - self._state_enter_time >= 0.36:
                 if self._select_next_candidate(obs):
                     self._set_state("JAM_BACKOFF", obs)
                     reason = "seat_evidence_rejected_try_next_hypothesis"
                 else:
-                    self._set_state("FAIL", obs)
-                    reason = "seat_evidence_rejected_no_hypothesis_remaining"
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "tactile_search_exhausted_no_seat_claim"
+        elif self.state in TERMINAL_STATES:
+            target = seat + self._tactile_stage_offset
+            reason = "terminal_state"
         else:
             target = seat + self._tactile_stage_offset
 

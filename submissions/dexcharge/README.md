@@ -282,3 +282,20 @@ bash "submissions/dexcharge/run.sh" phase2b-axis-sweep
 bash "submissions/dexcharge/run.sh" phase2b-pilot
 bash "submissions/dexcharge/run.sh" phase2b-validate
 ```
+
+## Phase 2B-A5 Release-Hardening Checkpoint
+
+Phase 2B-A5 is a WIP release-hardening checkpoint, not a score-ready bridge submission. It preserves the verified Phase 1E and Phase 2A-R4 frozen hashes, keeps the A4 pilot envelope on seeds 301..308, and does not add a latch, unplug test, learned policy, or hinge-hand conversion.
+
+Measured A5 status:
+
+- Nominal bridge insertion remains open-loop 3/3 and tactile 3/3.
+- Pilot remains open-loop 3/8 and tactile 7/8, with tactile-only wins 4, baseline-only wins 0, drops 0, grip-force violations 0, and insertion-force violations 0.
+- Terminal semantics are now separated: open-loop terminal success is neutral `ATTEMPT_FINISHED`, tactile controller-side seat claims use `SEAT_CONFIRMED`, and evaluator success remains a separate physical metric.
+- Pilot false controller seat claims are 0. Seed 307 now fails honestly instead of claiming a tactile seat.
+- Common-seat calibration is FAIL: the shared nominal target preserves nominal success but does not meet the requested 35-36.5 mm physical depth window.
+- Coordinate search is FAIL: the legacy coupled candidate offset path remains and is disclosed by `outputs/phase2b_a5_search_summary.json`.
+- Contact acquisition is FAIL: timeout/waypoint escape logic still exists and must be replaced by persistent physical contact evidence before score submission.
+- Axis sweep is 9/17 and remains the primary NO-GO gate; several endpoint/corner cases still fail on yaw, depth, or controller terminal evidence.
+- Score readiness is FAIL. Recommended fallback is the A2 nominal bridge or the Phase 2A-R4 full grasp branch.
+- No Phase 2B success video is generated for A5.

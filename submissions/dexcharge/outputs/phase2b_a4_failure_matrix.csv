@@ -5,5 +5,5 @@ seed,open_loop_success,tactile_success,open_loop_reason,tactile_reason,tactile_d
 304,False,True,lateral_error_exceeds_threshold,success,32.77819,1.21795,0.015471,-1.818033,-1.344633
 305,False,True,lateral_error_exceeds_threshold,success,32.57954,1.29331,-0.119502,-1.65963,-1.515471
 306,False,True,lateral_error_exceeds_threshold,success,39.59245,1.73871,-1.213899,-1.145654,-0.812961
-307,False,False,lateral_error_exceeds_threshold,pitch_error_exceeds_threshold,32.88032,1.05205,0.910688,-2.521296,-1.700538
+307,False,False,lateral_error_exceeds_threshold,controller_did_not_reach_terminal_state,32.02192,1.63038,-0.301446,-4.504519,-0.9044
 308,True,True,success,success,32.44776,2.2575,-0.331097,-0.332275,0.775941

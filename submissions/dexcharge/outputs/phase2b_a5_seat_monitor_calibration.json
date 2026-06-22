@@ -1,0 +1,21 @@
+{
+  "continuous_required_s": 0.25,
+  "controller_safe_inputs": [
+    "estimated insertion progress",
+    "stage velocity",
+    "compliance position and velocity",
+    "delta wrist force",
+    "delta wrist torque",
+    "nose touch total and asymmetry",
+    "grip validity",
+    "jam state"
+  ],
+  "failed_rows_claiming_seat": [],
+  "nominal_tactile_attempts": 3,
+  "nominal_tactile_claims": 3,
+  "phase": "phase2b_a5_seat_monitor_calibration",
+  "seed307_claimed_seat": false,
+  "status": "PASS",
+  "successful_pilot_tactile": 7,
+  "successful_pilot_tactile_claims": 7
+}

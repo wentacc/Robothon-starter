@@ -1,0 +1,181 @@
+{
+  "base_commit": "64ec5deb0322c0e8f808ed001275b410123e5970",
+  "files": {
+    "phase1_regression.json": {
+      "bytes": 6517,
+      "sha256": "263f7ec14640c2babe829ee05318845b71655559252dcd0719b734b4b47e5530",
+      "summary": {
+        "deterministic_replay": {
+          "first": [
+            [
+              101,
+              true,
+              "success"
+            ],
+            [
+              102,
+              true,
+              "success"
+            ],
+            [
+              103,
+              true,
+              "success"
+            ],
+            [
+              104,
+              true,
+              "success"
+            ]
+          ],
+          "second": [
+            [
+              101,
+              true,
+              "success"
+            ],
+            [
+              102,
+              true,
+              "success"
+            ],
+            [
+              103,
+              true,
+              "success"
+            ],
+            [
+              104,
+              true,
+              "success"
+            ]
+          ],
+          "status": "PASS"
+        },
+        "passed": true,
+        "tactile_successes": 13
+      }
+    },
+    "phase2a_full_metrics.json": {
+      "bytes": 1743,
+      "sha256": "4f345ad6dc58fd231d98787a29f7cedb34ad35037b88581d7bbb3e7015a64c91",
+      "summary": {
+        "baseline_only_wins": 0,
+        "cross_file_audit": "PASS",
+        "deterministic_replay": "PASS",
+        "passed": true
+      }
+    },
+    "phase2a_grasp_validation.json": {
+      "bytes": 7367,
+      "sha256": "08f53c739cfbe3d50b00ab0f24b0ea7325cde44e048bc8c1c47ad5c9bb73faa8",
+      "summary": {
+        "cross_file_audit": {
+          "checks": {
+            "ablation_csv_matches_raw": true,
+            "baseline_adaptive_csv_matches_raw": true,
+            "comparison_rows": true,
+            "controller_set": true,
+            "metrics_counts_match_raw": true,
+            "no_duplicates": true,
+            "paired_hidden_randomization_equal": true,
+            "raw_row_count": true,
+            "seed_set": true
+          },
+          "status": "PASS"
+        },
+        "passed": true
+      }
+    },
+    "phase2b_a4_axis_sweep.json": {
+      "bytes": 7586,
+      "sha256": "44febc17dcfbe0fcea50b566760c0536dc27bd463032f711089bbc9ffd0c6269",
+      "summary": {
+        "axis": [
+          9,
+          17
+        ],
+        "passed": 9,
+        "status": "FAIL"
+      }
+    },
+    "phase2b_a4_common_seat_calibration.json": {
+      "bytes": 953,
+      "sha256": "7c4ed046ea7ec24ba2e7a94b5f413fa575707fbacde8d4eb61540cb4affac1e0",
+      "summary": {
+        "status": "PASS"
+      }
+    },
+    "phase2b_a4_score_readiness.json": {
+      "bytes": 485,
+      "sha256": "d65d016ef16b3a2aef970167a7bd9a198ffb67b50074929912a32f9ae2c192d5",
+      "summary": {
+        "cross_file_audit": "PASS",
+        "deterministic_replay": "PASS",
+        "status": "FAIL"
+      }
+    },
+    "phase2b_nominal_metrics.json": {
+      "bytes": 3816,
+      "sha256": "0d4c21af028bd3ad53c40d7d52ef4af9999ac9b8e33b039bbfc9157b09fffdf4",
+      "summary": {
+        "baseline_only_wins": 0,
+        "cross_file_audit": "PASS",
+        "deterministic_replay": "PASS",
+        "failed_tactile_seeds": [],
+        "open_loop_successes": 3,
+        "passed": true,
+        "tactile_only_wins": 0,
+        "tactile_successes": 3
+      }
+    },
+    "phase2b_pilot_metrics.json": {
+      "bytes": 7940,
+      "sha256": "db509867c50eb6450fcfa76aa2e359690cc609805d89f2bf5cccdb857f12910c",
+      "summary": {
+        "baseline_only_wins": 0,
+        "cross_file_audit": "PASS",
+        "deterministic_replay": "PASS",
+        "failed_tactile_seeds": [
+          307
+        ],
+        "open_loop_successes": 3,
+        "passed": true,
+        "tactile_only_wins": 4,
+        "tactile_successes": 7
+      }
+    },
+    "phase2b_validation.json": {
+      "bytes": 7239,
+      "sha256": "5ce03574be2a32dcaa061ece5a59715be35f5b5a1bfe438348dfe107176c715c",
+      "summary": {
+        "failures": [
+          "false_complete_rejected",
+          "axis_sweep",
+          "score_readiness"
+        ],
+        "passed": false,
+        "validation_summary": {
+          "a4_axis_sweep": {
+            "passed": 9,
+            "status": "FAIL",
+            "total": 17
+          },
+          "failure": "Phase 2B-A4 validation gates remain unsatisfied",
+          "false_complete_count": 6,
+          "grasp_handoffs": 6,
+          "nominal_open_loop_successes": 3,
+          "nominal_tactile_successes": 3,
+          "phase2a_holdout_successes": 31,
+          "pilot_failed_tactile_seeds": [
+            307
+          ],
+          "pilot_open_loop_successes": 3,
+          "pilot_tactile_successes": 7,
+          "preinsert_reach_count": 6
+        }
+      }
+    }
+  },
+  "phase": "phase2b_a4_before_a5"
+}

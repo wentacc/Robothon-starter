@@ -144,15 +144,16 @@ PY
     "$PY" -m dexcharge.bridge_diagnose a3-integrity
     ;;
   phase2b-contact-calibrate)
-    "$PY" -m dexcharge.bridge_diagnose a4-contact-calibrate
+    "$PY" -m dexcharge.bridge_diagnose a5-contact-calibrate
     ;;
   phase2b-axis-sweep)
-    "$PY" -m dexcharge.bridge_diagnose a4-axis-sweep
+    "$PY" -m dexcharge.bridge_diagnose a5-axis-sweep
     ;;
   phase2b-demo)
     "$PY" -m dexcharge.render_bridge_demo
     ;;
   phase2b-validate)
+    "$PY" -m dexcharge.bridge_diagnose a5-score || true
     "$PY" -m dexcharge.phase2b_validate
     ;;
   phase2b-all)

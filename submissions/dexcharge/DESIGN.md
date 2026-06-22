@@ -309,3 +309,15 @@ Measured A2 bridge gate:
 - Success video: not generated because A4 score readiness remains NO-GO.
 
 Next engineering work is to eliminate false-complete states, improve endpoint/corner sweep recovery, and only then rerun the same seeds 301..308. Holdout seeds 309..324 remain untouched.
+
+## Phase 2B-A5 Terminal And Search Hardening
+
+A5 replaces the overloaded `COMPLETE` terminal with explicit terminal semantics:
+
+- `ATTEMPT_FINISHED`: the controller has stopped issuing the planned command sequence but makes no seating claim.
+- `SEAT_CONFIRMED`: the tactile controller claims continuous controller-side seating evidence.
+- evaluator success: independently computed from true connector/socket depth, lateral error, roll/pitch/yaw, seated hold, grip validity, and force gates.
+
+The measured pilot now has zero false controller seat claims. Failed seed 307 no longer receives a tactile seat claim; it fails as an unresolved controller/evaluator case.
+
+The release hardening is still a NO-GO. The common seat target is shared by open-loop and tactile controllers, but the measured nominal depth remains below the requested 35-36.5 mm calibration window. The current tactile alignment path still contains the legacy coupled candidate offset search rather than genuine axis-separated negative/baseline/positive probes. The 17-case axis sweep remains 9/17, so endpoint and corner recovery is not score-ready.

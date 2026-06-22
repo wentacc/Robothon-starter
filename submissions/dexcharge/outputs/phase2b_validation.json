@@ -5,16 +5,18 @@
     "anti_rotation_rib_present": true,
     "axis_sweep": false,
     "calibrated_active_finger_thresholds": true,
-    "common_seat_calibration": true,
+    "common_seat_calibration": false,
     "complete_phase1e_socket_parity": true,
     "connector_free_joint": true,
     "connector_hand_equality": true,
-    "contact_acquisition": true,
+    "contact_acquisition": false,
     "contact_localize_used": true,
     "controller_complete_state_required": true,
+    "coordinate_search": false,
+    "coupled_candidate_lookup_removed": false,
     "cross_file_audit": true,
     "deterministic_replay": true,
-    "false_complete_rejected": false,
+    "false_complete_rejected": true,
     "fixed_orientation_bias_removed": true,
     "frozen_source_hashes": true,
     "grasp_handoff_6_of_6": true,
@@ -32,6 +34,7 @@
     "nose_sensor_calibration": true,
     "nose_touch_sensors": true,
     "observation_firewall": true,
+    "open_loop_neutral_terminal": true,
     "phase1_regression": true,
     "phase2a_grasp_adapter": true,
     "phase2a_holdout": true,
@@ -59,7 +62,9 @@
     "stationary_connector_palm_drift_bounded": true,
     "stationary_handoff_hold_6_of_6": true,
     "stationary_height_loss_bounded": true,
+    "tactile_continuous_seat_monitor": true,
     "tactile_response_map": true,
+    "terminal_contract": true,
     "timer_only_scaffold_removed": true,
     "translation_align_used": true,
     "translation_hypothesis_search": true,
@@ -69,7 +74,10 @@
     "zeroed_initialization_removed": true
   },
   "failures": [
-    "false_complete_rejected",
+    "common_seat_calibration",
+    "contact_acquisition",
+    "coupled_candidate_lookup_removed",
+    "coordinate_search",
     "axis_sweep",
     "score_readiness"
   ],
@@ -160,13 +168,14 @@
     "status": "PASS"
   },
   "summary": {
-    "a4_axis_sweep": {
+    "a5_axis_sweep": {
       "passed": 9,
       "status": "FAIL",
       "total": 17
     },
-    "failure": "Phase 2B-A4 validation gates remain unsatisfied",
-    "false_complete_count": 6,
+    "failure": "Phase 2B-A5 release-hardening gates remain unsatisfied",
+    "false_complete_count": 0,
+    "false_controller_seat_claims": 0,
     "grasp_handoffs": 6,
     "nominal_open_loop_successes": 3,
     "nominal_tactile_successes": 3,
@@ -180,6 +189,6 @@
   },
   "unit_tests": {
     "exit_code": 0,
-    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.843s\n\nOK\n"
+    "stderr_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 35.901s\n\nOK\n"
   }
 }

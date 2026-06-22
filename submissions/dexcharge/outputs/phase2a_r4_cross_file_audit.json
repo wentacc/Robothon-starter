@@ -12,8 +12,8 @@
     "seed_set": true
   },
   "comparison_sha256": "93eff7e8c05ff874df90f644dee35701269ec19772df4228c022524e5ffe341f",
-  "metrics_sha256": "7c25d4682178c878d2d997ccdf2f3d1c9640455c84d20d52da87c0c59a3d2568",
-  "raw_sha256": "40c30aba5ce9d7f9e142a444444189d51be8539ff093fcafbc91cd07c8900856",
+  "metrics_sha256": "6712e5be42b3c8be67e32386163c1559f6a53b265ea06c766f17781652cc1c96",
+  "raw_sha256": "9e9d3604f499237d0e4d90a1eebb515b4597afe08396f70f864096859f6ed2de",
   "scope": "phase2a_r4_cross_file_audit",
   "status": "PASS"
 }

@@ -1,0 +1,10 @@
+{
+  "common_seat_calibration": "FAIL",
+  "contact_acquisition": "FAIL",
+  "coordinate_search": "FAIL",
+  "passed": false,
+  "phase": "phase2b_a5_contact_calibrate",
+  "progress_estimator": "PASS",
+  "seat_monitor": "PASS",
+  "terminal_contract": "PASS"
+}
