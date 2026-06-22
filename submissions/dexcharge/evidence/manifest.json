@@ -1,0 +1,120 @@
+{
+  "artifact_hashes": {
+    "evidence/grasp_comparison.csv": "6978e75237bf827c5e29a59d0bae813ab6747bfd6b9bc8beb43b638e40de370f",
+    "evidence/insertion_comparison.csv": "a4a5bb7ff8b91fee09f94d511d47222000d5412e02826b384ebd794b40bf0f86",
+    "evidence/limitations.json": "be960af2605292e095dec3cedf0f8d524dbe396d5e2265d2d928c754b479522a",
+    "evidence/metrics.json": "94b30f049280d9b8b3bc13f1c72379632c7b79514816776165d50b179e44f54b",
+    "evidence/validation.json": "ca569ad511cb315abdbabd239bbe12fb4735c7b02aa0564b54dc9d78b6137d20",
+    "media/demo.mp4": "f9ec4b548345206a76fd64fbaac9724d7d5389f2c0ad5d6415ed8554c58d7836",
+    "media/keyframes.png": "139fa1ef8853aab79501cfc42e688f314f55a392549873c8ea11fe678683e5a9"
+  },
+  "base": "upstream/main",
+  "commands": {
+    "demo": {
+      "runtime_s": 16.16,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "evaluate": {
+      "runtime_s": 433.553,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "quick": {
+      "runtime_s": 3.752,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "setup": {
+      "runtime_s": 0.0,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "validate": {
+      "runtime_s": 0.579,
+      "status": "FIRST_SCORE_READY",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    }
+  },
+  "demo": {
+    "authoritative_linkage": "same seed-301 episode executions supply displayed bridge outcomes",
+    "duration_s": 68.0,
+    "fps": 12,
+    "keyframes_path": "media/keyframes.png",
+    "keyframes_sha256": "139fa1ef8853aab79501cfc42e688f314f55a392549873c8ea11fe678683e5a9",
+    "seed": 301,
+    "size_mb": 0.446,
+    "source_records": {
+      "grasp_tug": {
+        "continuous_tug_sample_count": 150,
+        "seed": 201,
+        "success": true,
+        "tug_survived": true
+      },
+      "open_loop": {
+        "controller": "HandHeldOpenLoopInsertionBaseline",
+        "failure_reason": "lateral_error_exceeds_threshold",
+        "hidden_randomization": {
+          "connector_x_m": 0.00046627522049984483,
+          "connector_y_m": -0.0012046340351105941,
+          "connector_yaw_deg": -1.834805763528795,
+          "seed": 301,
+          "socket_pitch_deg": 1.2806195160554352,
+          "socket_roll_deg": 1.1531563596861982,
+          "socket_y_m": -0.0005955560311154044,
+          "socket_yaw_deg": -0.9142358050187658,
+          "socket_z_m": -0.0017982846673343746
+        },
+        "metrics": {
+          "controller_claimed_seat": false,
+          "controller_terminal_state": "ATTEMPT_FINISHED",
+          "insertion_depth_m": 0.03330273,
+          "lateral_error_m": 0.00266079,
+          "minimum_active_fingers_during_insertion": 5,
+          "peak_connector_socket_force_n": 2.51404155,
+          "pitch_error_deg": -1.10628747,
+          "roll_error_deg": -1.51251257,
+          "seated_hold_s": 0.0,
+          "yaw_error_deg": 1.65032018
+        },
+        "seed": 301,
+        "success": false
+      },
+      "tactile": {
+        "controller": "HandHeldTactileInsertionController",
+        "failure_reason": "success",
+        "hidden_randomization": {
+          "connector_x_m": 0.00046627522049984483,
+          "connector_y_m": -0.0012046340351105941,
+          "connector_yaw_deg": -1.834805763528795,
+          "seed": 301,
+          "socket_pitch_deg": 1.2806195160554352,
+          "socket_roll_deg": 1.1531563596861982,
+          "socket_y_m": -0.0005955560311154044,
+          "socket_yaw_deg": -0.9142358050187658,
+          "socket_z_m": -0.0017982846673343746
+        },
+        "metrics": {
+          "controller_claimed_seat": true,
+          "controller_terminal_state": "SEAT_CONFIRMED",
+          "insertion_depth_m": 0.04018658,
+          "lateral_error_m": 0.00187277,
+          "minimum_active_fingers_during_insertion": 5,
+          "peak_connector_socket_force_n": 2.44403194,
+          "pitch_error_deg": -0.48552246,
+          "roll_error_deg": -2.24997875,
+          "seated_hold_s": 0.322,
+          "yaw_error_deg": -1.22819758
+        },
+        "seed": 301,
+        "success": true
+      }
+    },
+    "video_path": "media/demo.mp4",
+    "video_sha256": "f9ec4b548345206a76fd64fbaac9724d7d5389f2c0ad5d6415ed8554c58d7836"
+  },
+  "project": "DexCharge",
+  "release_branch": "submission/dexcharge-first-score-rc",
+  "source_snapshot": "5a306d52a25f245d7564375f40b2f7213b7851e9",
+  "upstream_main_sha": "7772a7ec2141a63c749522f2b7a74243fad9a19b"
+}

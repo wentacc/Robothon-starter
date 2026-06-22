@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "actuators_and_sensors": true,
+    "connector_free_joint": true,
+    "connector_hand_equality_count_zero": true,
+    "core_behavior_hashes": true,
+    "deterministic_and_cross_file": true,
+    "docs_consistent": true,
+    "false_controller_seat_claims_zero": true,
+    "grasp_results": true,
+    "insertion_results": true,
+    "key_integrity": true,
+    "limitations_disclosed": true,
+    "model_compiles": true,
+    "placeholder_uuid": true,
+    "public_noise_scan": true,
+    "video_decodes": true,
+    "zero_drops_and_force_violations": true
+  },
+  "core_behavior_hashes": "PASS",
+  "failure": null,
+  "limitations_disclosed": true,
+  "metrics_document_consistency": {
+    "checks": {
+      "11/16": true,
+      "13/16": true,
+      "16/16": true,
+      "20-DOF five-digit prismatic tactile prototype": true,
+      "3/8": true,
+      "307": true,
+      "4": true,
+      "7/8": true,
+      "9/17": true,
+      "no latch": true
+    },
+    "status": "PASS"
+  },
+  "public_noise_scan": {
+    "issue_count": 0,
+    "issues": [],
+    "status": "PASS"
+  },
+  "release_state": "FIRST_SCORE_READY",
+  "video": {
+    "duration_in_range": true,
+    "duration_s": 68.0,
+    "exists": true,
+    "keyframes_exists": true,
+    "nonblank_frames": true,
+    "size_mb": 0.446
+  }
+}
