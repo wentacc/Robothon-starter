@@ -214,7 +214,8 @@ def run_v20_episode(
     case: str = "nominal",
     record_telemetry: bool = False,
 ) -> dict[str, Any]:
-    config = config or load_v20_config()
+    config = json.loads(json.dumps(config or load_v20_config()))
+    config["_runtime_case"] = case
     bridge_config = bridge_config or load_bridge_config()
     perturbation = perturbation or BridgeSocketPerturbation(seed=seed)
     model = load_v20_model(perturbation)

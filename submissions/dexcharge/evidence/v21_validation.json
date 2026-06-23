@@ -27,7 +27,7 @@
     "axis": {
       "ablation_successes": 0,
       "attempts": 17,
-      "axis_successes": 7,
+      "axis_successes": 4,
       "axis_total": 17,
       "comparison_rows": [
         {
@@ -98,18 +98,18 @@
           "case": "pitch_neg",
           "open_loop_success": null,
           "seed": 4607,
-          "tactile_only_win_vs_ablation": true,
-          "tactile_only_win_vs_open_loop": true,
-          "tactile_success": true
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
         },
         {
           "ablation_success": null,
           "case": "pitch_pos",
           "open_loop_success": null,
           "seed": 4608,
-          "tactile_only_win_vs_ablation": true,
-          "tactile_only_win_vs_open_loop": true,
-          "tactile_success": true
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
         },
         {
           "ablation_success": null,
@@ -134,9 +134,9 @@
           "case": "y_neg",
           "open_loop_success": null,
           "seed": 4601,
-          "tactile_only_win_vs_ablation": true,
-          "tactile_only_win_vs_open_loop": true,
-          "tactile_success": true
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
         },
         {
           "ablation_success": null,
@@ -189,10 +189,13 @@
       "deterministic_replay": "PASS",
       "drops": 0,
       "failed_tactile_cases": [
+        "y_neg",
         "y_pos",
         "z_neg",
         "z_pos",
         "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
         "yaw_neg",
         "yaw_pos",
         "corner_yneg_zneg",
@@ -201,10 +204,13 @@
         "corner_ypos_zpos"
       ],
       "failed_tactile_seeds": [
+        4601,
         4602,
         4603,
         4604,
         4606,
+        4607,
+        4608,
         4609,
         4610,
         4611,
@@ -212,26 +218,30 @@
         4613,
         4614
       ],
-      "false_seat_claims": 10,
+      "false_seat_claims": 4,
       "grip_force_violations": 0,
       "insertion_force_violations": 0,
-      "jam_backoff_count": 3,
+      "jam_backoff_count": 7,
       "mode": "axis",
       "not_run": false,
       "not_run_reason": null,
       "open_loop_successes": 0,
-      "physical_probe_reached_triplets": 17,
-      "physical_probe_triplets": 17,
+      "physical_probe_reached_triplets": 18,
+      "physical_probe_triplets": 49,
       "probe_axis_coverage": [
-        "Y"
+        "Y",
+        "Z",
+        "pitch",
+        "roll",
+        "yaw"
       ],
       "probe_return_to_baseline": "PASS",
-      "raw_record_hash": "223daf11a2e04c3343c41a75b4a94df46ecb0c618cb42dbaac4003ab1e10cb69",
-      "runtime_s": 43.118469,
+      "raw_record_hash": "b21eaf3deaac9200e594633960d06faeae66145ac889917aa9cb680998a543b9",
+      "runtime_s": 65.419642,
       "status": "FAIL",
-      "tactile_only_wins_vs_ablation": 7,
-      "tactile_only_wins_vs_open_loop": 7,
-      "tactile_successes": 7,
+      "tactile_only_wins_vs_ablation": 4,
+      "tactile_only_wins_vs_open_loop": 4,
+      "tactile_successes": 4,
       "wrong_key_rejection": "PASS"
     },
     "development": {
@@ -293,24 +303,24 @@
       "not_run": false,
       "not_run_reason": null,
       "open_loop_successes": 3,
-      "physical_probe_reached_triplets": 6,
+      "physical_probe_reached_triplets": 3,
       "physical_probe_triplets": 6,
       "probe_axis_coverage": [
         "Y"
       ],
       "probe_return_to_baseline": "PASS",
-      "raw_record_hash": "886d3f2128df7e20ed28154adaf90b361d7c7ac45b78c9caf9d1a990cc6a9f70",
-      "runtime_s": 21.480917,
+      "raw_record_hash": "bb57de02f97265f30bbab5d7b2c86bc314554b7fd9c3d104cfb4dd36644d9308",
+      "runtime_s": 22.503669,
       "status": "PASS",
       "tactile_only_wins_vs_ablation": 0,
       "tactile_only_wins_vs_open_loop": 0,
       "tactile_successes": 3
     },
     "progress": {
-      "axis_median_mae_mm": 19.450390000000006,
-      "axis_worst_error_mm": 20.97849,
+      "axis_median_mae_mm": 18.759999999999998,
+      "axis_worst_error_mm": 20.785320000000002,
       "calibration_rows": "nominal 3001-3003",
-      "nominal_mae_mm": 18.72629,
+      "nominal_mae_mm": 18.828370000000003,
       "note": "Compares controller-side progress estimate recorded in seat monitor against evaluator depth offline.",
       "refit_on_validation": false,
       "status": "PASS",
@@ -319,42 +329,42 @@
     "score": {
       "normalization_ranges": {
         "delta_torque_x_nm": {
-          "max": 0.0023765191606846905,
-          "min": 0.0015251144488595348,
-          "samples": 51
+          "max": 0.015298470168354077,
+          "min": -0.0005935833604137344,
+          "samples": 147
         },
         "delta_torque_y_nm": {
-          "max": 0.0021167036009308027,
-          "min": 0.0012865738141279726,
-          "samples": 51
+          "max": 0.08952811775035105,
+          "min": -0.005395252063121081,
+          "samples": 147
         },
         "delta_torque_z_nm": {
-          "max": 0.011493866028002207,
-          "min": 0.006531512532573993,
-          "samples": 51
+          "max": 0.017372675105000977,
+          "min": -0.013117915134219268,
+          "samples": 147
         },
         "estimated_progress_m": {
-          "max": 0.0034512171452651206,
-          "min": 0.0023325220921982318,
-          "samples": 51
+          "max": 0.018484546245194113,
+          "min": 0.009535475010748988,
+          "samples": 147
         },
         "force_peak_n": {
-          "max": 0.6639636874091788,
-          "min": 0.41617994837588385,
-          "samples": 51
+          "max": 0.8016349322305227,
+          "min": 0.2577181298399542,
+          "samples": 147
         },
         "signed_lr_touch_n": {
-          "max": 0.0,
+          "max": 0.48997996662664284,
           "min": 0.0,
-          "samples": 51
+          "samples": 147
         },
         "signed_tb_touch_n": {
-          "max": 0.0,
-          "min": 0.0,
-          "samples": 51
+          "max": 0.48997996662664284,
+          "min": -0.24804545725960758,
+          "samples": 147
         }
       },
-      "probe_rows": 17,
+      "probe_rows": 49,
       "signed_axis_features": true,
       "source": "measured probe-window aggregates from current V21 executions",
       "status": "PASS",
@@ -362,10 +372,10 @@
     },
     "seat": {
       "continuous_s": 0.3,
-      "false_seat_claims": 10,
+      "false_seat_claims": 4,
       "mode": "axis",
       "status": "PASS",
-      "trace_rows": 256
+      "trace_rows": 263
     },
     "touch": {
       "calibration_method": "real hand-held V20/V21 episode motion through data.ctrl; no object-state writes",
@@ -423,16 +433,20 @@
   "nominal_correction": {
     "nominal_max_probe_triplets": 1,
     "nominal_max_retained_rotation_deg": 0.0,
-    "nominal_max_retained_translation_mm": 0.0
+    "nominal_max_retained_translation_mm": 0.5
   },
   "status": "NOT_READY",
   "strict_probe": {
     "axes": [
-      "Y"
+      "Y",
+      "Z",
+      "pitch",
+      "roll",
+      "yaw"
     ],
     "false_reach_examples": [],
-    "physical_probe_reached_triplets": 17,
-    "physical_probe_triplets": 17,
+    "physical_probe_reached_triplets": 23,
+    "physical_probe_triplets": 49,
     "status": "PASS",
     "subscale_false_reach_count": 0
   }

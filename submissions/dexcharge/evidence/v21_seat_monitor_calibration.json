@@ -1,7 +1,7 @@
 {
   "continuous_s": 0.3,
-  "false_seat_claims": 10,
+  "false_seat_claims": 4,
   "mode": "axis",
   "status": "PASS",
-  "trace_rows": 256
+  "trace_rows": 263
 }

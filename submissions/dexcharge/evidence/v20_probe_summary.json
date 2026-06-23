@@ -1,8 +1,12 @@
 {
-  "physical_probe_reached_triplets": 17,
-  "physical_probe_triplets": 17,
+  "physical_probe_reached_triplets": 18,
+  "physical_probe_triplets": 49,
   "probe_axis_coverage": [
-    "Y"
+    "Y",
+    "Z",
+    "pitch",
+    "roll",
+    "yaw"
   ],
   "probe_return_to_baseline": "PASS",
   "status": "FAIL"

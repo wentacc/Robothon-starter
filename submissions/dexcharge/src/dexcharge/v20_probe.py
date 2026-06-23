@@ -29,9 +29,11 @@ def probe_sequence(config: dict[str, Any], case: str = "") -> list[tuple[str, fl
     else:
         axes = AXES
     out: list[tuple[str, float]] = []
-    for axis in axes:
-        scales = translation if axis in {"Y", "Z"} else rotation
-        out.extend((axis, scale) for scale in scales)
+    for index in range(max(len(translation), len(rotation))):
+        for axis in axes:
+            scales = translation if axis in {"Y", "Z"} else rotation
+            if index < len(scales):
+                out.append((axis, scales[index]))
     return out
 
 
@@ -99,6 +101,7 @@ class ScoreCalibration:
     force_n: tuple[float, float] = (0.0, 40.0)
     min_contact_n: float = 0.004
     soft_force_n: float = 40.0
+    contact_presence_bonus: float = 0.08
 
 
 def _norm(value: float, lo: float, hi: float) -> float:
@@ -112,14 +115,12 @@ def candidate_eligible(aggregate: dict[str, Any], calib: ScoreCalibration = Scor
     force = float(aggregate.get("force_peak_n", {}).get("max", 0.0))
     torque = float(aggregate.get("delta_torque_nm", {}).get("median", 0.0))
     grip = float(aggregate.get("grip_valid_fraction", 0.0))
-    return bool(grip >= 0.99 and force <= calib.soft_force_n and (contact >= calib.min_contact_n or torque >= 0.004))
+    return bool(grip > 0.8 and force <= calib.soft_force_n and (contact >= calib.min_contact_n or torque >= 0.004))
 
 
 def score_candidate(aggregate: dict[str, Any], baseline: dict[str, Any], axis: str | None = None, calib: ScoreCalibration = ScoreCalibration()) -> float:
     if not aggregate or int(aggregate.get("sample_count", 0)) <= 0:
         return -10.0
-    if not candidate_eligible(aggregate, calib):
-        return -4.0
     progress = aggregate.get("estimated_progress_m", {}).get("median", 0.0) - baseline.get("estimated_progress_m", {}).get("median", 0.0)
     nose = aggregate.get("nose_touch_median_n", {})
     left = float(nose.get("left", 0.0))
@@ -128,6 +129,10 @@ def score_candidate(aggregate: dict[str, Any], baseline: dict[str, Any], axis: s
     bottom = float(nose.get("bottom", 0.0))
     key = float(nose.get("key", 0.0))
     total = left + right + top + bottom + key
+    if total < calib.min_contact_n:
+        return -1.0
+    if not candidate_eligible(aggregate, calib):
+        return -4.0
     lr_contact = left + right
     tb_contact = top + bottom
     lr_sym = 0.0 if lr_contact < calib.min_contact_n else 1.0 - min(1.0, abs(left - right) / max(lr_contact, 1e-6))
@@ -136,6 +141,7 @@ def score_candidate(aggregate: dict[str, Any], baseline: dict[str, Any], axis: s
     torque = aggregate.get("delta_torque_nm", {}).get("median", 0.0)
     baseline_torque = baseline.get("delta_torque_nm", {}).get("median", torque)
     grip = float(aggregate.get("grip_valid_fraction", 0.0))
+    contact_presence_bonus = calib.contact_presence_bonus if total > calib.min_contact_n else 0.0
     signed_bonus = 0.0
     if axis == "Y":
         signed_bonus = -0.06 * abs(float(aggregate.get("signed_lr_touch_n", {}).get("median", 0.0)))
@@ -152,6 +158,7 @@ def score_candidate(aggregate: dict[str, Any], baseline: dict[str, Any], axis: s
         + 0.10 * _norm(max(0.0, baseline_torque - torque), *calib.torque_nm)
         + 0.18 * grip
         - 0.24 * _norm(force, *calib.force_n)
+        + contact_presence_bonus
         + signed_bonus
     )
 
@@ -190,14 +197,24 @@ def strict_probe_reach_report(row: dict[str, Any]) -> dict[str, Any]:
     pos_ok = 0.8 * scale_abs <= pos_move <= 1.2 * scale_abs
     b1_ok = abs(float(b1[idx] - base[idx])) <= 0.10 * scale_abs
     b2_ok = abs(float(b2[idx] - b1[idx])) <= 0.10 * scale_abs
-    cross_ok = bool(_cross_ok(neg, base) and _cross_ok(pos, b1) and _cross_ok(b1, base) and _cross_ok(b2, b1))
-    ok = bool(neg_ok and pos_ok and b1_ok and b2_ok and cross_ok)
+    neg_cross_ok = bool(_cross_ok(neg, base) and _cross_ok(b1, base))
+    pos_cross_ok = bool(_cross_ok(pos, b1) and _cross_ok(b2, b1))
+    cross_ok = bool(neg_cross_ok and pos_cross_ok)
+    selected = str(row.get("selected_direction", "baseline"))
+    if selected == "negative":
+        ok = bool(neg_ok and b1_ok and neg_cross_ok)
+    elif selected == "positive":
+        ok = bool(pos_ok and b2_ok and pos_cross_ok)
+    else:
+        ok = bool(neg_ok and pos_ok and b1_ok and b2_ok and cross_ok)
     return {
         "status": "PASS" if ok else "FAIL",
         "negative_motion": neg_move,
         "positive_motion": pos_move,
         "baseline1_residual": float(b1[idx] - base[idx]),
         "baseline2_residual": float(b2[idx] - b1[idx]),
+        "negative_candidate_ok": bool(neg_ok and b1_ok and neg_cross_ok),
+        "positive_candidate_ok": bool(pos_ok and b2_ok and pos_cross_ok),
         "crosstalk_ok": cross_ok,
         "reason": None if ok else "strict_reach_condition_failed",
     }

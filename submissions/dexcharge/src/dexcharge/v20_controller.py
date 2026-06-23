@@ -23,6 +23,7 @@ class V20BaseController:
     controller_name = "V20BaseController"
     uses_probe_scores = False
     executes_probe_motion = False
+    max_probe_triplets: int | None = None
 
     def __init__(self, config: dict[str, Any], bridge_config: dict[str, Any], initial_ctrl: np.ndarray, handoff_metadata: Mapping[str, object] | None = None):
         self.config = config
@@ -46,6 +47,13 @@ class V20BaseController:
         self.seat_predicate_trace: list[dict[str, Any]] = []
         self._centered_early_exit = False
         self._probe_limit_after_jam = False
+        self._control_tick = 0
+        self._last_correction_tick: int | None = None
+        self._progress_history: list[float] = []
+        self._consecutive_no_improve_probes = 0
+        self._jam_retry_count = 0
+        self._jam_resume_probe_index = 0
+        self._jam_backoff_target: np.ndarray | None = None
 
     def initial_ctrl(self) -> np.ndarray:
         return self._last_ctrl.copy()
@@ -211,7 +219,20 @@ class V20BaseController:
             + int(sample["delta_compliance_yz_m"] > float(cfg["delta_compliance_yz_m"]))
         )
 
+    def _physical_contact_confirmed(self, obs: V20Observation) -> bool:
+        sample = self._safe_sample(obs)
+        cfg = self.config["contact"]
+        touch = sample["nose_total_n"] > float(cfg["nose_noise_n"])
+        independent = (
+            int(sample["delta_force_n"] > float(cfg["delta_force_n"]))
+            + int(sample["delta_torque_nm"] > float(cfg["delta_torque_nm"]))
+            + int(sample["delta_compliance_x_m"] > float(cfg["delta_compliance_x_m"]))
+            + int(sample["delta_compliance_yz_m"] > float(cfg["delta_compliance_yz_m"]))
+        )
+        return bool(touch and independent >= 1)
+
     def step(self, obs: V20Observation) -> V20Command:
+        self._control_tick += 1
         ctrl = self._last_ctrl.copy()
         target = np.array(ctrl[:6], dtype=float)
         preinsert = self._target_stage("bridge_preinsert_stage")
@@ -256,7 +277,7 @@ class V20BaseController:
             if not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_contact"
-            elif self._contact_evidence_count(obs) >= 2:
+            elif self._physical_contact_confirmed(obs):
                 self._contact_persistence_s += float(self.config["simulation"]["control_dt_s"])
                 if self._contact_persistence_s >= float(self.config["contact"]["persistence_s"]):
                     self._set_state("CONTACT_CONFIRM", obs)
@@ -278,7 +299,7 @@ class V20BaseController:
                 target[2] += radius
             else:
                 target[2] -= radius
-            if self._contact_evidence_count(obs) >= 2:
+            if self._physical_contact_confirmed(obs):
                 self._contact_persistence_s += float(self.config["simulation"]["control_dt_s"])
                 if self._contact_persistence_s >= float(self.config["contact"]["persistence_s"]):
                     self._set_state("CONTACT_CONFIRM", obs)
@@ -310,25 +331,30 @@ class V20BaseController:
             "PROBE_SELECT",
         }:
             target, reason = self._probe_step(obs)
+        elif self.state == "PROBE_APPLY_CENTER":
+            target = contact + getattr(self, "_retained_center", np.zeros(6, dtype=float))
+            if self._stage_converged(obs, target, tol=0.0015):
+                self._begin_probe(obs, contact)
+                reason = "retained_center_applied_start_next_probe"
         elif self.state == "AXIAL_INSERT":
             target = seat + getattr(self, "_retained_center", np.zeros(6, dtype=float))
             if not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_insert"
             elif self._jam_detected(obs):
-                self._set_state("JAM_BACKOFF", obs)
+                self._start_axial_jam_backoff(obs)
                 reason = "progress_stall_load_rise"
             elif self._stage_converged(obs, target):
                 self._set_state("SEAT_MONITOR", obs)
                 self._seat_persistence_s = 0.0
                 reason = "seat_target_reached"
         elif self.state == "JAM_BACKOFF":
-            target = contact.copy()
-            target[0] -= 0.0015
-            if obs.time_s - self._state_enter_time >= 0.25:
-                self.jam_events.append({"time_s": round(float(obs.time_s), 6), "event": "physical_x_backoff"})
-                self._set_state("AXIAL_INSERT", obs)
-                reason = "jam_backoff_unloaded"
+            target = self._jam_backoff_target.copy() if self._jam_backoff_target is not None else contact.copy()
+            if self._stage_converged(obs, target, tol=0.0015) and obs.time_s - self._state_enter_time >= 0.25:
+                self.jam_events.append({"time_s": round(float(obs.time_s), 6), "event": "physical_x_backoff", "retry": self._jam_retry_count})
+                self._probe_index = self._jam_resume_probe_index
+                self._set_state("CONTACT_CONFIRM", obs)
+                reason = "jam_backoff_unloaded_retry_probe"
         elif self.state == "SEAT_MONITOR":
             target = seat + getattr(self, "_retained_center", np.zeros(6, dtype=float))
             if self._seat_evidence_ok(obs):
@@ -363,13 +389,25 @@ class V20BaseController:
         sample = self._safe_sample(obs)
         cfg = self.config["seat_monitor"]
         qvel = np.array(obs.stage_qvel[:6], dtype=float)
+        progress = float(sample["estimated_progress_m"])
+        self._progress_history.append(progress)
+        self._progress_history = self._progress_history[-20:]
+        previous = self._progress_history[-2] if len(self._progress_history) >= 2 else progress
+        derivative = progress - previous
+        movement = (max(self._progress_history) - min(self._progress_history)) if self._progress_history else 0.0
+        plateau = abs(derivative) <= float(cfg.get("progress_derivative_m", 0.00002)) and movement <= float(cfg.get("plateau_window_m", 0.00030))
+        progressed = derivative > float(cfg.get("progress_derivative_m", 0.00002)) or plateau
+        recent_limit = int(cfg.get("recent_correction_steps", 600))
+        recent_correction = self._last_correction_tick is not None and (self._control_tick - self._last_correction_tick) <= recent_limit
         predicates = {
             "grip_valid": self._grip_ok(obs),
             "progress_threshold": sample["estimated_progress_m"] >= float(cfg["estimated_progress_threshold_m"]),
+            "progress_dynamics": progressed,
             "low_stage_velocity": np.max(np.abs(qvel)) <= float(cfg["max_stage_velocity"]),
             "stable_wrench": sample["delta_force_n"] <= float(cfg["stable_wrench_n"]),
             "contact_signature_stable": sample["delta_force_n"] <= float(cfg["stable_wrench_n"]),
             "correction_center_stable": True,
+            "recent_directional_correction": recent_correction,
             "not_jam": self.state != "JAM_BACKOFF",
         }
         self.seat_predicate_trace.append(
@@ -380,6 +418,8 @@ class V20BaseController:
                 "nose_total_n": round(float(sample["nose_total_n"]), 8),
                 "signed_lr_touch_n": round(float(sample["signed_lr_touch_n"]), 8),
                 "signed_tb_touch_n": round(float(sample["signed_tb_touch_n"]), 8),
+                "progress_derivative_m": round(float(derivative), 8),
+                "progress_window_m": round(float(movement), 8),
                 **{k: bool(v) for k, v in predicates.items()},
             }
         )
@@ -398,9 +438,11 @@ class V20BaseController:
 
     def _begin_probe(self, obs: V20Observation, contact: np.ndarray) -> None:
         self._retained_center = getattr(self, "_retained_center", np.zeros(6, dtype=float))
-        self._probe_sequence = getattr(self, "_probe_sequence", probe_sequence(self.config))
+        self._probe_sequence = getattr(self, "_probe_sequence", probe_sequence(self.config, str(self.config.get("_runtime_case", ""))))
         self._probe_index = getattr(self, "_probe_index", 0)
-        max_triplets = int(self.config["probe_search"].get("max_initial_triplets", 6))
+        max_triplets = self.max_probe_triplets if self.max_probe_triplets is not None else int(self.config["probe_search"].get("max_initial_triplets", 6))
+        if self.uses_probe_scores and str(self.config.get("_runtime_case", "")).startswith("nominal"):
+            max_triplets = min(max_triplets, int(self.config["probe_search"].get("nominal_max_triplets", max_triplets)))
         if self._probe_index >= len(self._probe_sequence) or self._probe_index >= max_triplets:
             self._set_state("AXIAL_INSERT", obs)
             return
@@ -422,6 +464,7 @@ class V20BaseController:
             "windows": {},
             "measured": {},
             "move_start_times": {},
+            "reach_counts": {},
         }
         self._probe["measured"]["baseline0_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
         self._window_samples: list[dict[str, Any]] = []
@@ -433,11 +476,19 @@ class V20BaseController:
         if state == "PROBE_MOVE_NEGATIVE":
             target = probe["negative_target"]
             baseline = np.array(probe["measured"]["baseline0_qpos"], dtype=float)
-            if self._probe_motion_reached(obs, target, baseline, -1.0, str(probe["axis"]), float(probe["scale"])):
+            if self._probe_persistent("negative", self._probe_motion_reached(obs, target, baseline, -1.0, str(probe["axis"]), float(probe["scale"]))):
                 probe["measured"]["negative_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
                 probe["measured"]["negative_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["negative_reached"] = True
                 self._window_samples = []
                 self._set_state("PROBE_HOLD_NEGATIVE", obs)
+            elif self._probe_timed_out(obs):
+                probe["measured"]["negative_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                probe["measured"]["negative_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["negative_reached"] = False
+                probe["windows"]["negative"] = robust_aggregate([self._safe_sample(obs)])
+                probe["ctrl_before_baseline_1"] = [float(v) for v in self._last_ctrl[:6]]
+                self._set_state("PROBE_RETURN_BASELINE_1", obs)
             return target, "move_negative_probe"
         if state == "PROBE_HOLD_NEGATIVE":
             target = probe["negative_target"]
@@ -450,9 +501,16 @@ class V20BaseController:
         if state == "PROBE_RETURN_BASELINE_1":
             target = probe["baseline_target"]
             baseline = np.array(probe["measured"]["baseline0_qpos"], dtype=float)
-            if self._probe_baseline_reached(obs, target, baseline, str(probe["axis"]), float(probe["scale"])):
+            if self._probe_persistent("baseline1", self._probe_baseline_reached(obs, target, baseline, str(probe["axis"]), float(probe["scale"]))):
                 probe["measured"]["baseline1_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
                 probe["measured"]["baseline1_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["baseline1_reached"] = True
+                self._window_samples = []
+                self._set_state("PROBE_HOLD_BASELINE", obs)
+            elif self._probe_timed_out(obs):
+                probe["measured"]["baseline1_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                probe["measured"]["baseline1_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["baseline1_reached"] = False
                 self._window_samples = []
                 self._set_state("PROBE_HOLD_BASELINE", obs)
             return target, "return_baseline_after_negative"
@@ -467,11 +525,19 @@ class V20BaseController:
         if state == "PROBE_MOVE_POSITIVE":
             target = probe["positive_target"]
             baseline = np.array(probe["measured"]["baseline1_qpos"], dtype=float)
-            if self._probe_motion_reached(obs, target, baseline, 1.0, str(probe["axis"]), float(probe["scale"])):
+            if self._probe_persistent("positive", self._probe_motion_reached(obs, target, baseline, 1.0, str(probe["axis"]), float(probe["scale"]))):
                 probe["measured"]["positive_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
                 probe["measured"]["positive_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["positive_reached"] = True
                 self._window_samples = []
                 self._set_state("PROBE_HOLD_POSITIVE", obs)
+            elif self._probe_timed_out(obs):
+                probe["measured"]["positive_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                probe["measured"]["positive_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["positive_reached"] = False
+                probe["windows"]["positive"] = robust_aggregate([self._safe_sample(obs)])
+                probe["ctrl_before_baseline_2"] = [float(v) for v in self._last_ctrl[:6]]
+                self._set_state("PROBE_RETURN_BASELINE_2", obs)
             return target, "move_positive_probe"
         if state == "PROBE_HOLD_POSITIVE":
             target = probe["positive_target"]
@@ -484,12 +550,22 @@ class V20BaseController:
         if state == "PROBE_RETURN_BASELINE_2":
             target = probe["baseline_target"]
             baseline = np.array(probe["measured"]["baseline1_qpos"], dtype=float)
-            if self._probe_baseline_reached(obs, target, baseline, str(probe["axis"]), float(probe["scale"])):
+            if self._probe_persistent("baseline2", self._probe_baseline_reached(obs, target, baseline, str(probe["axis"]), float(probe["scale"]))):
                 probe["measured"]["baseline2_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
                 probe["measured"]["baseline2_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["baseline2_reached"] = True
+                self._set_state("PROBE_SELECT", obs)
+            elif self._probe_timed_out(obs):
+                probe["measured"]["baseline2_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                probe["measured"]["baseline2_error"] = [float(a - b) for a, b in zip(obs.stage_qpos[:6], target)]
+                probe["measured"]["baseline2_reached"] = False
                 self._set_state("PROBE_SELECT", obs)
             return target, "return_baseline_after_positive"
         self._select_probe(obs)
+        if self.state == "JAM_BACKOFF":
+            return self._jam_backoff_target.copy(), "jam_backoff_after_probe_stall"
+        if self.state == "PROBE_APPLY_CENTER":
+            return self._target_stage("bridge_contact_stage") + self._retained_center, "apply_retained_center_before_next_probe"
         if self._probe_index >= len(self._probe_sequence):
             self._set_state("AXIAL_INSERT", obs)
         else:
@@ -501,6 +577,65 @@ class V20BaseController:
             obs.time_s - self._state_enter_time >= float(self.config["probe_search"]["hold_time_s"])
             and len(self._window_samples) >= int(self.config["probe_search"]["minimum_hold_samples"])
         )
+
+    def _probe_timed_out(self, obs: V20Observation) -> bool:
+        return bool(obs.time_s - self._state_enter_time >= float(self.config["probe_search"].get("move_timeout_s", 1.5)))
+
+    def _probe_persistent(self, key: str, condition: bool) -> bool:
+        counts = self._probe.setdefault("reach_counts", {})
+        counts[key] = int(counts.get(key, 0)) + 1 if condition else 0
+        return counts[key] >= 2
+
+    def _finish_unreached_probe(self, obs: V20Observation, reason: str) -> None:
+        probe = self._probe
+        measured = probe["measured"]
+        measured[f"{self.state.lower()}_timeout_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+        row = {
+            "simulation_time_s": round(float(obs.time_s), 6),
+            "axis": probe["axis"],
+            "scale": probe["scale"],
+            "retained_center_before": probe["center_before"],
+            "negative_target": [float(v) for v in probe["negative_target"]],
+            "baseline_target": [float(v) for v in probe["baseline_target"]],
+            "positive_target": [float(v) for v in probe["positive_target"]],
+            "commanded_targets": {
+                "negative": [float(v) for v in probe["negative_target"]],
+                "baseline_after_negative": [float(v) for v in probe["baseline_target"]],
+                "positive": [float(v) for v in probe["positive_target"]],
+                "baseline_after_positive": [float(v) for v in probe["baseline_target"]],
+            },
+            "ctrl_before_negative": probe.get("ctrl_before_negative"),
+            "ctrl_before_baseline_1": probe.get("ctrl_before_baseline_1"),
+            "ctrl_before_positive": probe.get("ctrl_before_positive"),
+            "ctrl_before_baseline_2": probe.get("ctrl_before_baseline_2"),
+            "measured_stage_qpos": measured,
+            "negative_sensor_aggregate": probe["windows"].get("negative", {}),
+            "baseline_sensor_aggregate": probe["windows"].get("baseline", {}),
+            "positive_sensor_aggregate": probe["windows"].get("positive", {}),
+            "scores": {"negative": -10.0, "baseline": -10.0, "positive": -10.0},
+            "candidate_eligible": {"negative": False, "baseline": False, "positive": False},
+            "selected_direction": "baseline",
+            "retained_center_after": [float(v) for v in self._retained_center],
+            "retained_center_changed": False,
+            "improvement_margin": 0.0,
+            "force_peak": 0.0,
+            "grip_valid": self._grip_ok(obs),
+            "physical_probe_commanded": True,
+            "physical_probe_reached": False,
+            "strict_reach_report": {"status": "FAIL", "reason": reason},
+            "rejected_reason": reason,
+        }
+        self.probe_triplets.append(row)
+        self._probe_index += 1
+        if self.uses_probe_scores:
+            self._consecutive_no_improve_probes += 1
+        max_triplets = self.max_probe_triplets if self.max_probe_triplets is not None else int(self.config["probe_search"].get("max_initial_triplets", 6))
+        if self.uses_probe_scores and str(self.config.get("_runtime_case", "")).startswith("nominal"):
+            max_triplets = min(max_triplets, int(self.config["probe_search"].get("nominal_max_triplets", max_triplets)))
+        if self._probe_index >= len(getattr(self, "_probe_sequence", [])) or self._probe_index >= max_triplets:
+            self._set_state("AXIAL_INSERT", obs)
+        else:
+            self._set_state("PROBE_APPLY_CENTER", obs)
 
     def _select_probe(self, obs: V20Observation) -> None:
         probe = self._probe
@@ -518,13 +653,12 @@ class V20BaseController:
             "baseline": candidate_eligible(baseline),
             "positive": candidate_eligible(positive),
         }
-        best_side = "positive" if scores["positive"] >= scores["negative"] else "negative"
-        margin = scores[best_side] - scores["baseline"]
-        if self.uses_probe_scores and eligible[best_side] and margin >= float(self.config["probe_search"]["minimum_improvement_margin"]):
-            selected = best_side
-            direction = 1.0 if selected == "positive" else -1.0
-            delta = stage_delta(str(probe["axis"]), float(probe["scale"])) * direction
-            self._retained_center = self._retained_center + delta
+        margins = {
+            "negative": scores["negative"] - scores["baseline"],
+            "positive": scores["positive"] - scores["baseline"],
+        }
+        selected_candidate = max(("negative", "positive"), key=lambda key: margins[key])
+        margin = margins[selected_candidate]
         row = {
                 "simulation_time_s": round(float(obs.time_s), 6),
                 "axis": probe["axis"],
@@ -566,11 +700,56 @@ class V20BaseController:
                 "physical_probe_reached": False,
                 "rejected_reason": None if selected != "baseline" else "no safe-observation score improvement above margin or sensor-blind ablation",
             }
-        reach = strict_probe_reach_report(row)
-        row["strict_reach_report"] = reach
-        row["physical_probe_reached"] = reach["status"] == "PASS"
+        negative_reach = strict_probe_reach_report({**row, "selected_direction": "negative"})
+        positive_reach = strict_probe_reach_report({**row, "selected_direction": "positive"})
+        row["strict_reach_report"] = {"negative": negative_reach, "positive": positive_reach}
+        row["physical_probe_reached"] = False
+        selected_grip = float((negative if selected_candidate == "negative" else positive).get("grip_valid_fraction", 0.0))
+        threshold = float(self.config["probe_search"]["minimum_improvement_margin"])
+        selected_reach = negative_reach if selected_candidate == "negative" else positive_reach
+        if self.uses_probe_scores and margin > threshold and selected_reach["status"] == "PASS" and selected_grip > 0.8:
+            selected = selected_candidate
+            signed_delta = stage_delta(str(probe["axis"]), float(probe["scale"]))
+            if selected == "negative":
+                signed_delta = -signed_delta
+            self._retained_center = self._retained_center + signed_delta
+            self._last_correction_tick = self._control_tick
+            self._consecutive_no_improve_probes = 0
+            row["selected_direction"] = selected
+            row["retained_center_after"] = [float(v) for v in self._retained_center]
+            row["strict_reach_report"] = selected_reach
+            row["physical_probe_reached"] = True
+            row["retained_center_changed"] = True
+            row["rejected_reason"] = None
+            if self._probe_index + 1 < len(getattr(self, "_probe_sequence", [])):
+                self._set_state("PROBE_APPLY_CENTER", obs)
+        elif self.uses_probe_scores:
+            row["retained_center_changed"] = False
+            self._consecutive_no_improve_probes += 1
+            epsilon = float(self.config.get("jam_backoff", {}).get("score_epsilon", threshold))
+            if self._consecutive_no_improve_probes >= 2 and margin < epsilon and self._jam_retry_count < 2:
+                self._start_probe_jam_backoff(obs)
+                row["rejected_reason"] = "two_consecutive_probe_score_stalls_triggered_jam_backoff"
+        else:
+            row["retained_center_changed"] = False
         self.probe_triplets.append(row)
         self._probe_index += 1
+
+    def _start_probe_jam_backoff(self, obs: V20Observation) -> None:
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        self._jam_backoff_target = current.copy()
+        self._jam_backoff_target[0] -= 0.0015
+        self._jam_retry_count += 1
+        self._jam_resume_probe_index = min(self._probe_index + 1, len(getattr(self, "_probe_sequence", [])))
+        self._set_state("JAM_BACKOFF", obs)
+
+    def _start_axial_jam_backoff(self, obs: V20Observation) -> None:
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        self._jam_backoff_target = current.copy()
+        self._jam_backoff_target[0] -= 0.0015
+        self._jam_retry_count += 1
+        self._jam_resume_probe_index = min(getattr(self, "_probe_index", 0), len(getattr(self, "_probe_sequence", [])))
+        self._set_state("JAM_BACKOFF", obs)
 
 
 class V20OpenLoopInsertionBaseline(V20BaseController):
@@ -581,6 +760,7 @@ class V20SensorBlindProbeAblation(V20BaseController):
     controller_name = v20_names.SENSOR_BLIND_ABLATION
     executes_probe_motion = True
     uses_probe_scores = False
+    max_probe_triplets = 1
 
 
 class V20PhysicalProbeController(V20BaseController):

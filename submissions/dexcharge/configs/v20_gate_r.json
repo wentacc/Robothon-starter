@@ -55,8 +55,10 @@
     "max_yaw_correction_deg": 5.0,
     "hold_time_s": 0.12,
     "minimum_hold_samples": 5,
-    "minimum_improvement_margin": 0.035,
-    "max_initial_triplets": 1
+    "minimum_improvement_margin": 0.005,
+    "max_initial_triplets": 10,
+    "nominal_max_triplets": 1,
+    "move_timeout_s": 1.5
   },
   "nominal_safe": {
     "allow_centered_early_exit": false,
@@ -68,14 +70,18 @@
   "jam_backoff": {
     "enabled": true,
     "min_compliance_x_m": 0.0015,
-    "min_force_n": 25.0
+    "min_force_n": 25.0,
+    "score_epsilon": 0.005
   },
   "seat_monitor": {
     "continuous_s": 0.30,
     "estimated_progress_threshold_m": 0.0465,
     "max_stage_velocity": 0.035,
     "max_nose_asymmetry": 0.95,
-    "stable_wrench_n": 45.0
+    "stable_wrench_n": 45.0,
+    "recent_correction_steps": 600,
+    "progress_derivative_m": 0.00002,
+    "plateau_window_m": 0.00030
   },
   "axis_gate": {
     "tactile_successes": 17,
