@@ -1,0 +1,10 @@
+{
+  "base_wip_commit": "cbed73cf46092975bfe2a6e9aaf1d6aafbfbc616",
+  "development_ran_and_failed": false,
+  "development_status": "development_not_run",
+  "official_fallback_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "official_pr_338_not_modified_by_v20": true,
+  "status": "PASS",
+  "v19_axis_tactile": "7/17",
+  "v19_physical_probe_rows": 0
+}

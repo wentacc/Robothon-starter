@@ -60,6 +60,36 @@ case "$cmd" in
   v19-validate)
     "$PY" -m dexcharge.v19_validate
     ;;
+  v20-quick)
+    "$PY" -m dexcharge.v20_evaluate quick
+    ;;
+  v20-sensor-calibrate)
+    "$PY" -m dexcharge.v20_evaluate sensor-calibrate
+    ;;
+  v20-contact-calibrate)
+    "$PY" -m dexcharge.v20_evaluate contact-calibrate
+    ;;
+  v20-axis)
+    "$PY" -m dexcharge.v20_evaluate axis
+    ;;
+  v20-development)
+    "$PY" -m dexcharge.v20_evaluate development
+    ;;
+  v20-holdout)
+    "$PY" -m dexcharge.v20_evaluate holdout
+    ;;
+  v20-validate)
+    "$PY" -m dexcharge.v20_validate
+    ;;
+  v20-all)
+    bash "$SCRIPT_DIR/run.sh" v20-quick
+    bash "$SCRIPT_DIR/run.sh" v20-sensor-calibrate
+    bash "$SCRIPT_DIR/run.sh" v20-contact-calibrate
+    bash "$SCRIPT_DIR/run.sh" v20-axis
+    bash "$SCRIPT_DIR/run.sh" v20-development || true
+    bash "$SCRIPT_DIR/run.sh" v20-holdout || true
+    bash "$SCRIPT_DIR/run.sh" v20-validate
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true
@@ -71,6 +101,6 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v19-validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all}"
+    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all}"
     ;;
 esac

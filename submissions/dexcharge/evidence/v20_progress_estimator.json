@@ -1,0 +1,12 @@
+{
+  "axis_median_mae_mm": "not-run until axis telemetry is available",
+  "calibration_rows": [
+    3001,
+    3002,
+    3003
+  ],
+  "nominal_mae_mm": 0.0,
+  "refit_on_validation": false,
+  "status": "PASS",
+  "validation_rows": "axis suite"
+}

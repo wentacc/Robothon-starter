@@ -1,0 +1,8 @@
+{
+  "connector_free_body": true,
+  "connector_hand_equality_count": 0,
+  "failure_reason": "tactile_controller_did_not_claim_seat",
+  "physical_probe_triplets": 15,
+  "status": "PASS",
+  "success": false
+}

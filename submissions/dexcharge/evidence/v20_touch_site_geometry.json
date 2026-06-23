@@ -1,0 +1,40 @@
+{
+  "collision_geometry_changed": false,
+  "friction_changed": false,
+  "key_touch_channel": true,
+  "model": "models/dexcharge_v20_gate_r.xml",
+  "socket_clearance_changed": false,
+  "status": "PASS",
+  "touch_sites": {
+    "nose_touch_bottom_site": {
+      "collision": "none; MuJoCo touch sensor site",
+      "pos": "0.040 0 -0.0072",
+      "size": "0.024 0.0064 0.0028",
+      "type": "box"
+    },
+    "nose_touch_key_site": {
+      "collision": "none; MuJoCo touch sensor site",
+      "pos": "0.035 0.0048 0.0088",
+      "size": "0.016 0.0020 0.0030",
+      "type": "box"
+    },
+    "nose_touch_left_site": {
+      "collision": "none; MuJoCo touch sensor site",
+      "pos": "0.040 0.0072 0",
+      "size": "0.024 0.0028 0.0064",
+      "type": "box"
+    },
+    "nose_touch_right_site": {
+      "collision": "none; MuJoCo touch sensor site",
+      "pos": "0.040 -0.0072 0",
+      "size": "0.024 0.0028 0.0064",
+      "type": "box"
+    },
+    "nose_touch_top_site": {
+      "collision": "none; MuJoCo touch sensor site",
+      "pos": "0.040 0 0.0072",
+      "size": "0.024 0.0064 0.0028",
+      "type": "box"
+    }
+  }
+}

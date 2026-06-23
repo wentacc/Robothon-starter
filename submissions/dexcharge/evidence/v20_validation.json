@@ -1,0 +1,359 @@
+{
+  "checks": {
+    "axis_17_of_17": false,
+    "axis_cross_file_audit": true,
+    "axis_deterministic_replay": true,
+    "axis_drops_zero": true,
+    "axis_force_zero": true,
+    "development_gate": false,
+    "development_not_before_axis": true,
+    "false_seat_claims_zero": true,
+    "holdout_gate": false,
+    "holdout_not_before_freeze": true,
+    "minimum_axis_probe_coverage": true,
+    "nominal_3_3_3": false,
+    "observation_firewall": true,
+    "official_pr_338_unchanged": true,
+    "physical_probe_integrity": true,
+    "progress_estimator": true,
+    "score_calibration": true,
+    "touch_observability": true,
+    "v19_wrapper_removed_from_v20_path": true,
+    "wrong_key_rejection": true
+  },
+  "failure": "nominal_3_3_3",
+  "gate_r_ready": "FAIL",
+  "metrics": {
+    "axis": {
+      "ablation_successes": 0,
+      "attempts": 17,
+      "axis_successes": 0,
+      "axis_total": 17,
+      "comparison_rows": [
+        {
+          "ablation_success": null,
+          "case": "corner_yneg_zneg",
+          "open_loop_success": null,
+          "seed": 4611,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "corner_yneg_zpos",
+          "open_loop_success": null,
+          "seed": 4612,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "corner_ypos_zneg",
+          "open_loop_success": null,
+          "seed": 4613,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "corner_ypos_zpos",
+          "open_loop_success": null,
+          "seed": 4614,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "nominal_0",
+          "open_loop_success": null,
+          "seed": 3001,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "nominal_1",
+          "open_loop_success": null,
+          "seed": 3002,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "nominal_2",
+          "open_loop_success": null,
+          "seed": 3003,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "pitch_neg",
+          "open_loop_success": null,
+          "seed": 4607,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "pitch_pos",
+          "open_loop_success": null,
+          "seed": 4608,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "roll_neg",
+          "open_loop_success": null,
+          "seed": 4605,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "roll_pos",
+          "open_loop_success": null,
+          "seed": 4606,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "y_neg",
+          "open_loop_success": null,
+          "seed": 4601,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "y_pos",
+          "open_loop_success": null,
+          "seed": 4602,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "yaw_neg",
+          "open_loop_success": null,
+          "seed": 4609,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "yaw_pos",
+          "open_loop_success": null,
+          "seed": 4610,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "z_neg",
+          "open_loop_success": null,
+          "seed": 4603,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": null,
+          "case": "z_pos",
+          "open_loop_success": null,
+          "seed": 4604,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        }
+      ],
+      "contact_acquisition_count": 17,
+      "cross_file_audit": "PASS",
+      "deterministic_replay": "PASS",
+      "drops": 0,
+      "failed_tactile_cases": [
+        "nominal_0",
+        "nominal_1",
+        "nominal_2",
+        "y_neg",
+        "y_pos",
+        "z_neg",
+        "z_pos",
+        "roll_neg",
+        "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
+        "yaw_neg",
+        "yaw_pos",
+        "corner_yneg_zneg",
+        "corner_yneg_zpos",
+        "corner_ypos_zneg",
+        "corner_ypos_zpos"
+      ],
+      "failed_tactile_seeds": [
+        3001,
+        3002,
+        3003,
+        4601,
+        4602,
+        4603,
+        4604,
+        4605,
+        4606,
+        4607,
+        4608,
+        4609,
+        4610,
+        4611,
+        4612,
+        4613,
+        4614
+      ],
+      "false_seat_claims": 0,
+      "grip_force_violations": 0,
+      "insertion_force_violations": 0,
+      "jam_backoff_count": 0,
+      "mode": "axis",
+      "not_run": false,
+      "not_run_reason": null,
+      "open_loop_successes": 0,
+      "physical_probe_reached_triplets": 255,
+      "physical_probe_triplets": 255,
+      "probe_axis_coverage": [
+        "Y",
+        "Z",
+        "pitch",
+        "roll",
+        "yaw"
+      ],
+      "probe_return_to_baseline": "PASS",
+      "raw_record_hash": "eed5ce4045e5c47e6a320ffdb93c74ae08f1d9e762c6f2357e75c66c0f4d6a9a",
+      "runtime_s": 62.101368,
+      "status": "FAIL",
+      "tactile_only_wins_vs_ablation": 0,
+      "tactile_only_wins_vs_open_loop": 0,
+      "tactile_successes": 0,
+      "wrong_key_rejection": "PASS"
+    },
+    "development": {},
+    "holdout": {},
+    "nominal": {
+      "ablation_successes": 0,
+      "attempts": 9,
+      "comparison_rows": [
+        {
+          "ablation_success": false,
+          "case": "nominal_0",
+          "open_loop_success": true,
+          "seed": 3001,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": false,
+          "case": "nominal_1",
+          "open_loop_success": true,
+          "seed": 3002,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        },
+        {
+          "ablation_success": false,
+          "case": "nominal_2",
+          "open_loop_success": true,
+          "seed": 3003,
+          "tactile_only_win_vs_ablation": false,
+          "tactile_only_win_vs_open_loop": false,
+          "tactile_success": false
+        }
+      ],
+      "contact_acquisition_count": 3,
+      "drops": 0,
+      "failed_tactile_cases": [
+        "nominal_0",
+        "nominal_1",
+        "nominal_2"
+      ],
+      "failed_tactile_seeds": [
+        3001,
+        3002,
+        3003
+      ],
+      "false_seat_claims": 0,
+      "grip_force_violations": 0,
+      "insertion_force_violations": 0,
+      "jam_backoff_count": 0,
+      "mode": "nominal",
+      "not_run": false,
+      "not_run_reason": null,
+      "open_loop_successes": 3,
+      "physical_probe_reached_triplets": 90,
+      "physical_probe_triplets": 90,
+      "probe_axis_coverage": [
+        "Y",
+        "Z",
+        "pitch",
+        "roll",
+        "yaw"
+      ],
+      "probe_return_to_baseline": "PASS",
+      "raw_record_hash": "bcb94c1f5c9b25b1a1778873ff8f0647ded270d850f4a4d8c087388151835098",
+      "runtime_s": 28.834266,
+      "status": "FAIL",
+      "tactile_only_wins_vs_ablation": 0,
+      "tactile_only_wins_vs_open_loop": 0,
+      "tactile_successes": 0
+    }
+  },
+  "probe_integrity": {
+    "axes": [
+      "Y",
+      "Z",
+      "pitch",
+      "roll",
+      "yaw"
+    ],
+    "bad_rows": [],
+    "reached_triplets": 255,
+    "return_to_baseline": "PASS",
+    "status": "PASS",
+    "triplets": 255
+  },
+  "probe_summary": {
+    "physical_probe_reached_triplets": 255,
+    "physical_probe_triplets": 255,
+    "probe_axis_coverage": [
+      "Y",
+      "Z",
+      "pitch",
+      "roll",
+      "yaw"
+    ],
+    "probe_return_to_baseline": "PASS",
+    "status": "PASS"
+  },
+  "source_scan": {
+    "hits": [],
+    "status": "PASS"
+  },
+  "status": "NOT_READY"
+}

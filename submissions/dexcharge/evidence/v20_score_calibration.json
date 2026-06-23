@@ -1,0 +1,28 @@
+{
+  "feature_units": {
+    "delta_torque_nm": "Nm",
+    "estimated_progress_m": "m",
+    "force_peak_n": "N",
+    "nose_touch": "N"
+  },
+  "normalization_ranges": {
+    "force_n": [
+      0.0,
+      40.0
+    ],
+    "progress_m": [
+      -0.001,
+      0.004
+    ],
+    "torque_nm": [
+      0.0,
+      0.08
+    ],
+    "touch_n": [
+      0.0,
+      0.2
+    ]
+  },
+  "status": "PASS",
+  "weights_documented_in": "src/dexcharge/v20_probe.py"
+}

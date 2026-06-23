@@ -1,0 +1,69 @@
+{
+  "ablation_successes": 0,
+  "attempts": 9,
+  "comparison_rows": [
+    {
+      "ablation_success": false,
+      "case": "nominal_0",
+      "open_loop_success": true,
+      "seed": 3001,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_success": false
+    },
+    {
+      "ablation_success": false,
+      "case": "nominal_1",
+      "open_loop_success": true,
+      "seed": 3002,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_success": false
+    },
+    {
+      "ablation_success": false,
+      "case": "nominal_2",
+      "open_loop_success": true,
+      "seed": 3003,
+      "tactile_only_win_vs_ablation": false,
+      "tactile_only_win_vs_open_loop": false,
+      "tactile_success": false
+    }
+  ],
+  "contact_acquisition_count": 3,
+  "drops": 0,
+  "failed_tactile_cases": [
+    "nominal_0",
+    "nominal_1",
+    "nominal_2"
+  ],
+  "failed_tactile_seeds": [
+    3001,
+    3002,
+    3003
+  ],
+  "false_seat_claims": 0,
+  "grip_force_violations": 0,
+  "insertion_force_violations": 0,
+  "jam_backoff_count": 0,
+  "mode": "nominal",
+  "not_run": false,
+  "not_run_reason": null,
+  "open_loop_successes": 3,
+  "physical_probe_reached_triplets": 90,
+  "physical_probe_triplets": 90,
+  "probe_axis_coverage": [
+    "Y",
+    "Z",
+    "pitch",
+    "roll",
+    "yaw"
+  ],
+  "probe_return_to_baseline": "PASS",
+  "raw_record_hash": "bcb94c1f5c9b25b1a1778873ff8f0647ded270d850f4a4d8c087388151835098",
+  "runtime_s": 28.834266,
+  "status": "FAIL",
+  "tactile_only_wins_vs_ablation": 0,
+  "tactile_only_wins_vs_open_loop": 0,
+  "tactile_successes": 0
+}

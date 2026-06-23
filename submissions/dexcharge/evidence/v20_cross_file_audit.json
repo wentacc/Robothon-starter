@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "comparison_rows_match": true,
+    "metrics_counts_match": true,
+    "no_duplicate_rows": true,
+    "probe_count_match": true
+  },
+  "status": "PASS"
+}

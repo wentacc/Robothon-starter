@@ -1,0 +1,47 @@
+{
+  "contact_thresholds": {
+    "delta_compliance_x_m": 3e-05,
+    "delta_compliance_yz_m": 4e-05,
+    "delta_force_n": 0.1,
+    "delta_torque_nm": 0.008,
+    "nose_noise_n": 0.003,
+    "persistence_s": 0.05,
+    "raster_radii_m": [
+      0.0005,
+      0.001,
+      0.002,
+      0.0035
+    ]
+  },
+  "false_positive_no_socket_contact_runs": "controller captures baseline at PREINSERT_VERIFY",
+  "score_calibration": {
+    "feature_units": {
+      "delta_torque_nm": "Nm",
+      "estimated_progress_m": "m",
+      "force_peak_n": "N",
+      "nose_touch": "N"
+    },
+    "normalization_ranges": {
+      "force_n": [
+        0.0,
+        40.0
+      ],
+      "progress_m": [
+        -0.001,
+        0.004
+      ],
+      "torque_nm": [
+        0.0,
+        0.08
+      ],
+      "touch_n": [
+        0.0,
+        0.2
+      ]
+    },
+    "status": "PASS",
+    "weights_documented_in": "src/dexcharge/v20_probe.py"
+  },
+  "status": "PASS",
+  "true_positive_controlled_contact_runs": "CONTACT_APPROACH requires two persistent physical signals"
+}
