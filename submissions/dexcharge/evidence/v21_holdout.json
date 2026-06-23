@@ -1,0 +1,8 @@
+{
+  "attempts": 0,
+  "not_run": true,
+  "not_run_reason": "V21 development gate failed or was blocked; holdout not exposed",
+  "parameter_freeze_before_holdout": "not-run",
+  "status": "FAIL",
+  "tactile_successes": 0
+}

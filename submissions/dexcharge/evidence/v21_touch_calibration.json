@@ -1,0 +1,52 @@
+{
+  "calibration_method": "real hand-held V20/V21 episode motion through data.ctrl; no object-state writes",
+  "cases": {
+    "bottom": {
+      "case": "touch_bottom",
+      "contact_pair_count": 0,
+      "expected_channel_n": 0.8188319258205895,
+      "opposite_channel_n": 0.0,
+      "peak_force_n": 5.53082966,
+      "physical_stage_motion": true,
+      "status": "FAIL"
+    },
+    "key": {
+      "case": "touch_key",
+      "contact_pair_count": 0,
+      "expected_channel_n": 0.0,
+      "opposite_channel_n": 1.1044854256709271,
+      "peak_force_n": 4.80515969,
+      "physical_stage_motion": true,
+      "status": "FAIL"
+    },
+    "left": {
+      "case": "touch_left",
+      "contact_pair_count": 0,
+      "expected_channel_n": 1.0922521437561215,
+      "opposite_channel_n": 0.0,
+      "peak_force_n": 3.98213279,
+      "physical_stage_motion": true,
+      "status": "FAIL"
+    },
+    "right": {
+      "case": "touch_right",
+      "contact_pair_count": 0,
+      "expected_channel_n": 0.0,
+      "opposite_channel_n": 0.16610675463516825,
+      "peak_force_n": 2.10460966,
+      "physical_stage_motion": true,
+      "status": "FAIL"
+    },
+    "top": {
+      "case": "touch_top",
+      "contact_pair_count": 0,
+      "expected_channel_n": 1.390274814586233,
+      "opposite_channel_n": 0.0,
+      "peak_force_n": 4.50205414,
+      "physical_stage_motion": true,
+      "status": "FAIL"
+    }
+  },
+  "record_hash": "f9e045ca45cb913fced10d016e73f1a5d38b16a1b5a1783b2e5f87aef6fe6c77",
+  "status": "FAIL"
+}

@@ -55,7 +55,20 @@
     "max_yaw_correction_deg": 5.0,
     "hold_time_s": 0.12,
     "minimum_hold_samples": 5,
-    "minimum_improvement_margin": 0.035
+    "minimum_improvement_margin": 0.035,
+    "max_initial_triplets": 1
+  },
+  "nominal_safe": {
+    "allow_centered_early_exit": false,
+    "max_centered_force_n": 20.0,
+    "max_lr_touch_diff_n": 0.060,
+    "max_tb_touch_diff_n": 0.060,
+    "max_torque_nm": 0.080
+  },
+  "jam_backoff": {
+    "enabled": true,
+    "min_compliance_x_m": 0.0015,
+    "min_force_n": 25.0
   },
   "seat_monitor": {
     "continuous_s": 0.30,

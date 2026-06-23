@@ -9,6 +9,7 @@ from typing import Any
 from .config import PROJECT_ROOT
 from .v20_episode import EVIDENCE_DIR, OUTPUT_DIR, read_jsonl
 from .v20_observation import firewall_report
+from .v20_probe import strict_probe_reach_report
 
 
 V20_FILES = [
@@ -56,7 +57,8 @@ def _probe_integrity(rows: list[dict[str, Any]]) -> dict[str, Any]:
         axis = str(row.get("axis"))
         axes.add(axis)
         physical = bool(row.get("physical_probe_commanded"))
-        row_reached = bool(row.get("physical_probe_reached"))
+        recomputed = strict_probe_reach_report(row)
+        row_reached = bool(row.get("physical_probe_reached")) and recomputed["status"] == "PASS"
         reached += int(physical and row_reached)
         measured = row.get("measured_stage_qpos", {})
         has_return = "baseline1_qpos" in measured and "baseline2_qpos" in measured
@@ -86,6 +88,7 @@ def _probe_integrity(rows: list[dict[str, Any]]) -> dict[str, Any]:
                     "has_return": has_return,
                     "axis_only": axis_only,
                     "safe_aggregates": no_forbidden,
+                    "strict_reach_report": recomputed,
                 }
             )
     return {

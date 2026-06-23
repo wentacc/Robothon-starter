@@ -1,0 +1,4 @@
+case,seed,open_loop_success,ablation_success,tactile_success,tactile_only_win_vs_open_loop,tactile_only_win_vs_ablation
+nominal_0,3001,True,True,True,False,False
+nominal_1,3002,True,True,True,False,False
+nominal_2,3003,True,True,True,False,False

@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "case": "z_neg",
+      "checks": [
+        {
+          "min_x_after": 0.09148945,
+          "retraction_m": -0.0013004300000000052,
+          "start_time_s": 11.4,
+          "x_before": 0.09018902
+        }
+      ],
+      "events": [
+        {
+          "event": "physical_x_backoff",
+          "time_s": 11.66
+        }
+      ],
+      "seed": 4603
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "checks": [
+        {
+          "min_x_after": 0.0899881,
+          "retraction_m": -0.0003261700000000006,
+          "start_time_s": 11.36,
+          "x_before": 0.08966193
+        },
+        {
+          "min_x_after": 0.09159335,
+          "retraction_m": -0.00013058999999999987,
+          "start_time_s": 11.94,
+          "x_before": 0.09146276
+        }
+      ],
+      "events": [
+        {
+          "event": "physical_x_backoff",
+          "time_s": 11.62
+        },
+        {
+          "event": "physical_x_backoff",
+          "time_s": 12.2
+        }
+      ],
+      "seed": 4611
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "checks": [
+        {
+          "min_x_after": 0.09430297,
+          "retraction_m": -0.00019921000000000522,
+          "start_time_s": 11.5,
+          "x_before": 0.09410376
+        }
+      ],
+      "events": [
+        {
+          "event": "physical_x_backoff",
+          "time_s": 11.76
+        }
+      ],
+      "seed": 4612
+    }
+  ],
+  "required_retraction_m": 0.0012,
+  "status": "FAIL"
+}

@@ -1,0 +1,44 @@
+{
+  "normalization_ranges": {
+    "delta_torque_x_nm": {
+      "max": 0.0023765191606846905,
+      "min": 0.0015251144488595348,
+      "samples": 51
+    },
+    "delta_torque_y_nm": {
+      "max": 0.0021167036009308027,
+      "min": 0.0012865738141279726,
+      "samples": 51
+    },
+    "delta_torque_z_nm": {
+      "max": 0.011493866028002207,
+      "min": 0.006531512532573993,
+      "samples": 51
+    },
+    "estimated_progress_m": {
+      "max": 0.0034512171452651206,
+      "min": 0.0023325220921982318,
+      "samples": 51
+    },
+    "force_peak_n": {
+      "max": 0.6639636874091788,
+      "min": 0.41617994837588385,
+      "samples": 51
+    },
+    "signed_lr_touch_n": {
+      "max": 0.0,
+      "min": 0.0,
+      "samples": 51
+    },
+    "signed_tb_touch_n": {
+      "max": 0.0,
+      "min": 0.0,
+      "samples": 51
+    }
+  },
+  "probe_rows": 17,
+  "signed_axis_features": true,
+  "source": "measured probe-window aggregates from current V21 executions",
+  "status": "PASS",
+  "zero_contact_symmetry_bug_removed": true
+}

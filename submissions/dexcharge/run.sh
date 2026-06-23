@@ -90,6 +90,38 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v20-holdout || true
     bash "$SCRIPT_DIR/run.sh" v20-validate
     ;;
+  v21-touch-calibrate)
+    "$PY" -m dexcharge.v21_evaluate touch-calibrate
+    ;;
+  v21-score-calibrate)
+    "$PY" -m dexcharge.v21_evaluate score-calibrate
+    ;;
+  v21-nominal)
+    "$PY" -m dexcharge.v21_evaluate nominal
+    ;;
+  v21-axis)
+    "$PY" -m dexcharge.v21_evaluate axis
+    ;;
+  v21-development)
+    "$PY" -m dexcharge.v21_evaluate development
+    ;;
+  v21-holdout)
+    "$PY" -m dexcharge.v21_evaluate holdout
+    ;;
+  v21-validate)
+    "$PY" -m dexcharge.v21_validate
+    ;;
+  v21-all)
+    bash "$SCRIPT_DIR/run.sh" v21-touch-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v21-score-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v21-nominal
+    bash "$SCRIPT_DIR/run.sh" v21-validate || true
+    bash "$SCRIPT_DIR/run.sh" v21-axis || true
+    bash "$SCRIPT_DIR/run.sh" v21-validate || true
+    bash "$SCRIPT_DIR/run.sh" v21-development || true
+    bash "$SCRIPT_DIR/run.sh" v21-holdout || true
+    bash "$SCRIPT_DIR/run.sh" v21-validate
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true
@@ -101,6 +133,6 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v19-validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all}"
+    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all}"
     ;;
 esac

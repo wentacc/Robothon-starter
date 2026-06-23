@@ -245,7 +245,7 @@
       ],
       "probe_return_to_baseline": "PASS",
       "raw_record_hash": "eed5ce4045e5c47e6a320ffdb93c74ae08f1d9e762c6f2357e75c66c0f4d6a9a",
-      "runtime_s": 62.101368,
+      "runtime_s": 62.930985,
       "status": "FAIL",
       "tactile_only_wins_vs_ablation": 0,
       "tactile_only_wins_vs_open_loop": 0,
