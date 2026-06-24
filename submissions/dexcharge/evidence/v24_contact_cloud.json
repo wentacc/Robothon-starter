@@ -1,0 +1,121 @@
+{
+  "record_hash": "050fda324707c7b2f0e085e62b77d3f4ee393eb2241760504ca110e9f260db2b",
+  "rows": [
+    {
+      "case": "touch_left",
+      "connector_local_normals": [
+        [
+          -0.48695649,
+          -0.87342624,
+          -0.0
+        ]
+      ],
+      "connector_local_points": [
+        [
+          0.0489592,
+          0.00612682,
+          0.00025582
+        ]
+      ],
+      "contact_count": 1,
+      "direction": "left",
+      "nose_touch": {
+        "bottom": 0.0,
+        "key": 0.0,
+        "left": 1.6536000650940839,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "peak_force_n": 1.65360007,
+      "time_s": 7.662
+    },
+    {
+      "case": "touch_right",
+      "connector_local_normals": [],
+      "connector_local_points": [],
+      "contact_count": 0,
+      "direction": "right",
+      "nose_touch": {
+        "bottom": 0.0,
+        "key": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "peak_force_n": 0.0,
+      "time_s": 0.002
+    },
+    {
+      "case": "touch_top",
+      "connector_local_normals": [
+        [
+          -0.26859883,
+          -0.52048692,
+          0.8105233
+        ]
+      ],
+      "connector_local_points": [
+        [
+          0.05223398,
+          0.00577197,
+          0.00478202
+        ]
+      ],
+      "contact_count": 1,
+      "direction": "top",
+      "nose_touch": {
+        "bottom": 0.0,
+        "key": 0.0,
+        "left": 0.610727728811348,
+        "right": 0.0,
+        "top": 0.610727728811348
+      },
+      "peak_force_n": 0.61072773,
+      "time_s": 8.102
+    },
+    {
+      "case": "touch_bottom",
+      "connector_local_normals": [
+        [
+          -0.27687974,
+          -0.47461327,
+          -0.83551174
+        ]
+      ],
+      "connector_local_points": [
+        [
+          0.05307989,
+          0.00579941,
+          -0.00501506
+        ]
+      ],
+      "contact_count": 1,
+      "direction": "bottom",
+      "nose_touch": {
+        "bottom": 0.8264177167828634,
+        "key": 0.0,
+        "left": 0.8264177167828634,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "peak_force_n": 0.82641772,
+      "time_s": 7.902
+    },
+    {
+      "case": "touch_key",
+      "connector_local_normals": [],
+      "connector_local_points": [],
+      "contact_count": 0,
+      "direction": "key",
+      "nose_touch": {
+        "bottom": 0.0,
+        "key": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "top": 0.0
+      },
+      "peak_force_n": 0.0,
+      "time_s": 0.002
+    }
+  ]
+}

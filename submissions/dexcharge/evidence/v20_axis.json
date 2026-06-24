@@ -1,7 +1,7 @@
 {
   "ablation_successes": 0,
   "attempts": 17,
-  "axis_successes": 4,
+  "axis_successes": 6,
   "axis_total": 17,
   "comparison_rows": [
     {
@@ -72,18 +72,18 @@
       "case": "pitch_neg",
       "open_loop_success": null,
       "seed": 4607,
-      "tactile_only_win_vs_ablation": false,
-      "tactile_only_win_vs_open_loop": false,
-      "tactile_success": false
+      "tactile_only_win_vs_ablation": true,
+      "tactile_only_win_vs_open_loop": true,
+      "tactile_success": true
     },
     {
       "ablation_success": null,
       "case": "pitch_pos",
       "open_loop_success": null,
       "seed": 4608,
-      "tactile_only_win_vs_ablation": false,
-      "tactile_only_win_vs_open_loop": false,
-      "tactile_success": false
+      "tactile_only_win_vs_ablation": true,
+      "tactile_only_win_vs_open_loop": true,
+      "tactile_success": true
     },
     {
       "ablation_success": null,
@@ -168,8 +168,6 @@
     "z_neg",
     "z_pos",
     "roll_pos",
-    "pitch_neg",
-    "pitch_pos",
     "yaw_neg",
     "yaw_pos",
     "corner_yneg_zneg",
@@ -183,8 +181,6 @@
     4603,
     4604,
     4606,
-    4607,
-    4608,
     4609,
     4610,
     4611,
@@ -192,28 +188,29 @@
     4613,
     4614
   ],
-  "false_seat_claims": 4,
+  "false_seat_claims": 7,
   "grip_force_violations": 0,
   "insertion_force_violations": 0,
-  "jam_backoff_count": 10,
+  "jam_backoff_count": 4,
   "mode": "axis",
   "not_run": false,
   "not_run_reason": null,
   "open_loop_successes": 0,
-  "physical_probe_reached_triplets": 17,
-  "physical_probe_triplets": 49,
+  "physical_probe_reached_triplets": 8,
+  "physical_probe_triplets": 17,
   "probe_axis_coverage": [
     "Y",
+    "Z",
     "pitch",
     "roll",
     "yaw"
   ],
   "probe_return_to_baseline": "PASS",
-  "raw_record_hash": "8109ad76048f0216bf020a7a57cc990e3313ddca1b530c283dff19e1370d1950",
-  "runtime_s": 65.743215,
+  "raw_record_hash": "c7d7a157aa0383e4a469910f4ffd6e37a5ff0858505cbff302cc3942e479481b",
+  "runtime_s": 48.790659,
   "status": "FAIL",
-  "tactile_only_wins_vs_ablation": 4,
-  "tactile_only_wins_vs_open_loop": 4,
-  "tactile_successes": 4,
+  "tactile_only_wins_vs_ablation": 6,
+  "tactile_only_wins_vs_open_loop": 6,
+  "tactile_successes": 6,
   "wrong_key_rejection": "PASS"
 }

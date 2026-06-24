@@ -1,0 +1,9 @@
+{
+  "axis_false_seat_claims": 7,
+  "base_commit": "677490d93484d553abf66532d88bfbb03ad0bd2f",
+  "physical_probe_triplets": 17,
+  "retained_center_changes": 17,
+  "selected_trace_rows": 8,
+  "status": "PASS",
+  "v23_axis_tactile": "6/17"
+}

@@ -1,0 +1,6 @@
+{
+  "backoff_requires_physical_x_retraction_m": 0.0012,
+  "jam_rows": 4,
+  "method": "uses controller jam events from physical V20/V24 episodes; no PASS from state-name presence alone",
+  "status": "PASS"
+}

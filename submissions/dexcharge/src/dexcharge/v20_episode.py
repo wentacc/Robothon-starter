@@ -23,6 +23,7 @@ from .hand_sensors import (
     contact_audit,
     finite_state,
     fingertip_touches,
+    frame_mat,
     frame_pos,
     palm_touch,
     sensor_values,
@@ -114,6 +115,29 @@ def nose_touches(model: mujoco.MjModel, data: mujoco.MjData) -> dict[str, float]
         except KeyError:
             values[channel] = 0.0
     return values
+
+
+def connector_local_contact_cloud(model: mujoco.MjModel, data: mujoco.MjData) -> dict[str, Any]:
+    contacts = connector_socket_contacts(model, data)
+    connector_pos = frame_pos(model, data, "connector_frame")
+    connector_mat = frame_mat(model, data, "connector_frame")
+    rows: list[dict[str, Any]] = []
+    for pair in contacts["pairs"]:
+        point = np.array(pair.get("point", [0.0, 0.0, 0.0]), dtype=float)
+        normal = np.array(pair.get("normal", [0.0, 0.0, 0.0]), dtype=float)
+        rows.append(
+            {
+                **pair,
+                "connector_local_point": [round(float(v), 8) for v in connector_mat.T @ (point - connector_pos)],
+                "connector_local_normal": [round(float(v), 8) for v in connector_mat.T @ normal],
+            }
+        )
+    return {
+        "contact_count": contacts["contact_count"],
+        "total_force_n": contacts["total_force_n"],
+        "peak_force_n": contacts["peak_force_n"],
+        "pairs": rows,
+    }
 
 
 def make_v20_observation(
@@ -215,7 +239,6 @@ def run_v20_episode(
     record_telemetry: bool = False,
 ) -> dict[str, Any]:
     config = json.loads(json.dumps(config or load_v20_config()))
-    config["_runtime_case"] = case
     bridge_config = bridge_config or load_bridge_config()
     perturbation = perturbation or BridgeSocketPerturbation(seed=seed)
     model = load_v20_model(perturbation)
@@ -314,7 +337,8 @@ def run_v20_episode(
             and abs(pose_metrics["yaw_error_deg"]) <= bridge_config["success"]["max_yaw_error_deg"]
         )
         seated_hold = seated_hold + dt if seat_ok and last_state in {"SEAT_MONITOR", "SEAT_CONFIRMED", "ATTEMPT_FINISHED"} else 0.0
-        if record_telemetry and step % (control_steps * 5) == 0:
+        if record_telemetry and step % control_steps == 0:
+            contact_cloud = connector_local_contact_cloud(model, data)
             telemetry.append(
                 {
                     "time_s": round(float(data.time), 6),
@@ -324,7 +348,7 @@ def run_v20_episode(
                     "nose_touch": nose_touches(model, data),
                     "active_fingers": active,
                     "pose_metrics": pose_metrics,
-                    "connector_socket_contacts": connector_socket_contacts(model, data),
+                    "connector_socket_contacts": contact_cloud,
                 }
             )
         if last_state in v20_names.TERMINAL_STATES and float(data.time) > 4.2:
@@ -381,6 +405,7 @@ def run_v20_episode(
         "seat_predicate_trace": list(getattr(controller_obj, "seat_predicate_trace", [])) if controller_obj is not None else [],
         "jam_events": list(getattr(controller_obj, "jam_events", [])) if controller_obj is not None else [],
         "policy_updates": list(getattr(controller_obj, "policy_updates", [])) if controller_obj is not None else [],
+        "candidate_acceptance_rows": list(getattr(controller_obj, "candidate_acceptance_rows", [])) if controller_obj is not None else [],
         "policy_update_count": len(getattr(controller_obj, "policy_updates", [])) if controller_obj is not None else 0,
         "policy_state_final": {
             "axis_weights": {axis: round(float(value), 8) for axis, value in getattr(getattr(controller_obj, "_policy", None), "axis_weights", {}).items()},

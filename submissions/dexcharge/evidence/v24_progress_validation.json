@@ -1,0 +1,28 @@
+{
+  "axis_median_mae_mm": 0.4336799999999988,
+  "axis_worst_error_mm": 10.694259999999996,
+  "calibration_rows": [
+    {
+      "case": "nominal_0",
+      "error_mm": 0.40699999999999764,
+      "estimated_m": 0.03358969,
+      "true_depth_m": 0.03318269
+    },
+    {
+      "case": "nominal_1",
+      "error_mm": 0.40699999999999764,
+      "estimated_m": 0.03358969,
+      "true_depth_m": 0.03318269
+    },
+    {
+      "case": "nominal_2",
+      "error_mm": 0.40699999999999764,
+      "estimated_m": 0.03358969,
+      "true_depth_m": 0.03318269
+    }
+  ],
+  "estimator": "contact-referenced stage/compliance X with offline nominal offset",
+  "nominal_mae_mm": 0.40699999999999764,
+  "refit_on_axis": false,
+  "status": "PASS"
+}

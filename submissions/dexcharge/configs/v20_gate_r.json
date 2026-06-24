@@ -60,8 +60,16 @@
     "nominal_max_triplets": 1,
     "move_timeout_s": 1.5
   },
+  "candidate_acceptance": {
+    "beta": 0.75,
+    "retention_margin": 0.005,
+    "verification_hold_s": 0.12
+  },
+  "progress_estimator": {
+    "contact_depth_offset_m": 0.0
+  },
   "nominal_safe": {
-    "allow_centered_early_exit": false,
+    "allow_centered_early_exit": true,
     "max_centered_force_n": 20.0,
     "max_lr_touch_diff_n": 0.060,
     "max_tb_touch_diff_n": 0.060,
@@ -87,7 +95,7 @@
   },
   "seat_monitor": {
     "continuous_s": 0.30,
-    "estimated_progress_threshold_m": 0.0465,
+    "estimated_progress_threshold_m": 0.0300,
     "max_stage_velocity": 0.035,
     "max_nose_asymmetry": 0.95,
     "stable_wrench_n": 45.0,

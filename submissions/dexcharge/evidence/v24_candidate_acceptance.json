@@ -1,0 +1,11 @@
+{
+  "candidate_eligibility_enforced": true,
+  "candidate_must_beat_baseline": true,
+  "candidate_scale_used_in_update": true,
+  "center_apply_and_verify": true,
+  "commits": 4,
+  "mode": "axis",
+  "rollbacks": 4,
+  "rows": 17,
+  "status": "PASS"
+}

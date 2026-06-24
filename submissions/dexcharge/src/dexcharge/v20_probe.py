@@ -11,26 +11,16 @@ AXES = ("Y", "Z", "roll", "pitch", "yaw")
 AXIS_INDEX = {"Y": 1, "Z": 2, "roll": 3, "pitch": 4, "yaw": 5}
 
 
-def probe_sequence(config: dict[str, Any], case: str = "") -> list[tuple[str, float]]:
+def probe_sequence(config: dict[str, Any], axes: tuple[str, ...] | list[str] | None = None) -> list[tuple[str, float]]:
     translation = [float(v) for v in config["probe_search"]["translation_scales_m"]]
     rotation = [float(v) for v in config["probe_search"]["rotation_scales_deg"]]
-    if case.startswith("y_"):
-        axes = ("Y",)
-    elif case.startswith("z_"):
-        axes = ("Z",)
-    elif case.startswith("roll_"):
-        axes = ("roll",)
-    elif case.startswith("pitch_"):
-        axes = ("pitch",)
-    elif case.startswith("yaw_"):
-        axes = ("yaw",)
-    elif case.startswith("corner_"):
-        axes = ("Y", "Z")
-    else:
-        axes = AXES
+    selected_axes = tuple(axes) if axes is not None else AXES
+    selected_axes = tuple(axis for axis in selected_axes if axis in AXES)
+    if not selected_axes:
+        selected_axes = AXES
     out: list[tuple[str, float]] = []
     for index in range(max(len(translation), len(rotation))):
-        for axis in axes:
+        for axis in selected_axes:
             scales = translation if axis in {"Y", "Z"} else rotation
             if index < len(scales):
                 out.append((axis, scales[index]))

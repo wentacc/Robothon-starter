@@ -1,8 +1,9 @@
 {
-  "physical_probe_reached_triplets": 17,
-  "physical_probe_triplets": 49,
+  "physical_probe_reached_triplets": 8,
+  "physical_probe_triplets": 17,
   "probe_axis_coverage": [
     "Y",
+    "Z",
     "pitch",
     "roll",
     "yaw"

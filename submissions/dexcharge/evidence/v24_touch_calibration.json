@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "bottom": {
+      "case": "touch_bottom",
+      "contact_pair_count_at_sensor_peak": 1,
+      "expected_sensor_n": 0.8264177167828634,
+      "max_step_time_s": 7.902,
+      "opposite_sensor_n": 0.0,
+      "peak_force_at_sensor_peak_n": 0.82641772,
+      "status": "PASS"
+    },
+    "key": {
+      "case": "touch_key",
+      "contact_pair_count_at_sensor_peak": 0,
+      "expected_sensor_n": 0.0,
+      "max_step_time_s": 0.002,
+      "opposite_sensor_n": 0.0,
+      "peak_force_at_sensor_peak_n": 0.0,
+      "status": "FAIL"
+    },
+    "left": {
+      "case": "touch_left",
+      "contact_pair_count_at_sensor_peak": 1,
+      "expected_sensor_n": 1.6536000650940839,
+      "max_step_time_s": 7.662,
+      "opposite_sensor_n": 0.0,
+      "peak_force_at_sensor_peak_n": 1.65360007,
+      "status": "PASS"
+    },
+    "right": {
+      "case": "touch_right",
+      "contact_pair_count_at_sensor_peak": 0,
+      "expected_sensor_n": 0.0,
+      "max_step_time_s": 0.002,
+      "opposite_sensor_n": 0.0,
+      "peak_force_at_sensor_peak_n": 0.0,
+      "status": "FAIL"
+    },
+    "top": {
+      "case": "touch_top",
+      "contact_pair_count_at_sensor_peak": 1,
+      "expected_sensor_n": 0.610727728811348,
+      "max_step_time_s": 8.102,
+      "opposite_sensor_n": 0.0,
+      "peak_force_at_sensor_peak_n": 0.61072773,
+      "status": "PASS"
+    }
+  },
+  "method": "same telemetry step for touch values and connector/socket contact cloud",
+  "status": "FAIL",
+  "touch_contact_pair_synchronization": "FAIL",
+  "touch_site_overlap_count": 0
+}

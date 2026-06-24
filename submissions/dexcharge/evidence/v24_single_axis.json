@@ -1,0 +1,14 @@
+{
+  "failed_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "yaw_neg",
+    "yaw_pos"
+  ],
+  "status": "FAIL",
+  "successes": 3,
+  "total": 10
+}

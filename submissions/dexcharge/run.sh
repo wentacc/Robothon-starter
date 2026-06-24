@@ -122,6 +122,40 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v21-holdout || true
     bash "$SCRIPT_DIR/run.sh" v21-validate
     ;;
+  v24-touch-calibrate)
+    "$PY" -m dexcharge.v24_evaluate touch-calibrate
+    ;;
+  v24-progress-calibrate)
+    "$PY" -m dexcharge.v24_evaluate progress-calibrate
+    ;;
+  v24-jam-calibrate)
+    "$PY" -m dexcharge.v24_evaluate jam-calibrate
+    ;;
+  v24-nominal)
+    "$PY" -m dexcharge.v24_evaluate nominal
+    ;;
+  v24-single-axis)
+    "$PY" -m dexcharge.v24_evaluate single-axis
+    ;;
+  v24-corners)
+    "$PY" -m dexcharge.v24_evaluate corners
+    ;;
+  v24-axis)
+    "$PY" -m dexcharge.v24_evaluate axis
+    ;;
+  v24-development)
+    "$PY" -m dexcharge.v24_evaluate development
+    ;;
+  v24-validate)
+    "$PY" -m dexcharge.v24_validate
+    ;;
+  v24-all)
+    bash "$SCRIPT_DIR/run.sh" v24-touch-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v24-progress-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v24-jam-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v24-nominal || true
+    bash "$SCRIPT_DIR/run.sh" v24-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true
@@ -133,6 +167,6 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v19-validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all}"
+    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all|v24-touch-calibrate|v24-progress-calibrate|v24-jam-calibrate|v24-nominal|v24-single-axis|v24-corners|v24-axis|v24-development|v24-validate|v24-all}"
     ;;
 esac
