@@ -1,0 +1,1235 @@
+{
+  "record_hash": "5192260259c5f2bae4a84052b101728dc7053ccc71ad16fe46d2dfdf21d4066d",
+  "rows": [
+    {
+      "case": "cal_left_0",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.48579189,
+                -0.8740745,
+                -0.0
+              ],
+              "connector_local_point": [
+                0.04899563,
+                0.00619213,
+                3.052e-05
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39437119,
+                -0.91892316,
+                0.00718248
+              ],
+              "normal_force_n": 2.28219455,
+              "point": [
+                0.12829277,
+                0.0150578,
+                0.1550143
+              ]
+            }
+          ],
+          "peak_force_n": 2.28219455,
+          "total_force_n": 2.28219455
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 2.2821945538720247,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "left_contact",
+        "seat_touch": {
+          "lower_left": 1.3926588716393156,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08223304,
+          -0.00201854,
+          0.05667404,
+          7.435e-05,
+          0.03726961,
+          0.20889188
+        ],
+        "stage_qvel": [
+          0.03124313,
+          -0.00592507,
+          -1.352e-05,
+          0.0005337,
+          -0.00055974,
+          -0.00162725
+        ],
+        "state": "left_contact",
+        "time_s": 7.38
+      },
+      "mode": "left",
+      "repetition": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_left_1",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.48579189,
+                -0.8740745,
+                -0.0
+              ],
+              "connector_local_point": [
+                0.04899563,
+                0.00619213,
+                3.052e-05
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39437119,
+                -0.91892316,
+                0.00718248
+              ],
+              "normal_force_n": 2.28219455,
+              "point": [
+                0.12829277,
+                0.0150578,
+                0.1550143
+              ]
+            }
+          ],
+          "peak_force_n": 2.28219455,
+          "total_force_n": 2.28219455
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 2.2821945538720247,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "left_contact",
+        "seat_touch": {
+          "lower_left": 1.3926588716393156,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08223304,
+          -0.00201854,
+          0.05667404,
+          7.435e-05,
+          0.03726961,
+          0.20889188
+        ],
+        "stage_qvel": [
+          0.03124313,
+          -0.00592507,
+          -1.352e-05,
+          0.0005337,
+          -0.00055974,
+          -0.00162725
+        ],
+        "state": "left_contact",
+        "time_s": 7.38
+      },
+      "mode": "left",
+      "repetition": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_left_2",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.48579189,
+                -0.8740745,
+                -0.0
+              ],
+              "connector_local_point": [
+                0.04899563,
+                0.00619213,
+                3.052e-05
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39437119,
+                -0.91892316,
+                0.00718248
+              ],
+              "normal_force_n": 2.28219455,
+              "point": [
+                0.12829277,
+                0.0150578,
+                0.1550143
+              ]
+            }
+          ],
+          "peak_force_n": 2.28219455,
+          "total_force_n": 2.28219455
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 2.2821945538720247,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "left_contact",
+        "seat_touch": {
+          "lower_left": 1.3926588716393156,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08223304,
+          -0.00201854,
+          0.05667404,
+          7.435e-05,
+          0.03726961,
+          0.20889188
+        ],
+        "stage_qvel": [
+          0.03124313,
+          -0.00592507,
+          -1.352e-05,
+          0.0005337,
+          -0.00055974,
+          -0.00162725
+        ],
+        "state": "left_contact",
+        "time_s": 7.38
+      },
+      "mode": "left",
+      "repetition": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_right_0",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.61756284,
+                0.78652155,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04899905,
+                -0.00619879,
+                -0.0003109
+              ],
+              "geom1": "socket_right_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39427005,
+                0.91868749,
+                -0.02375761
+              ],
+              "normal_force_n": 2.64047731,
+              "point": [
+                0.12655512,
+                -0.01579597,
+                0.15495252
+              ]
+            }
+          ],
+          "peak_force_n": 2.64047731,
+          "total_force_n": 2.64047731
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 0.0,
+          "right": 2.6404773090350804,
+          "top": 0.0
+        },
+        "phase": "right_contact",
+        "seat_touch": {
+          "lower_left": 1.7655117741609425,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08236951,
+          0.00293058,
+          0.05666284,
+          -0.00091162,
+          0.03776025,
+          -0.17868681
+        ],
+        "stage_qvel": [
+          0.02179051,
+          0.00344067,
+          -4e-08,
+          6.226e-05,
+          0.00091775,
+          0.00432489
+        ],
+        "state": "right_contact",
+        "time_s": 7.46
+      },
+      "mode": "right",
+      "repetition": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_right_1",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.61756284,
+                0.78652155,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04899905,
+                -0.00619879,
+                -0.0003109
+              ],
+              "geom1": "socket_right_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39427005,
+                0.91868749,
+                -0.02375761
+              ],
+              "normal_force_n": 2.64047731,
+              "point": [
+                0.12655512,
+                -0.01579597,
+                0.15495252
+              ]
+            }
+          ],
+          "peak_force_n": 2.64047731,
+          "total_force_n": 2.64047731
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 0.0,
+          "right": 2.6404773090350804,
+          "top": 0.0
+        },
+        "phase": "right_contact",
+        "seat_touch": {
+          "lower_left": 1.7655117741609425,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08236951,
+          0.00293058,
+          0.05666284,
+          -0.00091162,
+          0.03776025,
+          -0.17868681
+        ],
+        "stage_qvel": [
+          0.02179051,
+          0.00344067,
+          -4e-08,
+          6.226e-05,
+          0.00091775,
+          0.00432489
+        ],
+        "state": "right_contact",
+        "time_s": 7.46
+      },
+      "mode": "right",
+      "repetition": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_right_2",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.61756284,
+                0.78652155,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04899905,
+                -0.00619879,
+                -0.0003109
+              ],
+              "geom1": "socket_right_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.39427005,
+                0.91868749,
+                -0.02375761
+              ],
+              "normal_force_n": 2.64047731,
+              "point": [
+                0.12655512,
+                -0.01579597,
+                0.15495252
+              ]
+            }
+          ],
+          "peak_force_n": 2.64047731,
+          "total_force_n": 2.64047731
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 0.0,
+          "left": 0.0,
+          "right": 2.6404773090350804,
+          "top": 0.0
+        },
+        "phase": "right_contact",
+        "seat_touch": {
+          "lower_left": 1.7655117741609425,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08236951,
+          0.00293058,
+          0.05666284,
+          -0.00091162,
+          0.03776025,
+          -0.17868681
+        ],
+        "stage_qvel": [
+          0.02179051,
+          0.00344067,
+          -4e-08,
+          6.226e-05,
+          0.00091775,
+          0.00432489
+        ],
+        "state": "right_contact",
+        "time_s": 7.46
+      },
+      "mode": "right",
+      "repetition": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_top_0",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                0.00534929,
+                0.0,
+                -0.99998569
+              ],
+              "connector_local_point": [
+                0.05328667,
+                0.00461471,
+                0.00778587
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose_top_chamfer",
+              "normal": [
+                -0.00773449,
+                -0.0180221,
+                -0.99980767
+              ],
+              "normal_force_n": 1.52076524,
+              "point": [
+                0.12452512,
+                0.01879938,
+                0.15303592
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.51923725,
+                -0.85463014,
+                0.0
+              ],
+              "connector_local_point": [
+                0.0469307,
+                0.00628593,
+                0.00972154
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39428251,
+                -0.91871652,
+                0.02238864
+              ],
+              "normal_force_n": 2.58044608,
+              "point": [
+                0.11802342,
+                0.01960097,
+                0.15504179
+              ]
+            }
+          ],
+          "peak_force_n": 2.58044608,
+          "total_force_n": 4.10121132
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 2.5804460789625963,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 4.1012113204312
+        },
+        "phase": "top_contact",
+        "seat_touch": {
+          "lower_left": 2.238989161065025,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.07615458,
+          -6.595e-05,
+          0.0484642,
+          -0.00112633,
+          0.04167423,
+          0.21293763
+        ],
+        "stage_qvel": [
+          0.01270973,
+          -0.01101002,
+          -0.00014989,
+          -0.00243171,
+          0.00611544,
+          0.00940888
+        ],
+        "state": "top_contact",
+        "time_s": 7.46
+      },
+      "mode": "top",
+      "repetition": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_top_1",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                0.00534929,
+                0.0,
+                -0.99998569
+              ],
+              "connector_local_point": [
+                0.05328667,
+                0.00461471,
+                0.00778587
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose_top_chamfer",
+              "normal": [
+                -0.00773449,
+                -0.0180221,
+                -0.99980767
+              ],
+              "normal_force_n": 1.52076524,
+              "point": [
+                0.12452512,
+                0.01879938,
+                0.15303592
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.51923725,
+                -0.85463014,
+                0.0
+              ],
+              "connector_local_point": [
+                0.0469307,
+                0.00628593,
+                0.00972154
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39428251,
+                -0.91871652,
+                0.02238864
+              ],
+              "normal_force_n": 2.58044608,
+              "point": [
+                0.11802342,
+                0.01960097,
+                0.15504179
+              ]
+            }
+          ],
+          "peak_force_n": 2.58044608,
+          "total_force_n": 4.10121132
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 2.5804460789625963,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 4.1012113204312
+        },
+        "phase": "top_contact",
+        "seat_touch": {
+          "lower_left": 2.238989161065025,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.07615458,
+          -6.595e-05,
+          0.0484642,
+          -0.00112633,
+          0.04167423,
+          0.21293763
+        ],
+        "stage_qvel": [
+          0.01270973,
+          -0.01101002,
+          -0.00014989,
+          -0.00243171,
+          0.00611544,
+          0.00940888
+        ],
+        "state": "top_contact",
+        "time_s": 7.46
+      },
+      "mode": "top",
+      "repetition": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_top_2",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                0.00534929,
+                0.0,
+                -0.99998569
+              ],
+              "connector_local_point": [
+                0.05328667,
+                0.00461471,
+                0.00778587
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_nose_top_chamfer",
+              "normal": [
+                -0.00773449,
+                -0.0180221,
+                -0.99980767
+              ],
+              "normal_force_n": 1.52076524,
+              "point": [
+                0.12452512,
+                0.01879938,
+                0.15303592
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.51923725,
+                -0.85463014,
+                0.0
+              ],
+              "connector_local_point": [
+                0.0469307,
+                0.00628593,
+                0.00972154
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39428251,
+                -0.91871652,
+                0.02238864
+              ],
+              "normal_force_n": 2.58044608,
+              "point": [
+                0.11802342,
+                0.01960097,
+                0.15504179
+              ]
+            }
+          ],
+          "peak_force_n": 2.58044608,
+          "total_force_n": 4.10121132
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 2.5804460789625963,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 4.1012113204312
+        },
+        "phase": "top_contact",
+        "seat_touch": {
+          "lower_left": 2.238989161065025,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.07615458,
+          -6.595e-05,
+          0.0484642,
+          -0.00112633,
+          0.04167423,
+          0.21293763
+        ],
+        "stage_qvel": [
+          0.01270973,
+          -0.01101002,
+          -0.00014989,
+          -0.00243171,
+          0.00611544,
+          0.00940888
+        ],
+        "state": "top_contact",
+        "time_s": 7.46
+      },
+      "mode": "top",
+      "repetition": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_bottom_0",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.45271424,
+                -0.89165565,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04694817,
+                0.00629792,
+                0.01041983
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39429252,
+                -0.91873985,
+                -0.02122471
+              ],
+              "normal_force_n": 1.15003135,
+              "point": [
+                0.13069679,
+                0.01414128,
+                0.15495998
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.0,
+                0.99187737,
+                0.12719777
+              ],
+              "connector_local_point": [
+                0.04359601,
+                -0.00612841,
+                -0.00619082
+              ],
+              "geom1": "socket_bottom_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.06410871,
+                0.98669946,
+                0.14937952
+              ],
+              "normal_force_n": 0.72325011,
+              "point": [
+                0.12817463,
+                0.00190219,
+                0.13806596
+              ]
+            }
+          ],
+          "peak_force_n": 1.15003135,
+          "total_force_n": 1.87328146
+        },
+        "nose_touch": {
+          "bottom": 0.7232501134169136,
+          "key": 1.1500313509697735,
+          "left": 0.0,
+          "right": 0.7232501134169136,
+          "top": 0.0
+        },
+        "phase": "bottom_final",
+        "seat_touch": {
+          "lower_left": 0.7492922962903104,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08733628,
+          -0.00064679,
+          0.04568257,
+          0.00142938,
+          0.0358594,
+          0.20954043
+        ],
+        "stage_qvel": [
+          0.00039404,
+          0.0001427,
+          2.66e-06,
+          0.00013683,
+          -0.00014731,
+          0.0001527
+        ],
+        "state": "bottom_final",
+        "time_s": 10.82
+      },
+      "mode": "bottom",
+      "repetition": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_bottom_1",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.45271424,
+                -0.89165565,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04694817,
+                0.00629792,
+                0.01041983
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39429252,
+                -0.91873985,
+                -0.02122471
+              ],
+              "normal_force_n": 1.15003135,
+              "point": [
+                0.13069679,
+                0.01414128,
+                0.15495998
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.0,
+                0.99187737,
+                0.12719777
+              ],
+              "connector_local_point": [
+                0.04359601,
+                -0.00612841,
+                -0.00619082
+              ],
+              "geom1": "socket_bottom_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.06410871,
+                0.98669946,
+                0.14937952
+              ],
+              "normal_force_n": 0.72325011,
+              "point": [
+                0.12817463,
+                0.00190219,
+                0.13806596
+              ]
+            }
+          ],
+          "peak_force_n": 1.15003135,
+          "total_force_n": 1.87328146
+        },
+        "nose_touch": {
+          "bottom": 0.7232501134169136,
+          "key": 1.1500313509697735,
+          "left": 0.0,
+          "right": 0.7232501134169136,
+          "top": 0.0
+        },
+        "phase": "bottom_final",
+        "seat_touch": {
+          "lower_left": 0.7492922962903104,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08733628,
+          -0.00064679,
+          0.04568257,
+          0.00142938,
+          0.0358594,
+          0.20954043
+        ],
+        "stage_qvel": [
+          0.00039404,
+          0.0001427,
+          2.66e-06,
+          0.00013683,
+          -0.00014731,
+          0.0001527
+        ],
+        "state": "bottom_final",
+        "time_s": 10.82
+      },
+      "mode": "bottom",
+      "repetition": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_bottom_2",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 2,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.45271424,
+                -0.89165565,
+                0.0
+              ],
+              "connector_local_point": [
+                0.04694817,
+                0.00629792,
+                0.01041983
+              ],
+              "geom1": "socket_left_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.39429252,
+                -0.91873985,
+                -0.02122471
+              ],
+              "normal_force_n": 1.15003135,
+              "point": [
+                0.13069679,
+                0.01414128,
+                0.15495998
+              ]
+            },
+            {
+              "connector_local_normal": [
+                -0.0,
+                0.99187737,
+                0.12719777
+              ],
+              "connector_local_point": [
+                0.04359601,
+                -0.00612841,
+                -0.00619082
+              ],
+              "geom1": "socket_bottom_leadin",
+              "geom2": "connector_nose",
+              "normal": [
+                -0.06410871,
+                0.98669946,
+                0.14937952
+              ],
+              "normal_force_n": 0.72325011,
+              "point": [
+                0.12817463,
+                0.00190219,
+                0.13806596
+              ]
+            }
+          ],
+          "peak_force_n": 1.15003135,
+          "total_force_n": 1.87328146
+        },
+        "nose_touch": {
+          "bottom": 0.7232501134169136,
+          "key": 1.1500313509697735,
+          "left": 0.0,
+          "right": 0.7232501134169136,
+          "top": 0.0
+        },
+        "phase": "bottom_final",
+        "seat_touch": {
+          "lower_left": 0.7492922962903104,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.08733628,
+          -0.00064679,
+          0.04568257,
+          0.00142938,
+          0.0358594,
+          0.20954043
+        ],
+        "stage_qvel": [
+          0.00039404,
+          0.0001427,
+          2.66e-06,
+          0.00013683,
+          -0.00014731,
+          0.0001527
+        ],
+        "state": "bottom_final",
+        "time_s": 10.82
+      },
+      "mode": "bottom",
+      "repetition": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_key_0",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.353327,
+                0.65762046,
+                -0.66535356
+              ],
+              "connector_local_point": [
+                0.04699754,
+                0.00320458,
+                0.01139537
+              ],
+              "geom1": "socket_top_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.29086087,
+                0.67533436,
+                -0.67773406
+              ],
+              "normal_force_n": 1.09126523,
+              "point": [
+                0.13876329,
+                0.00134597,
+                0.16613122
+              ]
+            }
+          ],
+          "peak_force_n": 1.09126523,
+          "total_force_n": 1.09126523
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 1.0912652289096025,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "key_contact",
+        "seat_touch": {
+          "lower_left": 2.2334228925844193,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.09234506,
+          -4.908e-05,
+          0.05666772,
+          -0.00054236,
+          0.03738225,
+          0.00016786
+        ],
+        "stage_qvel": [
+          0.03867032,
+          -0.00016974,
+          -0.00312057,
+          -0.0033226,
+          0.03138756,
+          0.03325775
+        ],
+        "state": "key_contact",
+        "time_s": 7.52
+      },
+      "mode": "key",
+      "repetition": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_key_1",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.353327,
+                0.65762046,
+                -0.66535356
+              ],
+              "connector_local_point": [
+                0.04699754,
+                0.00320458,
+                0.01139537
+              ],
+              "geom1": "socket_top_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.29086087,
+                0.67533436,
+                -0.67773406
+              ],
+              "normal_force_n": 1.09126523,
+              "point": [
+                0.13876329,
+                0.00134597,
+                0.16613122
+              ]
+            }
+          ],
+          "peak_force_n": 1.09126523,
+          "total_force_n": 1.09126523
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 1.0912652289096025,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "key_contact",
+        "seat_touch": {
+          "lower_left": 2.2334228925844193,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.09234506,
+          -4.908e-05,
+          0.05666772,
+          -0.00054236,
+          0.03738225,
+          0.00016786
+        ],
+        "stage_qvel": [
+          0.03867032,
+          -0.00016974,
+          -0.00312057,
+          -0.0033226,
+          0.03138756,
+          0.03325775
+        ],
+        "state": "key_contact",
+        "time_s": 7.52
+      },
+      "mode": "key",
+      "repetition": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "cal_key_2",
+      "max_step": {
+        "connector_socket_contacts": {
+          "contact_count": 1,
+          "pairs": [
+            {
+              "connector_local_normal": [
+                -0.353327,
+                0.65762046,
+                -0.66535356
+              ],
+              "connector_local_point": [
+                0.04699754,
+                0.00320458,
+                0.01139537
+              ],
+              "geom1": "socket_top_leadin",
+              "geom2": "connector_key_rail",
+              "normal": [
+                -0.29086087,
+                0.67533436,
+                -0.67773406
+              ],
+              "normal_force_n": 1.09126523,
+              "point": [
+                0.13876329,
+                0.00134597,
+                0.16613122
+              ]
+            }
+          ],
+          "peak_force_n": 1.09126523,
+          "total_force_n": 1.09126523
+        },
+        "nose_touch": {
+          "bottom": 0.0,
+          "key": 1.0912652289096025,
+          "left": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        },
+        "phase": "key_contact",
+        "seat_touch": {
+          "lower_left": 2.2334228925844193,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "stage_qpos": [
+          0.09234506,
+          -4.908e-05,
+          0.05666772,
+          -0.00054236,
+          0.03738225,
+          0.00016786
+        ],
+        "stage_qvel": [
+          0.03867032,
+          -0.00016974,
+          -0.00312057,
+          -0.0033226,
+          0.03138756,
+          0.03325775
+        ],
+        "state": "key_contact",
+        "time_s": 7.52
+      },
+      "mode": "key",
+      "repetition": 2,
+      "status": "PASS"
+    }
+  ]
+}

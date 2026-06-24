@@ -1,0 +1,273 @@
+{
+  "negative_false_positives": 2,
+  "negative_total": 9,
+  "nominal_total": 3,
+  "nominal_true_positives": 3,
+  "rows": [
+    {
+      "case": "seat_nominal_0",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04955426,
+        "insertion_depth_m": 0.03343229,
+        "lateral_error_m": 0.00193564,
+        "pitch_error_deg": -0.18350168,
+        "roll_error_deg": -0.81809039,
+        "socket_local_y_m": 0.00191784,
+        "socket_local_z_m": 0.00026192,
+        "yaw_error_deg": 1.30329889
+      },
+      "seat_touch": {
+        "lower_left": 1.0385395175505048,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": true,
+      "success": true
+    },
+    {
+      "case": "seat_nominal_1",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04955426,
+        "insertion_depth_m": 0.03343229,
+        "lateral_error_m": 0.00193564,
+        "pitch_error_deg": -0.18350168,
+        "roll_error_deg": -0.81809039,
+        "socket_local_y_m": 0.00191784,
+        "socket_local_z_m": 0.00026192,
+        "yaw_error_deg": 1.30329889
+      },
+      "seat_touch": {
+        "lower_left": 1.0385395175505048,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": true,
+      "success": true
+    },
+    {
+      "case": "seat_nominal_2",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04955426,
+        "insertion_depth_m": 0.03343229,
+        "lateral_error_m": 0.00193564,
+        "pitch_error_deg": -0.18350168,
+        "roll_error_deg": -0.81809039,
+        "socket_local_y_m": 0.00191784,
+        "socket_local_z_m": 0.00026192,
+        "yaw_error_deg": 1.30329889
+      },
+      "seat_touch": {
+        "lower_left": 1.0385395175505048,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": true,
+      "success": true
+    },
+    {
+      "case": "shallow",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05631787,
+        "insertion_depth_m": 0.02666976,
+        "lateral_error_m": 0.00406075,
+        "pitch_error_deg": -0.00987317,
+        "roll_error_deg": -1.21036839,
+        "socket_local_y_m": 0.00406074,
+        "socket_local_z_m": -1.035e-05,
+        "yaw_error_deg": 1.26191423
+      },
+      "seat_touch": {
+        "lower_left": 2.003017698968575,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "y_pos",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04493444,
+        "insertion_depth_m": 0.03799443,
+        "lateral_error_m": 0.00239452,
+        "pitch_error_deg": -0.08089533,
+        "roll_error_deg": -1.2552749,
+        "socket_local_y_m": 0.00239399,
+        "socket_local_z_m": 5.066e-05,
+        "yaw_error_deg": 3.02539476
+      },
+      "seat_touch": {
+        "lower_left": 2.005396562435624,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "y_neg",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05018926,
+        "insertion_depth_m": 0.03278492,
+        "lateral_error_m": 0.00091646,
+        "pitch_error_deg": -0.21153007,
+        "roll_error_deg": -0.34851045,
+        "socket_local_y_m": 0.00084156,
+        "socket_local_z_m": 0.00036287,
+        "yaw_error_deg": -1.81089969
+      },
+      "seat_touch": {
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "z_pos",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.0506042,
+        "insertion_depth_m": 0.0323694,
+        "lateral_error_m": 0.00270528,
+        "pitch_error_deg": -1.42365039,
+        "roll_error_deg": -0.84160402,
+        "socket_local_y_m": 0.00238273,
+        "socket_local_z_m": -0.00128107,
+        "yaw_error_deg": 1.17132751
+      },
+      "seat_touch": {
+        "lower_left": 0.7222027620197874,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "z_neg",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05084013,
+        "insertion_depth_m": 0.03212286,
+        "lateral_error_m": 0.00192176,
+        "pitch_error_deg": 1.38655022,
+        "roll_error_deg": -0.92624348,
+        "socket_local_y_m": 0.00119424,
+        "socket_local_z_m": 0.00150564,
+        "yaw_error_deg": -1.6861042
+      },
+      "seat_touch": {
+        "lower_left": 2.68425022772938,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "roll_pos",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04958807,
+        "insertion_depth_m": 0.0333978,
+        "lateral_error_m": 0.00195657,
+        "pitch_error_deg": -0.19993122,
+        "roll_error_deg": -2.78290999,
+        "socket_local_y_m": 0.00194426,
+        "socket_local_z_m": 0.00021909,
+        "yaw_error_deg": 1.33381837
+      },
+      "seat_touch": {
+        "lower_left": 1.029781594427098,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": true,
+      "success": true
+    },
+    {
+      "case": "roll_neg",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04959567,
+        "insertion_depth_m": 0.03339029,
+        "lateral_error_m": 0.00196554,
+        "pitch_error_deg": -0.17955938,
+        "roll_error_deg": 1.15512066,
+        "socket_local_y_m": 0.00193871,
+        "socket_local_z_m": 0.00032363,
+        "yaw_error_deg": 1.33235579
+      },
+      "seat_touch": {
+        "lower_left": 1.04409677074627,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": true,
+      "success": true
+    },
+    {
+      "case": "yaw_pos",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04538614,
+        "insertion_depth_m": 0.03740997,
+        "lateral_error_m": 0.00109086,
+        "pitch_error_deg": 0.01902852,
+        "roll_error_deg": -0.61264817,
+        "socket_local_y_m": -0.00108329,
+        "socket_local_z_m": 0.00012829,
+        "yaw_error_deg": -5.12498127
+      },
+      "seat_touch": {
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    },
+    {
+      "case": "yaw_neg",
+      "failure_reason": "calibration_record",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04476578,
+        "insertion_depth_m": 0.03806638,
+        "lateral_error_m": 0.00305448,
+        "pitch_error_deg": -0.09199624,
+        "roll_error_deg": -0.99856774,
+        "socket_local_y_m": 0.00305406,
+        "socket_local_z_m": 5.067e-05,
+        "yaw_error_deg": 4.6487343
+      },
+      "seat_touch": {
+        "lower_left": 1.055525550954842,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      },
+      "signature": false,
+      "success": true
+    }
+  ],
+  "status": "FAIL"
+}

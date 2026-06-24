@@ -1,0 +1,155 @@
+{
+  "overlap_pair_count": 6,
+  "pairs": [
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "bottom",
+      "minimum_separation": 0.0102,
+      "overlap_volume_estimate": 0.0,
+      "right": "key"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "bottom",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 1.9200000000000018e-07,
+      "right": "left"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "bottom",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 1.9200000000000018e-07,
+      "right": "right"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "bottom",
+      "minimum_separation": 0.008799999999999999,
+      "overlap_volume_estimate": 0.0,
+      "right": "top"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "key",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 4.607999999999999e-08,
+      "right": "left"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "key",
+      "minimum_separation": 0.007199999999999999,
+      "overlap_volume_estimate": 0.0,
+      "right": "right"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "key",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 4.838400000000001e-07,
+      "right": "top"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "left",
+      "minimum_separation": 0.008799999999999999,
+      "overlap_volume_estimate": 0.0,
+      "right": "right"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "left",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 1.9200000000000018e-07,
+      "right": "top"
+    },
+    {
+      "aabb_overlap": true,
+      "conservative_oriented_overlap": true,
+      "left": "right",
+      "minimum_separation": 0.0,
+      "overlap_volume_estimate": 1.9200000000000018e-07,
+      "right": "top"
+    }
+  ],
+  "site_count": 5,
+  "site_prefix": "nose_touch_",
+  "sites": {
+    "bottom": {
+      "center": [
+        0.04,
+        0.0,
+        -0.0072
+      ],
+      "half_size": [
+        0.024,
+        0.0064,
+        0.0028
+      ],
+      "site": "nose_touch_bottom_site"
+    },
+    "key": {
+      "center": [
+        0.035,
+        0.0048,
+        0.0088
+      ],
+      "half_size": [
+        0.016,
+        0.002,
+        0.003
+      ],
+      "site": "nose_touch_key_site"
+    },
+    "left": {
+      "center": [
+        0.04,
+        0.0072,
+        0.0
+      ],
+      "half_size": [
+        0.024,
+        0.0028,
+        0.0064
+      ],
+      "site": "nose_touch_left_site"
+    },
+    "right": {
+      "center": [
+        0.04,
+        -0.0072,
+        0.0
+      ],
+      "half_size": [
+        0.024,
+        0.0028,
+        0.0064
+      ],
+      "site": "nose_touch_right_site"
+    },
+    "top": {
+      "center": [
+        0.04,
+        0.0,
+        0.0072
+      ],
+      "half_size": [
+        0.024,
+        0.0064,
+        0.0028
+      ],
+      "site": "nose_touch_top_site"
+    }
+  },
+  "status": "PASS"
+}

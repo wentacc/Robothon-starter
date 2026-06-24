@@ -156,6 +156,45 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v24-nominal || true
     bash "$SCRIPT_DIR/run.sh" v24-validate || true
     ;;
+  v25-quick)
+    "$PY" -m dexcharge.v25_evaluate quick
+    ;;
+  v25-contact-cloud)
+    "$PY" -m dexcharge.v25_evaluate contact-cloud
+    ;;
+  v25-touch-calibrate)
+    "$PY" -m dexcharge.v25_evaluate touch-calibrate
+    ;;
+  v25-seat-calibrate)
+    "$PY" -m dexcharge.v25_evaluate seat-calibrate
+    ;;
+  v25-nominal)
+    "$PY" -m dexcharge.v25_evaluate nominal
+    ;;
+  v25-single-axis)
+    "$PY" -m dexcharge.v25_evaluate single-axis
+    ;;
+  v25-corners)
+    "$PY" -m dexcharge.v25_evaluate corners
+    ;;
+  v25-axis)
+    "$PY" -m dexcharge.v25_evaluate axis
+    ;;
+  v25-development)
+    "$PY" -m dexcharge.v25_evaluate development
+    ;;
+  v25-holdout)
+    "$PY" -m dexcharge.v25_evaluate holdout
+    ;;
+  v25-validate)
+    "$PY" -m dexcharge.v25_validate
+    ;;
+  v25-all)
+    bash "$SCRIPT_DIR/run.sh" v25-contact-cloud || true
+    bash "$SCRIPT_DIR/run.sh" v25-touch-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v25-seat-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v25-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true
@@ -167,6 +206,6 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v19-validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all|v24-touch-calibrate|v24-progress-calibrate|v24-jam-calibrate|v24-nominal|v24-single-axis|v24-corners|v24-axis|v24-development|v24-validate|v24-all}"
+    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all|v24-touch-calibrate|v24-progress-calibrate|v24-jam-calibrate|v24-nominal|v24-single-axis|v24-corners|v24-axis|v24-development|v24-validate|v24-all|v25-quick|v25-contact-cloud|v25-touch-calibrate|v25-seat-calibrate|v25-nominal|v25-single-axis|v25-corners|v25-axis|v25-development|v25-holdout|v25-validate|v25-all}"
     ;;
 esac

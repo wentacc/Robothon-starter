@@ -1,0 +1,61 @@
+{
+  "channels": [
+    "left",
+    "right",
+    "top",
+    "bottom",
+    "key"
+  ],
+  "classifier": "regularized_pseudoinverse_amplitude",
+  "condition_number": 4.597614840365708,
+  "heldout_accuracy": "15/15",
+  "heldout_accuracy_count": 15,
+  "heldout_total": 15,
+  "matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.628896,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.628896,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.6291912,
+      1.0,
+      1.0
+    ]
+  ],
+  "modes": [
+    "left",
+    "right",
+    "top",
+    "bottom",
+    "key"
+  ],
+  "rank": 5,
+  "right_key_distinguishable": true,
+  "status": "PASS"
+}
