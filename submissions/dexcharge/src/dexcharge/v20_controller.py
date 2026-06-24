@@ -10,6 +10,7 @@ from .bridge_grip_supervisor import BridgeGripSupervisor
 from .grasp_controller import RateLimiter
 from .v20_observation import V20Observation
 from .v20_probe import candidate_eligible, probe_sequence, robust_aggregate, score_candidate, stage_delta, strict_probe_reach_report
+from .v23_policy import PolicyState
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,8 @@ class V20BaseController:
         self._jam_retry_count = 0
         self._jam_resume_probe_index = 0
         self._jam_backoff_target: np.ndarray | None = None
+        self._policy = PolicyState()
+        self.policy_updates: list[dict[str, Any]] = []
 
     def initial_ctrl(self) -> np.ndarray:
         return self._last_ctrl.copy()
@@ -231,6 +234,12 @@ class V20BaseController:
         )
         return bool(touch and independent >= 1)
 
+    def _policy_offset(self) -> np.ndarray:
+        if not self.uses_probe_scores:
+            return getattr(self, "_retained_center", np.zeros(6, dtype=float))
+        self._retained_center = self._policy.offset_vector(self.config)
+        return self._retained_center.copy()
+
     def step(self, obs: V20Observation) -> V20Command:
         self._control_tick += 1
         ctrl = self._last_ctrl.copy()
@@ -239,6 +248,8 @@ class V20BaseController:
         contact = self._target_stage("bridge_contact_stage")
         seat = self._target_stage("bridge_nominal_seat_stage")
         reason = "hold"
+        if self.uses_probe_scores and self.state not in {"GRASP_HANDOFF", "HANDOFF_VERIFY", "PREINSERT_TRANSIT", "PREINSERT_VERIFY"} and self.state not in v20_names.TERMINAL_STATES:
+            self._policy.contact_update(self._safe_sample(obs), self.config)
 
         if self.state == "GRASP_HANDOFF":
             self._set_state("HANDOFF_VERIFY", obs)
@@ -332,12 +343,12 @@ class V20BaseController:
         }:
             target, reason = self._probe_step(obs)
         elif self.state == "PROBE_APPLY_CENTER":
-            target = contact + getattr(self, "_retained_center", np.zeros(6, dtype=float))
+            target = contact + self._policy_offset()
             if self._stage_converged(obs, target, tol=0.0015):
                 self._begin_probe(obs, contact)
                 reason = "retained_center_applied_start_next_probe"
         elif self.state == "AXIAL_INSERT":
-            target = seat + getattr(self, "_retained_center", np.zeros(6, dtype=float))
+            target = seat + self._policy_offset()
             if not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_insert"
@@ -356,7 +367,7 @@ class V20BaseController:
                 self._set_state("CONTACT_CONFIRM", obs)
                 reason = "jam_backoff_unloaded_retry_probe"
         elif self.state == "SEAT_MONITOR":
-            target = seat + getattr(self, "_retained_center", np.zeros(6, dtype=float))
+            target = seat + self._policy_offset()
             if self._seat_evidence_ok(obs):
                 self._seat_persistence_s += float(self.config["simulation"]["control_dt_s"])
             else:
@@ -431,7 +442,7 @@ class V20BaseController:
         if obs.time_s - self._state_enter_time < 0.20:
             return False
         sample = self._safe_sample(obs)
-        target = self._target_stage("bridge_nominal_seat_stage") + getattr(self, "_retained_center", np.zeros(6, dtype=float))
+        target = self._target_stage("bridge_nominal_seat_stage") + self._policy_offset()
         advancing = float(target[0]) > float(obs.stage_qpos[0]) + 0.001
         load_rise = sample["delta_compliance_x_m"] > float(self.config.get("jam_backoff", {}).get("min_compliance_x_m", 0.0015)) or sample["delta_force_n"] > float(self.config.get("jam_backoff", {}).get("min_force_n", 25.0))
         return bool(advancing and load_rise)
@@ -565,12 +576,12 @@ class V20BaseController:
         if self.state == "JAM_BACKOFF":
             return self._jam_backoff_target.copy(), "jam_backoff_after_probe_stall"
         if self.state == "PROBE_APPLY_CENTER":
-            return self._target_stage("bridge_contact_stage") + self._retained_center, "apply_retained_center_before_next_probe"
+            return self._target_stage("bridge_contact_stage") + self._policy_offset(), "apply_retained_center_before_next_probe"
         if self._probe_index >= len(self._probe_sequence):
             self._set_state("AXIAL_INSERT", obs)
         else:
             self._begin_probe(obs, self._target_stage("bridge_contact_stage"))
-        return self._target_stage("bridge_contact_stage") + self._retained_center, "select_probe_candidate"
+        return self._target_stage("bridge_contact_stage") + self._policy_offset(), "select_probe_candidate"
 
     def _hold_done(self, obs: V20Observation) -> bool:
         return bool(
@@ -647,18 +658,22 @@ class V20BaseController:
             "baseline": score_candidate(baseline, baseline, str(probe["axis"])),
             "positive": score_candidate(positive, baseline, str(probe["axis"])),
         }
-        selected = "baseline"
         eligible = {
             "negative": candidate_eligible(negative),
             "baseline": candidate_eligible(baseline),
             "positive": candidate_eligible(positive),
         }
-        margins = {
-            "negative": scores["negative"] - scores["baseline"],
-            "positive": scores["positive"] - scores["baseline"],
-        }
-        selected_candidate = max(("negative", "positive"), key=lambda key: margins[key])
-        margin = margins[selected_candidate]
+        negative_reached_flag = bool(probe["measured"].get("negative_reached", False) and probe["measured"].get("baseline1_reached", False))
+        positive_reached_flag = bool(probe["measured"].get("positive_reached", False) and probe["measured"].get("baseline2_reached", False))
+        policy_scores = dict(scores)
+        if not negative_reached_flag:
+            policy_scores["negative"] = -10.0
+        if not positive_reached_flag:
+            policy_scores["positive"] = -10.0
+        delta_score = float(policy_scores["positive"]) - float(policy_scores["negative"])
+        margin = abs(delta_score)
+        selected = "positive" if delta_score > 0.0 else ("negative" if delta_score < 0.0 else "baseline")
+        center_before = np.array(self._retained_center, dtype=float)
         row = {
                 "simulation_time_s": round(float(obs.time_s), 6),
                 "axis": probe["axis"],
@@ -682,6 +697,7 @@ class V20BaseController:
                 "baseline_sensor_aggregate": baseline,
                 "positive_sensor_aggregate": positive,
                 "scores": {key: round(float(value), 8) for key, value in scores.items()},
+                "policy_scores": {key: round(float(value), 8) for key, value in policy_scores.items()},
                 "candidate_eligible": eligible,
                 "selected_direction": selected,
                 "retained_center_after": [float(v) for v in self._retained_center],
@@ -703,28 +719,57 @@ class V20BaseController:
         negative_reach = strict_probe_reach_report({**row, "selected_direction": "negative"})
         positive_reach = strict_probe_reach_report({**row, "selected_direction": "positive"})
         row["strict_reach_report"] = {"negative": negative_reach, "positive": positive_reach}
-        row["physical_probe_reached"] = False
-        selected_grip = float((negative if selected_candidate == "negative" else positive).get("grip_valid_fraction", 0.0))
-        threshold = float(self.config["probe_search"]["minimum_improvement_margin"])
-        selected_reach = negative_reach if selected_candidate == "negative" else positive_reach
-        if self.uses_probe_scores and margin > threshold and selected_reach["status"] == "PASS" and selected_grip > 0.8:
-            selected = selected_candidate
-            signed_delta = stage_delta(str(probe["axis"]), float(probe["scale"]))
-            if selected == "negative":
-                signed_delta = -signed_delta
-            self._retained_center = self._retained_center + signed_delta
+        selected_reach = positive_reach if selected == "positive" else (negative_reach if selected == "negative" else {"status": "FAIL"})
+        selected_grip = float((positive if selected == "positive" else negative).get("grip_valid_fraction", 0.0)) if selected != "baseline" else 0.0
+        grip_fraction = max(
+            float(negative.get("grip_valid_fraction", 0.0)),
+            float(baseline.get("grip_valid_fraction", 0.0)),
+            float(positive.get("grip_valid_fraction", 0.0)),
+        )
+        contact_stability = max(
+            float(negative.get("nose_total_n", {}).get("median", 0.0)),
+            float(baseline.get("nose_total_n", {}).get("median", 0.0)),
+            float(positive.get("nose_total_n", {}).get("median", 0.0)),
+            float(negative.get("delta_torque_nm", {}).get("median", 0.0)),
+            float(baseline.get("delta_torque_nm", {}).get("median", 0.0)),
+            float(positive.get("delta_torque_nm", {}).get("median", 0.0)),
+        )
+        policy_update = self._policy.update_from_probe(
+            axis=str(probe["axis"]),
+            scale=float(probe["scale"]),
+            scores=policy_scores,
+            negative_reached=negative_reach["status"] == "PASS",
+            positive_reached=positive_reach["status"] == "PASS",
+            grip_valid_fraction=grip_fraction,
+            contact_stability=contact_stability,
+            config=self.config,
+        ) if self.uses_probe_scores else None
+        if policy_update is not None:
+            self.policy_updates.append(policy_update)
+            self._retained_center = self._policy.offset_vector(self.config)
+        row["policy_update"] = policy_update
+        row["policy_state"] = {
+            "axis_weights": {axis: round(float(value), 8) for axis, value in self._policy.axis_weights.items()},
+            "axis_confidence": {axis: round(float(value), 8) for axis, value in self._policy.axis_confidence.items()},
+            "contact_stability_score": round(float(self._policy.contact_stability_score), 8),
+            "exploration_variance": round(float(self._policy.exploration_variance), 8),
+            "jam_penalty_map": {axis: round(float(value), 8) for axis, value in self._policy.jam_penalty_map.items()},
+        }
+        row["retained_center_after"] = [float(v) for v in self._retained_center]
+        retained_changed = bool(np.linalg.norm(self._retained_center - center_before) > 1e-8)
+        row["retained_center_changed"] = retained_changed
+        if retained_changed:
             self._last_correction_tick = self._control_tick
+        row["physical_probe_reached"] = bool(selected != "baseline" and selected_reach["status"] == "PASS")
+        threshold = float(self.config["probe_search"]["minimum_improvement_margin"])
+        if self.uses_probe_scores and retained_changed and margin > threshold and selected_grip > 0.8:
             self._consecutive_no_improve_probes = 0
             row["selected_direction"] = selected
-            row["retained_center_after"] = [float(v) for v in self._retained_center]
             row["strict_reach_report"] = selected_reach
-            row["physical_probe_reached"] = True
-            row["retained_center_changed"] = True
             row["rejected_reason"] = None
             if self._probe_index + 1 < len(getattr(self, "_probe_sequence", [])):
                 self._set_state("PROBE_APPLY_CENTER", obs)
         elif self.uses_probe_scores:
-            row["retained_center_changed"] = False
             self._consecutive_no_improve_probes += 1
             epsilon = float(self.config.get("jam_backoff", {}).get("score_epsilon", threshold))
             if self._consecutive_no_improve_probes >= 2 and margin < epsilon and self._jam_retry_count < 2:
@@ -740,6 +785,10 @@ class V20BaseController:
         self._jam_backoff_target = current.copy()
         self._jam_backoff_target[0] -= 0.0015
         self._jam_retry_count += 1
+        policy_reset = self._policy.apply_jam_penalty(self.config) if self.uses_probe_scores else None
+        if policy_reset is not None:
+            self.policy_updates.append({"jam_policy_reset": policy_reset, "time_s": round(float(obs.time_s), 6)})
+            self._retained_center = self._policy.offset_vector(self.config)
         self._jam_resume_probe_index = min(self._probe_index + 1, len(getattr(self, "_probe_sequence", [])))
         self._set_state("JAM_BACKOFF", obs)
 
@@ -748,6 +797,10 @@ class V20BaseController:
         self._jam_backoff_target = current.copy()
         self._jam_backoff_target[0] -= 0.0015
         self._jam_retry_count += 1
+        policy_reset = self._policy.apply_jam_penalty(self.config) if self.uses_probe_scores else None
+        if policy_reset is not None:
+            self.policy_updates.append({"jam_policy_reset": policy_reset, "time_s": round(float(obs.time_s), 6)})
+            self._retained_center = self._policy.offset_vector(self.config)
         self._jam_resume_probe_index = min(getattr(self, "_probe_index", 0), len(getattr(self, "_probe_sequence", [])))
         self._set_state("JAM_BACKOFF", obs)
 

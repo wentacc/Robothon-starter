@@ -221,23 +221,22 @@
       "false_seat_claims": 4,
       "grip_force_violations": 0,
       "insertion_force_violations": 0,
-      "jam_backoff_count": 7,
+      "jam_backoff_count": 10,
       "mode": "axis",
       "not_run": false,
       "not_run_reason": null,
       "open_loop_successes": 0,
-      "physical_probe_reached_triplets": 18,
+      "physical_probe_reached_triplets": 17,
       "physical_probe_triplets": 49,
       "probe_axis_coverage": [
         "Y",
-        "Z",
         "pitch",
         "roll",
         "yaw"
       ],
       "probe_return_to_baseline": "PASS",
-      "raw_record_hash": "b21eaf3deaac9200e594633960d06faeae66145ac889917aa9cb680998a543b9",
-      "runtime_s": 65.419642,
+      "raw_record_hash": "8109ad76048f0216bf020a7a57cc990e3313ddca1b530c283dff19e1370d1950",
+      "runtime_s": 65.743215,
       "status": "FAIL",
       "tactile_only_wins_vs_ablation": 4,
       "tactile_only_wins_vs_open_loop": 4,
@@ -303,24 +302,24 @@
       "not_run": false,
       "not_run_reason": null,
       "open_loop_successes": 3,
-      "physical_probe_reached_triplets": 3,
+      "physical_probe_reached_triplets": 6,
       "physical_probe_triplets": 6,
       "probe_axis_coverage": [
         "Y"
       ],
       "probe_return_to_baseline": "PASS",
-      "raw_record_hash": "bb57de02f97265f30bbab5d7b2c86bc314554b7fd9c3d104cfb4dd36644d9308",
-      "runtime_s": 22.503669,
+      "raw_record_hash": "818fb89e6eb02ec0b716c36d821a8fa986f9a7be0b70b591c2061a11c546e85c",
+      "runtime_s": 22.43827,
       "status": "PASS",
       "tactile_only_wins_vs_ablation": 0,
       "tactile_only_wins_vs_open_loop": 0,
       "tactile_successes": 3
     },
     "progress": {
-      "axis_median_mae_mm": 18.759999999999998,
-      "axis_worst_error_mm": 20.785320000000002,
+      "axis_median_mae_mm": 18.755269999999996,
+      "axis_worst_error_mm": 20.179080000000003,
       "calibration_rows": "nominal 3001-3003",
-      "nominal_mae_mm": 18.828370000000003,
+      "nominal_mae_mm": 18.83869,
       "note": "Compares controller-side progress estimate recorded in seat monitor against evaluator depth offline.",
       "refit_on_validation": false,
       "status": "PASS",
@@ -334,33 +333,33 @@
           "samples": 147
         },
         "delta_torque_y_nm": {
-          "max": 0.08952811775035105,
-          "min": -0.005395252063121081,
+          "max": 0.11543044052227766,
+          "min": -0.007562005428211116,
           "samples": 147
         },
         "delta_torque_z_nm": {
           "max": 0.017372675105000977,
-          "min": -0.013117915134219268,
+          "min": -0.013173731299980077,
           "samples": 147
         },
         "estimated_progress_m": {
-          "max": 0.018484546245194113,
-          "min": 0.009535475010748988,
+          "max": 0.018602201802386736,
+          "min": 0.00891412141097587,
           "samples": 147
         },
         "force_peak_n": {
-          "max": 0.8016349322305227,
+          "max": 0.9187660636913557,
           "min": 0.2577181298399542,
           "samples": 147
         },
         "signed_lr_touch_n": {
-          "max": 0.48997996662664284,
+          "max": 0.6774234886322754,
           "min": 0.0,
           "samples": 147
         },
         "signed_tb_touch_n": {
-          "max": 0.48997996662664284,
-          "min": -0.24804545725960758,
+          "max": 0.6774234886322754,
+          "min": -0.27774278574999817,
           "samples": 147
         }
       },
@@ -375,7 +374,7 @@
       "false_seat_claims": 4,
       "mode": "axis",
       "status": "PASS",
-      "trace_rows": 263
+      "trace_rows": 233
     },
     "touch": {
       "calibration_method": "real hand-held V20/V21 episode motion through data.ctrl; no object-state writes",
@@ -433,7 +432,7 @@
   "nominal_correction": {
     "nominal_max_probe_triplets": 1,
     "nominal_max_retained_rotation_deg": 0.0,
-    "nominal_max_retained_translation_mm": 0.5
+    "nominal_max_retained_translation_mm": 0.55
   },
   "status": "NOT_READY",
   "strict_probe": {
@@ -445,7 +444,7 @@
       "yaw"
     ],
     "false_reach_examples": [],
-    "physical_probe_reached_triplets": 23,
+    "physical_probe_reached_triplets": 22,
     "physical_probe_triplets": 49,
     "status": "PASS",
     "subscale_false_reach_count": 0

@@ -73,6 +73,18 @@
     "min_force_n": 25.0,
     "score_epsilon": 0.005
   },
+  "policy_state": {
+    "alpha_translation_m": 0.00055,
+    "alpha_rotation_deg": 0.55,
+    "score_delta_clip": 1.0,
+    "confidence_ema": 0.25,
+    "trajectory_scale": 1.0,
+    "no_contact_exploration_step": 0.15,
+    "contact_exploration_decay": 0.92,
+    "max_exploration_variance": 3.0,
+    "jam_axis_weight_decay": 0.45,
+    "jam_exploration_boost": 0.35
+  },
   "seat_monitor": {
     "continuous_s": 0.30,
     "estimated_progress_threshold_m": 0.0465,

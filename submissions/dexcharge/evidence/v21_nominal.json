@@ -42,14 +42,14 @@
   "not_run": false,
   "not_run_reason": null,
   "open_loop_successes": 3,
-  "physical_probe_reached_triplets": 3,
+  "physical_probe_reached_triplets": 6,
   "physical_probe_triplets": 6,
   "probe_axis_coverage": [
     "Y"
   ],
   "probe_return_to_baseline": "PASS",
-  "raw_record_hash": "bb57de02f97265f30bbab5d7b2c86bc314554b7fd9c3d104cfb4dd36644d9308",
-  "runtime_s": 22.503669,
+  "raw_record_hash": "818fb89e6eb02ec0b716c36d821a8fa986f9a7be0b70b591c2061a11c546e85c",
+  "runtime_s": 22.43827,
   "status": "PASS",
   "tactile_only_wins_vs_ablation": 0,
   "tactile_only_wins_vs_open_loop": 0,

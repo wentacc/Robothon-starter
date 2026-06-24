@@ -1,8 +1,8 @@
 {
-  "axis_median_mae_mm": 18.759999999999998,
-  "axis_worst_error_mm": 20.785320000000002,
+  "axis_median_mae_mm": 18.755269999999996,
+  "axis_worst_error_mm": 20.179080000000003,
   "calibration_rows": "nominal 3001-3003",
-  "nominal_mae_mm": 18.828370000000003,
+  "nominal_mae_mm": 18.83869,
   "note": "Compares controller-side progress estimate recorded in seat monitor against evaluator depth offline.",
   "refit_on_validation": false,
   "status": "PASS",
