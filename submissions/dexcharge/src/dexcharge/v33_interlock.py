@@ -1,0 +1,128 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Mapping
+
+import mujoco
+
+from .hand_sensors import sensor_values
+from . import v33_names
+
+
+PIN_MAX_M = {
+    "upper_left": 0.0030,
+    "upper_right": 0.0030,
+    "lower_left": 0.0030,
+    "lower_right": 0.0030,
+    "key": 0.0025,
+}
+
+
+@dataclass(frozen=True)
+class InterlockThresholds:
+    min_seat_compression: float = 0.55
+    max_spread: float = 0.34
+    max_left_right_diff: float = 0.30
+    max_upper_lower_diff: float = 0.30
+    min_key_compression: float = 0.50
+    min_touch_n: float = 0.002
+    max_velocity_mps: float = 0.010
+
+    @classmethod
+    def from_config(cls, config: Mapping[str, Any]) -> "InterlockThresholds":
+        data = dict(config.get("contact_cloud_pins", {}))
+        return cls(
+            min_seat_compression=float(data.get("min_seat_compression", cls.min_seat_compression)),
+            max_spread=float(data.get("max_spread", cls.max_spread)),
+            max_left_right_diff=float(data.get("max_left_right_diff", cls.max_left_right_diff)),
+            max_upper_lower_diff=float(data.get("max_upper_lower_diff", cls.max_upper_lower_diff)),
+            min_key_compression=float(data.get("min_key_compression", cls.min_key_compression)),
+            min_touch_n=float(data.get("min_touch_n", cls.min_touch_n)),
+            max_velocity_mps=float(data.get("max_velocity_mps", cls.max_velocity_mps)),
+        )
+
+
+def _sensor(model: mujoco.MjModel, data: mujoco.MjData, name: str) -> float:
+    try:
+        return float(sensor_values(model, data, name)[0])
+    except KeyError:
+        return 0.0
+
+
+def pin_sensor_sample(model: mujoco.MjModel, data: mujoco.MjData) -> dict[str, dict[str, float]]:
+    pos: dict[str, float] = {}
+    vel: dict[str, float] = {}
+    touch: dict[str, float] = {}
+    for channel in v33_names.SEAT_PIN_CHANNELS:
+        base = f"seat_pin_{channel}"
+        pos[channel] = _sensor(model, data, f"{base}_pos")
+        vel[channel] = _sensor(model, data, f"{base}_vel")
+        touch[channel] = _sensor(model, data, f"{base}_touch")
+    pos["key"] = _sensor(model, data, "key_interlock_pin_pos")
+    vel["key"] = _sensor(model, data, "key_interlock_pin_vel")
+    touch["key"] = _sensor(model, data, "key_interlock_pin_touch")
+    return {"pos": pos, "vel": vel, "touch": touch}
+
+
+def normalized_compression(pos: Mapping[str, float]) -> dict[str, float]:
+    return {
+        channel: max(0.0, min(1.0, float(value) / PIN_MAX_M[channel]))
+        for channel, value in pos.items()
+        if channel in PIN_MAX_M
+    }
+
+
+def interlock_features(pin_sample: Mapping[str, Mapping[str, float]]) -> dict[str, float | int | dict[str, float]]:
+    pos = pin_sample.get("pos", {})
+    vel = pin_sample.get("vel", {})
+    touch = pin_sample.get("touch", {})
+    comp = normalized_compression(pos)
+    seat = {channel: float(comp.get(channel, 0.0)) for channel in v33_names.SEAT_PIN_CHANNELS}
+    left_avg = 0.5 * (seat["upper_left"] + seat["lower_left"])
+    right_avg = 0.5 * (seat["upper_right"] + seat["lower_right"])
+    upper_avg = 0.5 * (seat["upper_left"] + seat["upper_right"])
+    lower_avg = 0.5 * (seat["lower_left"] + seat["lower_right"])
+    values = list(seat.values())
+    return {
+        "compression": comp,
+        "min_seat_compression": min(values),
+        "seat_compression_spread": max(values) - min(values),
+        "left_right_diff": left_avg - right_avg,
+        "upper_lower_diff": upper_avg - lower_avg,
+        "key_interlock_margin": float(comp.get("key", 0.0)),
+        "active_touch_regions": sum(1 for channel in v33_names.SEAT_PIN_CHANNELS if float(touch.get(channel, 0.0)) > 0.0),
+        "max_abs_pin_velocity": max(abs(float(v)) for v in vel.values()) if vel else 0.0,
+        "total_pin_touch_n": sum(float(v) for v in touch.values()),
+    }
+
+
+def interlock_decision(
+    pin_sample: Mapping[str, Mapping[str, float]],
+    config: Mapping[str, Any],
+    *,
+    grip_valid: bool = True,
+    force_safe: bool = True,
+) -> dict[str, Any]:
+    thresholds = InterlockThresholds.from_config(config)
+    features = interlock_features(pin_sample)
+    comp = features["compression"]
+    touch = pin_sample.get("touch", {})
+    predicates = {
+        "all_four_seat_pins_compressed": all(float(comp.get(channel, 0.0)) >= thresholds.min_seat_compression for channel in v33_names.SEAT_PIN_CHANNELS),
+        "minimum_compression": float(features["min_seat_compression"]) >= thresholds.min_seat_compression,
+        "compression_spread": float(features["seat_compression_spread"]) <= thresholds.max_spread,
+        "left_right_balance": abs(float(features["left_right_diff"])) <= thresholds.max_left_right_diff,
+        "upper_lower_balance": abs(float(features["upper_lower_diff"])) <= thresholds.max_upper_lower_diff,
+        "key_interlock": float(features["key_interlock_margin"]) >= thresholds.min_key_compression,
+        "touch_persistence": all(float(touch.get(channel, 0.0)) >= thresholds.min_touch_n for channel in v33_names.SEAT_PIN_CHANNELS) and float(touch.get("key", 0.0)) >= thresholds.min_touch_n,
+        "pin_velocity_low": float(features["max_abs_pin_velocity"]) <= thresholds.max_velocity_mps,
+        "grip_valid": bool(grip_valid),
+        "force_safe": bool(force_safe),
+    }
+    return {
+        "status": "PASS" if all(predicates.values()) else "FAIL",
+        "valid": bool(all(predicates.values())),
+        "predicates": predicates,
+        "features": features,
+        "thresholds": thresholds.__dict__,
+    }

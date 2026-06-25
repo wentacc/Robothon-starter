@@ -1,0 +1,12 @@
+{
+  "best_candidate_id": "geom_013",
+  "best_positive_min_key_compression": 0.0,
+  "best_positive_min_seat_compression": 0.0,
+  "best_positive_truth_count": 0,
+  "conclusion": "V32 stop rule was invalid because no candidate was evaluated on canonical positive seated states.",
+  "invalid_stop_rule": true,
+  "micro_time_cap_source": "src/dexcharge/v32_evaluate.py:2034",
+  "status": "PASS",
+  "v32_candidate_episodes_run": 220,
+  "v32_handheld_calibrated_candidates": 20
+}

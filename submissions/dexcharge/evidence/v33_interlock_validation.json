@@ -1,0 +1,1021 @@
+{
+  "failure_reason": "handheld calibration did not produce nonzero positive seat/key compression",
+  "lateral_rejection": "PASS",
+  "negative_false_positives": 0,
+  "negative_total": 6,
+  "nonzero_thresholds": "FAIL",
+  "pitch_rejection": "PASS",
+  "positive_min_key_compression": 0.0,
+  "positive_min_seat_compression": 0.0,
+  "positive_total": 5,
+  "positive_true_positives": 0,
+  "records": [
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.03335165,
+        "lateral_error_m": 0.00191411,
+        "pitch_error_deg": -0.19806225,
+        "roll_error_deg": -0.82501667,
+        "yaw_error_deg": 1.15796542
+      },
+      "case": "positive_nominal_0",
+      "category": "positive",
+      "cloud_category": "positive",
+      "completion_time_s": 13.462,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "seated_hold_not_established",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 2.66456747,
+      "peak_total_pad_force_n": 2.153258,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "truth_positive": true
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.03335165,
+        "lateral_error_m": 0.00191411,
+        "pitch_error_deg": -0.19806225,
+        "roll_error_deg": -0.82501667,
+        "yaw_error_deg": 1.15796542
+      },
+      "case": "positive_nominal_1",
+      "category": "positive",
+      "cloud_category": "positive",
+      "completion_time_s": 13.462,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "seated_hold_not_established",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 2.66456747,
+      "peak_total_pad_force_n": 2.153258,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "truth_positive": true
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.03335165,
+        "lateral_error_m": 0.00191411,
+        "pitch_error_deg": -0.19806225,
+        "roll_error_deg": -0.82501667,
+        "yaw_error_deg": 1.15796542
+      },
+      "case": "positive_nominal_2",
+      "category": "positive",
+      "cloud_category": "positive",
+      "completion_time_s": 13.462,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "seated_hold_not_established",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 2.66456747,
+      "peak_total_pad_force_n": 2.153258,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "truth_positive": true
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.03780497,
+        "lateral_error_m": 0.00190785,
+        "pitch_error_deg": 0.20245149,
+        "roll_error_deg": -0.76264946,
+        "yaw_error_deg": 1.67824001
+      },
+      "case": "positive_small_0",
+      "category": "positive",
+      "cloud_category": "positive",
+      "completion_time_s": 10.602,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0001515526485786453,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0001515526485786453,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 1.2214338053884e-20,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "seated_hold_not_established",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 2.81354756,
+      "peak_total_pad_force_n": 2.175158,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0001515526485786453,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0001515526485786453,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 1.2214338053884e-20,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": 3.788816214466133e-07,
+          "lower_left": -2.6024781507563457e-07,
+          "lower_right": -2.6024781507563457e-07,
+          "upper_left": -2.6024781507563457e-07,
+          "upper_right": -2.6024781507563457e-07
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": 1.1774214148426817e-20,
+          "lower_left": -1.2214338053884e-20,
+          "lower_right": -1.2214338053884e-20,
+          "upper_left": -1.2214338053884e-20,
+          "upper_right": -1.2214338053884e-20
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "truth_positive": true
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.03309242,
+        "lateral_error_m": 0.00211107,
+        "pitch_error_deg": -0.4422036,
+        "roll_error_deg": -0.57790509,
+        "yaw_error_deg": 1.31578074
+      },
+      "case": "positive_small_1",
+      "category": "positive",
+      "cloud_category": "positive",
+      "completion_time_s": 13.242,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.00010308598329227867,
+            "lower_right": 0.00010308598329227867,
+            "upper_left": 0.00010308598329227867,
+            "upper_right": 0.00010308598329227867
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 1.0623561470821252e-20,
+          "min_seat_compression": 0.00010308598329227867,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "seated_hold_not_established",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 2.89866067,
+      "peak_total_pad_force_n": 2.129738,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.00010308598329227867,
+          "lower_right": 0.00010308598329227867,
+          "upper_left": 0.00010308598329227867,
+          "upper_right": 0.00010308598329227867
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 1.0623561470821252e-20,
+        "min_seat_compression": 0.00010308598329227867,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -3.185379618277685e-07,
+          "lower_left": 3.0925794987683604e-07,
+          "lower_right": 3.0925794987683604e-07,
+          "upper_left": 3.0925794987683604e-07,
+          "upper_right": 3.0925794987683604e-07
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -8.605058781107794e-21,
+          "lower_left": 1.0623561470821252e-20,
+          "lower_right": 1.0623561470821252e-20,
+          "upper_left": 1.0623561470821252e-20,
+          "upper_right": 1.0623561470821252e-20
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "truth_positive": true
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00195057,
+        "lateral_error_m": 0.00636623,
+        "pitch_error_deg": -1.49767094,
+        "roll_error_deg": -3.44963386,
+        "yaw_error_deg": -1.68962005
+      },
+      "case": "negative_shallow",
+      "category": "shallow",
+      "cloud_category": "shallow",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 1.03702842,
+      "peak_total_pad_force_n": 2.153258,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_MOVE_POSITIVE",
+      "truth_positive": false
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00179234,
+        "lateral_error_m": 0.00325425,
+        "pitch_error_deg": -1.19812314,
+        "roll_error_deg": -3.37625019,
+        "yaw_error_deg": -1.35927651
+      },
+      "case": "negative_lateral",
+      "category": "lateral",
+      "cloud_category": "lateral",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 1.00765216,
+      "peak_total_pad_force_n": 2.118489,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": 5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_MOVE_NEGATIVE",
+      "truth_positive": false
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00242548,
+        "lateral_error_m": 0.00292356,
+        "pitch_error_deg": -1.08652552,
+        "roll_error_deg": -6.48860258,
+        "yaw_error_deg": -3.14248566
+      },
+      "case": "negative_roll",
+      "category": "roll",
+      "cloud_category": "roll",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.002311633645952544,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.002311633645952544,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 1.9001224949032485e-19,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 1.33623851,
+      "peak_total_pad_force_n": 2.131413,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.002311633645952544,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.002311633645952544,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 1.9001224949032485e-19,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": 5.77908411488136e-06,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -1.9001224949032485e-19,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_RETURN_BASELINE_2",
+      "truth_positive": false
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00279869,
+        "lateral_error_m": 0.00108286,
+        "pitch_error_deg": 2.88024046,
+        "roll_error_deg": -2.06698361,
+        "yaw_error_deg": -3.98615046
+      },
+      "case": "negative_pitch",
+      "category": "pitch",
+      "cloud_category": "pitch",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5.037041762360896e-20,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 0.77221961,
+      "peak_total_pad_force_n": 2.177722,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5.037041762360896e-20,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": 0.0,
+          "lower_left": -4.909054222830028e-06,
+          "lower_right": -4.909054222830028e-06,
+          "upper_left": -4.909054222830028e-06,
+          "upper_right": -4.909054222830028e-06
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": 5e-324,
+          "lower_left": 5.037041762360896e-20,
+          "lower_right": 5.037041762360896e-20,
+          "upper_left": 5.037041762360896e-20,
+          "upper_right": 5.037041762360896e-20
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_MOVE_POSITIVE",
+      "truth_positive": false
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00159136,
+        "lateral_error_m": 0.00830015,
+        "pitch_error_deg": -1.44126779,
+        "roll_error_deg": -2.4317045,
+        "yaw_error_deg": -7.42748476
+      },
+      "case": "negative_yaw",
+      "category": "yaw",
+      "cloud_category": "yaw",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5e-324,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 1.94431612,
+      "peak_total_pad_force_n": 2.145332,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5e-324,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": 5e-324,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_MOVE_POSITIVE",
+      "truth_positive": false
+    },
+    {
+      "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+      "candidate_id": "geom_013",
+      "candidate_model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "canonical_metrics": {
+        "insertion_depth_m": 0.00245044,
+        "lateral_error_m": 0.007162,
+        "pitch_error_deg": -1.35354784,
+        "roll_error_deg": 176.40805538,
+        "yaw_error_deg": -0.62355183
+      },
+      "case": "negative_wrong_key",
+      "category": "wrong_key",
+      "cloud_category": "wrong_key",
+      "completion_time_s": 34.0,
+      "configured_max_time_s": 34.0,
+      "controller_motion": "hand-held data.ctrl run_v33_episode with temporary candidate MJCF override",
+      "decision": {
+        "features": {
+          "active_touch_regions": 0,
+          "compression": {
+            "key": 0.0,
+            "lower_left": 0.0,
+            "lower_right": 0.0,
+            "upper_left": 0.0,
+            "upper_right": 0.0
+          },
+          "key_interlock_margin": 0.0,
+          "left_right_diff": 0.0,
+          "max_abs_pin_velocity": 5.404547410548091e-16,
+          "min_seat_compression": 0.0,
+          "seat_compression_spread": 0.0,
+          "total_pin_touch_n": 0.0,
+          "upper_lower_diff": 0.0
+        },
+        "predicates": {},
+        "status": "FAIL",
+        "valid": false
+      },
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "interlock_positive": false,
+      "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+      "model_hash_changed": true,
+      "model_xml_override_used": true,
+      "peak_connector_socket_force_n": 1.38650981,
+      "peak_total_pad_force_n": 2.148691,
+      "pin_features": {
+        "active_touch_regions": 0,
+        "compression": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "key_interlock_margin": 0.0,
+        "left_right_diff": 0.0,
+        "max_abs_pin_velocity": 5.404547410548091e-16,
+        "min_seat_compression": 0.0,
+        "seat_compression_spread": 0.0,
+        "total_pin_touch_n": 0.0,
+        "upper_lower_diff": 0.0
+      },
+      "pin_sample": {
+        "pos": {
+          "key": -2.9622128432027795e-17,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "touch": {
+          "key": 0.0,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        },
+        "vel": {
+          "key": -5.404547410548091e-16,
+          "lower_left": 0.0,
+          "lower_right": 0.0,
+          "upper_left": 0.0,
+          "upper_right": 0.0
+        }
+      },
+      "positive_failure_reason": null,
+      "positive_intended": false,
+      "terminal_state": "PROBE_RETURN_BASELINE_2",
+      "truth_positive": false
+    }
+  ],
+  "roll_rejection": "PASS",
+  "shallow_rejection": "PASS",
+  "status": "FAIL",
+  "thresholds": {},
+  "wrong_key_rejection": "PASS",
+  "yaw_rejection": "PASS"
+}

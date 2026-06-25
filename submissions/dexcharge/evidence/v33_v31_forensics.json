@@ -1,0 +1,16 @@
+{
+  "compiled_candidates": 160,
+  "diagnosis": "V31 generated swept-volume candidates but never executed temporary candidate MJCF hand-held calibration.",
+  "handheld_calibrated_candidates": 0,
+  "key_gauge_candidates": 40,
+  "proof_v31_did_not_run_temporary_candidate_calibration": true,
+  "real_calibrated_false_source": "src/dexcharge/v31_evaluate.py:1930",
+  "seat_layout_candidates": 80,
+  "selected_candidate": null,
+  "status": "PASS",
+  "sweep_uses_real_handheld_data_ctrl_calibration": false,
+  "swept_volume_negative_runs": 66,
+  "swept_volume_positive_runs": 31,
+  "v31_pin_direction_test": 2,
+  "v31_pin_unload_test": 0
+}
