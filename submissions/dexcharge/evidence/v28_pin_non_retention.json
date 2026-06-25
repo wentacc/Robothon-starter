@@ -1,0 +1,44 @@
+{
+  "after_features": {
+    "active_touch_regions": 4,
+    "compression": {
+      "key": 1.0,
+      "lower_left": 0.0040781016637045486,
+      "lower_right": 0.004268174218525982,
+      "upper_left": 0.0,
+      "upper_right": 0.043112687448880964
+    },
+    "key_interlock_margin": 1.0,
+    "left_right_diff": -0.021651380001851198,
+    "max_abs_pin_velocity": 7.57763505779552e-05,
+    "min_seat_compression": 0.0,
+    "seat_compression_spread": 0.043112687448880964,
+    "total_pin_touch_n": 0.7307875870299143,
+    "upper_lower_diff": 0.017383205783325216
+  },
+  "before_features": {
+    "active_touch_regions": 4,
+    "compression": {
+      "key": 0.0,
+      "lower_left": 0.0227598492626263,
+      "lower_right": 0.024014017295922126,
+      "upper_left": 0.029072102718023376,
+      "upper_right": 0.056174760417293676
+    },
+    "key_interlock_margin": 0.0,
+    "left_right_diff": -0.014178412866283067,
+    "max_abs_pin_velocity": 0.001262192981864644,
+    "min_seat_compression": 0.0227598492626263,
+    "seat_compression_spread": 0.033414911154667375,
+    "total_pin_touch_n": 0.9203952796273009,
+    "upper_lower_diff": 0.019236498288384314
+  },
+  "duration_s": 0.3,
+  "end_connector_x": 0.20461936649292395,
+  "equality_count": 0,
+  "pin_hook_or_undercut": false,
+  "pins_alone_do_not_retain": true,
+  "reverse_load_n": 2.0,
+  "start_connector_x": 0.2046779495313851,
+  "status": "PASS"
+}

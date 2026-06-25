@@ -1,0 +1,4 @@
+{
+  "not_run_reason": "jam cycle blocked until interlock observability and axis gates pass",
+  "status": "FAIL"
+}
