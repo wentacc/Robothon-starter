@@ -1,0 +1,197 @@
+{
+  "active_excitation_reached": "PASS",
+  "active_return_to_baseline": "PASS",
+  "feature_columns": [
+    "baseline_seat_touch_total",
+    "roll_return_1_seat_touch_total",
+    "roll_return_2_seat_touch_total",
+    "yaw_return_1_seat_touch_total",
+    "yaw_return_2_seat_touch_total",
+    "roll_force_asymmetry",
+    "yaw_force_asymmetry",
+    "baseline_force_norm"
+  ],
+  "label_source": "canonical evaluator success used only offline for calibration labels",
+  "negative_false_positives": 6,
+  "negative_total": 10,
+  "positive_total": 9,
+  "positive_true_positives": 8,
+  "predictions": [
+    {
+      "case": "seat_nominal_0",
+      "distances": {
+        "negative": 0.4903818961039286,
+        "positive": 0.30187476046901734
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_1",
+      "distances": {
+        "negative": 0.4903818961039286,
+        "positive": 0.30187476046901734
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_2",
+      "distances": {
+        "negative": 0.4903818961039286,
+        "positive": 0.30187476046901734
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_3",
+      "distances": {
+        "negative": 0.4903818961039286,
+        "positive": 0.30187476046901734
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_4",
+      "distances": {
+        "negative": 0.4903818961039286,
+        "positive": 0.30187476046901734
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "shallow",
+      "distances": {
+        "negative": 2.1222804329569533,
+        "positive": 1.6035713014577793
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "y_pos",
+      "distances": {
+        "negative": 1.9880999954639982,
+        "positive": 1.8867267323138197
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "y_neg",
+      "distances": {
+        "negative": 2.6738895722476577,
+        "positive": 3.3899989544366793
+      },
+      "predicted_positive": false,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "z_pos",
+      "distances": {
+        "negative": 1.7174471860872813,
+        "positive": 1.8968561930875276
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "z_neg",
+      "distances": {
+        "negative": 2.356917731334916,
+        "positive": 2.2766989729588363
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "roll_pos",
+      "distances": {
+        "negative": 0.5417244453646434,
+        "positive": 0.2665038334267045
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_neg",
+      "distances": {
+        "negative": 0.49676005510841365,
+        "positive": 0.2918980373507831
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "roll_fail_pos_0",
+      "distances": {
+        "negative": 0.5420215217530497,
+        "positive": 0.2595881160176565
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_fail_neg_0",
+      "distances": {
+        "negative": 0.5518041090211355,
+        "positive": 0.2617578452761674
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_fail_pos_1",
+      "distances": {
+        "negative": 0.47471731381039595,
+        "positive": 0.6758750818089589
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_pos",
+      "distances": {
+        "negative": 1.7047682002998894,
+        "positive": 1.8878902659611787
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_neg",
+      "distances": {
+        "negative": 1.9042812139163574,
+        "positive": 1.416114247171044
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_fail_pos_0",
+      "distances": {
+        "negative": 2.969212694447154,
+        "positive": 3.0130306920844308
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "wrong_key",
+      "distances": {
+        "negative": 1.0025256494932222,
+        "positive": 0.7658249658162292
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    }
+  ],
+  "roll_excitation_deg": 0.35,
+  "roll_negative_distinguishable": "FAIL",
+  "runtime_features_only": true,
+  "status": "FAIL",
+  "yaw_excitation_deg": 0.35
+}

@@ -1,0 +1,604 @@
+{
+  "active_classifier_positive_total": 9,
+  "active_classifier_positive_true_positives": 8,
+  "active_excitation_reached": "PASS",
+  "active_return_to_baseline": "PASS",
+  "label_audit_status": "PASS",
+  "negative_false_positives": 6,
+  "negative_total": 10,
+  "nominal_total": 5,
+  "nominal_true_positives": 5,
+  "roll_negative_distinguishable": "FAIL",
+  "rows": [
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "seat_nominal_0",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "positive_nominal",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04939181,
+        "insertion_depth_m": 0.03360681,
+        "lateral_error_m": 0.00157886,
+        "pitch_error_deg": -0.35826066,
+        "roll_error_deg": -1.23141339,
+        "socket_local_y_m": 0.00131911,
+        "socket_local_z_m": -0.00086762,
+        "yaw_error_deg": 0.22183849
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "seat_nominal_1",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "positive_nominal",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04939181,
+        "insertion_depth_m": 0.03360681,
+        "lateral_error_m": 0.00157886,
+        "pitch_error_deg": -0.35826066,
+        "roll_error_deg": -1.23141339,
+        "socket_local_y_m": 0.00131911,
+        "socket_local_z_m": -0.00086762,
+        "yaw_error_deg": 0.22183849
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "seat_nominal_2",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "positive_nominal",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04939181,
+        "insertion_depth_m": 0.03360681,
+        "lateral_error_m": 0.00157886,
+        "pitch_error_deg": -0.35826066,
+        "roll_error_deg": -1.23141339,
+        "socket_local_y_m": 0.00131911,
+        "socket_local_z_m": -0.00086762,
+        "yaw_error_deg": 0.22183849
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "seat_nominal_3",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "positive_nominal",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04939181,
+        "insertion_depth_m": 0.03360681,
+        "lateral_error_m": 0.00157886,
+        "pitch_error_deg": -0.35826066,
+        "roll_error_deg": -1.23141339,
+        "socket_local_y_m": 0.00131911,
+        "socket_local_z_m": -0.00086762,
+        "yaw_error_deg": 0.22183849
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "seat_nominal_4",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "positive_nominal",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04939181,
+        "insertion_depth_m": 0.03360681,
+        "lateral_error_m": 0.00157886,
+        "pitch_error_deg": -0.35826066,
+        "roll_error_deg": -1.23141339,
+        "socket_local_y_m": 0.00131911,
+        "socket_local_z_m": -0.00086762,
+        "yaw_error_deg": 0.22183849
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "shallow",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_shallow",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05623862,
+        "insertion_depth_m": 0.02675857,
+        "lateral_error_m": 0.00414016,
+        "pitch_error_deg": -0.23539319,
+        "roll_error_deg": -1.53666155,
+        "socket_local_y_m": 0.00399234,
+        "socket_local_z_m": -0.00109643,
+        "yaw_error_deg": 0.55417124
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "y_pos",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_lateral",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04484992,
+        "insertion_depth_m": 0.03811858,
+        "lateral_error_m": 0.00220794,
+        "pitch_error_deg": -0.3149211,
+        "roll_error_deg": -1.64374191,
+        "socket_local_y_m": 0.00194545,
+        "socket_local_z_m": -0.00104415,
+        "yaw_error_deg": 1.98894933
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "y_neg",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_lateral",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05038913,
+        "insertion_depth_m": 0.03256741,
+        "lateral_error_m": 0.00100394,
+        "pitch_error_deg": -0.33482936,
+        "roll_error_deg": -0.78459732,
+        "socket_local_y_m": 0.00060434,
+        "socket_local_z_m": -0.00080167,
+        "yaw_error_deg": -2.34186106
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "z_pos",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_lateral",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05161167,
+        "insertion_depth_m": 0.03134699,
+        "lateral_error_m": 0.00259679,
+        "pitch_error_deg": -2.30679535,
+        "roll_error_deg": -2.21275004,
+        "socket_local_y_m": 0.00216784,
+        "socket_local_z_m": -0.00142961,
+        "yaw_error_deg": 0.03918897
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "z_neg",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_lateral",
+      "pose_metrics": {
+        "connector_center_x_m": -0.05082497,
+        "insertion_depth_m": 0.03212673,
+        "lateral_error_m": 0.00205108,
+        "pitch_error_deg": -0.09971599,
+        "roll_error_deg": -1.62959494,
+        "socket_local_y_m": 0.00063531,
+        "socket_local_z_m": 0.00195021,
+        "yaw_error_deg": -2.49175731
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "roll_pos",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_roll",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04946606,
+        "insertion_depth_m": 0.03353239,
+        "lateral_error_m": 0.00158891,
+        "pitch_error_deg": -0.36567637,
+        "roll_error_deg": -3.22187557,
+        "socket_local_y_m": 0.00130687,
+        "socket_local_z_m": -0.00090372,
+        "yaw_error_deg": 0.25784203
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": true,
+      "canonical_label": "physical_positive",
+      "case": "roll_neg",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_roll",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04945315,
+        "insertion_depth_m": 0.03354535,
+        "lateral_error_m": 0.00160151,
+        "pitch_error_deg": -0.36098614,
+        "roll_error_deg": 0.75569466,
+        "socket_local_y_m": 0.00137692,
+        "socket_local_z_m": -0.00081789,
+        "yaw_error_deg": 0.25124778
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "roll_fail_pos_0",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_roll",
+      "pose_metrics": {
+        "connector_center_x_m": -0.0494833,
+        "insertion_depth_m": 0.03351518,
+        "lateral_error_m": 0.00156026,
+        "pitch_error_deg": -0.36853418,
+        "roll_error_deg": -5.20855754,
+        "socket_local_y_m": 0.0012443,
+        "socket_local_z_m": -0.00094135,
+        "yaw_error_deg": 0.24498711
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "roll_fail_neg_0",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_roll",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04944518,
+        "insertion_depth_m": 0.03355342,
+        "lateral_error_m": 0.00158159,
+        "pitch_error_deg": -0.35807589,
+        "roll_error_deg": 2.74930175,
+        "socket_local_y_m": 0.00137886,
+        "socket_local_z_m": -0.00077471,
+        "yaw_error_deg": 0.22733491
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "roll_fail_pos_1",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_roll",
+      "pose_metrics": {
+        "connector_center_x_m": -0.0494588,
+        "insertion_depth_m": 0.03353979,
+        "lateral_error_m": 0.00152735,
+        "pitch_error_deg": -0.36682854,
+        "roll_error_deg": -6.19902818,
+        "socket_local_y_m": 0.00118767,
+        "socket_local_z_m": -0.00096033,
+        "yaw_error_deg": 0.21490911
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "yaw_pos",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_yaw",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04552052,
+        "insertion_depth_m": 0.03722881,
+        "lateral_error_m": 0.00167822,
+        "pitch_error_deg": -0.15553473,
+        "roll_error_deg": -0.87345295,
+        "socket_local_y_m": -0.00136586,
+        "socket_local_z_m": -0.00097512,
+        "yaw_error_deg": -5.68094257
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "yaw_neg",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_yaw",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04480097,
+        "insertion_depth_m": 0.03808276,
+        "lateral_error_m": 0.00288701,
+        "pitch_error_deg": -0.31931505,
+        "roll_error_deg": -1.27997472,
+        "socket_local_y_m": 0.00269086,
+        "socket_local_z_m": -0.00104599,
+        "yaw_error_deg": 3.85644709
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "yaw_fail_pos_0",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_yaw",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04479241,
+        "insertion_depth_m": 0.03763952,
+        "lateral_error_m": 0.0029658,
+        "pitch_error_deg": -0.08526065,
+        "roll_error_deg": -0.74807166,
+        "socket_local_y_m": -0.00278175,
+        "socket_local_z_m": -0.00102852,
+        "yaw_error_deg": -8.55927542
+      }
+    },
+    {
+      "active_reached": {
+        "roll_neg": true,
+        "roll_pos": true,
+        "yaw_neg": true,
+        "yaw_pos": true
+      },
+      "active_return_to_baseline": {
+        "baseline": true,
+        "roll_return_1": true,
+        "roll_return_2": true,
+        "yaw_return_1": true,
+        "yaw_return_2": true
+      },
+      "calibration_driver_completed": true,
+      "canonical_evaluator_success": false,
+      "canonical_label": "physical_negative",
+      "case": "wrong_key",
+      "failure_reason": "calibration_record",
+      "intended_diagnostic_class": "negative_wrong_key",
+      "pose_metrics": {
+        "connector_center_x_m": -0.04991865,
+        "insertion_depth_m": 0.03307577,
+        "lateral_error_m": 0.0020678,
+        "pitch_error_deg": -0.2751126,
+        "roll_error_deg": 178.63349017,
+        "socket_local_y_m": -0.0017812,
+        "socket_local_z_m": 0.00105031,
+        "yaw_error_deg": 0.80124754
+      }
+    }
+  ],
+  "status": "FAIL"
+}

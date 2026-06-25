@@ -1,0 +1,181 @@
+{
+  "feature_set": "seat_touch,nose_touch,wrist_wrench,contact-referenced driver state; no evaluator pose",
+  "negative_false_positives": 7,
+  "negative_total": 10,
+  "positive_total": 9,
+  "positive_true_positives": 8,
+  "predictions": [
+    {
+      "case": "seat_nominal_0",
+      "distances": {
+        "negative": 0.22750884574731822,
+        "positive": 0.17236398455681606
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_1",
+      "distances": {
+        "negative": 0.22750884574731822,
+        "positive": 0.17236398455681606
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_2",
+      "distances": {
+        "negative": 0.22750884574731822,
+        "positive": 0.17236398455681606
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_3",
+      "distances": {
+        "negative": 0.22750884574731822,
+        "positive": 0.17236398455681606
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "seat_nominal_4",
+      "distances": {
+        "negative": 0.22750884574731822,
+        "positive": 0.17236398455681606
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "shallow",
+      "distances": {
+        "negative": 1.565931748198614,
+        "positive": 1.1028640727737637
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "y_pos",
+      "distances": {
+        "negative": 1.4802880403757654,
+        "positive": 1.3208048921090683
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "y_neg",
+      "distances": {
+        "negative": 1.4363672973669797,
+        "positive": 1.9253967853678957
+      },
+      "predicted_positive": false,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "z_pos",
+      "distances": {
+        "negative": 1.9191157700449992,
+        "positive": 2.021777131385578
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "z_neg",
+      "distances": {
+        "negative": 1.7218753549770847,
+        "positive": 1.584563788465042
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "roll_pos",
+      "distances": {
+        "negative": 0.24908588710886034,
+        "positive": 0.15273269793677444
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_neg",
+      "distances": {
+        "negative": 0.23790035727787506,
+        "positive": 0.15710388440254386
+      },
+      "predicted_positive": true,
+      "truth": "physical_positive"
+    },
+    {
+      "case": "roll_fail_pos_0",
+      "distances": {
+        "negative": 0.25783004952988847,
+        "positive": 0.14487024432532342
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_fail_neg_0",
+      "distances": {
+        "negative": 0.26131108442735046,
+        "positive": 0.14218908669265318
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "roll_fail_pos_1",
+      "distances": {
+        "negative": 0.2556804866987364,
+        "positive": 0.14739816228317998
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_pos",
+      "distances": {
+        "negative": 1.5895375604013433,
+        "positive": 1.7091963565427062
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_neg",
+      "distances": {
+        "negative": 1.3883997703621995,
+        "positive": 0.9508855344044732
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "yaw_fail_pos_0",
+      "distances": {
+        "negative": 1.592988395434071,
+        "positive": 1.7103761329424343
+      },
+      "predicted_positive": false,
+      "truth": "physical_negative"
+    },
+    {
+      "case": "wrong_key",
+      "distances": {
+        "negative": 0.30391898539379125,
+        "positive": 0.09141554219050134
+      },
+      "predicted_positive": true,
+      "truth": "physical_negative"
+    }
+  ],
+  "status": "INSUFFICIENT"
+}

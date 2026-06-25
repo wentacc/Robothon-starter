@@ -1,0 +1,110 @@
+{
+  "overlap_pair_count": 0,
+  "pairs": [
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "lower_left",
+      "minimum_separation": 0.008,
+      "overlap_volume_estimate": 0.0,
+      "right": "lower_right"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "lower_left",
+      "minimum_separation": 0.02,
+      "overlap_volume_estimate": 0.0,
+      "right": "upper_left"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "lower_left",
+      "minimum_separation": 0.021540659228538015,
+      "overlap_volume_estimate": 0.0,
+      "right": "upper_right"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "lower_right",
+      "minimum_separation": 0.021540659228538015,
+      "overlap_volume_estimate": 0.0,
+      "right": "upper_left"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "lower_right",
+      "minimum_separation": 0.02,
+      "overlap_volume_estimate": 0.0,
+      "right": "upper_right"
+    },
+    {
+      "aabb_overlap": false,
+      "conservative_oriented_overlap": false,
+      "left": "upper_left",
+      "minimum_separation": 0.008,
+      "overlap_volume_estimate": 0.0,
+      "right": "upper_right"
+    }
+  ],
+  "site_count": 4,
+  "site_prefix": "seat_touch_",
+  "sites": {
+    "lower_left": {
+      "center": [
+        -0.001,
+        0.008,
+        -0.0125
+      ],
+      "half_size": [
+        0.008,
+        0.004,
+        0.0025
+      ],
+      "site": "seat_touch_lower_left_site"
+    },
+    "lower_right": {
+      "center": [
+        -0.001,
+        -0.008,
+        -0.0125
+      ],
+      "half_size": [
+        0.008,
+        0.004,
+        0.0025
+      ],
+      "site": "seat_touch_lower_right_site"
+    },
+    "upper_left": {
+      "center": [
+        -0.001,
+        0.008,
+        0.0125
+      ],
+      "half_size": [
+        0.008,
+        0.004,
+        0.0025
+      ],
+      "site": "seat_touch_upper_left_site"
+    },
+    "upper_right": {
+      "center": [
+        -0.001,
+        -0.008,
+        0.0125
+      ],
+      "half_size": [
+        0.008,
+        0.004,
+        0.0025
+      ],
+      "site": "seat_touch_upper_right_site"
+    }
+  },
+  "status": "PASS"
+}
