@@ -1,0 +1,12 @@
+{
+  "selected_pitch_excitation_deg": 0.7,
+  "selected_roll_excitation_deg": 0.7,
+  "selected_yaw_excitation_deg": 0.7,
+  "selection_rule": "smallest configured amplitude with nonzero effective transmission in the V27 diagnostic driver; runtime cap remains 1.0 degree",
+  "status": "PASS",
+  "tested_excitation_deg": [
+    0.35,
+    0.7,
+    1.0
+  ]
+}

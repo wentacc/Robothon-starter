@@ -1,0 +1,2895 @@
+{
+  "records": [
+    {
+      "case": "pos_nominal_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0010447800000000004,
+            "effective_delta_rad": -0.010792715,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011837495,
+            "torque_delta_nm": -0.010079345000000017,
+            "transmission_ratio": 0.883395741410766
+          },
+          {
+            "compliance_delta_rad": -0.0007741299999999996,
+            "effective_delta_rad": 0.011024709999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011798839999999998,
+            "torque_delta_nm": 0.008977300000000021,
+            "transmission_ratio": 0.9023847905081053
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020757599999999994,
+            "effective_delta_rad": -0.01433799,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01226223,
+            "torque_delta_nm": 0.0008157099999999999,
+            "transmission_ratio": 1.1735804481439702
+          },
+          {
+            "compliance_delta_rad": -0.0063411100000000005,
+            "effective_delta_rad": 0.005504389999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011845499999999998,
+            "torque_delta_nm": 0.002993275,
+            "transmission_ratio": 0.4505404511343073
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01019204,
+            "effective_delta_rad": -0.001546914999999996,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011738954999999995,
+            "torque_delta_nm": -0.014063685,
+            "transmission_ratio": 0.12661671537925645
+          },
+          {
+            "compliance_delta_rad": -0.001866694999999998,
+            "effective_delta_rad": 0.008832435000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010699130000000001,
+            "torque_delta_nm": -0.002471054999999998,
+            "transmission_ratio": 0.7229446404623306
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_nominal_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0010447800000000004,
+            "effective_delta_rad": -0.010792715,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011837495,
+            "torque_delta_nm": -0.010079345000000017,
+            "transmission_ratio": 0.883395741410766
+          },
+          {
+            "compliance_delta_rad": -0.0007741299999999996,
+            "effective_delta_rad": 0.011024709999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011798839999999998,
+            "torque_delta_nm": 0.008977300000000021,
+            "transmission_ratio": 0.9023847905081053
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020757599999999994,
+            "effective_delta_rad": -0.01433799,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01226223,
+            "torque_delta_nm": 0.0008157099999999999,
+            "transmission_ratio": 1.1735804481439702
+          },
+          {
+            "compliance_delta_rad": -0.0063411100000000005,
+            "effective_delta_rad": 0.005504389999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011845499999999998,
+            "torque_delta_nm": 0.002993275,
+            "transmission_ratio": 0.4505404511343073
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01019204,
+            "effective_delta_rad": -0.001546914999999996,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011738954999999995,
+            "torque_delta_nm": -0.014063685,
+            "transmission_ratio": 0.12661671537925645
+          },
+          {
+            "compliance_delta_rad": -0.001866694999999998,
+            "effective_delta_rad": 0.008832435000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010699130000000001,
+            "torque_delta_nm": -0.002471054999999998,
+            "transmission_ratio": 0.7229446404623306
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_nominal_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0010447800000000004,
+            "effective_delta_rad": -0.010792715,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011837495,
+            "torque_delta_nm": -0.010079345000000017,
+            "transmission_ratio": 0.883395741410766
+          },
+          {
+            "compliance_delta_rad": -0.0007741299999999996,
+            "effective_delta_rad": 0.011024709999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011798839999999998,
+            "torque_delta_nm": 0.008977300000000021,
+            "transmission_ratio": 0.9023847905081053
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020757599999999994,
+            "effective_delta_rad": -0.01433799,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01226223,
+            "torque_delta_nm": 0.0008157099999999999,
+            "transmission_ratio": 1.1735804481439702
+          },
+          {
+            "compliance_delta_rad": -0.0063411100000000005,
+            "effective_delta_rad": 0.005504389999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011845499999999998,
+            "torque_delta_nm": 0.002993275,
+            "transmission_ratio": 0.4505404511343073
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01019204,
+            "effective_delta_rad": -0.001546914999999996,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011738954999999995,
+            "torque_delta_nm": -0.014063685,
+            "transmission_ratio": 0.12661671537925645
+          },
+          {
+            "compliance_delta_rad": -0.001866694999999998,
+            "effective_delta_rad": 0.008832435000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010699130000000001,
+            "torque_delta_nm": -0.002471054999999998,
+            "transmission_ratio": 0.7229446404623306
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_y_neg_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0007605800000000003,
+            "effective_delta_rad": -0.011191550000000005,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011952130000000005,
+            "torque_delta_nm": -0.006951554999999998,
+            "transmission_ratio": 0.9160408302994811
+          },
+          {
+            "compliance_delta_rad": -0.0006363500000000008,
+            "effective_delta_rad": 0.011256844999999994,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011893194999999995,
+            "torque_delta_nm": 0.006960404999999947,
+            "transmission_ratio": 0.921385298761347
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.00147481,
+            "effective_delta_rad": -0.013674660000000002,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012199850000000002,
+            "torque_delta_nm": 0.0005185149999999998,
+            "transmission_ratio": 1.1192861489662378
+          },
+          {
+            "compliance_delta_rad": -0.005605665000000003,
+            "effective_delta_rad": 0.006288554999999996,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011894219999999999,
+            "torque_delta_nm": 0.00266817,
+            "transmission_ratio": 0.5147252296227017
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009639595,
+            "effective_delta_rad": -0.002142009999999972,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011781604999999973,
+            "torque_delta_nm": -0.01360283,
+            "transmission_ratio": 0.17532590382116553
+          },
+          {
+            "compliance_delta_rad": -0.002058044999999998,
+            "effective_delta_rad": 0.008854254999999988,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010912299999999986,
+            "torque_delta_nm": -0.002369935,
+            "transmission_ratio": 0.7247306317608657
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "pos_y_pos_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0006053350000000002,
+            "effective_delta_rad": -0.011425194999999997,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012030529999999998,
+            "torque_delta_nm": -0.005604805000000046,
+            "transmission_ratio": 0.9351649337342435
+          },
+          {
+            "compliance_delta_rad": -0.0016267299999999998,
+            "effective_delta_rad": 0.009785790000000003,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011412520000000002,
+            "torque_delta_nm": 0.017595515000000006,
+            "transmission_ratio": 0.8009778088590371
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002559470000000001,
+            "effective_delta_rad": -0.014854865,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012295394999999999,
+            "torque_delta_nm": 0.0009895299999999998,
+            "transmission_ratio": 1.2158872424808624
+          },
+          {
+            "compliance_delta_rad": -0.00663207,
+            "effective_delta_rad": 0.00523264,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01186471,
+            "torque_delta_nm": 0.003034300000000001,
+            "transmission_ratio": 0.428297411016193
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.007827655,
+            "effective_delta_rad": -0.003966594999999979,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011794249999999978,
+            "torque_delta_nm": -0.01287733,
+            "transmission_ratio": 0.3246702179109908
+          },
+          {
+            "compliance_delta_rad": -0.0041803050000000005,
+            "effective_delta_rad": 0.006201160000000006,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010381465000000006,
+            "torque_delta_nm": -0.0005823499999999997,
+            "transmission_ratio": 0.5075718515504942
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "pos_z_neg_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0008750750000000012,
+            "effective_delta_rad": -0.011033684999999996,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011908759999999997,
+            "torque_delta_nm": -0.008363485000000004,
+            "transmission_ratio": 0.9031194042525764
+          },
+          {
+            "compliance_delta_rad": -0.0003332749999999992,
+            "effective_delta_rad": 0.0116832,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012016474999999999,
+            "torque_delta_nm": 0.003731865000000001,
+            "transmission_ratio": 0.9562829302960619
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0017642849999999991,
+            "effective_delta_rad": -0.013989465,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01222518,
+            "torque_delta_nm": 0.00065562,
+            "transmission_ratio": 1.1450532887799745
+          },
+          {
+            "compliance_delta_rad": -0.006121335,
+            "effective_delta_rad": 0.005748259999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011869594999999998,
+            "torque_delta_nm": 0.002876879999999999,
+            "transmission_ratio": 0.4705014822055293
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010480435000000001,
+            "effective_delta_rad": -0.0012439349999999825,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011724369999999984,
+            "torque_delta_nm": -0.014147675000000002,
+            "transmission_ratio": 0.1018174649837215
+          },
+          {
+            "compliance_delta_rad": -0.0015980449999999993,
+            "effective_delta_rad": 0.00911673000000001,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01071477500000001,
+            "torque_delta_nm": -0.0025944650000000007,
+            "transmission_ratio": 0.7462145028004338
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_z_pos_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0037328549999999985,
+            "effective_delta_rad": -0.006832200000000002,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.010565055,
+            "torque_delta_nm": -0.04047168000000001,
+            "transmission_ratio": 0.5592231782704017
+          },
+          {
+            "compliance_delta_rad": -0.0028618500000000026,
+            "effective_delta_rad": 0.008076454999999996,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010938304999999999,
+            "torque_delta_nm": 0.028450400000000015,
+            "transmission_ratio": 0.661066835610473
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": 0.001493379999999999,
+            "effective_delta_rad": -0.01060814,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01210152,
+            "torque_delta_nm": -0.0008171150000000002,
+            "transmission_ratio": 0.8682880721198702
+          },
+          {
+            "compliance_delta_rad": -0.004523739999999998,
+            "effective_delta_rad": 0.007469370000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01199311,
+            "torque_delta_nm": 0.00196701,
+            "transmission_ratio": 0.6113762523166169
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.012634159999999998,
+            "effective_delta_rad": 0.0009764750000000252,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011657684999999973,
+            "torque_delta_nm": -0.014483795,
+            "transmission_ratio": 0.07992556614291216
+          },
+          {
+            "compliance_delta_rad": 0.0015415649999999982,
+            "effective_delta_rad": 0.012385485000000005,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010843920000000007,
+            "torque_delta_nm": -0.0037594900000000007,
+            "transmission_ratio": 1.013765739603698
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_roll_neg_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0009501549999999977,
+            "effective_delta_rad": -0.010927465000000004,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011877620000000002,
+            "torque_delta_nm": -0.009116244999999967,
+            "transmission_ratio": 0.8944251789670348
+          },
+          {
+            "compliance_delta_rad": -0.0007104900000000011,
+            "effective_delta_rad": 0.011114230000000003,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011824720000000004,
+            "torque_delta_nm": 0.008519045000000003,
+            "transmission_ratio": 0.909712102196693
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002029595000000002,
+            "effective_delta_rad": -0.014285625000000001,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01225603,
+            "torque_delta_nm": 0.0007871300000000005,
+            "transmission_ratio": 1.169294314580824
+          },
+          {
+            "compliance_delta_rad": -0.006314095000000002,
+            "effective_delta_rad": 0.005535514999999996,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011849609999999998,
+            "torque_delta_nm": 0.00297299,
+            "transmission_ratio": 0.45308806704479954
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010110845,
+            "effective_delta_rad": -0.0016326249999999778,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011743469999999978,
+            "torque_delta_nm": -0.013964744999999999,
+            "transmission_ratio": 0.13363217432506394
+          },
+          {
+            "compliance_delta_rad": -0.0019500849999999972,
+            "effective_delta_rad": 0.00874268999999999,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010692774999999988,
+            "torque_delta_nm": -0.0023907449999999997,
+            "transmission_ratio": 0.7155989122731845
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_roll_pos_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0010620749999999991,
+            "effective_delta_rad": -0.010768240000000002,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011830315000000001,
+            "torque_delta_nm": -0.010266114999999965,
+            "transmission_ratio": 0.8813924354056482
+          },
+          {
+            "compliance_delta_rad": -0.000784965000000002,
+            "effective_delta_rad": 0.011008379999999995,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011793344999999997,
+            "torque_delta_nm": 0.009096070000000012,
+            "transmission_ratio": 0.9010481618231784
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0021114699999999972,
+            "effective_delta_rad": -0.014376579999999996,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01226511,
+            "torque_delta_nm": 0.0008308400000000002,
+            "transmission_ratio": 1.1767390826174127
+          },
+          {
+            "compliance_delta_rad": -0.006403905000000001,
+            "effective_delta_rad": 0.005435519999999999,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011839425,
+            "torque_delta_nm": 0.0030211150000000004,
+            "transmission_ratio": 0.44490336494135596
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01019327,
+            "effective_delta_rad": -0.0015458599999999857,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011739129999999987,
+            "torque_delta_nm": -0.014080130000000001,
+            "transmission_ratio": 0.12653036245441804
+          },
+          {
+            "compliance_delta_rad": -0.0018586849999999988,
+            "effective_delta_rad": 0.008840725000000021,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01069941000000002,
+            "torque_delta_nm": -0.0024831600000000016,
+            "transmission_ratio": 0.7236231861939942
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_pitch_neg_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0009593449999999995,
+            "effective_delta_rad": -0.010914075000000002,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011873420000000003,
+            "torque_delta_nm": -0.009206419999999993,
+            "transmission_ratio": 0.893329192556063
+          },
+          {
+            "compliance_delta_rad": -0.00027792000000000094,
+            "effective_delta_rad": 0.011760164999999996,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012038084999999997,
+            "torque_delta_nm": 0.0031910150000000193,
+            "transmission_ratio": 0.9625826012535251
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0019240100000000038,
+            "effective_delta_rad": -0.014165745000000004,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012241735,
+            "torque_delta_nm": 0.0007330349999999999,
+            "transmission_ratio": 1.1594820030836408
+          },
+          {
+            "compliance_delta_rad": -0.006275555000000002,
+            "effective_delta_rad": 0.005580644999999997,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011856199999999999,
+            "torque_delta_nm": 0.0029504049999999997,
+            "transmission_ratio": 0.4567820078011216
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01000498,
+            "effective_delta_rad": -0.0017479449999999973,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011752924999999997,
+            "torque_delta_nm": -0.013858375,
+            "transmission_ratio": 0.1430712447442779
+          },
+          {
+            "compliance_delta_rad": -0.002020384999999996,
+            "effective_delta_rad": 0.008664934999999974,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01068531999999997,
+            "torque_delta_nm": -0.002275219999999998,
+            "transmission_ratio": 0.7092345789359836
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_pitch_pos_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0007822199999999993,
+            "effective_delta_rad": -0.01113236,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011914580000000001,
+            "torque_delta_nm": -0.007029819999999964,
+            "transmission_ratio": 0.9111960628860817
+          },
+          {
+            "compliance_delta_rad": -0.0030243149999999996,
+            "effective_delta_rad": 0.0078004950000000045,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010824810000000004,
+            "torque_delta_nm": 0.032670015,
+            "transmission_ratio": 0.6384792023041448
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": 0.0005348550000000007,
+            "effective_delta_rad": -0.011618239999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012153095,
+            "torque_delta_nm": -0.0003080450000000007,
+            "transmission_ratio": 0.9509658819572478
+          },
+          {
+            "compliance_delta_rad": -0.0027287250000000013,
+            "effective_delta_rad": 0.009345975,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.0120747,
+            "torque_delta_nm": 0.0014272699999999987,
+            "transmission_ratio": 0.7649784613353994
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009184175000000001,
+            "effective_delta_rad": -0.002624825000000013,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011809000000000014,
+            "torque_delta_nm": -0.012460770000000001,
+            "transmission_ratio": 0.2148448492291815
+          },
+          {
+            "compliance_delta_rad": -0.0025544350000000007,
+            "effective_delta_rad": 0.00809416499999998,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01064859999999998,
+            "torque_delta_nm": -0.0010644150000000008,
+            "transmission_ratio": 0.6625164188321526
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "pos_yaw_neg_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0007480799999999999,
+            "effective_delta_rad": -0.011216120000000001,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011964200000000001,
+            "torque_delta_nm": -0.006967584999999998,
+            "transmission_ratio": 0.91805191216039
+          },
+          {
+            "compliance_delta_rad": -0.0016796550000000004,
+            "effective_delta_rad": 0.009708114999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011387769999999998,
+            "torque_delta_nm": 0.01799284499999998,
+            "transmission_ratio": 0.7946200236109244
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0023514999999999994,
+            "effective_delta_rad": -0.014649065,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012297565,
+            "torque_delta_nm": 0.0009443899999999998,
+            "transmission_ratio": 1.1990422833040162
+          },
+          {
+            "compliance_delta_rad": -0.0062365649999999995,
+            "effective_delta_rad": 0.005626124999999999,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011862689999999999,
+            "torque_delta_nm": 0.00293588,
+            "transmission_ratio": 0.4605045964472003
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01012136,
+            "effective_delta_rad": -0.001568239999999995,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011689599999999994,
+            "torque_delta_nm": -0.014904635,
+            "transmission_ratio": 0.12836219037656563
+          },
+          {
+            "compliance_delta_rad": -0.0019013499999999996,
+            "effective_delta_rad": 0.008769010000000018,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010670360000000018,
+            "torque_delta_nm": -0.0024761799999999997,
+            "transmission_ratio": 0.7177532335828787
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_yaw_pos_small",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.001005555,
+            "effective_delta_rad": -0.010845469999999994,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011851024999999994,
+            "torque_delta_nm": -0.009426089999999998,
+            "transmission_ratio": 0.8877137969082123
+          },
+          {
+            "compliance_delta_rad": -0.00017325999999999973,
+            "effective_delta_rad": 0.011903050000000007,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012076310000000007,
+            "torque_delta_nm": 0.0026600549999999945,
+            "transmission_ratio": 0.97427789761885
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020237150000000023,
+            "effective_delta_rad": -0.014292115000000001,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012268399999999999,
+            "torque_delta_nm": 0.0007971249999999992,
+            "transmission_ratio": 1.1698255283080237
+          },
+          {
+            "compliance_delta_rad": -0.00605435,
+            "effective_delta_rad": 0.00580285,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.0118572,
+            "torque_delta_nm": 0.002875579999999999,
+            "transmission_ratio": 0.47496973449641394
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.011172765,
+            "effective_delta_rad": -0.0005194500000000064,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011692215000000006,
+            "torque_delta_nm": -0.01501664,
+            "transmission_ratio": 0.042517560954387114
+          },
+          {
+            "compliance_delta_rad": -0.0008539099999999994,
+            "effective_delta_rad": 0.009981665000000015,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010835575000000014,
+            "torque_delta_nm": -0.0033944699999999984,
+            "transmission_ratio": 0.8170103957335024
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "pos_combo_a",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 4.702499999999915e-05,
+            "effective_delta_rad": -0.012216954999999998,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012263979999999997,
+            "torque_delta_nm": 0.00021665999999997965,
+            "transmission_ratio": 0.9999713714303551
+          },
+          {
+            "compliance_delta_rad": -0.00048165000000000013,
+            "effective_delta_rad": 0.011469020000000003,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011950670000000004,
+            "torque_delta_nm": 0.005671894999999982,
+            "transmission_ratio": 0.9387520587873309
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0017008200000000005,
+            "effective_delta_rad": -0.013903730000000001,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01220291,
+            "torque_delta_nm": 0.0005632500000000004,
+            "transmission_ratio": 1.138035783556326
+          },
+          {
+            "compliance_delta_rad": -0.005513275,
+            "effective_delta_rad": 0.006454325,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.0119676,
+            "torque_delta_nm": 0.002524524999999999,
+            "transmission_ratio": 0.5282936887225358
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009679235,
+            "effective_delta_rad": -0.002026830000000016,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011706065000000015,
+            "torque_delta_nm": -0.014219329999999999,
+            "transmission_ratio": 0.16589829255785937
+          },
+          {
+            "compliance_delta_rad": -0.0021567500000000007,
+            "effective_delta_rad": 0.008446064999999987,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010602814999999988,
+            "torque_delta_nm": -0.001970395,
+            "transmission_ratio": 0.6913198257045156
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "pos_combo_b",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0022839899999999996,
+            "effective_delta_rad": -0.008951959999999998,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011235949999999998,
+            "torque_delta_nm": -0.024197515000000003,
+            "transmission_ratio": 0.7327278948141891
+          },
+          {
+            "compliance_delta_rad": -0.0028174249999999984,
+            "effective_delta_rad": 0.008114790000000004,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010932215000000002,
+            "torque_delta_nm": 0.029054990000000003,
+            "transmission_ratio": 0.6642045980499507
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.00010598499999999941,
+            "effective_delta_rad": -0.01231856,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012212575,
+            "torque_delta_nm": -2.2620000000000105e-05,
+            "transmission_ratio": 1.008287853826679
+          },
+          {
+            "compliance_delta_rad": -0.005132370000000001,
+            "effective_delta_rad": 0.0068067699999999984,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011939139999999999,
+            "torque_delta_nm": 0.002348755,
+            "transmission_ratio": 0.5571417044518047
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.011900565,
+            "effective_delta_rad": 0.00020850499999999599,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011692060000000004,
+            "torque_delta_nm": -0.014569700000000001,
+            "transmission_ratio": 0.017066366439107142
+          },
+          {
+            "compliance_delta_rad": 0.0018756950000000001,
+            "effective_delta_rad": 0.012863190000000014,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010987495000000014,
+            "torque_delta_nm": -0.0032686700000000013,
+            "transmission_ratio": 1.052866425821266
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_shallow_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00021448999999999947,
+            "effective_delta_rad": -0.011963080000000006,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012177570000000006,
+            "torque_delta_nm": -0.001041459999999994,
+            "transmission_ratio": 0.9791914199676646
+          },
+          {
+            "compliance_delta_rad": 0.00048332999999999883,
+            "effective_delta_rad": 0.012858884999999995,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012375554999999996,
+            "torque_delta_nm": -0.0028355250000000054,
+            "transmission_ratio": 1.052514056777259
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0029927699999999988,
+            "effective_delta_rad": -0.015341484999999997,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012348714999999998,
+            "torque_delta_nm": 0.0011367600000000005,
+            "transmission_ratio": 1.2557176313760852
+          },
+          {
+            "compliance_delta_rad": -0.0049931249999999976,
+            "effective_delta_rad": 0.006996705000000004,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011989830000000002,
+            "torque_delta_nm": 0.002325684999999999,
+            "transmission_ratio": 0.5726880957115441
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01005106,
+            "effective_delta_rad": -0.001716810000000013,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011767870000000014,
+            "torque_delta_nm": -0.012027065,
+            "transmission_ratio": 0.14052281032265088
+          },
+          {
+            "compliance_delta_rad": 0.0011719150000000008,
+            "effective_delta_rad": 0.011901699999999992,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010729784999999992,
+            "torque_delta_nm": -0.004407980000000001,
+            "transmission_ratio": 0.9741673986155021
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": false,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_shallow_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00020973500000000082,
+            "effective_delta_rad": -0.011969355000000003,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012179090000000004,
+            "torque_delta_nm": -0.0010099749999999963,
+            "transmission_ratio": 0.9797050357054423
+          },
+          {
+            "compliance_delta_rad": 0.00048391500000000056,
+            "effective_delta_rad": 0.012860524999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012376609999999996,
+            "torque_delta_nm": -0.002847910000000009,
+            "transmission_ratio": 1.052648292603547
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0029558999999999974,
+            "effective_delta_rad": -0.015302699999999999,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012346800000000002,
+            "torque_delta_nm": 0.0011211799999999994,
+            "transmission_ratio": 1.2525430359354925
+          },
+          {
+            "compliance_delta_rad": -0.004940199999999999,
+            "effective_delta_rad": 0.007052215000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011992415,
+            "torque_delta_nm": 0.0023028000000000007,
+            "transmission_ratio": 0.5772316510269313
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010119135,
+            "effective_delta_rad": -0.0016457849999999847,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011764919999999984,
+            "torque_delta_nm": -0.01203636,
+            "transmission_ratio": 0.13470933497991044
+          },
+          {
+            "compliance_delta_rad": 0.0012655699999999988,
+            "effective_delta_rad": 0.012006035000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010740465000000005,
+            "torque_delta_nm": -0.00444406,
+            "transmission_ratio": 0.9827073345519279
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": false,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_shallow_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0001944200000000007,
+            "effective_delta_rad": -0.01199043,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.01218485,
+            "torque_delta_nm": -0.0007474949999999314,
+            "transmission_ratio": 0.9814300479243538
+          },
+          {
+            "compliance_delta_rad": 0.00036045500000000084,
+            "effective_delta_rad": 0.012679309999999997,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012318854999999997,
+            "torque_delta_nm": -0.0021312299999999285,
+            "transmission_ratio": 1.037815643054314
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0029366749999999997,
+            "effective_delta_rad": -0.015279005,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01234233,
+            "torque_delta_nm": 0.0011142449999999998,
+            "transmission_ratio": 1.250603573798975
+          },
+          {
+            "compliance_delta_rad": -0.004909254999999998,
+            "effective_delta_rad": 0.007084885000000003,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01199414,
+            "torque_delta_nm": 0.00228041,
+            "transmission_ratio": 0.5799057269079205
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009991735,
+            "effective_delta_rad": -0.0017504299999999712,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011742164999999971,
+            "torque_delta_nm": -0.011496205,
+            "transmission_ratio": 0.1432746447615472
+          },
+          {
+            "compliance_delta_rad": -0.0001070599999999991,
+            "effective_delta_rad": 0.010593580000000012,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010700640000000011,
+            "torque_delta_nm": -0.0014518450000000002,
+            "transmission_ratio": 0.867096319905999
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": false,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_shallow_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0003370249999999995,
+            "effective_delta_rad": -0.011792075,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.0121291,
+            "torque_delta_nm": -0.0025140350000000256,
+            "transmission_ratio": 0.9651944702881862
+          },
+          {
+            "compliance_delta_rad": -2.695000000000041e-05,
+            "effective_delta_rad": 0.012128745,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012155695000000001,
+            "torque_delta_nm": 0.0010951299999999442,
+            "transmission_ratio": 0.992751284700571
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002299614999999998,
+            "effective_delta_rad": -0.014597119999999996,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012297504999999999,
+            "torque_delta_nm": 0.0008997149999999988,
+            "transmission_ratio": 1.1947905272085773
+          },
+          {
+            "compliance_delta_rad": -0.005238300000000001,
+            "effective_delta_rad": 0.006733459999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01197176,
+            "torque_delta_nm": 0.0024378200000000003,
+            "transmission_ratio": 0.5511411993145131
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00993548,
+            "effective_delta_rad": -0.0018030400000000023,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011738520000000002,
+            "torque_delta_nm": -0.01114221,
+            "transmission_ratio": 0.14758083184752582
+          },
+          {
+            "compliance_delta_rad": -0.0018722700000000005,
+            "effective_delta_rad": 0.008775265000000013,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010647535000000014,
+            "torque_delta_nm": 0.00028646499999999964,
+            "transmission_ratio": 0.7182652122983845
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_shallow_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00028092500000000045,
+            "effective_delta_rad": -0.011874484999999997,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012155409999999998,
+            "torque_delta_nm": -0.002098845000000016,
+            "transmission_ratio": 0.9719398205591474
+          },
+          {
+            "compliance_delta_rad": -0.000190155,
+            "effective_delta_rad": 0.011895220000000001,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012085375000000002,
+            "torque_delta_nm": 0.0025420349999999425,
+            "transmission_ratio": 0.9736370033994388
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0022890700000000007,
+            "effective_delta_rad": -0.014572839999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012283769999999998,
+            "torque_delta_nm": 0.0008337199999999996,
+            "transmission_ratio": 1.1928031821706093
+          },
+          {
+            "compliance_delta_rad": -0.00566813,
+            "effective_delta_rad": 0.006273580000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011941710000000001,
+            "torque_delta_nm": 0.002541464999999999,
+            "transmission_ratio": 0.5134995091966901
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00709025,
+            "effective_delta_rad": -0.004808054999999998,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011898304999999998,
+            "torque_delta_nm": -0.010020314999999998,
+            "transmission_ratio": 0.39354465595253274
+          },
+          {
+            "compliance_delta_rad": -0.004741545,
+            "effective_delta_rad": 0.005738069999999998,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010479614999999998,
+            "torque_delta_nm": 0.0013206950000000002,
+            "transmission_ratio": 0.46966741935804596
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_lateral_y_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0002226250000000006,
+            "effective_delta_rad": -0.01194226,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012164885,
+            "torque_delta_nm": -0.0017602549999999884,
+            "transmission_ratio": 0.9774872797827179
+          },
+          {
+            "compliance_delta_rad": -0.0015057599999999983,
+            "effective_delta_rad": 0.010042005000000003,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011547765000000002,
+            "torque_delta_nm": 0.015106985000000017,
+            "transmission_ratio": 0.8219492919275292
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0005974800000000009,
+            "effective_delta_rad": -0.012738330000000003,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012140850000000002,
+            "torque_delta_nm": 0.00022681999999999997,
+            "transmission_ratio": 1.042646495778403
+          },
+          {
+            "compliance_delta_rad": -0.002689259999999999,
+            "effective_delta_rad": 0.009406715,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.012095974999999998,
+            "torque_delta_nm": 0.0015867250000000002,
+            "transmission_ratio": 0.7699500979748631
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.02017005,
+            "effective_delta_rad": 0.008846034999999978,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01132401500000002,
+            "torque_delta_nm": -0.022592825,
+            "transmission_ratio": 0.7240578156071542
+          },
+          {
+            "compliance_delta_rad": 0.008908395,
+            "effective_delta_rad": 0.02127701,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.012368615,
+            "torque_delta_nm": -0.011511669999999998,
+            "transmission_ratio": 1.7415469623680682
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_lateral_y_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00010834500000000101,
+            "effective_delta_rad": -0.01210542,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012213765000000001,
+            "torque_delta_nm": -0.0006212800000000018,
+            "transmission_ratio": 0.9908421074760815
+          },
+          {
+            "compliance_delta_rad": -0.0020851349999999984,
+            "effective_delta_rad": 0.009202529999999997,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011287664999999995,
+            "torque_delta_nm": 0.021052824999999997,
+            "transmission_ratio": 0.7532373283464647
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.000687140000000001,
+            "effective_delta_rad": -0.01283594,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.0121488,
+            "torque_delta_nm": 0.0002530849999999997,
+            "transmission_ratio": 1.0506359829759342
+          },
+          {
+            "compliance_delta_rad": -0.0029714949999999993,
+            "effective_delta_rad": 0.009102935,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.012074429999999999,
+            "torque_delta_nm": 0.0016817150000000003,
+            "transmission_ratio": 0.7450853666884572
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.018192835,
+            "effective_delta_rad": 0.006781945000000022,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011410889999999979,
+            "torque_delta_nm": -0.020879915000000002,
+            "transmission_ratio": 0.5551097505569319
+          },
+          {
+            "compliance_delta_rad": 0.007079575000000001,
+            "effective_delta_rad": 0.01923204000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.012152465000000029,
+            "torque_delta_nm": -0.010124895000000002,
+            "transmission_ratio": 1.5741638906096878
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_lateral_y_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00012619500000000082,
+            "effective_delta_rad": -0.012085495000000003,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012211690000000004,
+            "torque_delta_nm": -0.0006494199999999561,
+            "transmission_ratio": 0.9892112240377986
+          },
+          {
+            "compliance_delta_rad": -0.001588184999999999,
+            "effective_delta_rad": 0.009912329999999997,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011500514999999996,
+            "torque_delta_nm": 0.016249520000000017,
+            "transmission_ratio": 0.8113352487727302
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0006960999999999981,
+            "effective_delta_rad": -0.01277015,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012074050000000001,
+            "torque_delta_nm": 0.00017319500000000012,
+            "transmission_ratio": 1.0452509982128402
+          },
+          {
+            "compliance_delta_rad": -0.003374949999999998,
+            "effective_delta_rad": 0.008721630000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01209658,
+            "torque_delta_nm": 0.0017985300000000004,
+            "transmission_ratio": 0.7138751278209775
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.016935405,
+            "effective_delta_rad": 0.005469975000000002,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011465429999999999,
+            "torque_delta_nm": -0.01977542,
+            "transmission_ratio": 0.4477235450601037
+          },
+          {
+            "compliance_delta_rad": 0.005832049999999998,
+            "effective_delta_rad": 0.01779440499999998,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01196235499999998,
+            "torque_delta_nm": -0.009054829999999998,
+            "transmission_ratio": 1.456491864923555
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_lateral_y_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00028728499999999997,
+            "effective_delta_rad": -0.011871809999999995,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012159094999999995,
+            "torque_delta_nm": -0.0015655150000000173,
+            "transmission_ratio": 0.9717208688302936
+          },
+          {
+            "compliance_delta_rad": -0.002999565000000001,
+            "effective_delta_rad": 0.007806145000000009,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.01080571000000001,
+            "torque_delta_nm": 0.03305563499999997,
+            "transmission_ratio": 0.6389416610959293
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.004327494999999997,
+            "effective_delta_rad": -0.016724865,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012397370000000001,
+            "torque_delta_nm": 0.0016557599999999992,
+            "transmission_ratio": 1.3689488248943822
+          },
+          {
+            "compliance_delta_rad": -0.005909199999999996,
+            "effective_delta_rad": 0.006041600000000005,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011950800000000001,
+            "torque_delta_nm": 0.00262916,
+            "transmission_ratio": 0.49451168786605487
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00359703,
+            "effective_delta_rad": -0.008415525000000035,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.012012555000000036,
+            "torque_delta_nm": -0.00875563,
+            "transmission_ratio": 0.6888200926954773
+          },
+          {
+            "compliance_delta_rad": -0.005696815,
+            "effective_delta_rad": 0.004399964999999972,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010096779999999972,
+            "torque_delta_nm": 0.0012462250000000001,
+            "transmission_ratio": 0.3601420350075395
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_lateral_y_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00019437000000000013,
+            "effective_delta_rad": -0.012008530000000003,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012202900000000003,
+            "torque_delta_nm": -0.0006208500000000061,
+            "transmission_ratio": 0.9829115530803353
+          },
+          {
+            "compliance_delta_rad": -0.0032794550000000006,
+            "effective_delta_rad": 0.007406459999999997,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010685914999999997,
+            "torque_delta_nm": 0.03576196000000004,
+            "transmission_ratio": 0.6062269987606622
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.00457896,
+            "effective_delta_rad": -0.016954035,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012375075,
+            "torque_delta_nm": 0.0016896750000000016,
+            "transmission_ratio": 1.3877066445958295
+          },
+          {
+            "compliance_delta_rad": -0.005843910000000001,
+            "effective_delta_rad": 0.006132509999999997,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011976419999999998,
+            "torque_delta_nm": 0.0025531550000000014,
+            "transmission_ratio": 0.5019527726025319
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.0022738550000000004,
+            "effective_delta_rad": -0.009830030000000009,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.012103885000000009,
+            "torque_delta_nm": -0.006364519999999999,
+            "transmission_ratio": 0.8045989021242644
+          },
+          {
+            "compliance_delta_rad": -0.006852515,
+            "effective_delta_rad": 0.0030851249999999976,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.009937639999999998,
+            "torque_delta_nm": 0.0023627550000000002,
+            "transmission_ratio": 0.2525209168147114
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_roll_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0009264150000000016,
+            "effective_delta_rad": -0.010959209999999995,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011885624999999997,
+            "torque_delta_nm": -0.008717874999999986,
+            "transmission_ratio": 0.8970235425679524
+          },
+          {
+            "compliance_delta_rad": -0.0009192399999999983,
+            "effective_delta_rad": 0.010816915000000007,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011736155000000005,
+            "torque_delta_nm": 0.010590215000000014,
+            "transmission_ratio": 0.8853765383596476
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.001836415000000001,
+            "effective_delta_rad": -0.014081125000000002,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01224471,
+            "torque_delta_nm": 0.0007054599999999998,
+            "transmission_ratio": 1.1525557618516449
+          },
+          {
+            "compliance_delta_rad": -0.006070154999999997,
+            "effective_delta_rad": 0.005795335000000004,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011865490000000001,
+            "torque_delta_nm": 0.00286897,
+            "transmission_ratio": 0.4743546233777845
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009780465,
+            "effective_delta_rad": -0.0019799449999999986,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011760409999999999,
+            "torque_delta_nm": -0.013624144999999999,
+            "transmission_ratio": 0.1620607030971853
+          },
+          {
+            "compliance_delta_rad": -0.0023041999999999993,
+            "effective_delta_rad": 0.008381184999999992,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010685384999999992,
+            "torque_delta_nm": -0.0021142799999999996,
+            "transmission_ratio": 0.6860093254547892
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_roll_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0009915899999999997,
+            "effective_delta_rad": -0.010867620000000001,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011859210000000002,
+            "torque_delta_nm": -0.00945276000000006,
+            "transmission_ratio": 0.889526799074234
+          },
+          {
+            "compliance_delta_rad": -0.0008179599999999995,
+            "effective_delta_rad": 0.010962259999999995,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011780219999999994,
+            "torque_delta_nm": 0.009439050000000004,
+            "transmission_ratio": 0.8972731884644022
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0019244399999999995,
+            "effective_delta_rad": -0.014178005,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012253565000000001,
+            "torque_delta_nm": 0.0007579750000000001,
+            "transmission_ratio": 1.1604854977362553
+          },
+          {
+            "compliance_delta_rad": -0.00619726,
+            "effective_delta_rad": 0.005655230000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01185249,
+            "torque_delta_nm": 0.00293825,
+            "transmission_ratio": 0.46288687310824084
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01008115,
+            "effective_delta_rad": -0.0016655800000000102,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01174673000000001,
+            "torque_delta_nm": -0.013897054999999998,
+            "transmission_ratio": 0.1363295777734289
+          },
+          {
+            "compliance_delta_rad": -0.002000740000000001,
+            "effective_delta_rad": 0.008696079999999995,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010696819999999996,
+            "torque_delta_nm": -0.002353734999999999,
+            "transmission_ratio": 0.7117838318687495
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_roll_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.000991955000000001,
+            "effective_delta_rad": -0.010866834999999997,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011858789999999998,
+            "torque_delta_nm": -0.009454295000000057,
+            "transmission_ratio": 0.8894625459500654
+          },
+          {
+            "compliance_delta_rad": -0.00072237,
+            "effective_delta_rad": 0.011100340000000007,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011822710000000007,
+            "torque_delta_nm": 0.008507089999999995,
+            "transmission_ratio": 0.9085751902289266
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0019444600000000003,
+            "effective_delta_rad": -0.014199145,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012254685,
+            "torque_delta_nm": 0.0007635199999999993,
+            "transmission_ratio": 1.1622158302775505
+          },
+          {
+            "compliance_delta_rad": -0.006197719999999999,
+            "effective_delta_rad": 0.0056569700000000025,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011854690000000001,
+            "torque_delta_nm": 0.002934454999999999,
+            "transmission_ratio": 0.4630292940458878
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009962465,
+            "effective_delta_rad": -0.0017901200000000096,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01175258500000001,
+            "torque_delta_nm": -0.013818295000000001,
+            "transmission_ratio": 0.14652331545994213
+          },
+          {
+            "compliance_delta_rad": -0.002106185,
+            "effective_delta_rad": 0.008583025000000005,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010689210000000005,
+            "torque_delta_nm": -0.0022705399999999997,
+            "transmission_ratio": 0.7025301542218195
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_roll_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.001057825,
+            "effective_delta_rad": -0.010773629999999994,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011831454999999994,
+            "torque_delta_nm": -0.010137224999999972,
+            "transmission_ratio": 0.8818336129078983
+          },
+          {
+            "compliance_delta_rad": -0.0008693499999999996,
+            "effective_delta_rad": 0.010887740000000005,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011757090000000005,
+            "torque_delta_nm": 0.010051829999999984,
+            "transmission_ratio": 0.8911736434796674
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002112990000000002,
+            "effective_delta_rad": -0.01437672,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012263729999999999,
+            "torque_delta_nm": 0.0008184749999999999,
+            "transmission_ratio": 1.1767505417733157
+          },
+          {
+            "compliance_delta_rad": -0.0064107600000000015,
+            "effective_delta_rad": 0.005430159999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01184092,
+            "torque_delta_nm": 0.0030130699999999996,
+            "transmission_ratio": 0.44446464297251287
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009775085,
+            "effective_delta_rad": -0.0019885949999999993,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011763679999999999,
+            "torque_delta_nm": -0.013822635,
+            "transmission_ratio": 0.16276871522973985
+          },
+          {
+            "compliance_delta_rad": -0.0022265900000000005,
+            "effective_delta_rad": 0.008457285000000009,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01068387500000001,
+            "torque_delta_nm": -0.00219078,
+            "transmission_ratio": 0.6922381951989985
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_roll_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0009485749999999984,
+            "effective_delta_rad": -0.010929270000000007,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011877845000000005,
+            "torque_delta_nm": -0.009077399999999958,
+            "transmission_ratio": 0.8945729202270651
+          },
+          {
+            "compliance_delta_rad": -0.001037650000000001,
+            "effective_delta_rad": 0.010648184999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011685834999999999,
+            "torque_delta_nm": 0.011617199999999994,
+            "transmission_ratio": 0.8715657999635862
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020318499999999982,
+            "effective_delta_rad": -0.014281409999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01224956,
+            "torque_delta_nm": 0.0007664350000000002,
+            "transmission_ratio": 1.1689493121370413
+          },
+          {
+            "compliance_delta_rad": -0.006321219999999999,
+            "effective_delta_rad": 0.005535085000000002,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011856305000000001,
+            "torque_delta_nm": 0.0029584899999999985,
+            "transmission_ratio": 0.45305287106595626
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009843014999999998,
+            "effective_delta_rad": -0.0019178399999999884,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011760854999999987,
+            "torque_delta_nm": -0.013855490000000002,
+            "transmission_ratio": 0.1569773396876702
+          },
+          {
+            "compliance_delta_rad": -0.0021345800000000005,
+            "effective_delta_rad": 0.008555030000000016,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010689610000000016,
+            "torque_delta_nm": -0.0022230600000000007,
+            "transmission_ratio": 0.7002387322968651
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_pitch_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0003744250000000003,
+            "effective_delta_rad": -0.011740979999999995,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012115404999999996,
+            "torque_delta_nm": -0.003314055000000038,
+            "transmission_ratio": 0.9610122876392986
+          },
+          {
+            "compliance_delta_rad": -0.0007664449999999993,
+            "effective_delta_rad": 0.011070830000000009,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011837275000000008,
+            "torque_delta_nm": 0.00812396999999998,
+            "transmission_ratio": 0.9061597638668825
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0018432900000000026,
+            "effective_delta_rad": -0.014030520000000001,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012187229999999999,
+            "torque_delta_nm": 0.00046840000000000076,
+            "transmission_ratio": 1.1484136862484169
+          },
+          {
+            "compliance_delta_rad": -0.005980395000000001,
+            "effective_delta_rad": 0.005962435,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011942830000000002,
+            "torque_delta_nm": 0.0025625400000000003,
+            "transmission_ratio": 0.4880319444586929
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009077080000000001,
+            "effective_delta_rad": -0.0027204499999999993,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01179753,
+            "torque_delta_nm": -0.01283151,
+            "transmission_ratio": 0.22267186196623537
+          },
+          {
+            "compliance_delta_rad": -0.002710569999999999,
+            "effective_delta_rad": 0.007818330000000009,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010528900000000008,
+            "torque_delta_nm": -0.0016738649999999983,
+            "transmission_ratio": 0.6399390169150249
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_pitch_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0006510700000000001,
+            "effective_delta_rad": -0.011352204999999997,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012003274999999997,
+            "torque_delta_nm": -0.006200410000000045,
+            "transmission_ratio": 0.9291906209533007
+          },
+          {
+            "compliance_delta_rad": -0.0006511750000000004,
+            "effective_delta_rad": 0.011229675000000005,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011880850000000005,
+            "torque_delta_nm": 0.006842585000000012,
+            "transmission_ratio": 0.9191614040051043
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.001702180000000001,
+            "effective_delta_rad": -0.013898300000000002,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012196120000000001,
+            "torque_delta_nm": 0.0005402800000000006,
+            "transmission_ratio": 1.1375913320095317
+          },
+          {
+            "compliance_delta_rad": -0.006127405000000002,
+            "effective_delta_rad": 0.0057683749999999975,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01189578,
+            "torque_delta_nm": 0.002781065000000001,
+            "transmission_ratio": 0.4721479173553944
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009980565,
+            "effective_delta_rad": -0.0017779549999999943,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011758519999999995,
+            "torque_delta_nm": -0.013638029999999999,
+            "transmission_ratio": 0.14552759666311707
+          },
+          {
+            "compliance_delta_rad": -0.0019508900000000003,
+            "effective_delta_rad": 0.008688000000000012,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010638890000000012,
+            "torque_delta_nm": -0.0022976999999999997,
+            "transmission_ratio": 0.7111224748709427
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_pitch_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0008179600000000013,
+            "effective_delta_rad": -0.011114030000000002,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011931990000000003,
+            "torque_delta_nm": -0.007727284999999973,
+            "transmission_ratio": 0.9096957319739749
+          },
+          {
+            "compliance_delta_rad": -0.00032651499999999944,
+            "effective_delta_rad": 0.011693145000000002,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012019660000000001,
+            "torque_delta_nm": 0.0037569650000000565,
+            "transmission_ratio": 0.9570969396207158
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.00190304,
+            "effective_delta_rad": -0.014137629999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012234589999999998,
+            "torque_delta_nm": 0.0006748699999999993,
+            "transmission_ratio": 1.1571807590250542
+          },
+          {
+            "compliance_delta_rad": -0.006155339999999997,
+            "effective_delta_rad": 0.0057168150000000036,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011872155,
+            "torque_delta_nm": 0.0028485000000000003,
+            "transmission_ratio": 0.46792767393868845
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010403915,
+            "effective_delta_rad": -0.0013220750000000198,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01172599000000002,
+            "torque_delta_nm": -0.014142169999999999,
+            "transmission_ratio": 0.10821331099965635
+          },
+          {
+            "compliance_delta_rad": -0.0016834250000000023,
+            "effective_delta_rad": 0.009023694999999984,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010707119999999987,
+            "torque_delta_nm": -0.002588079999999998,
+            "transmission_ratio": 0.738599484447575
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_pitch_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0035841949999999984,
+            "effective_delta_rad": -0.007059505000000001,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.010643699999999999,
+            "torque_delta_nm": -0.03866823499999994,
+            "transmission_ratio": 0.5778283456450032
+          },
+          {
+            "compliance_delta_rad": -0.0035190299999999994,
+            "effective_delta_rad": 0.0071240750000000005,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010643105,
+            "torque_delta_nm": 0.03372300000000006,
+            "transmission_ratio": 0.5831134720495171
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": 0.0029188150000000017,
+            "effective_delta_rad": -0.009096589999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012015405,
+            "torque_delta_nm": -0.0013185550000000008,
+            "transmission_ratio": 0.7445660213727278
+          },
+          {
+            "compliance_delta_rad": -0.0052357299999999975,
+            "effective_delta_rad": 0.006749985000000002,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011985715,
+            "torque_delta_nm": 0.0022337750000000003,
+            "transmission_ratio": 0.5524937889665901
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.01172888,
+            "effective_delta_rad": 3.830500000001971e-05,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.01169057499999998,
+            "torque_delta_nm": -0.012142045,
+            "transmission_ratio": 0.0031353069060710685
+          },
+          {
+            "compliance_delta_rad": 0.0005709900000000004,
+            "effective_delta_rad": 0.011382029999999994,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010811039999999994,
+            "torque_delta_nm": -0.0018135199999999999,
+            "transmission_ratio": 0.9316318304161259
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_pitch_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.003233375,
+            "effective_delta_rad": -0.007552125,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.0107855,
+            "torque_delta_nm": -0.035678125000000005,
+            "transmission_ratio": 0.6181498412217669
+          },
+          {
+            "compliance_delta_rad": -0.0036662699999999993,
+            "effective_delta_rad": 0.006930079999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010596349999999997,
+            "torque_delta_nm": 0.03465887499999998,
+            "transmission_ratio": 0.5672347652686021
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": 0.00536155,
+            "effective_delta_rad": -0.006546705,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.011908255,
+            "torque_delta_nm": -0.0020549699999999997,
+            "transmission_ratio": 0.5358550945959909
+          },
+          {
+            "compliance_delta_rad": -0.0056657700000000005,
+            "effective_delta_rad": 0.006284109999999999,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01194988,
+            "torque_delta_nm": 0.002608900000000001,
+            "transmission_ratio": 0.5143614014227939
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010538335,
+            "effective_delta_rad": -0.001227850000000013,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011766185000000012,
+            "torque_delta_nm": -0.010173395,
+            "transmission_ratio": 0.10050088982162696
+          },
+          {
+            "compliance_delta_rad": -0.0008596200000000002,
+            "effective_delta_rad": 0.009882155000000009,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010741775000000009,
+            "torque_delta_nm": -0.00023153499999999973,
+            "transmission_ratio": 0.8088653914201493
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_yaw_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 8.072500000000024e-05,
+            "effective_delta_rad": -0.012176995,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.01225772,
+            "torque_delta_nm": 0.00021131500000004522,
+            "transmission_ratio": 0.9967006009312941
+          },
+          {
+            "compliance_delta_rad": -0.0008192100000000008,
+            "effective_delta_rad": 0.010949429999999996,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011768639999999997,
+            "torque_delta_nm": 0.010534090000000051,
+            "transmission_ratio": 0.8962230386770411
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0037999049999999993,
+            "effective_delta_rad": -0.01617425,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012374345,
+            "torque_delta_nm": 0.0014193450000000007,
+            "transmission_ratio": 1.3238803739849598
+          },
+          {
+            "compliance_delta_rad": -0.006059274999999999,
+            "effective_delta_rad": 0.005901749999999999,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011961024999999998,
+            "torque_delta_nm": 0.0027233300000000012,
+            "transmission_ratio": 0.4830648096304765
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.004672549999999999,
+            "effective_delta_rad": -0.007310124999999999,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011982674999999998,
+            "torque_delta_nm": -0.0089456,
+            "transmission_ratio": 0.5983418717329584
+          },
+          {
+            "compliance_delta_rad": -0.004693765000000001,
+            "effective_delta_rad": 0.00550269499999999,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01019645999999999,
+            "torque_delta_nm": -0.0006845600000000001,
+            "transmission_ratio": 0.4504017134967713
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_yaw_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0002577049999999987,
+            "effective_delta_rad": -0.011905175000000002,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012162880000000001,
+            "torque_delta_nm": -0.001302409999999976,
+            "transmission_ratio": 0.9744518312352285
+          },
+          {
+            "compliance_delta_rad": -0.0027550149999999995,
+            "effective_delta_rad": 0.008170444999999998,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010925459999999998,
+            "torque_delta_nm": 0.03036706,
+            "transmission_ratio": 0.6687600217768083
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0022461849999999978,
+            "effective_delta_rad": -0.014552414999999997,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01230623,
+            "torque_delta_nm": 0.0008085949999999996,
+            "transmission_ratio": 1.191131373175531
+          },
+          {
+            "compliance_delta_rad": -0.0050287349999999995,
+            "effective_delta_rad": 0.006945675,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01197441,
+            "torque_delta_nm": 0.0023003499999999987,
+            "transmission_ratio": 0.5685112333850401
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.009112354999999999,
+            "effective_delta_rad": -0.00263805499999999,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011750409999999989,
+            "torque_delta_nm": -0.012974320000000001,
+            "transmission_ratio": 0.21592773946197688
+          },
+          {
+            "compliance_delta_rad": -0.0018419700000000018,
+            "effective_delta_rad": 0.008858410000000008,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.01070038000000001,
+            "torque_delta_nm": -0.0019125250000000009,
+            "transmission_ratio": 0.7250707231378343
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_yaw_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0005564849999999998,
+            "effective_delta_rad": -0.01147805,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012034534999999999,
+            "torque_delta_nm": -0.004188785000000028,
+            "transmission_ratio": 0.9394911743430494
+          },
+          {
+            "compliance_delta_rad": -0.0025303600000000006,
+            "effective_delta_rad": 0.008490400000000004,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011020760000000004,
+            "torque_delta_nm": 0.028249124999999986,
+            "transmission_ratio": 0.6949486948255348
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002202434999999999,
+            "effective_delta_rad": -0.01452156,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012319125,
+            "torque_delta_nm": 0.0008351249999999999,
+            "transmission_ratio": 1.188605857065708
+          },
+          {
+            "compliance_delta_rad": -0.005114459999999998,
+            "effective_delta_rad": 0.006824550000000002,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01193901,
+            "torque_delta_nm": 0.0023862399999999995,
+            "transmission_ratio": 0.5585970172514373
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.010692595,
+            "effective_delta_rad": -0.000985570000000019,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011678165000000018,
+            "torque_delta_nm": -0.01447594,
+            "transmission_ratio": 0.08067000202101375
+          },
+          {
+            "compliance_delta_rad": -0.00048560999999999917,
+            "effective_delta_rad": 0.010396390000000004,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010882000000000003,
+            "torque_delta_nm": -0.0032019249999999996,
+            "transmission_ratio": 0.850956098817163
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": false
+      }
+    },
+    {
+      "case": "neg_yaw_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0003059550000000001,
+            "effective_delta_rad": -0.011821959999999996,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012127914999999996,
+            "torque_delta_nm": -0.0022703350000000677,
+            "transmission_ratio": 0.9676405908178264
+          },
+          {
+            "compliance_delta_rad": -0.0028933399999999995,
+            "effective_delta_rad": 0.007994030000000008,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010887370000000007,
+            "torque_delta_nm": 0.03069069999999996,
+            "transmission_ratio": 0.6543202575728084
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.00019321000000000095,
+            "effective_delta_rad": -0.01234116,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01214795,
+            "torque_delta_nm": 1.4890000000000042e-05,
+            "transmission_ratio": 1.0101376889938158
+          },
+          {
+            "compliance_delta_rad": -0.0033934050000000004,
+            "effective_delta_rad": 0.008636869999999998,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.012030274999999998,
+            "torque_delta_nm": 0.0017709249999999996,
+            "transmission_ratio": 0.7069374274330789
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.017242475,
+            "effective_delta_rad": 0.005785640000000002,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011456834999999999,
+            "torque_delta_nm": -0.020064855,
+            "transmission_ratio": 0.47356107683152815
+          },
+          {
+            "compliance_delta_rad": 0.006056179999999998,
+            "effective_delta_rad": 0.017907745000000006,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.011851565000000008,
+            "torque_delta_nm": -0.008639855000000002,
+            "transmission_ratio": 1.465768870137861
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_yaw_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.00011730499999999984,
+            "effective_delta_rad": -0.012086765000000005,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.012204070000000004,
+            "torque_delta_nm": -0.00035980500000004634,
+            "transmission_ratio": 0.9893151749520582
+          },
+          {
+            "compliance_delta_rad": -0.003104970000000001,
+            "effective_delta_rad": 0.007693289999999996,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.010798259999999997,
+            "torque_delta_nm": 0.03293490499999996,
+            "transmission_ratio": 0.6297043536717155
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": 7.166500000000027e-05,
+            "effective_delta_rad": -0.012059635,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012131300000000001,
+            "torque_delta_nm": -9.462000000000012e-05,
+            "transmission_ratio": 0.987094554240358
+          },
+          {
+            "compliance_delta_rad": -0.0027576299999999988,
+            "effective_delta_rad": 0.00932485,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01208248,
+            "torque_delta_nm": 0.0014994099999999996,
+            "transmission_ratio": 0.7632493565608082
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.017826815,
+            "effective_delta_rad": 0.006398445000000006,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011428369999999993,
+            "torque_delta_nm": -0.01791455,
+            "transmission_ratio": 0.5237198484951205
+          },
+          {
+            "compliance_delta_rad": 0.010350505,
+            "effective_delta_rad": 0.022538985,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.012188480000000002,
+            "torque_delta_nm": -0.008288380000000001,
+            "transmission_ratio": 1.844841021440957
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_wrong_key_0",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0018205350000000016,
+            "effective_delta_rad": -0.009648464999999998,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011469,
+            "torque_delta_nm": -0.014884300000000072,
+            "transmission_ratio": 0.7897376046852739
+          },
+          {
+            "compliance_delta_rad": -0.0014478999999999985,
+            "effective_delta_rad": 0.010068400000000002,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.0115163,
+            "torque_delta_nm": 0.01695888499999998,
+            "transmission_ratio": 0.8241097520707402
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0020972999999999964,
+            "effective_delta_rad": -0.014347534999999996,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012250235,
+            "torque_delta_nm": 0.0007298999999999995,
+            "transmission_ratio": 1.1743617170231877
+          },
+          {
+            "compliance_delta_rad": -0.006224304999999999,
+            "effective_delta_rad": 0.005679170000000001,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011903475,
+            "torque_delta_nm": 0.002777309999999998,
+            "transmission_ratio": 0.46484638876758827
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.005161414999999999,
+            "effective_delta_rad": -0.0068087299999999885,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011970144999999988,
+            "torque_delta_nm": -0.009833265,
+            "transmission_ratio": 0.5573021326344405
+          },
+          {
+            "compliance_delta_rad": -0.006242785000000001,
+            "effective_delta_rad": 0.003948640000000003,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010191425000000004,
+            "torque_delta_nm": 0.0011450649999999998,
+            "transmission_ratio": 0.32320058116648226
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_wrong_key_1",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0028584900000000017,
+            "effective_delta_rad": -0.008177749999999998,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.01103624,
+            "torque_delta_nm": -0.02475417499999999,
+            "transmission_ratio": 0.669357944161584
+          },
+          {
+            "compliance_delta_rad": -0.00022565499999999822,
+            "effective_delta_rad": 0.011799130000000005,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012024785000000003,
+            "torque_delta_nm": 0.004318449999999974,
+            "transmission_ratio": 0.9657719298945647
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002888004999999999,
+            "effective_delta_rad": -0.01524715,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.012359145,
+            "torque_delta_nm": 0.0011668750000000004,
+            "transmission_ratio": 1.2479962065755617
+          },
+          {
+            "compliance_delta_rad": -0.006913410000000002,
+            "effective_delta_rad": 0.004896379999999999,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01180979,
+            "torque_delta_nm": 0.0031585849999999993,
+            "transmission_ratio": 0.40077415556037993
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00559508,
+            "effective_delta_rad": -0.006359889999999982,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011954969999999981,
+            "torque_delta_nm": -0.010351289999999999,
+            "transmission_ratio": 0.5205640788106516
+          },
+          {
+            "compliance_delta_rad": -0.005989430000000002,
+            "effective_delta_rad": 0.004180580000000005,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010170010000000007,
+            "torque_delta_nm": 0.0007241900000000013,
+            "transmission_ratio": 0.34218512845257426
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_wrong_key_2",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0016604599999999999,
+            "effective_delta_rad": -0.009885245,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011545705,
+            "torque_delta_nm": -0.013639655000000028,
+            "transmission_ratio": 0.8091183113611422
+          },
+          {
+            "compliance_delta_rad": -0.0018684400000000007,
+            "effective_delta_rad": 0.009457789999999999,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.01132623,
+            "torque_delta_nm": 0.021580370000000015,
+            "transmission_ratio": 0.7741306436014783
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0024242499999999993,
+            "effective_delta_rad": -0.014709479999999999,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01228523,
+            "torque_delta_nm": 0.0008650150000000002,
+            "transmission_ratio": 1.203987318331563
+          },
+          {
+            "compliance_delta_rad": -0.0065270849999999984,
+            "effective_delta_rad": 0.005345150000000002,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011872235,
+            "torque_delta_nm": 0.0028973999999999996,
+            "transmission_ratio": 0.43750647980621726
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00592614,
+            "effective_delta_rad": -0.006007604999999996,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011933744999999996,
+            "torque_delta_nm": -0.01035228,
+            "transmission_ratio": 0.4917291592595581
+          },
+          {
+            "compliance_delta_rad": -0.005469990000000001,
+            "effective_delta_rad": 0.004759175000000011,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010229165000000012,
+            "torque_delta_nm": 0.0005355699999999991,
+            "transmission_ratio": 0.3895437735202489
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_wrong_key_3",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.003425309999999999,
+            "effective_delta_rad": -0.00736414,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.010789449999999999,
+            "torque_delta_nm": -0.02993701999999998,
+            "transmission_ratio": 0.6027630596335286
+          },
+          {
+            "compliance_delta_rad": -0.00019763000000000072,
+            "effective_delta_rad": 0.011834864999999996,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.012032494999999997,
+            "torque_delta_nm": 0.00395551999999999,
+            "transmission_ratio": 0.9686968794387069
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.0029043400000000018,
+            "effective_delta_rad": -0.015275700000000001,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01237136,
+            "torque_delta_nm": 0.0012376549999999998,
+            "transmission_ratio": 1.2503330558685597
+          },
+          {
+            "compliance_delta_rad": -0.0067996149999999984,
+            "effective_delta_rad": 0.005011925000000002,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.01181154,
+            "torque_delta_nm": 0.0031703900000000012,
+            "transmission_ratio": 0.41023164248015037
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.005467369999999999,
+            "effective_delta_rad": -0.006493869999999985,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011961239999999984,
+            "torque_delta_nm": -0.010018840000000001,
+            "transmission_ratio": 0.5315304910094558
+          },
+          {
+            "compliance_delta_rad": -0.006077160000000002,
+            "effective_delta_rad": 0.003989900000000015,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010067060000000017,
+            "torque_delta_nm": 0.0010047399999999996,
+            "transmission_ratio": 0.32657775811321144
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": false,
+        "yaw": true
+      }
+    },
+    {
+      "case": "neg_wrong_key_4",
+      "transmission": {
+        "pitch": [
+          {
+            "compliance_delta_rad": 0.0015636549999999989,
+            "effective_delta_rad": -0.010034199999999998,
+            "phase": "pitch_neg",
+            "stage_delta_rad": -0.011597854999999997,
+            "torque_delta_nm": -0.01288102000000002,
+            "transmission_ratio": 0.821310443985958
+          },
+          {
+            "compliance_delta_rad": -0.002424405000000001,
+            "effective_delta_rad": 0.008646225000000004,
+            "phase": "pitch_pos",
+            "stage_delta_rad": 0.011070630000000005,
+            "torque_delta_nm": 0.027430375000000007,
+            "transmission_ratio": 0.7077031446007149
+          }
+        ],
+        "roll": [
+          {
+            "compliance_delta_rad": -0.002777309999999998,
+            "effective_delta_rad": -0.015102499999999998,
+            "phase": "roll_neg",
+            "stage_delta_rad": -0.01232519,
+            "torque_delta_nm": 0.0010227549999999993,
+            "transmission_ratio": 1.236156442994751
+          },
+          {
+            "compliance_delta_rad": -0.006858454999999999,
+            "effective_delta_rad": 0.00497737,
+            "phase": "roll_pos",
+            "stage_delta_rad": 0.011835825,
+            "torque_delta_nm": 0.00304269,
+            "transmission_ratio": 0.40740327725004366
+          }
+        ],
+        "yaw": [
+          {
+            "compliance_delta_rad": 0.00703938,
+            "effective_delta_rad": -0.004842384999999989,
+            "phase": "yaw_neg",
+            "stage_delta_rad": -0.011881764999999989,
+            "torque_delta_nm": -0.01187527,
+            "transmission_ratio": 0.3963546046820807
+          },
+          {
+            "compliance_delta_rad": -0.00389927,
+            "effective_delta_rad": 0.006418834999999994,
+            "phase": "yaw_pos",
+            "stage_delta_rad": 0.010318104999999994,
+            "torque_delta_nm": -0.0007159200000000001,
+            "transmission_ratio": 0.5253887927012221
+          }
+        ]
+      },
+      "valid_axes": {
+        "pitch": true,
+        "roll": true,
+        "yaw": true
+      }
+    }
+  ],
+  "selected_excitation_deg": {
+    "pitch": 0.7,
+    "roll": 0.7,
+    "yaw": 0.7
+  },
+  "status": "PASS",
+  "tested_excitation_deg": [
+    0.35,
+    0.7,
+    1.0
+  ]
+}

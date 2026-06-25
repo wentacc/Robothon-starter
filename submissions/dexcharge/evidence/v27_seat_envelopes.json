@@ -1,0 +1,567 @@
+{
+  "axial_seat_impedance": "PASS",
+  "failure_reason": "local_impedance_envelopes_do_not_separate_all_canonical_states",
+  "label_audit_status": "PASS",
+  "leave_group_out": {
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "positive_total": 20,
+    "positive_true_positives": 0,
+    "predictions": [
+      {
+        "case": "pos_nominal_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_nominal_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_nominal_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_nominal_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_nominal_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_nominal_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_y_neg_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_y_neg_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_y_pos_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_y_pos_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_z_neg_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_z_neg_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_z_pos_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_z_pos_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_roll_neg_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_roll_neg_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_roll_pos_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_roll_pos_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_pitch_neg_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_pitch_neg_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_pitch_pos_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_pitch_pos_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_yaw_neg_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_yaw_neg_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_yaw_pos_small",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_yaw_pos_small",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_combo_a",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_combo_a",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "pos_combo_b",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "pos_combo_b",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_shallow_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_shallow_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_shallow_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_shallow_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_shallow_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_shallow_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_shallow_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_shallow_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_shallow_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_shallow_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_lateral_y_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_lateral_y_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_lateral_y_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_lateral_y_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_lateral_y_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_lateral_y_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_lateral_y_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_lateral_y_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_lateral_y_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_lateral_y_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_roll_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_roll_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_roll_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_roll_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_roll_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_roll_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_roll_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_roll_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_roll_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_roll_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_pitch_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_pitch_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_pitch_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_pitch_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_pitch_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_pitch_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": true
+      },
+      {
+        "case": "neg_pitch_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_pitch_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_pitch_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_pitch_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_yaw_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_yaw_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_yaw_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_yaw_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_yaw_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_yaw_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_yaw_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_yaw_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_yaw_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_yaw_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_wrong_key_0",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_wrong_key_0",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_wrong_key_1",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_wrong_key_1",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_wrong_key_2",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_wrong_key_2",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_wrong_key_3",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_wrong_key_3",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      },
+      {
+        "case": "neg_wrong_key_4",
+        "envelopes_deg": {
+          "pitch": 1.0,
+          "roll": 1.0,
+          "yaw": 1.0
+        },
+        "group_id": "neg_wrong_key_4",
+        "impedance_positive": false,
+        "record_valid": false,
+        "truth_positive": false
+      }
+    ],
+    "status": "FAIL"
+  },
+  "negative_false_positives": 0,
+  "negative_states": 25,
+  "negative_total": 25,
+  "pitch_impedance_fit": "PASS",
+  "positive_states": 20,
+  "positive_total": 20,
+  "positive_true_positives": 0,
+  "roll_impedance_fit": "PASS",
+  "shallow_rejection": "PASS",
+  "status": "FAIL",
+  "unique_physical_states": 45,
+  "wrong_key_rejection": "PASS",
+  "yaw_impedance_fit": "PASS"
+}

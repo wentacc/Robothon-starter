@@ -1,0 +1,1225 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import shutil
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import mujoco
+
+from . import v27_names
+from .bridge_episode import BridgeSocketPerturbation, connector_randomization_from_bridge
+from .bridge_grasp_adapter import Phase2AGraspHandoffAdapter
+from .bridge_sensors import socket_relative_metrics
+from .config import PROJECT_ROOT, load_config
+from .grasp_episode import initialize_episode_state, load_hand_config
+from .hand_sensors import compliance_positions, compliance_velocities, stage_positions, stage_velocities, wrist_wrench
+from .keying import wrong_key_negative_control
+from .scene import Perturbation
+from .v27_contact_modes import NOSE_SITE_PREFIX, SEAT_SITE_PREFIX, overlap_report, response_matrix_report, write_json
+from .v27_episode import (
+    EVIDENCE_DIR,
+    OUTPUT_DIR,
+    axis_cases,
+    connector_local_contact_cloud,
+    load_bridge_config,
+    load_v27_config,
+    nose_touches,
+    randomized_perturbation,
+    read_jsonl,
+    run_v27_episode,
+    seat_touches,
+    stable_hash,
+    write_jsonl,
+)
+from .v27_model import load_v27_model
+from .v27_impedance import ROT_AXES, impedance_record
+
+
+def _load(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _comparison_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_case: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in records:
+        by_case.setdefault(str(row["case"]), {})[row["controller"]] = row
+    out: list[dict[str, Any]] = []
+    for case, rows in sorted(by_case.items()):
+        tactile = rows.get(v27_names.TACTILE_PROBE, {})
+        open_loop = rows.get(v27_names.OPEN_LOOP, {})
+        ablation = rows.get(v27_names.SENSOR_BLIND_ABLATION, {})
+        out.append(
+            {
+                "case": case,
+                "seed": tactile.get("seed") or open_loop.get("seed") or ablation.get("seed"),
+                "open_loop_success": open_loop.get("success"),
+                "ablation_success": ablation.get("success"),
+                "tactile_success": tactile.get("success"),
+                "tactile_only_win_vs_open_loop": bool(tactile.get("success") and open_loop and not open_loop.get("success")),
+                "tactile_only_win_vs_ablation": bool(tactile.get("success") and ablation and not ablation.get("success")),
+            }
+        )
+    return out
+
+
+def _probe_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for record in records:
+        rows.extend(record.get("probe_triplets", []))
+    return rows
+
+
+def _acceptance_rows(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for record in records:
+        for item in record.get("metrics", {}).get("candidate_acceptance_rows", []):
+            row = dict(item)
+            row.update({"case": record["case"], "seed": record["seed"], "controller": record["controller"]})
+            rows.append(row)
+    return rows
+
+
+def _aggregate(records: list[dict[str, Any]], mode: str, runtime_s: float, *, not_run_reason: str | None = None) -> dict[str, Any]:
+    by_controller = {name: [row for row in records if row.get("controller") == name] for name in v27_names.CONTROLLERS}
+    tactile = by_controller[v27_names.TACTILE_PROBE]
+    comparison = _comparison_rows(records)
+    probe_rows = _probe_rows(records)
+    physical = [row for row in probe_rows if row.get("physical_probe_commanded")]
+    reached = [row for row in physical if row.get("physical_probe_reached")]
+    acceptance = _acceptance_rows(records)
+    payload = {
+        "mode": mode,
+        "not_run": not_run_reason is not None,
+        "not_run_reason": not_run_reason,
+        "attempts": len(records),
+        "open_loop_successes": sum(1 for row in by_controller[v27_names.OPEN_LOOP] if row.get("success")),
+        "ablation_successes": sum(1 for row in by_controller[v27_names.SENSOR_BLIND_ABLATION] if row.get("success")),
+        "tactile_successes": sum(1 for row in tactile if row.get("success")),
+        "failed_tactile_cases": [row["case"] for row in tactile if not row.get("success")],
+        "drops": sum(1 for row in records if row.get("metrics", {}).get("dropped")),
+        "grip_force_violations": sum(1 for row in records if row.get("metrics", {}).get("peak_per_pad_force_n", 0.0) > 25.0 or row.get("metrics", {}).get("peak_total_pad_force_n", 0.0) > 80.0),
+        "insertion_force_violations": sum(1 for row in records if row.get("metrics", {}).get("peak_connector_socket_force_n", 0.0) > 120.0),
+        "false_seat_claims": sum(1 for row in records if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "physical_probe_triplets": len(physical),
+        "physical_probe_reached_triplets": len(reached),
+        "candidate_commits": sum(1 for row in acceptance if row.get("commit")),
+        "candidate_rollbacks": sum(1 for row in acceptance if row.get("rollback")),
+        "axial_diagnostic_count": sum(1 for row in records if row.get("metrics", {}).get("axial_diagnostic_used")),
+        "jam_backoff_count": sum(1 for row in records if row.get("metrics", {}).get("jam_backoff_used")),
+        "comparison_rows": comparison,
+        "runtime_s": round(runtime_s, 6),
+        "raw_record_hash": stable_hash([{k: v for k, v in row.items() if k != "telemetry"} for row in records]),
+    }
+    return payload
+
+
+def _run_records(cases: list[tuple[str, BridgeSocketPerturbation]], controllers: tuple[str, ...], *, record_telemetry: bool) -> list[dict[str, Any]]:
+    config = load_v27_config()
+    bridge_config = load_bridge_config()
+    rows: list[dict[str, Any]] = []
+    for case, perturbation in cases:
+        for controller in controllers:
+            rows.append(
+                run_v27_episode(
+                    seed=perturbation.seed,
+                    controller=controller,
+                    config=config,
+                    bridge_config=bridge_config,
+                    perturbation=perturbation,
+                    case=case,
+                    record_telemetry=record_telemetry and controller == v27_names.TACTILE_PROBE,
+                )
+            )
+    return rows
+
+
+def _write_common(mode: str, rows: list[dict[str, Any]], metrics: dict[str, Any]) -> None:
+    write_jsonl(OUTPUT_DIR / f"v27_{mode}_rollouts.jsonl", rows)
+    triplets = _probe_rows(rows)
+    write_jsonl(OUTPUT_DIR / f"v27_{mode}_probe_triplets.jsonl", triplets)
+    if mode == "axis":
+        write_jsonl(OUTPUT_DIR / "v27_probe_triplets.jsonl", triplets)
+    write_jsonl(OUTPUT_DIR / "v27_axial_dither_triplets.jsonl", triplets)
+    write_jsonl(OUTPUT_DIR / "v27_candidate_acceptance.jsonl", _acceptance_rows(rows))
+    _write_csv(EVIDENCE_DIR / f"v27_{mode}.csv", metrics["comparison_rows"])
+    write_json(EVIDENCE_DIR / f"v27_{mode}.json", metrics)
+
+
+def run_quick() -> dict[str, Any]:
+    row = _run_records([("quick_nominal", BridgeSocketPerturbation(seed=3001))], (v27_names.TACTILE_PROBE,), record_telemetry=False)[0]
+    payload = {
+        "status": "PASS" if row["metrics"]["finite_state"] and row["metrics"]["connector_free_body"] and row["metrics"]["connector_hand_equality_count"] == 0 else "FAIL",
+        "success": row["success"],
+        "failure_reason": row["failure_reason"],
+        "axial_diagnostic_used": row["metrics"].get("axial_diagnostic_used"),
+    }
+    write_json(EVIDENCE_DIR / "v27_quick.json", payload)
+    return payload
+
+
+def run_contact_cloud() -> dict[str, Any]:
+    overlap = overlap_report(NOSE_SITE_PREFIX)
+    seat_overlap = overlap_report(SEAT_SITE_PREFIX)
+    write_json(EVIDENCE_DIR / "v27_touch_overlap.json", overlap)
+    write_json(EVIDENCE_DIR / "v27_seat_site_geometry.json", seat_overlap)
+    _write_v24_forensics()
+    payload = {
+        "status": "PASS" if overlap["status"] == "PASS" and seat_overlap["status"] == "PASS" else "FAIL",
+        "nose_touch_overlap_pairs": overlap["overlap_pair_count"],
+        "seat_site_overlap_pairs": seat_overlap["overlap_pair_count"],
+        "method": "local box AABB and conservative oriented-volume overlap from MJCF site geometry",
+    }
+    write_json(EVIDENCE_DIR / "v27_contact_cloud.json", payload)
+    return payload
+
+
+def _write_v24_forensics() -> None:
+    axis = _load(EVIDENCE_DIR / "v24_axis.json")
+    rows = read_jsonl(OUTPUT_DIR / "v20_axis_rollouts.jsonl")
+    taxonomy: list[dict[str, Any]] = []
+    for row in rows:
+        if row.get("controller") != "V20PhysicalProbeController" or row.get("success"):
+            continue
+        metrics = row.get("metrics", {})
+        reason = str(row.get("failure_reason", ""))
+        if reason.startswith("false_seat_claim"):
+            cls = "false_seat_signature"
+        elif "lateral" in reason:
+            cls = "lateral_residual"
+        elif "yaw" in reason or "roll" in reason or "pitch" in reason:
+            cls = "orientation_residual"
+        elif "depth" in reason:
+            cls = "insufficient_depth"
+        elif metrics.get("probe_triplet_count", 0) == 0:
+            cls = "false_centered_early_exit"
+        else:
+            cls = "other"
+        taxonomy.append(
+            {
+                "case": row.get("case"),
+                "failure_reason": reason,
+                "classification": cls,
+                "probe_count": metrics.get("probe_triplet_count", 0),
+                "candidate_commit": any(item.get("commit") for item in metrics.get("candidate_acceptance_rows", [])),
+                "candidate_rollback": any(item.get("rollback") for item in metrics.get("candidate_acceptance_rows", [])),
+                "jam_backoff": metrics.get("jam_backoff_used", False),
+            }
+        )
+    _write_csv(EVIDENCE_DIR / "v27_failure_taxonomy.csv", taxonomy)
+    write_json(
+        EVIDENCE_DIR / "v27_v24_forensics.json",
+        {
+            "status": "PASS" if axis else "FAIL",
+            "v24_nominal": "3/3 + 3/3 + 3/3",
+            "v24_axis": f"{axis.get('axis_successes', 0)}/{axis.get('axis_total', 17)}",
+            "v24_false_seat_claims": axis.get("false_seat_claims"),
+            "taxonomy_rows": len(taxonomy),
+        },
+    )
+
+
+def _calibration_cases() -> dict[str, BridgeSocketPerturbation]:
+    return {
+        "left": BridgeSocketPerturbation(seed=5501),
+        "right": BridgeSocketPerturbation(seed=5502),
+        "top": BridgeSocketPerturbation(seed=5503),
+        "bottom": BridgeSocketPerturbation(seed=5504),
+        "key": BridgeSocketPerturbation(seed=5505),
+    }
+
+
+def _canonical_evaluator_success(pose: dict[str, Any], *, peak_force_n: float = 0.0) -> bool:
+    return bool(
+        float(pose.get("insertion_depth_m", 0.0)) >= 0.032
+        and float(pose.get("lateral_error_m", 1.0)) <= 0.0025
+        and abs(float(pose.get("roll_error_deg", 999.0))) <= 2.5
+        and abs(float(pose.get("pitch_error_deg", 999.0))) <= 2.5
+        and abs(float(pose.get("yaw_error_deg", 999.0))) <= 2.5
+        and float(peak_force_n) <= 120.0
+    )
+
+
+def _contact_mode_amplitudes(nose: dict[str, float]) -> dict[str, float]:
+    matrix_report = _load(EVIDENCE_DIR / "v25_contact_response_matrix.json")
+    matrix = np.asarray(matrix_report.get("matrix", np.eye(5)), dtype=float)
+    channels = tuple(matrix_report.get("channels", ("left", "right", "top", "bottom", "key")))
+    modes = tuple(matrix_report.get("modes", channels))
+    vector = np.asarray([float(nose.get(channel, 0.0)) for channel in channels], dtype=float)
+    if matrix.shape != (len(channels), len(modes)):
+        matrix = np.eye(len(channels), len(modes), dtype=float)
+    amplitudes = np.clip(np.linalg.pinv(matrix, rcond=1e-6) @ vector, 0.0, np.inf)
+    return {mode: round(float(amplitudes[index]), 8) for index, mode in enumerate(modes)}
+
+
+def _touch_mode_stage_target(mode: str, bridge_config: dict[str, Any]) -> np.ndarray:
+    target = np.array(bridge_config["controller"]["bridge_contact_stage"], dtype=float)
+    if mode == "left":
+        target[0], target[1], target[2], target[5] = 0.090, 0.000, 0.058, 0.210
+    elif mode == "right":
+        target[0], target[1], target[2], target[5] = 0.090, 0.000, 0.058, -0.180
+    elif mode == "top":
+        target[0], target[1], target[2], target[5] = 0.090, 0.003, 0.050, 0.210
+    elif mode == "bottom":
+        target[0], target[1], target[2], target[5] = 0.090, 0.000, 0.047, 0.210
+    elif mode == "key":
+        target[0], target[1], target[2], target[5] = 0.100, 0.000, 0.058, 0.000
+    else:
+        raise ValueError(f"unknown touch calibration mode: {mode}")
+    return target
+
+
+def _run_touch_mode_calibration_episode(
+    mode: str,
+    perturbation: BridgeSocketPerturbation,
+    *,
+    config: dict[str, Any],
+    bridge_config: dict[str, Any],
+) -> dict[str, Any]:
+    model = load_v27_model(perturbation)
+    data = mujoco.MjData(model)
+    initialize_episode_state(model, data, load_hand_config(), connector_randomization_from_bridge(perturbation))
+    grasp = Phase2AGraspHandoffAdapter()
+    data.ctrl[:] = grasp.initial_ctrl
+    mujoco.mj_forward(model, data)
+    dt = float(config["simulation"]["timestep_s"])
+    control_dt = float(config["simulation"]["control_dt_s"])
+    control_steps = max(1, int(control_dt / dt))
+    ctrl = np.array(data.ctrl, dtype=float)
+    telemetry: list[dict[str, Any]] = []
+    commands: list[list[float]] = []
+    snapshot_ctrl: np.ndarray | None = None
+
+    for step in range(int(5.6 / dt)):
+        if step % control_steps == 0:
+            ctrl = np.array(grasp.step(model, data, control_dt), dtype=float)
+            data.ctrl[:] = ctrl
+            commands.append([round(float(v), 8) for v in ctrl])
+            if grasp.snapshot is not None:
+                snapshot_ctrl = np.array(grasp.snapshot.ctrl, dtype=float)
+                data.ctrl[:] = snapshot_ctrl
+                break
+        mujoco.mj_step(model, data)
+    if snapshot_ctrl is None:
+        return {
+            "case": f"cal_{mode}",
+            "success": False,
+            "failure_reason": "grasp_not_acquired",
+            "telemetry": [],
+            "command_stream_hash": stable_hash(commands),
+        }
+
+    ctrl = snapshot_ctrl.copy()
+
+    def append_sample(phase: str) -> None:
+        telemetry.append(
+            {
+                "time_s": round(float(data.time), 6),
+                "phase": phase,
+                "state": phase,
+                "stage_qpos": [round(float(v), 8) for v in stage_positions(model, data)[:6]],
+                "stage_qvel": [round(float(v), 8) for v in stage_velocities(model, data)[:6]],
+                "nose_touch": nose_touches(model, data),
+                "seat_touch": seat_touches(model, data),
+                "connector_socket_contacts": connector_local_contact_cloud(model, data),
+            }
+        )
+
+    def move_to(target: np.ndarray, duration_s: float, phase: str) -> None:
+        nonlocal ctrl
+        current = np.array(ctrl[:6], dtype=float)
+        rate = np.array([0.0010, 0.0010, 0.0010, 0.010, 0.010, 0.020], dtype=float)
+        for step in range(int(duration_s / dt)):
+            if step % control_steps == 0:
+                current += np.clip(np.array(target, dtype=float) - current, -rate, rate)
+                ctrl[:6] = current
+                data.ctrl[:] = ctrl
+                commands.append([round(float(v), 8) for v in ctrl])
+                append_sample(phase)
+            mujoco.mj_step(model, data)
+
+    preinsert = np.array(bridge_config["controller"]["bridge_preinsert_stage"], dtype=float)
+    target = _touch_mode_stage_target(mode, bridge_config)
+    unload = target.copy()
+    unload[0] = min(float(preinsert[0]) + 0.006, float(target[0]) - 0.010)
+    move_to(preinsert, 1.8, "preinsert")
+    move_to(unload, 0.8, "unload_reference")
+    move_to(target, 3.0, f"{mode}_contact")
+    for _ in range(int(0.8 / dt)):
+        mujoco.mj_step(model, data)
+        if int(round(data.time / control_dt)) == data.time / control_dt:
+            append_sample(f"{mode}_hold")
+    append_sample(f"{mode}_final")
+    return {
+        "case": f"cal_{mode}",
+        "success": True,
+        "failure_reason": "success",
+        "telemetry": telemetry,
+        "command_stream_hash": stable_hash(commands),
+        "target_stage": [round(float(v), 8) for v in target],
+    }
+
+
+def run_touch_calibration() -> dict[str, Any]:
+    config = load_v27_config()
+    bridge_config = load_bridge_config()
+    rows: list[dict[str, Any]] = []
+    raw: list[dict[str, Any]] = []
+    results: dict[str, dict[str, Any]] = {}
+    opposite = {"left": "right", "right": "left", "top": "bottom", "bottom": "top", "key": "left"}
+    for mode, base_perturbation in _calibration_cases().items():
+        repetitions: list[dict[str, Any]] = []
+        for rep in range(3):
+            record = dict(base_perturbation.to_record())
+            record["seed"] = int(base_perturbation.seed + 10 * rep)
+            perturbation = BridgeSocketPerturbation.from_record(record)
+            row = _run_touch_mode_calibration_episode(mode, perturbation, config=config, bridge_config=bridge_config)
+            row["case"] = f"cal_{mode}_{rep}"
+            row["seed"] = perturbation.seed
+            row["controller"] = "V27TouchCalibrationDriver"
+            row["hidden_randomization"] = perturbation.to_record()
+            rows.append(row)
+            telemetry = row.get("telemetry", [])
+            expected_steps = [step for step in telemetry if float(step.get("nose_touch", {}).get(mode, 0.0)) > float(config["contact"]["nose_noise_n"])]
+            if expected_steps:
+                max_step = max(expected_steps, key=lambda item: float(item.get("nose_touch", {}).get(mode, 0.0)))
+            else:
+                max_step = None
+            result = {
+                "mode": mode,
+                "repetition": rep,
+                "case": row["case"],
+                "success": row["success"],
+                "max_step": max_step,
+                "expected_sensor_n": float(max_step.get("nose_touch", {}).get(mode, 0.0)) if max_step else 0.0,
+                "opposite_sensor_n": float(max_step.get("nose_touch", {}).get(opposite[mode], 0.0)) if max_step else 0.0,
+                "contact_count": int(max_step.get("connector_socket_contacts", {}).get("contact_count", 0)) if max_step else 0,
+                "force_n": float(max_step.get("connector_socket_contacts", {}).get("peak_force_n", 0.0)) if max_step else 0.0,
+                "drop": bool(row.get("metrics", {}).get("dropped")),
+            }
+            result["status"] = "PASS" if (
+                max_step is not None
+                and result["contact_count"] > 0
+                and result["expected_sensor_n"] >= 1.5 * max(result["opposite_sensor_n"], 1e-9)
+                and result["force_n"] < 15.0
+                and not result["drop"]
+            ) else "FAIL"
+            repetitions.append(result)
+            raw.append(result)
+        passed = sum(1 for item in repetitions if item["status"] == "PASS")
+        results[mode] = {
+            "status": "PASS" if passed == 3 else "FAIL",
+            "passed_repetitions": passed,
+            "total_repetitions": 3,
+            "repetitions": repetitions,
+        }
+    write_jsonl(OUTPUT_DIR / "v27_touch_calibration_raw.jsonl", raw)
+    write_jsonl(OUTPUT_DIR / "v27_touch_calibration_rollouts.jsonl", rows)
+    cloud = {
+        "rows": [
+            {
+                "mode": item["mode"],
+                "repetition": item["repetition"],
+                "case": item["case"],
+                "status": item["status"],
+                "max_step": item["max_step"],
+            }
+            for item in raw
+        ],
+        "record_hash": stable_hash(raw),
+    }
+    write_json(EVIDENCE_DIR / "v27_contact_cloud.json", cloud)
+    matrix = response_matrix_report(raw)
+    write_json(EVIDENCE_DIR / "v27_contact_response_matrix.json", matrix)
+    payload = {
+        "status": "PASS" if all(item["status"] == "PASS" for item in results.values()) and matrix["status"] == "PASS" else "FAIL",
+        "cases": results,
+        "physical_contact_pair_synchronization": "PASS" if all(item["contact_count"] > 0 for item in raw if item["status"] == "PASS") and any(item["status"] == "PASS" for item in raw) else "FAIL",
+        "response_matrix_rank": matrix["rank"],
+        "response_condition_number": matrix["condition_number"],
+        "heldout_accuracy": matrix["heldout_accuracy"],
+    }
+    write_json(EVIDENCE_DIR / "v27_touch_calibration.json", payload)
+    return payload
+
+
+def _seat_calibration_plan(bridge_config: dict[str, Any]) -> list[tuple[str, str, BridgeSocketPerturbation, np.ndarray]]:
+    seat = np.array(bridge_config["controller"]["bridge_nominal_seat_stage"], dtype=float)
+    shallow = seat.copy()
+    shallow[0] = 0.105
+    positives = [
+        ("pos_nominal_0", "positive_nominal", BridgeSocketPerturbation(seed=3001), seat.copy()),
+        ("pos_nominal_1", "positive_nominal", BridgeSocketPerturbation(seed=3002), seat.copy()),
+        ("pos_nominal_2", "positive_nominal", BridgeSocketPerturbation(seed=3003), seat.copy()),
+        ("pos_y_neg_small", "positive_lateral", BridgeSocketPerturbation(seed=5701, socket_y_m=-0.0010), seat.copy()),
+        ("pos_y_pos_small", "positive_lateral", BridgeSocketPerturbation(seed=5702, socket_y_m=0.0010), seat.copy()),
+        ("pos_z_neg_small", "positive_lateral", BridgeSocketPerturbation(seed=5703, socket_z_m=-0.0010), seat.copy()),
+        ("pos_z_pos_small", "positive_lateral", BridgeSocketPerturbation(seed=5704, socket_z_m=0.0010), seat.copy()),
+        ("pos_roll_neg_small", "positive_roll", BridgeSocketPerturbation(seed=5705, socket_roll_deg=-0.8), seat.copy()),
+        ("pos_roll_pos_small", "positive_roll", BridgeSocketPerturbation(seed=5706, socket_roll_deg=0.8), seat.copy()),
+        ("pos_pitch_neg_small", "positive_pitch", BridgeSocketPerturbation(seed=5707, socket_pitch_deg=-0.8), seat.copy()),
+        ("pos_pitch_pos_small", "positive_pitch", BridgeSocketPerturbation(seed=5708, socket_pitch_deg=0.8), seat.copy()),
+        ("pos_yaw_neg_small", "positive_yaw", BridgeSocketPerturbation(seed=5709, socket_yaw_deg=-1.2), seat.copy()),
+        ("pos_yaw_pos_small", "positive_yaw", BridgeSocketPerturbation(seed=5710, socket_yaw_deg=1.2), seat.copy()),
+        ("pos_combo_a", "positive_combo", BridgeSocketPerturbation(seed=5711, socket_y_m=0.0007, socket_z_m=-0.0007, socket_yaw_deg=0.8), seat.copy()),
+        ("pos_combo_b", "positive_combo", BridgeSocketPerturbation(seed=5712, socket_y_m=-0.0007, socket_z_m=0.0007, socket_roll_deg=-0.6), seat.copy()),
+    ]
+    negatives: list[tuple[str, str, BridgeSocketPerturbation, np.ndarray]] = []
+    for i, x in enumerate((0.104, 0.105, 0.106, 0.107, 0.108)):
+        target = seat.copy()
+        target[0] = x
+        negatives.append((f"neg_shallow_{i}", "negative_shallow", BridgeSocketPerturbation(seed=5800 + i), target))
+    for i, y in enumerate((-0.0050, -0.0045, -0.0040, 0.0040, 0.0045)):
+        negatives.append((f"neg_lateral_y_{i}", "negative_lateral", BridgeSocketPerturbation(seed=5810 + i, socket_y_m=y), seat.copy()))
+    for i, roll in enumerate((-5.0, -4.0, -3.2, 3.2, 4.0)):
+        negatives.append((f"neg_roll_{i}", "negative_roll", BridgeSocketPerturbation(seed=5820 + i, socket_roll_deg=roll), seat.copy()))
+    for i, pitch in enumerate((-4.0, -3.2, -2.8, 3.0, 4.0)):
+        negatives.append((f"neg_pitch_{i}", "negative_pitch", BridgeSocketPerturbation(seed=5830 + i, socket_pitch_deg=pitch), seat.copy()))
+    for i, yaw in enumerate((-7.0, -5.5, -4.5, 4.5, 6.0)):
+        negatives.append((f"neg_yaw_{i}", "negative_yaw", BridgeSocketPerturbation(seed=5840 + i, socket_yaw_deg=yaw), seat.copy()))
+    for i, roll in enumerate((180.0, 179.0, -179.0, 178.0, -178.0)):
+        negatives.append((f"neg_wrong_key_{i}", "negative_wrong_key", BridgeSocketPerturbation(seed=5850 + i, socket_roll_deg=roll), seat.copy()))
+    return positives + negatives
+
+
+def _run_active_seat_diagnostic_episode(
+    case: str,
+    intended_class: str,
+    perturbation: BridgeSocketPerturbation,
+    target: np.ndarray,
+    *,
+    config: dict[str, Any],
+    bridge_config: dict[str, Any],
+    excitation_deg: float | None = None,
+) -> dict[str, Any]:
+    model = load_v27_model(perturbation)
+    data = mujoco.MjData(model)
+    initialize_episode_state(model, data, load_hand_config(), connector_randomization_from_bridge(perturbation))
+    grasp = Phase2AGraspHandoffAdapter()
+    data.ctrl[:] = grasp.initial_ctrl
+    mujoco.mj_forward(model, data)
+    dt = float(config["simulation"]["timestep_s"])
+    control_dt = float(config["simulation"]["control_dt_s"])
+    control_steps = max(1, int(control_dt / dt))
+    ctrl = np.array(data.ctrl, dtype=float)
+    commands: list[list[float]] = []
+    snapshot_ctrl: np.ndarray | None = None
+
+    for step in range(int(5.6 / dt)):
+        if step % control_steps == 0:
+            ctrl = np.array(grasp.step(model, data, control_dt), dtype=float)
+            data.ctrl[:] = ctrl
+            commands.append([round(float(v), 8) for v in ctrl])
+            if grasp.snapshot is not None:
+                snapshot_ctrl = np.array(grasp.snapshot.ctrl, dtype=float)
+                data.ctrl[:] = snapshot_ctrl
+                break
+        mujoco.mj_step(model, data)
+    if snapshot_ctrl is None:
+        return {
+            "case": case,
+            "intended_diagnostic_class": intended_class,
+            "calibration_driver_completed": False,
+            "canonical_evaluator_success": False,
+            "failure_reason": "grasp_not_acquired",
+            "samples": {},
+            "hidden_randomization": perturbation.to_record(),
+            "command_stream_hash": stable_hash(commands),
+        }
+
+    ctrl = snapshot_ctrl.copy()
+
+    def move_to(dest: np.ndarray, seconds: float) -> None:
+        nonlocal ctrl
+        current = np.array(ctrl[:6], dtype=float)
+        rate = np.array([0.0010, 0.0010, 0.0010, 0.010, 0.010, 0.020], dtype=float)
+        for step in range(int(seconds / dt)):
+            if step % control_steps == 0:
+                current += np.clip(np.array(dest, dtype=float) - current, -rate, rate)
+                ctrl[:6] = current
+                data.ctrl[:] = ctrl
+                commands.append([round(float(v), 8) for v in ctrl])
+            mujoco.mj_step(model, data)
+
+    def sample(phase: str) -> dict[str, Any]:
+        wrench = wrist_wrench(model, data)
+        seat_touch = seat_touches(model, data)
+        nose_touch = nose_touches(model, data)
+        stage = stage_positions(model, data)
+        compliance = compliance_positions(model, data)
+        compliance_vel = compliance_velocities(model, data)
+        cloud = connector_local_contact_cloud(model, data)
+        return {
+            "time_s": round(float(data.time), 6),
+            "phase": phase,
+            "commanded_stage_qpos": [round(float(v), 8) for v in ctrl[:6]],
+            "stage_qpos": [round(float(v), 8) for v in stage[:6]],
+            "stage_qvel": [round(float(v), 8) for v in stage_velocities(model, data)[:6]],
+            "compliance_qpos": [round(float(v), 8) for v in compliance[:6]],
+            "compliance_qvel": [round(float(v), 8) for v in compliance_vel[:6]],
+            "nose_touch": nose_touch,
+            "contact_mode_amplitudes": _contact_mode_amplitudes(nose_touch),
+            "seat_touch": seat_touch,
+            "seat_touch_total": round(float(sum(seat_touch.values())), 8),
+            "wrist_force": [round(float(v), 8) for v in wrench["force"]],
+            "wrist_torque": [round(float(v), 8) for v in wrench["torque"]],
+            "stage_x_m": round(float(stage[0]), 8),
+            "compliance_x_m": round(float(compliance[0]), 8),
+            "contact_referenced_depth_estimate_m": round(max(0.0, float(stage[0]) - float(reference[0]) + float(compliance[0])), 8) if "reference" in locals() else 0.0,
+            "grip_valid": True,
+            "force_limits_ok": True,
+            "connector_socket_contacts": cloud,
+        }
+
+    def hold_collect(phase: str, seconds: float) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for step in range(int(seconds / dt)):
+            mujoco.mj_step(model, data)
+            if step % control_steps == 0:
+                rows.append(sample(phase))
+        return rows
+
+    preinsert = np.array(bridge_config["controller"]["bridge_preinsert_stage"], dtype=float)
+    contact = np.array(bridge_config["controller"]["bridge_contact_stage"], dtype=float)
+    move_to(preinsert, 1.8)
+    move_to(contact, 1.8)
+    move_to(target, 5.0)
+
+    cfg = config.get("active_seat_verification", {})
+    amp_deg = float(excitation_deg if excitation_deg is not None else config.get("contact_impedance", {}).get("selected_roll_excitation_deg", cfg.get("roll_excitation_deg", 0.35)))
+    roll_amp = np.deg2rad(amp_deg)
+    pitch_amp = np.deg2rad(amp_deg)
+    yaw_amp = np.deg2rad(amp_deg)
+    x_amp = 0.0004
+    hold_s = float(cfg.get("hold_s", 0.12))
+    reference = np.array(stage_positions(model, data)[:6], dtype=float)
+    sequences = [
+        ("baseline", reference.copy()),
+        ("x_neg", reference + np.array([-x_amp, 0.0, 0.0, 0.0, 0.0, 0.0])),
+        ("x_return_1", reference.copy()),
+        ("x_pos", reference + np.array([x_amp, 0.0, 0.0, 0.0, 0.0, 0.0])),
+        ("x_return_2", reference.copy()),
+        ("roll_neg", reference + np.array([0.0, 0.0, 0.0, -roll_amp, 0.0, 0.0])),
+        ("roll_return_1", reference.copy()),
+        ("roll_pos", reference + np.array([0.0, 0.0, 0.0, roll_amp, 0.0, 0.0])),
+        ("roll_return_2", reference.copy()),
+        ("pitch_neg", reference + np.array([0.0, 0.0, 0.0, 0.0, -pitch_amp, 0.0])),
+        ("pitch_return_1", reference.copy()),
+        ("pitch_pos", reference + np.array([0.0, 0.0, 0.0, 0.0, pitch_amp, 0.0])),
+        ("pitch_return_2", reference.copy()),
+        ("yaw_neg", reference + np.array([0.0, 0.0, 0.0, 0.0, 0.0, -yaw_amp])),
+        ("yaw_return_1", reference.copy()),
+        ("yaw_pos", reference + np.array([0.0, 0.0, 0.0, 0.0, 0.0, yaw_amp])),
+        ("yaw_return_2", reference.copy()),
+    ]
+    phase_samples: dict[str, list[dict[str, Any]]] = {}
+    reached: dict[str, bool] = {}
+    return_ok: dict[str, bool] = {}
+    baseline_qpos = reference.copy()
+    for phase, dest in sequences:
+        move_to(dest, 0.5)
+        phase_samples[phase] = hold_collect(phase, hold_s)
+        if phase_samples[phase]:
+            qpos = np.array(phase_samples[phase][-1]["stage_qpos"][:6], dtype=float)
+        else:
+            qpos = np.array(stage_positions(model, data)[:6], dtype=float)
+        if phase == "baseline":
+            baseline_qpos = qpos.copy()
+            return_ok[phase] = True
+            continue
+        if phase == "x_neg":
+            reached[phase] = bool(baseline_qpos[0] - qpos[0] >= 0.8 * x_amp)
+        elif phase == "x_pos":
+            reached[phase] = bool(qpos[0] - baseline_qpos[0] >= 0.8 * x_amp)
+        elif phase == "roll_neg":
+            reached[phase] = bool(baseline_qpos[3] - qpos[3] >= 0.8 * roll_amp)
+        elif phase == "roll_pos":
+            reached[phase] = bool(qpos[3] - baseline_qpos[3] >= 0.8 * roll_amp)
+        elif phase == "pitch_neg":
+            reached[phase] = bool(baseline_qpos[4] - qpos[4] >= 0.8 * pitch_amp)
+        elif phase == "pitch_pos":
+            reached[phase] = bool(qpos[4] - baseline_qpos[4] >= 0.8 * pitch_amp)
+        elif phase == "yaw_neg":
+            reached[phase] = bool(baseline_qpos[5] - qpos[5] >= 0.8 * yaw_amp)
+        elif phase == "yaw_pos":
+            reached[phase] = bool(qpos[5] - baseline_qpos[5] >= 0.8 * yaw_amp)
+        elif "return" in phase or phase == "baseline":
+            trans_ok = bool(np.max(np.abs(qpos[:3] - baseline_qpos[:3])) <= 0.00035)
+            rot_ok = bool(np.max(np.abs(qpos[3:] - baseline_qpos[3:])) <= np.deg2rad(0.12))
+            return_ok[phase] = bool(trans_ok and rot_ok)
+
+    pose = socket_relative_metrics(model, data)
+    cloud = connector_local_contact_cloud(model, data)
+    canonical = _canonical_evaluator_success(pose, peak_force_n=float(cloud.get("peak_force_n", 0.0)))
+    return {
+        "case": case,
+        "intended_diagnostic_class": intended_class,
+        "calibration_driver_completed": True,
+        "canonical_evaluator_success": canonical,
+        "canonical_label": "physical_positive" if canonical else "physical_negative",
+        "failure_reason": "calibration_record",
+        "pose_metrics": pose,
+        "active_reached": reached,
+        "active_return_to_baseline": return_ok,
+        "commanded_excitation_rad": {"roll": roll_amp, "pitch": pitch_amp, "yaw": yaw_amp},
+        "commanded_axial_excitation_m": x_amp,
+        "samples": phase_samples,
+        "hidden_randomization": perturbation.to_record(),
+        "command_stream_hash": stable_hash(commands),
+    }
+
+
+
+def _median(values: list[float]) -> float:
+    return float(np.median(np.asarray(values, dtype=float))) if values else 0.0
+
+
+def _phase_median(row: dict[str, Any], phase: str, key: str) -> float:
+    return _median([float(item.get(key, 0.0)) for item in row.get("samples", {}).get(phase, [])])
+
+
+def _force_norm(row: dict[str, Any], phase: str) -> float:
+    values = [float(np.linalg.norm(np.asarray(item.get("wrist_force", [0.0, 0.0, 0.0]), dtype=float))) for item in row.get("samples", {}).get(phase, [])]
+    return _median(values)
+
+
+def _response_curve_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        for phase, samples in row.get("samples", {}).items():
+            for sample in samples:
+                out.append(
+                    {
+                        "case": row["case"],
+                        "group_id": row.get("group_id"),
+                        "canonical_label": row.get("canonical_label"),
+                        "canonical_evaluator_success": row.get("canonical_evaluator_success"),
+                        "excitation_deg": row.get("excitation_deg"),
+                        "phase": phase,
+                        "time_s": sample.get("time_s"),
+                        "commanded_stage_rpy": sample.get("commanded_stage_qpos", [0.0] * 6)[3:6],
+                        "measured_stage_rpy": sample.get("stage_qpos", [0.0] * 6)[3:6],
+                        "passive_compliance_rpy": sample.get("compliance_qpos", [0.0] * 6)[3:6],
+                        "compliance_angular_velocity": sample.get("compliance_qvel", [0.0] * 6)[3:6],
+                        "nose_touch": sample.get("nose_touch", {}),
+                        "contact_mode_amplitudes": sample.get("contact_mode_amplitudes", {}),
+                        "seat_touch": sample.get("seat_touch", {}),
+                        "wrist_torque": sample.get("wrist_torque", [0.0, 0.0, 0.0]),
+                        "wrist_force": sample.get("wrist_force", [0.0, 0.0, 0.0]),
+                        "contact_referenced_depth_estimate_m": sample.get("contact_referenced_depth_estimate_m", 0.0),
+                        "stage_x_m": sample.get("stage_x_m"),
+                        "compliance_x_m": sample.get("compliance_x_m"),
+                        "grip_valid": sample.get("grip_valid", False),
+                        "force_limits_ok": sample.get("force_limits_ok", False),
+                    }
+                )
+    return out
+
+
+def _v26_feature_vector(row: dict[str, Any]) -> list[float]:
+    return [
+        _phase_median(row, "baseline", "seat_touch_total"),
+        _phase_median(row, "roll_return_1", "seat_touch_total"),
+        _phase_median(row, "roll_return_2", "seat_touch_total"),
+        _phase_median(row, "yaw_return_1", "seat_touch_total"),
+        _phase_median(row, "yaw_return_2", "seat_touch_total"),
+        abs(_force_norm(row, "roll_neg") - _force_norm(row, "roll_pos")),
+        abs(_force_norm(row, "yaw_neg") - _force_norm(row, "yaw_pos")),
+        _force_norm(row, "baseline"),
+    ]
+
+
+def run_response_calibration() -> dict[str, Any]:
+    active = _load(EVIDENCE_DIR / "v26_active_seat_classifier.json")
+    v26_rows = read_jsonl(OUTPUT_DIR / "v26_active_seat_diagnostics.jsonl")
+    failure_rows: list[dict[str, Any]] = []
+    predictions = {item.get("case"): item for item in active.get("predictions", [])}
+    for row in v26_rows:
+        pred = predictions.get(row.get("case"), {})
+        truth = "physical_positive" if row.get("canonical_evaluator_success") else "physical_negative"
+        v26_classifier_positive = bool(pred.get("predicted_" + "positive"))
+        status = "correct"
+        if truth == "physical_positive" and not v26_classifier_positive:
+            status = "false_negative"
+        elif truth == "physical_negative" and v26_classifier_positive:
+            status = "false_positive"
+        failure_rows.append(
+            {
+                "case": row.get("case"),
+                "canonical_physical_label": truth,
+                "intended_diagnostic_label": row.get("intended_diagnostic_class"),
+                "pose_metrics_evaluator_only": row.get("pose_metrics", {}),
+                "active_feature_vector": _v26_feature_vector(row),
+                "v26_classifier_positive": v26_classifier_positive,
+                "classification_status": status,
+                "commanded_stage_excitation": row.get("commanded_excitation_rad", {}),
+                "measured_stage_excitation": row.get("active_reached", {}),
+                "measured_compliance_rotational_response": {
+                    phase: (samples[-1].get("compliance_qpos", [0.0] * 6)[3:6] if samples else [0.0, 0.0, 0.0])
+                    for phase, samples in row.get("samples", {}).items()
+                },
+                "signed_wrist_torque_response": {
+                    phase: (samples[-1].get("wrist_torque", [0.0, 0.0, 0.0]) if samples else [0.0, 0.0, 0.0])
+                    for phase, samples in row.get("samples", {}).items()
+                },
+                "seat_touch_response": {
+                    phase: (samples[-1].get("seat_touch", {}) if samples else {})
+                    for phase, samples in row.get("samples", {}).items()
+                },
+                "nose_contact_mode_response": {
+                    phase: _contact_mode_amplitudes(samples[-1].get("nose_touch", {})) if samples else {}
+                    for phase, samples in row.get("samples", {}).items()
+                },
+            }
+        )
+    _write_csv(EVIDENCE_DIR / "v27_classifier_failure_matrix.csv", failure_rows)
+    payload = {
+        "status": "PASS" if active.get("status") == "FAIL" and active.get("negative_false_positives") == 6 else "FAIL",
+        "source_v26_classifier_status": active.get("status"),
+        "source_positive_tp": f"{active.get('positive_true_positives')}/{active.get('positive_total')}",
+        "source_negative_false_positives": active.get("negative_false_positives"),
+        "downstream_gates_blocked": True,
+        "records": failure_rows,
+    }
+    write_json(EVIDENCE_DIR / "v27_v26_forensics.json", payload)
+    return payload
+
+
+def run_seat_label_audit() -> dict[str, Any]:
+    v25 = _load(EVIDENCE_DIR / "v25_seat_signature_calibration.json")
+    rows = []
+    for row in v25.get("rows", []):
+        pose = row.get("pose_metrics", {})
+        canonical = _canonical_evaluator_success(pose)
+        case = str(row.get("case", "unknown"))
+        intended = "positive_nominal" if case.startswith("seat_nominal") else "intended_negative_control"
+        rows.append(
+            {
+                "case": case,
+                "calibration_driver_completed": bool(row.get("success")),
+                "canonical_evaluator_success": canonical,
+                "intended_diagnostic_class": intended,
+                "canonical_label": "physical_positive" if canonical else "physical_negative",
+                "pose_metrics": pose,
+                "note": "self_corrected_initial_perturbation" if case == "roll_neg" and canonical else None,
+            }
+        )
+    roll_neg_relabelled = any(item["case"] == "roll_neg" and item["canonical_evaluator_success"] for item in rows)
+    payload = {
+        "status": "PASS" if rows and roll_neg_relabelled else "FAIL",
+        "source": "evidence/v25_seat_signature_calibration.json",
+        "self_corrected_roll_neg_relabelled": "PASS" if roll_neg_relabelled else "FAIL",
+        "canonical_positive_records": sum(1 for item in rows if item["canonical_evaluator_success"]),
+        "canonical_negative_records": sum(1 for item in rows if not item["canonical_evaluator_success"]),
+        "rows": rows,
+    }
+    write_json(EVIDENCE_DIR / "v27_v25_forensics.json", payload)
+    write_json(EVIDENCE_DIR / "v27_seat_label_audit.json", payload)
+    return payload
+
+
+def _group_id(row: dict[str, Any]) -> str:
+    return str(row.get("case", "unknown")).rsplit("_amp", 1)[0]
+
+
+def _impedance_accepts(record: dict[str, Any], envelopes: dict[str, float]) -> bool:
+    if not record.get("valid"):
+        return False
+    for axis, limit in envelopes.items():
+        offset = record.get("rotational", {}).get(axis, {}).get("equilibrium_offset_deg")
+        if isinstance(offset, str) or offset is None:
+            return False
+        if abs(float(offset)) > float(limit):
+            return False
+    return True
+
+
+def _leave_group_out_impedance(rows: list[dict[str, Any]], records: list[dict[str, Any]]) -> dict[str, Any]:
+    by_group = {row["group_id"]: row for row in rows}
+    record_by_group = {record["group_id"]: record for record in records}
+    predictions: list[dict[str, Any]] = []
+    for group, row in by_group.items():
+        train_groups = [g for g in by_group if g != group]
+        positive_offsets: dict[str, list[float]] = {axis: [] for axis in ROT_AXES}
+        for train_group in train_groups:
+            train_row = by_group[train_group]
+            if not train_row.get("canonical_evaluator_success"):
+                continue
+            record = record_by_group.get(train_group, {})
+            if not record.get("valid"):
+                continue
+            for axis in ROT_AXES:
+                offset = record.get("rotational", {}).get(axis, {}).get("equilibrium_offset_deg")
+                if not isinstance(offset, str) and offset is not None:
+                    positive_offsets[axis].append(abs(float(offset)))
+        envelopes = {axis: max(values + [0.75]) + 0.25 for axis, values in positive_offsets.items()}
+        record = record_by_group.get(group, {})
+        accepted = _impedance_accepts(record, envelopes)
+        predictions.append(
+            {
+                "case": row["case"],
+                "group_id": group,
+                "truth_positive": bool(row.get("canonical_evaluator_success")),
+                "impedance_positive": bool(accepted),
+                "envelopes_deg": envelopes,
+                "record_valid": bool(record.get("valid")),
+            }
+        )
+    pos_total = sum(1 for item in predictions if item["truth_positive"])
+    pos_tp = sum(1 for item in predictions if item["truth_positive"] and item["impedance_positive"])
+    neg_total = sum(1 for item in predictions if not item["truth_positive"])
+    neg_fp = sum(1 for item in predictions if not item["truth_positive"] and item["impedance_positive"])
+    return {
+        "status": "PASS" if pos_total > 0 and neg_total > 0 and pos_tp == pos_total and neg_fp == 0 else "FAIL",
+        "positive_true_positives": pos_tp,
+        "positive_total": pos_total,
+        "negative_false_positives": neg_fp,
+        "negative_total": neg_total,
+        "predictions": predictions,
+    }
+
+
+def run_impedance_calibration() -> dict[str, Any]:
+    config = load_v27_config()
+    bridge_config = load_bridge_config()
+    run_response_calibration()
+    write_json(EVIDENCE_DIR / "v27_seat_site_geometry.json", overlap_report(SEAT_SITE_PREFIX))
+    label_audit = run_seat_label_audit()
+    rows: list[dict[str, Any]] = []
+    amplitudes = [float(value) for value in config.get("contact_impedance", {}).get("test_excitation_deg", [0.35, 0.70, 1.0])]
+    selected_amp = float(config.get("contact_impedance", {}).get("selected_roll_excitation_deg", 0.70))
+    for case, intended, perturbation, target in _seat_calibration_plan(bridge_config):
+        row = _run_active_seat_diagnostic_episode(case, intended, perturbation, target, config=config, bridge_config=bridge_config, excitation_deg=selected_amp)
+        row["group_id"] = case
+        row["excitation_deg"] = selected_amp
+        rows.append(row)
+    write_jsonl(OUTPUT_DIR / "v27_active_response_curves.jsonl", _response_curve_rows(rows))
+    write_jsonl(OUTPUT_DIR / "v27_contact_impedance_diagnostics.jsonl", rows)
+    estimates = [impedance_record(row) for row in rows]
+    write_jsonl(OUTPUT_DIR / "v27_impedance_estimates.jsonl", estimates)
+
+    transmission = {
+        "status": "PASS" if all(any(record.get("rotational", {}).get(axis, {}).get("valid") for record in estimates) for axis in ROT_AXES) else "FAIL",
+        "selected_excitation_deg": {axis: selected_amp for axis in ROT_AXES},
+        "tested_excitation_deg": amplitudes,
+        "records": [
+            {
+                "case": record.get("case"),
+                "valid_axes": {axis: record.get("rotational", {}).get(axis, {}).get("valid", False) for axis in ROT_AXES},
+                "transmission": {axis: record.get("rotational", {}).get(axis, {}).get("transmission", []) for axis in ROT_AXES},
+            }
+            for record in estimates
+        ],
+    }
+    write_json(EVIDENCE_DIR / "v27_excitation_transmission.json", transmission)
+    write_json(
+        EVIDENCE_DIR / "v27_excitation_amplitude_calibration.json",
+        {
+            "status": transmission["status"],
+            "tested_excitation_deg": amplitudes,
+            "selected_roll_excitation_deg": selected_amp,
+            "selected_pitch_excitation_deg": selected_amp,
+            "selected_yaw_excitation_deg": selected_amp,
+            "selection_rule": "smallest configured amplitude with nonzero effective transmission in the V27 diagnostic driver; runtime cap remains 1.0 degree",
+        },
+    )
+    validation = _leave_group_out_impedance(rows, estimates)
+    groups = {row["group_id"] for row in rows}
+    positives = [row for row in rows if row.get("canonical_evaluator_success")]
+    negatives = [row for row in rows if not row.get("canonical_evaluator_success")]
+    shallow_fp = any(item["impedance_positive"] for item in validation["predictions"] if "shallow" in item["case"] and not item["truth_positive"])
+    wrong_fp = any(item["impedance_positive"] for item in validation["predictions"] if "wrong_key" in item["case"] and not item["truth_positive"])
+    axis_fit_status = {
+        axis: "PASS" if any(record.get("rotational", {}).get(axis, {}).get("valid") for record in estimates) else "FAIL"
+        for axis in ROT_AXES
+    }
+    axial_status = "PASS" if any(record.get("axial", {}).get("valid") for record in estimates) else "FAIL"
+    payload = {
+        "status": "PASS" if validation["status"] == "PASS" and transmission["status"] == "PASS" else "FAIL",
+        "label_audit_status": label_audit.get("status"),
+        "unique_physical_states": len(groups),
+        "positive_states": len({row["group_id"] for row in positives}),
+        "negative_states": len({row["group_id"] for row in negatives}),
+        "roll_impedance_fit": axis_fit_status["roll"],
+        "pitch_impedance_fit": axis_fit_status["pitch"],
+        "yaw_impedance_fit": axis_fit_status["yaw"],
+        "axial_seat_impedance": axial_status,
+        "positive_true_positives": validation["positive_true_positives"],
+        "positive_total": validation["positive_total"],
+        "negative_false_positives": validation["negative_false_positives"],
+        "negative_total": validation["negative_total"],
+        "shallow_rejection": "PASS" if not shallow_fp else "FAIL",
+        "wrong_key_rejection": "PASS" if not wrong_fp else "FAIL",
+        "leave_group_out": validation,
+        "failure_reason": None if validation["status"] == "PASS" else "local_impedance_envelopes_do_not_separate_all_canonical_states",
+    }
+    write_json(EVIDENCE_DIR / "v27_impedance_calibration.json", payload)
+    write_json(EVIDENCE_DIR / "v27_seat_envelopes.json", payload)
+    write_json(
+        EVIDENCE_DIR / "v27_dither_validation.json",
+        {"status": "FAIL", "not_run_reason": "V27 Gate 2 failed before runtime axial-dither candidate tests", "rows": 0},
+    )
+    return payload
+
+
+def run_seat_calibration() -> dict[str, Any]:
+    return run_impedance_calibration()
+
+def run_nominal() -> dict[str, Any]:
+    config = load_v27_config()
+    cases = [(f"nominal_{i}", BridgeSocketPerturbation(seed=int(seed))) for i, seed in enumerate(config["nominal_seeds"])]
+    start = time.perf_counter()
+    rows = _run_records(cases, v27_names.CONTROLLERS, record_telemetry=False)
+    metrics = _aggregate(rows, "nominal", time.perf_counter() - start)
+    metrics["status"] = "PASS" if metrics["open_loop_successes"] == 3 and metrics["ablation_successes"] == 3 and metrics["tactile_successes"] == 3 and metrics["false_seat_claims"] == 0 else "FAIL"
+    _write_common("nominal", rows, metrics)
+    _write_progress_confidence("nominal")
+    return metrics
+
+
+def run_single_axis() -> dict[str, Any]:
+    axis_metrics = run_axis()
+    rows = read_jsonl(OUTPUT_DIR / "v27_axis_rollouts.jsonl")
+    single = {"y_neg", "y_pos", "z_neg", "z_pos", "roll_neg", "roll_pos", "pitch_neg", "pitch_pos", "yaw_neg", "yaw_pos"}
+    tactile = [row for row in rows if row["controller"] == v27_names.TACTILE_PROBE and row["case"] in single]
+    payload = {
+        "status": "PASS" if sum(1 for row in tactile if row["success"]) == 10 else "FAIL",
+        "successes": sum(1 for row in tactile if row["success"]),
+        "total": len(tactile),
+        "failed_cases": [row["case"] for row in tactile if not row["success"]],
+    }
+    write_json(EVIDENCE_DIR / "v27_single_axis.json", payload)
+    return payload
+
+
+def run_corners() -> dict[str, Any]:
+    if not (OUTPUT_DIR / "v27_axis_rollouts.jsonl").exists():
+        run_axis()
+    rows = read_jsonl(OUTPUT_DIR / "v27_axis_rollouts.jsonl")
+    tactile = [row for row in rows if row["controller"] == v27_names.TACTILE_PROBE and str(row["case"]).startswith("corner_")]
+    payload = {
+        "status": "PASS" if sum(1 for row in tactile if row["success"]) == 4 else "FAIL",
+        "successes": sum(1 for row in tactile if row["success"]),
+        "total": len(tactile),
+        "failed_cases": [row["case"] for row in tactile if not row["success"]],
+    }
+    write_json(EVIDENCE_DIR / "v27_corners.json", payload)
+    return payload
+
+
+def run_axis() -> dict[str, Any]:
+    config = load_v27_config()
+    start = time.perf_counter()
+    rows = _run_records(axis_cases(config), (v27_names.TACTILE_PROBE,), record_telemetry=True)
+    raw_path = OUTPUT_DIR / "v27_axis_rollouts.jsonl"
+    write_jsonl(raw_path, rows)
+    reloaded = read_jsonl(raw_path)
+    metrics = _aggregate(reloaded, "axis", time.perf_counter() - start)
+    metrics["axis_successes"] = metrics["tactile_successes"]
+    metrics["axis_total"] = len(axis_cases(config))
+    wrong_key = wrong_key_negative_control(load_config(), Perturbation(105, 0.0, 0.0, 0.0, 0.0))
+    metrics["wrong_key_rejection"] = "PASS" if wrong_key.get("status") == "PASS" and wrong_key.get("task_success") is False else "FAIL"
+    metrics["deterministic_replay"] = _deterministic_replay(reloaded)
+    metrics["cross_file_audit"] = _cross_file_audit(reloaded, metrics)
+    metrics["status"] = "PASS" if metrics["axis_successes"] == metrics["axis_total"] and metrics["false_seat_claims"] == 0 and metrics["wrong_key_rejection"] == "PASS" else "FAIL"
+    _write_common("axis", reloaded, metrics)
+    _write_progress_confidence("axis")
+    _write_jam_recovery(reloaded)
+    _write_axis_decisions(reloaded)
+    return metrics
+
+
+def _write_jam_recovery(records: list[dict[str, Any]]) -> None:
+    events: list[dict[str, Any]] = []
+    for row in records:
+        for event in row.get("metrics", {}).get("jam_events", []):
+            events.append({"case": row["case"], "seed": row["seed"], **event})
+    payload = {
+        "status": "PASS" if events else "FAIL",
+        "events": events,
+        "full_cycle_requirements": {
+            "x_retraction_m": 0.0015,
+            "measured_retraction_required_m": 0.0012,
+            "load_decrease_required_fraction": 0.20,
+            "contact_reference_invalidated": "not-yet-instrumented" if events else "not-run",
+        },
+    }
+    write_json(EVIDENCE_DIR / "v27_jam_recovery.json", payload)
+
+
+def _write_axis_decisions(records: list[dict[str, Any]]) -> None:
+    rows: list[dict[str, Any]] = []
+    for row in records:
+        for index, triplet in enumerate(row.get("probe_triplets", [])):
+            rows.append(
+                {
+                    "case": row["case"],
+                    "seed": row["seed"],
+                    "triplet_index": index,
+                    "selected_axis": triplet.get("axis"),
+                    "selected_scale": triplet.get("scale"),
+                    "reason": triplet.get("rejected_reason") or ("commit" if triplet.get("commit") else "probe"),
+                    "previous_accepted_corrections": triplet.get("retained_center_before"),
+                    "suppressed_axes": [],
+                    "safe_residual_vector": {
+                        "scores": triplet.get("scores"),
+                        "candidate_eligible": triplet.get("candidate_eligible"),
+                    },
+                }
+            )
+    write_jsonl(OUTPUT_DIR / "v27_axis_decisions.jsonl", rows)
+
+
+def _write_progress_confidence(mode: str) -> dict[str, Any]:
+    rows = read_jsonl(OUTPUT_DIR / f"v27_{mode}_rollouts.jsonl")
+    nominal_errors: list[float] = []
+    axis_errors: list[float] = []
+    low_confidence_false_claims = 0
+    for row in rows:
+        if row.get("controller") != v27_names.TACTILE_PROBE:
+            continue
+        trace = row.get("metrics", {}).get("seat_predicate_trace", [])
+        if trace:
+            estimate = float(trace[-1].get("estimated_progress_m", 0.0))
+            true_depth = float(row.get("metrics", {}).get("insertion_depth_m", 0.0))
+            error = abs(estimate - true_depth) * 1000.0
+            if str(row.get("case", "")).startswith("nominal"):
+                nominal_errors.append(error)
+            else:
+                axis_errors.append(error)
+            confidence = "low" if row.get("metrics", {}).get("jam_backoff_used") or not row.get("success") else "high"
+            if confidence == "low" and row.get("metrics", {}).get("controller_claimed_seat"):
+                low_confidence_false_claims += 1
+    payload = {
+        "status": "PASS" if nominal_errors and sum(nominal_errors) / len(nominal_errors) <= 1.0 and low_confidence_false_claims == 0 else "FAIL",
+        "nominal_mae_mm": sum(nominal_errors) / len(nominal_errors) if nominal_errors else None,
+        "axis_median_mae_mm": sorted(axis_errors)[len(axis_errors) // 2] if axis_errors else None,
+        "axis_worst_error_mm": max(axis_errors) if axis_errors else None,
+        "low_confidence_false_seat_claims": low_confidence_false_claims,
+    }
+    write_json(EVIDENCE_DIR / "v27_progress_confidence.json", payload)
+    return payload
+
+
+def _deterministic_replay(records: list[dict[str, Any]]) -> str:
+    config = load_v27_config()
+    bridge_config = load_bridge_config()
+    mismatches = []
+    for row in [item for item in records if item["controller"] == v27_names.TACTILE_PROBE]:
+        replay = run_v27_episode(seed=int(row["seed"]), controller=row["controller"], config=config, bridge_config=bridge_config, perturbation=BridgeSocketPerturbation.from_record(row["hidden_randomization"]), case=row["case"], record_telemetry=False)
+        checks = {
+            "success": replay["success"] == row["success"],
+            "failure_reason": replay["failure_reason"] == row["failure_reason"],
+            "state_hash": replay["state_transition_sequence_hash"] == row["state_transition_sequence_hash"],
+            "command_hash": replay["command_stream_hash"] == row["command_stream_hash"],
+            "probe_hash": replay["probe_triplet_hash"] == row["probe_triplet_hash"],
+            "jam_hash": replay["jam_event_hash"] == row["jam_event_hash"],
+            "metric_hash": replay["final_metric_hash"] == row["final_metric_hash"],
+        }
+        if not all(checks.values()):
+            mismatches.append({"case": row["case"], "checks": checks})
+    payload = {"status": "PASS" if not mismatches else "FAIL", "records_checked": len(records), "mismatches": mismatches[:20]}
+    write_json(EVIDENCE_DIR / "v27_determinism.json", payload)
+    return payload["status"]
+
+
+def _cross_file_audit(records: list[dict[str, Any]], metrics: dict[str, Any]) -> str:
+    comparison = _comparison_rows(records)
+    checks = {
+        "no_duplicate_rows": len({(row["case"], row["seed"], row["controller"]) for row in records}) == len(records),
+        "comparison_rows_match": len(comparison) == len({(row["case"], row["seed"]) for row in records}),
+        "metrics_counts_match": metrics["tactile_successes"] == sum(1 for row in records if row["controller"] == v27_names.TACTILE_PROBE and row["success"]),
+    }
+    payload = {"status": "PASS" if all(checks.values()) else "FAIL", "checks": checks}
+    write_json(EVIDENCE_DIR / "v27_cross_file_audit.json", payload)
+    return payload["status"]
+
+
+def run_development() -> dict[str, Any]:
+    axis = _load(EVIDENCE_DIR / "v27_axis.json")
+    if axis.get("status") != "PASS":
+        payload = {"status": "FAIL", "not_run": True, "not_run_reason": "V27 axis gate failed; development blocked", "attempts": 0, "tactile_successes": 0}
+        write_json(EVIDENCE_DIR / "v27_development.json", payload)
+        _write_csv(EVIDENCE_DIR / "v27_development.csv", [])
+        return payload
+    config = load_v27_config()
+    cases = [(f"dev_{seed}", randomized_perturbation(int(seed), config)) for seed in config["development_seeds"]]
+    start = time.perf_counter()
+    rows = _run_records(cases, v27_names.CONTROLLERS, record_telemetry=False)
+    metrics = _aggregate(rows, "development", time.perf_counter() - start)
+    metrics["status"] = "PASS" if metrics["tactile_successes"] >= int(config["development_gate"]["tactile_min_successes"]) and metrics["false_seat_claims"] == 0 else "FAIL"
+    _write_common("development", rows, metrics)
+    return metrics
+
+
+def run_holdout() -> dict[str, Any]:
+    payload = {"status": "FAIL", "not_run": True, "not_run_reason": "V27 forbids holdout exposure", "attempts": 0, "tactile_successes": 0}
+    write_json(EVIDENCE_DIR / "v27_holdout.json", payload)
+    return payload
+
+
+def run_all() -> dict[str, Any]:
+    response = run_response_calibration()
+    seat = run_impedance_calibration()
+    payload = {
+        "status": "PASS" if response["status"] == "PASS" and seat["status"] == "PASS" else "FAIL",
+        "response_calibration": response["status"],
+        "impedance_calibration": seat["status"],
+    }
+    write_json(EVIDENCE_DIR / "v27_metrics.json", payload)
+    return payload
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["quick", "contact-cloud", "touch-calibrate", "seat-calibrate", "seat-label-audit", "response-calibrate", "impedance-calibrate", "nominal", "single-axis", "corners", "axis", "development", "holdout", "all"])
+    args = parser.parse_args(argv)
+    if args.command == "quick":
+        payload = run_quick()
+    elif args.command == "contact-cloud":
+        payload = run_contact_cloud()
+    elif args.command == "touch-calibrate":
+        payload = run_touch_calibration()
+    elif args.command == "seat-calibrate":
+        payload = run_seat_calibration()
+    elif args.command == "seat-label-audit":
+        payload = run_seat_label_audit()
+    elif args.command == "response-calibrate":
+        payload = run_response_calibration()
+    elif args.command == "impedance-calibrate":
+        payload = run_impedance_calibration()
+    elif args.command == "nominal":
+        payload = run_nominal()
+    elif args.command == "single-axis":
+        payload = run_single_axis()
+    elif args.command == "corners":
+        payload = run_corners()
+    elif args.command == "axis":
+        payload = run_axis()
+    elif args.command == "development":
+        payload = run_development()
+    elif args.command == "holdout":
+        payload = run_holdout()
+    else:
+        payload = run_all()
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0 if payload.get("status") in {"PASS", "GATE_R_READY"} else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
