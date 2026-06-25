@@ -1,0 +1,140 @@
+{
+  "best_candidate": {
+    "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+    "candidate_id": "geom_013",
+    "compiled": true,
+    "episodes_attempted": 11,
+    "failed_negative_classes": [],
+    "failure_reason": "micro candidate did not meet positive compression/key/touch, force, and non-retention requirements",
+    "initial_penetration_mm": 0.0,
+    "initial_penetration_status": "FAIL",
+    "key_candidate": {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_00_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.14167569,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    "key_candidate_id": "key_00_1",
+    "max_single_pin_force_n": 0.0,
+    "max_total_pin_force_n": 0.0,
+    "model_hash": "22255264c934724e5b26aaaa69cf334193cf7e840fea4fd3e206f90240d0c440",
+    "model_hash_changed": true,
+    "negative_false_positives": 0,
+    "non_retention": {
+      "reason": "no positive loaded state for non-retention check",
+      "status": "FAIL"
+    },
+    "non_retention_status": "FAIL",
+    "pin_direction_evidence_present": false,
+    "positive_min_key_compression": 0.0,
+    "positive_min_seat_compression": 0.0,
+    "positive_min_touch": 0.0,
+    "positive_truth_count": 0,
+    "seat_layout": {
+      "layout_id": "seat_layout_04",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    "seat_layout_id": "seat_layout_04",
+    "status": "FAIL",
+    "uses_real_handheld_data_ctrl_calibration": true
+  },
+  "best_candidate_id": "geom_013",
+  "best_negative_false_positives": 0,
+  "best_positive_min_key_compression": 0.0,
+  "best_positive_min_seat_compression": 0.0,
+  "candidate_episodes_run": 220,
+  "compiled_candidates": 96,
+  "failure_reason": "no measured temporary-MJCF candidate satisfied positive seat/key compression floors and zero negative false positives",
+  "geometry_candidates_evaluated": 96,
+  "handheld_calibrated_candidates": 20,
+  "key_candidate_status": "PASS",
+  "key_pin_candidates_evaluated": 40,
+  "seat_candidate_status": "PASS",
+  "seat_pin_candidates_evaluated": 80,
+  "selected_candidate": null,
+  "selected_geometry_from_real_sweep": "FAIL",
+  "selected_geometry_from_sweep": "FAIL",
+  "status": "FAIL",
+  "stop_rule_triggered": true,
+  "sweep_uses_real_handheld_data_ctrl_calibration": true
+}

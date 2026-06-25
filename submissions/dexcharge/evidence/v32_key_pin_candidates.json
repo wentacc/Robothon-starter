@@ -1,0 +1,770 @@
+{
+  "candidates": [
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_00_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.14167569,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_00_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.14167569,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_00_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.14167569,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_01_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.1218955,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_01_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.1218955,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_01_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.1218955,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_02_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.10211531,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_02_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.10211531,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_02_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.10211531,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_03_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.08233511,
+        0.0104266,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_03_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.08233511,
+        0.0104266,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_03_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.08233511,
+        0.0104266,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_04_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.06255492,
+        0.0068133,
+        -0.0173659
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_04_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.06255492,
+        0.0068133,
+        -0.0173659
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_04_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.06255492,
+        0.0068133,
+        -0.0173659
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_05_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.04277473,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_05_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.04277473,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_05_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.04277473,
+        0.0032,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_06_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.02299454,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_06_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.02299454,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_06_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.02299454,
+        0.0032,
+        0.01152697
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_07_0",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.00321435,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_07_1",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.00321435,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_07_2",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.00321435,
+        0.0104266,
+        -0.04625876
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_24",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_25",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_26",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_27",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_28",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_29",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_30",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_31",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_32",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_33",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_34",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_35",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_36",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_37",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_38",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_39",
+      "positive_key_swept_rows": 20942,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_swept_volume",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 17000
+    }
+  ],
+  "key_pin_candidates_evaluated": 40,
+  "positive_key_contact_rows_required": false,
+  "positive_key_swept_rows": 20942,
+  "reused_from_v31": true,
+  "status": "PASS",
+  "wrong_key_contact_rows": 17000
+}
