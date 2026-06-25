@@ -1,0 +1,12 @@
+{
+  "base_socket_geom_hash_v27": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+  "base_socket_geom_hash_v29": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+  "connector_free_joint": "PASS",
+  "connector_hand_equality_count": 0,
+  "hardware_recommendation_adopted": "spring-loaded seat/interlock plungers",
+  "no_more_software_seat_classifier": true,
+  "original_socket_geom_parity": "PASS",
+  "status": "PASS",
+  "v27_negative_false_positives": 0,
+  "v27_positive_true_positives": "0/20"
+}

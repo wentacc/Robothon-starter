@@ -1,0 +1,25 @@
+{
+  "method": "compact in-memory candidate summary; full calibration performed by v29-pin-calibrate",
+  "rejected_candidates": [
+    {
+      "key_pin_x_mm": 44.0,
+      "name": "v28_deep_plane",
+      "reason": "44-50 mm deeper than measured success/key swept volumes",
+      "seat_pin_x_mm": 50.0
+    }
+  ],
+  "selected_candidate": {
+    "key_pin_axis": "1 0 0",
+    "key_pin_position_mm": [
+      -2.0,
+      4.8,
+      8.8
+    ],
+    "key_pin_travel_mm": 2.5,
+    "seat_pin_travel_mm": 3.0,
+    "seat_pin_x_plane_mm": 0.0,
+    "seat_pin_y_spacing_mm": 6.6,
+    "seat_pin_z_spacing_mm": 6.6
+  },
+  "status": "PASS"
+}

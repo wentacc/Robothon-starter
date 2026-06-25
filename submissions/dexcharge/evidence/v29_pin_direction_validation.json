@@ -1,0 +1,64 @@
+{
+  "pin_direction_test": 2,
+  "pin_unload_test": 4,
+  "records": [
+    {
+      "approach_qpos_m": 0.0,
+      "channel": "upper_left",
+      "compression_increased": false,
+      "loaded_qpos_m": -0.004258061692932562,
+      "normalized_loaded_compression": 0.0,
+      "spring_return_near_rest": false,
+      "touch_loaded_n": 0.7609291470896205,
+      "unloaded": true,
+      "unloaded_qpos_m": -0.01361693494752937
+    },
+    {
+      "approach_qpos_m": 0.0,
+      "channel": "upper_right",
+      "compression_increased": false,
+      "loaded_qpos_m": -0.002960133454320989,
+      "normalized_loaded_compression": 0.0,
+      "spring_return_near_rest": false,
+      "touch_loaded_n": 0.4965930663455519,
+      "unloaded": true,
+      "unloaded_qpos_m": -0.01190046862730515
+    },
+    {
+      "approach_qpos_m": 0.0,
+      "channel": "lower_left",
+      "compression_increased": true,
+      "loaded_qpos_m": 0.0003069676500605221,
+      "normalized_loaded_compression": 0.10232255002017404,
+      "spring_return_near_rest": true,
+      "touch_loaded_n": 0.19563357721157418,
+      "unloaded": true,
+      "unloaded_qpos_m": -1.4820319591582404e-08
+    },
+    {
+      "approach_qpos_m": 0.0,
+      "channel": "lower_right",
+      "compression_increased": true,
+      "loaded_qpos_m": 0.0013378625136844095,
+      "normalized_loaded_compression": 0.44595417122813646,
+      "spring_return_near_rest": true,
+      "touch_loaded_n": 0.5311640659727199,
+      "unloaded": true,
+      "unloaded_qpos_m": 1.7064438970110067e-07
+    },
+    {
+      "approach_qpos_m": 0.0,
+      "channel": "key",
+      "compression_increased": false,
+      "loaded_qpos_m": -4.9553459743135843e-11,
+      "normalized_loaded_compression": 0.0,
+      "spring_return_near_rest": true,
+      "touch_loaded_n": 0.0,
+      "unloaded": false,
+      "unloaded_qpos_m": -2.257705701101679e-08
+    }
+  ],
+  "representation": "Option B: joint axis +X, range 0..travel, normalized compression=qpos/travel",
+  "spring_return_test": 3,
+  "status": "FAIL"
+}
