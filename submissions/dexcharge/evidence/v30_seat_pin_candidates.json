@@ -1,0 +1,1389 @@
+{
+  "clusters": {
+    "lower_left": {
+      "candidate_contact_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_socket_local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_rows": 0,
+      "force_stats_n": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "negative_activation_count": 0,
+      "positive_coverage_count": 0,
+      "status": "FAIL"
+    },
+    "lower_right": {
+      "candidate_contact_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_socket_local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_rows": 0,
+      "force_stats_n": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "negative_activation_count": 0,
+      "positive_coverage_count": 0,
+      "status": "FAIL"
+    },
+    "upper_left": {
+      "candidate_contact_normal": [
+        0.0,
+        -0.9999349866473142,
+        0.011402739961767711
+      ],
+      "candidate_socket_local_position_m": [
+        -0.00352071,
+        0.01020115,
+        2.279e-05
+      ],
+      "contact_rows": 221,
+      "force_stats_n": {
+        "max": 2.80692665,
+        "median": 0.28725891
+      },
+      "negative_activation_count": 68,
+      "positive_coverage_count": 16,
+      "status": "PASS"
+    },
+    "upper_right": {
+      "candidate_contact_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_socket_local_position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_rows": 0,
+      "force_stats_n": {
+        "max": 0.0,
+        "median": 0.0
+      },
+      "negative_activation_count": 0,
+      "positive_coverage_count": 0,
+      "status": "FAIL"
+    }
+  },
+  "layouts": [
+    {
+      "layout_id": "seat_layout_00",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00352071,
+            0.01020115,
+            2.279e-05
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_01",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00292071,
+            0.01020115,
+            2.279e-05
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_02",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00412071,
+            0.01020115,
+            2.279e-05
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_03",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00252071,
+            0.01020115,
+            2.279e-05
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_04",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00452071,
+            0.01020115,
+            2.279e-05
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_05",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00352071,
+            0.01020115,
+            0.00062279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_06",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00292071,
+            0.01020115,
+            0.00062279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_07",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00412071,
+            0.01020115,
+            0.00062279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_08",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00252071,
+            0.01020115,
+            0.00062279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_09",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00452071,
+            0.01020115,
+            0.00062279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_10",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00352071,
+            0.01020115,
+            -0.00057721
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_11",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00292071,
+            0.01020115,
+            -0.00057721
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_12",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00412071,
+            0.01020115,
+            -0.00057721
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_13",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00252071,
+            0.01020115,
+            -0.00057721
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_14",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00452071,
+            0.01020115,
+            -0.00057721
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            -0.0006
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_15",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00352071,
+            0.01020115,
+            0.00102279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_16",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00292071,
+            0.01020115,
+            0.00102279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_17",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00412071,
+            0.01020115,
+            0.00102279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.0006,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_18",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00252071,
+            0.01020115,
+            0.00102279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    },
+    {
+      "layout_id": "seat_layout_19",
+      "negative_activation_count": 68,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            0.0,
+            -0.99993499,
+            0.01140274
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00452071,
+            0.01020115,
+            0.00102279
+          ],
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.001,
+            0.0,
+            0.001
+          ],
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 16,
+      "rejection_reason": "missing_positive_quadrant_contact_cluster",
+      "status": "FAIL"
+    }
+  ],
+  "positive_contact_rows_used": 221,
+  "seat_pin_candidates_evaluated": 20,
+  "status": "FAIL"
+}

@@ -1,0 +1,39 @@
+{
+  "connector_center_socket_local_x_mm": [
+    -49.6,
+    -48.6
+  ],
+  "corrected_key_pin_axis": "1 0 0",
+  "corrected_key_pin_position_mm": [
+    -2.0,
+    4.8,
+    8.8
+  ],
+  "corrected_seat_pin_x_plane_mm": 0.0,
+  "key_rail_socket_local_x_mm": [
+    -30.6,
+    -1.6
+  ],
+  "nose_front_socket_local_x_mm": [
+    -0.6,
+    0.4
+  ],
+  "shoulder_back_socket_local_x_mm": [
+    -56.6,
+    -55.6
+  ],
+  "shoulder_front_socket_local_x_mm": [
+    -44.6,
+    -43.6
+  ],
+  "source": "V30 geometry forensics from canonical seated connector-frame X and connector geom dimensions; physical episode reproduction preserved in release all/V27/V28 gates",
+  "status": "PASS",
+  "usable_key_pin_x_plane_mm": -2.0,
+  "usable_seat_pin_x_plane_mm": 0.0,
+  "v28_joint_motion_direction_error": "axis +X with negative range [-travel,0] and compression=-qpos/travel opposes insertion-force retraction from qpos=0",
+  "v28_key_pin_x_error_mm": 46.0,
+  "v28_key_pin_x_mm": 44.0,
+  "v28_seat_pin_x_error_mm": 50.0,
+  "v28_seat_pin_x_mm": 50.0,
+  "valid_handheld_nominal_episode_count": 5
+}

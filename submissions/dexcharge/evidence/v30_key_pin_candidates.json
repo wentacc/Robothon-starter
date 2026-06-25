@@ -1,0 +1,236 @@
+{
+  "candidates": [
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_00",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_01",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_02",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_03",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_04",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_05",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_06",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_07",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_08",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_09",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_10",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "candidate_id": "key_fallback_11",
+      "positive_key_rows": 0,
+      "protrusion_m": 0.0012,
+      "rejection_reason": "insufficient_measured_key_rail_contact_cloud",
+      "socket_local_position_m": [
+        -0.002,
+        0.0048,
+        0.0088
+      ],
+      "status": "FAIL",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 159
+    }
+  ],
+  "key_pin_candidates_evaluated": 12,
+  "positive_key_contact_rows": 0,
+  "status": "FAIL",
+  "wrong_key_contact_rows": 159
+}

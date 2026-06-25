@@ -1,0 +1,88 @@
+{
+  "by_category": {
+    "lateral": {
+      "canonical_negative_cases": [
+        "negative_lateral_02"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 782,
+      "peak_force_n": 3.30647539
+    },
+    "pitch": {
+      "canonical_negative_cases": [
+        "negative_pitch_04"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 595,
+      "peak_force_n": 3.58823296
+    },
+    "positive": {
+      "canonical_negative_cases": [
+        "positive_small_02",
+        "positive_small_03",
+        "positive_small_06",
+        "positive_small_07"
+      ],
+      "canonical_positive_cases": [
+        "positive_nominal_00",
+        "positive_nominal_01",
+        "positive_nominal_02",
+        "positive_nominal_03",
+        "positive_nominal_04",
+        "positive_nominal_05",
+        "positive_nominal_06",
+        "positive_nominal_07",
+        "positive_nominal_08",
+        "positive_nominal_09",
+        "positive_small_00",
+        "positive_small_01",
+        "positive_small_04",
+        "positive_small_05",
+        "positive_small_08",
+        "positive_small_09"
+      ],
+      "contact_rows": 8903,
+      "peak_force_n": 3.11875389
+    },
+    "roll": {
+      "canonical_negative_cases": [
+        "negative_roll_03"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 757,
+      "peak_force_n": 1.38345318
+    },
+    "shallow": {
+      "canonical_negative_cases": [
+        "negative_shallow_00"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 159,
+      "peak_force_n": 0.56137676
+    },
+    "wrong_key": {
+      "canonical_negative_cases": [
+        "negative_wrong_key_06"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 159,
+      "peak_force_n": 0.56137676
+    },
+    "yaw": {
+      "canonical_negative_cases": [
+        "negative_yaw_05"
+      ],
+      "canonical_positive_cases": [],
+      "contact_rows": 686,
+      "peak_force_n": 1.43300492
+    }
+  },
+  "controller_motion": "Phase2A grasp, handoff, preinsert, approach and insertion through data.ctrl via run_v30_episode",
+  "direct_qpos_after_start": false,
+  "failure_reason": "insufficient_canonical_positive_handheld_contact_clouds",
+  "handheld_contact_cloud_runs": 27,
+  "negative_contact_clouds": 10,
+  "positive_contact_clouds": 16,
+  "raw_contact_rows": 12041,
+  "status": "FAIL"
+}

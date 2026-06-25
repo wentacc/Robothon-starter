@@ -1,0 +1,60 @@
+{
+  "direct_qpos_after_start": false,
+  "handheld_data_ctrl": true,
+  "pin_direction_test": 2,
+  "pin_unload_test": 0,
+  "records": [
+    {
+      "best_case": "positive_small_06",
+      "channel": "upper_left",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.3656816246292232,
+      "method": "real hand-held run_v30_episode data.ctrl trajectory; no direct connector qpos placement",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "negative_pitch_04",
+      "channel": "upper_right",
+      "compression_increased": false,
+      "failure_reason": "no measured hand-held compression for channel",
+      "loaded_compression": 0.0020736697194852476,
+      "method": "real hand-held run_v30_episode data.ctrl trajectory; no direct connector qpos placement",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "positive_small_08",
+      "channel": "lower_left",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.32894649104398344,
+      "method": "real hand-held run_v30_episode data.ctrl trajectory; no direct connector qpos placement",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "negative_pitch_04",
+      "channel": "lower_right",
+      "compression_increased": false,
+      "failure_reason": "no measured hand-held compression for channel",
+      "loaded_compression": 0.0020736697194852476,
+      "method": "real hand-held run_v30_episode data.ctrl trajectory; no direct connector qpos placement",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "negative_pitch_04",
+      "channel": "key",
+      "compression_increased": false,
+      "failure_reason": "no measured hand-held compression for channel",
+      "loaded_compression": 0.0024331058041960232,
+      "method": "real hand-held run_v30_episode data.ctrl trajectory; no direct connector qpos placement",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    }
+  ],
+  "spring_return_test": 0,
+  "status": "FAIL"
+}

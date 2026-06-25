@@ -1,0 +1,38 @@
+{
+  "base_v29_commit": "d0a9ed3fb1a08b911f378ebb82481f3f44432949",
+  "status": "PASS",
+  "v29_direct_qpos_calibration_usage": "present in V29 engineering calibration; removed from V30 active calibration path",
+  "v29_measured_success_plane": {
+    "connector_center_socket_local_x_mm": [
+      -49.6,
+      -48.6
+    ],
+    "key_rail_socket_local_x_mm": [
+      -30.6,
+      -1.6
+    ],
+    "nose_front_socket_local_x_mm": [
+      -0.6,
+      0.4
+    ],
+    "v28_key_pin_x_error_mm": 46.0,
+    "v28_seat_pin_x_error_mm": 50.0
+  },
+  "v29_pin_direction_results": {
+    "pin_direction_test": 2,
+    "pin_unload_test": 4,
+    "spring_return_test": 3,
+    "status": "FAIL"
+  },
+  "v29_positive_compression_floors": {
+    "nonzero_thresholds": "FAIL",
+    "positive_min_key_compression": 0.0,
+    "positive_min_seat_compression": 0.0
+  },
+  "v29_selected_key_pin_position_mm": [
+    -2.0,
+    4.8,
+    8.8
+  ],
+  "v29_selected_seat_pin_positions": 0.0
+}
