@@ -1,0 +1,100 @@
+{
+  "connector_free_joint": "PASS",
+  "connector_hand_equality_count": 0,
+  "equality_absent": "PASS",
+  "key_interlock_pin_present": "PASS",
+  "max_pin_force_nominal_n": 0.36300000000000004,
+  "model": "models/dexcharge_v31_swept_volume_pins.xml",
+  "original_socket_geom_hash_v27": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+  "original_socket_geom_hash_v31": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+  "original_socket_geom_parity": "PASS",
+  "passive_pin_joints": "PASS",
+  "pin_escape_direction": "positive socket X slide; no hook, no undercut, no actuator",
+  "pin_initial_penetration_mm": "measured by v31_initial_penetration.json",
+  "pin_non_retention_design": "sensor plungers only; no equality, no tendon, no latch, no hidden constraint",
+  "pins": {
+    "key_interlock_pin_slide": {
+      "axis": "1 0 0",
+      "body": "key_interlock_pin_body",
+      "body_pos": "-0.002 0.0048 0.0088",
+      "damping": 0.5,
+      "force_at_55pct_n": 0.24750000000000003,
+      "geom": "key_interlock_pin_tip",
+      "geom_type": "sphere",
+      "passive": "no actuator targets this joint",
+      "range_m": [
+        0.0,
+        0.0025
+      ],
+      "site": "key_interlock_pin_touch_site",
+      "stiffness_n_per_m": 180.0
+    },
+    "seat_pin_lower_left_slide": {
+      "axis": "1 0 0",
+      "body": "seat_pin_lower_left_body",
+      "body_pos": "0.000 0.0066 -0.0066",
+      "damping": 0.55,
+      "force_at_55pct_n": 0.36300000000000004,
+      "geom": "seat_pin_lower_left_tip",
+      "geom_type": "capsule",
+      "passive": "no actuator targets this joint",
+      "range_m": [
+        0.0,
+        0.003
+      ],
+      "site": "seat_pin_lower_left_touch_site",
+      "stiffness_n_per_m": 220.0
+    },
+    "seat_pin_lower_right_slide": {
+      "axis": "1 0 0",
+      "body": "seat_pin_lower_right_body",
+      "body_pos": "0.000 -0.0066 -0.0066",
+      "damping": 0.55,
+      "force_at_55pct_n": 0.36300000000000004,
+      "geom": "seat_pin_lower_right_tip",
+      "geom_type": "capsule",
+      "passive": "no actuator targets this joint",
+      "range_m": [
+        0.0,
+        0.003
+      ],
+      "site": "seat_pin_lower_right_touch_site",
+      "stiffness_n_per_m": 220.0
+    },
+    "seat_pin_upper_left_slide": {
+      "axis": "1 0 0",
+      "body": "seat_pin_upper_left_body",
+      "body_pos": "0.000 0.0066 0.0066",
+      "damping": 0.55,
+      "force_at_55pct_n": 0.36300000000000004,
+      "geom": "seat_pin_upper_left_tip",
+      "geom_type": "capsule",
+      "passive": "no actuator targets this joint",
+      "range_m": [
+        0.0,
+        0.003
+      ],
+      "site": "seat_pin_upper_left_touch_site",
+      "stiffness_n_per_m": 220.0
+    },
+    "seat_pin_upper_right_slide": {
+      "axis": "1 0 0",
+      "body": "seat_pin_upper_right_body",
+      "body_pos": "0.000 -0.0066 0.0066",
+      "damping": 0.55,
+      "force_at_55pct_n": 0.36300000000000004,
+      "geom": "seat_pin_upper_right_tip",
+      "geom_type": "capsule",
+      "passive": "no actuator targets this joint",
+      "range_m": [
+        0.0,
+        0.003
+      ],
+      "site": "seat_pin_upper_right_touch_site",
+      "stiffness_n_per_m": 220.0
+    }
+  },
+  "seat_plunger_count": 4,
+  "status": "PASS",
+  "total_pin_force_nominal_n": 1.4520000000000002
+}

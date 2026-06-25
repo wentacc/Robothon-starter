@@ -1,0 +1,15 @@
+{
+  "compiled_candidates": 160,
+  "failure_reason": "no measured temporary-MJCF candidate produced nonzero physical pin compression with zero negative false positives",
+  "geometry_candidates_evaluated": 160,
+  "handheld_calibrated_candidates": 0,
+  "key_candidate_status": "PASS",
+  "key_pin_candidates_evaluated": 40,
+  "seat_candidate_status": "PASS",
+  "seat_pin_candidates_evaluated": 80,
+  "selected_candidate": null,
+  "selected_geometry_from_real_sweep": "FAIL",
+  "selected_geometry_from_sweep": "FAIL",
+  "status": "FAIL",
+  "sweep_uses_real_handheld_data_ctrl_calibration": false
+}

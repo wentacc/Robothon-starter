@@ -385,6 +385,43 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v30-pin-calibrate || true
     bash "$SCRIPT_DIR/run.sh" v30-validate || true
     ;;
+  v31-contact-cloud|v31-swept-volume)
+    "$PY" -m dexcharge.v31_evaluate contact-cloud
+    ;;
+  v31-geometry-sweep)
+    "$PY" -m dexcharge.v31_evaluate geometry-sweep
+    ;;
+  v31-pin-direction)
+    "$PY" -m dexcharge.v31_evaluate pin-direction
+    ;;
+  v31-pin-calibrate)
+    "$PY" -m dexcharge.v31_evaluate pin-calibrate
+    ;;
+  v31-validate)
+    "$PY" -m dexcharge.v31_validate
+    ;;
+  v31-nominal)
+    "$PY" -m dexcharge.v31_evaluate nominal
+    ;;
+  v31-axis)
+    "$PY" -m dexcharge.v31_evaluate axis
+    ;;
+  v31-development)
+    "$PY" -m dexcharge.v31_evaluate development
+    ;;
+  v31-freeze)
+    "$PY" -m dexcharge.v31_evaluate freeze
+    ;;
+  v31-holdout)
+    "$PY" -m dexcharge.v31_evaluate holdout
+    ;;
+  v31-all)
+    bash "$SCRIPT_DIR/run.sh" v31-contact-cloud || true
+    bash "$SCRIPT_DIR/run.sh" v31-geometry-sweep || true
+    bash "$SCRIPT_DIR/run.sh" v31-pin-direction || true
+    bash "$SCRIPT_DIR/run.sh" v31-pin-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v31-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true
@@ -396,6 +433,6 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v19-validate
     ;;
   help|*)
-    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all|v24-touch-calibrate|v24-progress-calibrate|v24-jam-calibrate|v24-nominal|v24-single-axis|v24-corners|v24-axis|v24-development|v24-validate|v24-all|v25-quick|v25-contact-cloud|v25-touch-calibrate|v25-seat-calibrate|v25-nominal|v25-single-axis|v25-corners|v25-axis|v25-development|v25-holdout|v25-validate|v25-all|v26-seat-label-audit|v26-active-seat-calibrate|v26-nominal|v26-single-axis|v26-corners|v26-axis|v26-development|v26-validate|v26-all|v27-response-calibrate|v27-impedance-calibrate|v27-nominal|v27-single-axis|v27-corners|v27-axis|v27-development|v27-validate|v27-all|v28-quick|v28-pin-geometry|v28-pin-calibrate|v28-interlock-controls|v28-nominal|v28-single-axis|v28-corners|v28-axis|v28-development|v28-freeze|v28-holdout|v28-validate|v28-all|v29-quick|v29-success-plane|v29-pin-direction|v29-geometry-sweep|v29-pin-geometry|v29-pin-calibrate|v29-interlock-controls|v29-nominal|v29-single-axis|v29-corners|v29-axis|v29-development|v29-freeze|v29-holdout|v29-validate|v29-all|v30-contact-cloud|v30-geometry-sweep|v30-pin-direction|v30-pin-calibrate|v30-validate|v30-nominal|v30-axis|v30-development|v30-freeze|v30-holdout|v30-all}"
+    echo "usage: bash run.sh {setup|quick|evaluate|demo|validate|all|v19-quick|v19-calibrate|v19-axis|v19-evaluate|v19-holdout|v19-latch-test|v19-proof-test|v19-dataset|v19-demo|v19-validate|v19-all|v20-quick|v20-sensor-calibrate|v20-contact-calibrate|v20-axis|v20-development|v20-holdout|v20-validate|v20-all|v21-touch-calibrate|v21-score-calibrate|v21-nominal|v21-axis|v21-development|v21-holdout|v21-validate|v21-all|v24-touch-calibrate|v24-progress-calibrate|v24-jam-calibrate|v24-nominal|v24-single-axis|v24-corners|v24-axis|v24-development|v24-validate|v24-all|v25-quick|v25-contact-cloud|v25-touch-calibrate|v25-seat-calibrate|v25-nominal|v25-single-axis|v25-corners|v25-axis|v25-development|v25-holdout|v25-validate|v25-all|v26-seat-label-audit|v26-active-seat-calibrate|v26-nominal|v26-single-axis|v26-corners|v26-axis|v26-development|v26-validate|v26-all|v27-response-calibrate|v27-impedance-calibrate|v27-nominal|v27-single-axis|v27-corners|v27-axis|v27-development|v27-validate|v27-all|v28-quick|v28-pin-geometry|v28-pin-calibrate|v28-interlock-controls|v28-nominal|v28-single-axis|v28-corners|v28-axis|v28-development|v28-freeze|v28-holdout|v28-validate|v28-all|v29-quick|v29-success-plane|v29-pin-direction|v29-geometry-sweep|v29-pin-geometry|v29-pin-calibrate|v29-interlock-controls|v29-nominal|v29-single-axis|v29-corners|v29-axis|v29-development|v29-freeze|v29-holdout|v29-validate|v29-all|v30-contact-cloud|v30-geometry-sweep|v30-pin-direction|v30-pin-calibrate|v30-validate|v30-nominal|v30-axis|v30-development|v30-freeze|v30-holdout|v30-all|v31-contact-cloud|v31-swept-volume|v31-geometry-sweep|v31-pin-direction|v31-pin-calibrate|v31-validate|v31-nominal|v31-axis|v31-development|v31-freeze|v31-holdout|v31-all}"
     ;;
 esac

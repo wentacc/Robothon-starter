@@ -1,0 +1,5702 @@
+{
+  "critical_change": "seat candidates are generated from swept-volume occupancy, not original socket contact clusters",
+  "layouts": [
+    {
+      "layout_id": "seat_layout_00",
+      "negative_activation_count": 112,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_01",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_02",
+      "negative_activation_count": 10,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_03",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_04",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_05",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_06",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_07",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_08",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00446505,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00446505,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00446505,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00446505,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_09",
+      "negative_activation_count": 107,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00568279,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00568279,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00568279,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00568279,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_10",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00690053,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00690053,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00690053,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00690053,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_11",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00811827,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00811827,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00811827,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00811827,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_12",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00446505,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00446505,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00446505,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00446505,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_13",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00568279,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00568279,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00568279,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00568279,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_14",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00690053,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00690053,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00690053,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00690053,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_15",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00811827,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00811827,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00811827,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00811827,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_16",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00446505,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00446505,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00446505,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00446505,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_17",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00568279,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00568279,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00568279,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00568279,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_18",
+      "negative_activation_count": 102,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00690053,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00690053,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00690053,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00690053,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_19",
+      "negative_activation_count": 4,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00811827,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00811827,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00811827,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00811827,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_20",
+      "negative_activation_count": 10,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00446505,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00446505,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00446505,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00446505,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_21",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00568279,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00568279,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00568279,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00568279,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_22",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00690053,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00690053,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00690053,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00690053,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_23",
+      "negative_activation_count": 10,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00811827,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00811827,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00811827,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00811827,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_24",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00446505,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00446505,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00446505,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00446505,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_25",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00568279,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00568279,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00568279,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00568279,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_26",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00690053,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00690053,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00690053,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00690053,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_27",
+      "negative_activation_count": 63,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00811827,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00811827,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00811827,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00811827,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_28",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00446505,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00446505,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00446505,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00446505,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_29",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00568279,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00568279,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00568279,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00568279,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_30",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00690053,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00690053,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00690053,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00690053,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_31",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00811827,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00811827,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00811827,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00811827,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_32",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00446505,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00446505,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00446505,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00446505,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_33",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00568279,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00568279,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00568279,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00568279,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_34",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00690053,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00690053,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00690053,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00690053,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_35",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00811827,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00811827,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00811827,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00811827,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_36",
+      "negative_activation_count": 112,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_37",
+      "negative_activation_count": 10,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_38",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_39",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_40",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_41",
+      "negative_activation_count": 2,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_42",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_43",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_44",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00446505,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00446505,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00446505,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00446505,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_45",
+      "negative_activation_count": 107,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00568279,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00568279,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00568279,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00568279,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_46",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00690053,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00690053,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00690053,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00690053,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_47",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00811827,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00811827,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            0.00811827,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12570645,
+            -0.00811827,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_48",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00446505,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00446505,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00446505,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00446505,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_49",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00568279,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00568279,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00568279,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00568279,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_50",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00690053,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00690053,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            0.00690053,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09334862,
+            -0.00690053,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_51",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00811827,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00811827,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00811827,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00811827,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_52",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00446505,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00446505,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00446505,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00446505,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_53",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00568279,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00568279,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            0.00568279,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05236312,
+            -0.00568279,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_54",
+      "negative_activation_count": 100,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00690053,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00690053,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00690053,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00690053,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_55",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00811827,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00811827,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00811827,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00811827,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_56",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00446505,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00446505,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            0.00446505,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12520645,
+            -0.00446505,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_57",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00568279,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00568279,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00568279,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00568279,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_58",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00690053,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00690053,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00690053,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00690053,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_59",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00811827,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00811827,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            0.00811827,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09284862,
+            -0.00811827,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_60",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00446505,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00446505,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00446505,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00446505,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_61",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00568279,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00568279,
+            -0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00568279,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00568279,
+            0.02607127
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_62",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00690053,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00690053,
+            -0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            0.00690053,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05186312,
+            -0.00690053,
+            0.02607127
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_63",
+      "negative_activation_count": 65,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00811827,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00811827,
+            -0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00811827,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00811827,
+            0.02607127
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_64",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00446505,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00446505,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_65",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00568279,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00568279,
+            -0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            0.00568279,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12470645,
+            -0.00568279,
+            0.03318162
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_66",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00690053,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00690053,
+            -0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00690053,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00690053,
+            0.03318162
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_67",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00811827,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00811827,
+            -0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00811827,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00811827,
+            0.03318162
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_68",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00446505,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00446505,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            0.00446505,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09234862,
+            -0.00446505,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_69",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00568279,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00568279,
+            -0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00568279,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00568279,
+            0.04029197
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_70",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00690053,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00690053,
+            -0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00690053,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00690053,
+            0.04029197
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_71",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00811827,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00811827,
+            -0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            0.00811827,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05136312,
+            -0.00811827,
+            0.04029197
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_72",
+      "negative_activation_count": 112,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00446505,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00446505,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_73",
+      "negative_activation_count": 10,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            -0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00568279,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00568279,
+            0.04740232
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_74",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            -0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            0.00690053,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.12620645,
+            -0.00690053,
+            0.04740232
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_75",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            -0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00811827,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00811827,
+            0.04740232
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_76",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00446505,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00446505,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_77",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            -0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            0.00568279,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.09384862,
+            -0.00568279,
+            0.05214255
+          ],
+          "surface": "shoulder",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "shoulder",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_78",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            -0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00690053,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00690053,
+            0.05214255
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    },
+    {
+      "layout_id": "seat_layout_79",
+      "negative_activation_count": 0,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            -0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            0.00811827,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.05286312,
+            -0.00811827,
+            0.05214255
+          ],
+          "surface": "body",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "body",
+      "status": "PASS",
+      "synthesis_basis": "positive swept connector surface envelope"
+    }
+  ],
+  "positive_envelope_m": {
+    "x_planes": [
+      -0.125206455,
+      -0.09284861999999999,
+      -0.0518631225
+    ],
+    "y_abs": 0.0081182706,
+    "z_abs": 0.0474023181
+  },
+  "positive_swept_rows_used": 20942,
+  "seat_pin_candidates_evaluated": 80,
+  "status": "PASS",
+  "surface_center_counts": {
+    "body": 20942,
+    "nose": 20942,
+    "shoulder": 20942
+  }
+}

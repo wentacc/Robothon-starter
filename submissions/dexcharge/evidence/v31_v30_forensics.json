@@ -1,0 +1,16 @@
+{
+  "diagnosis": "V30 used original contact pairs; V31 synthesizes gauge pins from swept connector volumes instead.",
+  "status": "PASS",
+  "v30_existing_positive_quadrant_clusters": [
+    "upper_left"
+  ],
+  "v30_geometry_sweep_real_candidate_calibration": false,
+  "v30_only_one_positive_quadrant_contact_cluster": true,
+  "v30_pin_direction_test": 2,
+  "v30_pin_unload_test": 0,
+  "v30_positive_contact_clouds": 16,
+  "v30_required_positive_contact_clouds": 20,
+  "v30_selected_geometry": null,
+  "v30_selected_geometry_from_sweep": "FAIL",
+  "v30_zero_positive_key_contact_rows": true
+}

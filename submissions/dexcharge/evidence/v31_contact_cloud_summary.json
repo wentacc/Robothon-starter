@@ -1,0 +1,168 @@
+{
+  "by_category": {
+    "lateral": {
+      "canonical_negative_cases": [
+        "negative_lateral_10",
+        "negative_lateral_11",
+        "negative_lateral_12",
+        "negative_lateral_13",
+        "negative_lateral_14",
+        "negative_lateral_15",
+        "negative_lateral_16",
+        "negative_lateral_17",
+        "negative_lateral_18",
+        "negative_lateral_19"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 5826,
+      "peak_original_contact_force_n": 4.77663992,
+      "swept_volume_rows": 16335
+    },
+    "pitch": {
+      "canonical_negative_cases": [
+        "negative_pitch_30",
+        "negative_pitch_31",
+        "negative_pitch_32",
+        "negative_pitch_33",
+        "negative_pitch_34",
+        "negative_pitch_35",
+        "negative_pitch_36",
+        "negative_pitch_37",
+        "negative_pitch_38",
+        "negative_pitch_39"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 3373,
+      "peak_original_contact_force_n": 3.32450636,
+      "swept_volume_rows": 15028
+    },
+    "positive": {
+      "canonical_negative_cases": [
+        "positive_small_02",
+        "positive_small_03",
+        "positive_small_06",
+        "positive_small_07",
+        "positive_small_10",
+        "positive_small_11"
+      ],
+      "canonical_positive_cases": [
+        "positive_nominal_00",
+        "positive_nominal_01",
+        "positive_nominal_02",
+        "positive_nominal_03",
+        "positive_nominal_04",
+        "positive_nominal_05",
+        "positive_nominal_06",
+        "positive_nominal_07",
+        "positive_nominal_08",
+        "positive_nominal_09",
+        "positive_nominal_10",
+        "positive_nominal_11",
+        "positive_nominal_12",
+        "positive_nominal_13",
+        "positive_nominal_14",
+        "positive_nominal_15",
+        "positive_nominal_16",
+        "positive_nominal_17",
+        "positive_nominal_18",
+        "positive_nominal_19",
+        "positive_nominal_20",
+        "positive_nominal_21",
+        "positive_nominal_22",
+        "positive_nominal_23",
+        "positive_nominal_24",
+        "positive_small_00",
+        "positive_small_01",
+        "positive_small_04",
+        "positive_small_05",
+        "positive_small_08",
+        "positive_small_09"
+      ],
+      "original_contact_rows": 16548,
+      "peak_original_contact_force_n": 3.11875389,
+      "swept_volume_rows": 24909
+    },
+    "roll": {
+      "canonical_negative_cases": [
+        "negative_roll_20",
+        "negative_roll_21",
+        "negative_roll_22",
+        "negative_roll_23",
+        "negative_roll_24",
+        "negative_roll_25",
+        "negative_roll_26",
+        "negative_roll_27",
+        "negative_roll_28",
+        "negative_roll_29"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 4389,
+      "peak_original_contact_force_n": 1.38418622,
+      "swept_volume_rows": 17000
+    },
+    "shallow": {
+      "canonical_negative_cases": [
+        "negative_shallow_00",
+        "negative_shallow_01",
+        "negative_shallow_02",
+        "negative_shallow_03",
+        "negative_shallow_04",
+        "negative_shallow_05",
+        "negative_shallow_06",
+        "negative_shallow_07",
+        "negative_shallow_08",
+        "negative_shallow_09"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 1590,
+      "peak_original_contact_force_n": 0.56137676,
+      "swept_volume_rows": 17000
+    },
+    "wrong_key": {
+      "canonical_negative_cases": [
+        "negative_wrong_key_50",
+        "negative_wrong_key_51",
+        "negative_wrong_key_52",
+        "negative_wrong_key_53",
+        "negative_wrong_key_54",
+        "negative_wrong_key_55",
+        "negative_wrong_key_56",
+        "negative_wrong_key_57",
+        "negative_wrong_key_58",
+        "negative_wrong_key_59"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 1590,
+      "peak_original_contact_force_n": 0.56137676,
+      "swept_volume_rows": 17000
+    },
+    "yaw": {
+      "canonical_negative_cases": [
+        "negative_yaw_40",
+        "negative_yaw_41",
+        "negative_yaw_42",
+        "negative_yaw_43",
+        "negative_yaw_44",
+        "negative_yaw_45",
+        "negative_yaw_46",
+        "negative_yaw_47",
+        "negative_yaw_48",
+        "negative_yaw_49"
+      ],
+      "canonical_positive_cases": [],
+      "original_contact_rows": 3735,
+      "peak_original_contact_force_n": 1.63921688,
+      "swept_volume_rows": 17000
+    }
+  },
+  "controller_motion": "Phase2A grasp, handoff, preinsert, approach and insertion through data.ctrl via run_v31_episode",
+  "direct_qpos_after_start": false,
+  "failure_reason": null,
+  "handheld_contact_cloud_runs": 97,
+  "negative_contact_clouds": 66,
+  "positive_contact_clouds": 31,
+  "raw_original_contact_rows": 37051,
+  "status": "PASS",
+  "swept_volume_rows": 124272,
+  "synthesis_basis": "connector swept-volume boxes in socket frame, not pre-existing connector/socket contact pairs"
+}
