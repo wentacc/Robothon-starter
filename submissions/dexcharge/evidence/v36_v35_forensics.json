@@ -1,0 +1,17 @@
+{
+  "calibrated_candidates": 1,
+  "conclusion": "V35 key strip produced signal, but only one candidate was calibrated and it was judged as a standalone classifier instead of a combined four-seat plus key interlock.",
+  "four_seat_negative_false_positives": 0,
+  "four_seat_positive_tp": "5/5",
+  "four_seat_rule": "PASS",
+  "key_other_negative_false_positives": 2,
+  "key_positive_tp": "5/5",
+  "key_shallow_false_positives": 1,
+  "key_strip_candidates": 48,
+  "key_wrong_key_false_positives": 1,
+  "positive_min_key_signal": 0.3150322177869661,
+  "status": "PASS",
+  "v35_limit_one_source_lines": [
+    271
+  ]
+}

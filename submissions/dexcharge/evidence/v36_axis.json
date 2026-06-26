@@ -1,0 +1,24 @@
+{
+  "axis_successes": 4,
+  "corner_successes": 0,
+  "drops": 0,
+  "failed_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "false_seat_claims": 1,
+  "force_violations": 0,
+  "single_axis_successes": 4,
+  "status": "FAIL"
+}

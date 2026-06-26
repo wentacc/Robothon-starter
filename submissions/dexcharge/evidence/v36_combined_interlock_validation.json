@@ -1,0 +1,19 @@
+{
+  "combined_interlock": "PASS",
+  "combined_wrong_key_false_positives": 0,
+  "interlock_negative_false_positives": 0,
+  "interlock_positive_total": 5,
+  "interlock_positive_tp": 5,
+  "key_only_false_positives_harmless": true,
+  "lateral_rejection": "PASS",
+  "nonzero_thresholds": "PASS",
+  "pitch_rejection": "PASS",
+  "positive_min_key_signal": 0.01942161444870817,
+  "positive_min_seat_compression": 0.32298902000920016,
+  "roll_rejection": "PASS",
+  "selected_key_strip_id": "key_strip_44_top_z_max",
+  "shallow_rejection": "PASS",
+  "status": "PASS",
+  "wrong_key_rejection": "PASS",
+  "yaw_rejection": "PASS"
+}

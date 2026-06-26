@@ -589,6 +589,57 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v35-combined-interlock || true
     bash "$SCRIPT_DIR/run.sh" v35-validate || true
     ;;
+  v36-v35-forensics)
+    "$PY" -m dexcharge.v36_evaluate v35-forensics
+    ;;
+  v36-pin-geometry)
+    "$PY" -m dexcharge.v36_evaluate pin-geometry
+    ;;
+  v36-four-seat-calibrate)
+    "$PY" -m dexcharge.v36_evaluate four-seat-calibrate
+    ;;
+  v36-key-strip-candidates)
+    "$PY" -m dexcharge.v36_evaluate key-strip-candidates
+    ;;
+  v36-key-strip-calibrate)
+    "$PY" -m dexcharge.v36_evaluate key-strip-calibrate
+    ;;
+  v36-combined-interlock)
+    "$PY" -m dexcharge.v36_evaluate combined-interlock
+    ;;
+  v36-nominal)
+    "$PY" -m dexcharge.v36_evaluate nominal
+    ;;
+  v36-single-axis)
+    "$PY" -m dexcharge.v36_evaluate single-axis
+    ;;
+  v36-corners)
+    "$PY" -m dexcharge.v36_evaluate corners
+    ;;
+  v36-axis)
+    "$PY" -m dexcharge.v36_evaluate axis
+    ;;
+  v36-development)
+    "$PY" -m dexcharge.v36_evaluate development
+    ;;
+  v36-freeze)
+    "$PY" -m dexcharge.v36_evaluate freeze
+    ;;
+  v36-holdout)
+    "$PY" -m dexcharge.v36_evaluate holdout
+    ;;
+  v36-validate)
+    "$PY" -m dexcharge.v36_validate
+    ;;
+  v36-all)
+    bash "$SCRIPT_DIR/run.sh" v36-v35-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v36-pin-geometry || true
+    bash "$SCRIPT_DIR/run.sh" v36-four-seat-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v36-key-strip-candidates || true
+    bash "$SCRIPT_DIR/run.sh" v36-key-strip-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v36-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v36-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

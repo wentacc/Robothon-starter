@@ -1,0 +1,3018 @@
+{
+  "best_candidate": {
+    "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+    "candidate": {
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "candidate_id": "key_strip_44_top_z_max",
+      "center_m": [
+        -0.017791809999999998,
+        0.00744995,
+        0.011839480000000001
+      ],
+      "damping": 0.45,
+      "face_type": "top_z_max",
+      "half_size_m": [
+        0.015927904799999996,
+        0.0019562619999999994,
+        0.00041999999999999996
+      ],
+      "protrusion_m": 0.0009,
+      "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+      "sensor_type": "passive_key_rail_contact_strip",
+      "stiffness": 150.0,
+      "travel_m": 0.0025
+    },
+    "candidate_id": "key_strip_44_top_z_max",
+    "combined_breakdown": {
+      "lateral": 0,
+      "pitch": 0,
+      "roll": 0,
+      "shallow": 0,
+      "wrong_key": 0,
+      "yaw": 0
+    },
+    "combined_negative_false_positives": 0,
+    "combined_positive_total": 5,
+    "combined_positive_tp": 5,
+    "combined_wrong_key_false_positives": 0,
+    "episodes_attempted": 11,
+    "failure_reason": null,
+    "initial_penetration": {
+      "max_initial_pin_qpos_m": 0.0,
+      "max_initial_touch_n": 0.0,
+      "pin_initial_penetration_mm": 0.0,
+      "status": "PASS"
+    },
+    "key_standalone_other_fp": 4,
+    "key_standalone_positive_tp": 5,
+    "key_standalone_shallow_fp": 1,
+    "key_standalone_wrong_key_fp": 0,
+    "key_threshold": 0.009710807224354086,
+    "max_force_n": 8.09029399,
+    "model_hash": "b367dcb1dac7da32e5c37d940f7d675ccb89ec2b053469d8020d17faff85d91d",
+    "model_hash_changed": true,
+    "positive_min_key_signal": 0.01942161444870817,
+    "progress_threshold": 0.016686905,
+    "status": "PASS"
+  },
+  "candidate_summaries": [
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_00_side_y_min",
+        "center_m": [
+          -0.01929181,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_00_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 1,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.15751610889348305,
+      "max_force_n": 5.37587435,
+      "model_hash": "5a72a4595a9b12540e600f66829539b0960272a271e1b0a00a39a3690ffdcb5d",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.3150322177869661,
+      "progress_threshold": 0.01778837,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_01_side_y_min",
+        "center_m": [
+          -0.01829181,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_01_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.15710782805375015,
+      "max_force_n": 3.34825254,
+      "model_hash": "141f55c1f09ccc0b47a4b08712baa0cc45dfa78d5799588eea95618573fae28c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.3142156561075003,
+      "progress_threshold": 0.01780443,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_02_side_y_min",
+        "center_m": [
+          -0.017291809999999998,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_02_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.15624530964395933,
+      "max_force_n": 3.61784337,
+      "model_hash": "08c1540c0e4a8c07cb268f896f955bbdd2c77ebf337f7fd55f402bb4ec426165",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.31249061928791866,
+      "progress_threshold": 0.01776866,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_03_side_y_min",
+        "center_m": [
+          -0.016291809999999997,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_03_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.15659307864925628,
+      "max_force_n": 3.76230265,
+      "model_hash": "30de84e6deb629bcdbed84a5d43616387c756528d5abe4cd02839b021339715d",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.31318615729851257,
+      "progress_threshold": 0.01722682,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_04_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_04_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 1,
+      "combined_positive_tp": 1,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 6,
+      "key_standalone_positive_tp": 1,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03214800658733995,
+      "max_force_n": 4.79742232,
+      "model_hash": "c4e2fc8947915c868f4e1ffcafd7127787ff6c4256dd5306a593d006a859218b",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0642960131746799,
+      "progress_threshold": 0.009259335,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_05_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_05_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 1,
+      "combined_positive_tp": 1,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 6,
+      "key_standalone_positive_tp": 1,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03214800658733868,
+      "max_force_n": 4.79742232,
+      "model_hash": "5d4c458c016e31b68586fe3ab5706f97f9e943b1375ff9b58b3441e36d641daa",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.06429601317467735,
+      "progress_threshold": 0.009259335,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_06_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_06_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 1,
+      "combined_positive_tp": 1,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 6,
+      "key_standalone_positive_tp": 1,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03214800658733915,
+      "max_force_n": 4.79742232,
+      "model_hash": "3d33349e8ae95e0ad17b5f14fe62d97db440976743b693409de9a2b049bb1068",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0642960131746783,
+      "progress_threshold": 0.009259335,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_07_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_07_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 1,
+      "combined_positive_tp": 1,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 6,
+      "key_standalone_positive_tp": 1,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03214800658733995,
+      "max_force_n": 4.79742232,
+      "model_hash": "c4e2fc8947915c868f4e1ffcafd7127787ff6c4256dd5306a593d006a859218b",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0642960131746799,
+      "progress_threshold": 0.009259335,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_08_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_08_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.007553331375370318,
+      "max_force_n": 8.49468231,
+      "model_hash": "4eb65b24a58db3d6742524a166edec7143360c6880a2480dadfac8e0eef80b0c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.015106662750740636,
+      "progress_threshold": 0.0166861,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_09_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_09_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.007553331375367674,
+      "max_force_n": 8.49468231,
+      "model_hash": "48723a9c293cec66f825d24196d99b701411bf2d6226771b0bcc9147ea387425",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.015106662750735349,
+      "progress_threshold": 0.0166861,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_10_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_10_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.007553331375370318,
+      "max_force_n": 8.49468231,
+      "model_hash": "bb16a7b5d97569f1cc95e3e64ea19d4fdf6116730c11a93e266539e29fccd283",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.015106662750740636,
+      "progress_threshold": 0.0166861,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_11_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_11_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.007553331375370318,
+      "max_force_n": 8.49468231,
+      "model_hash": "4eb65b24a58db3d6742524a166edec7143360c6880a2480dadfac8e0eef80b0c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.015106662750740636,
+      "progress_threshold": 0.0166861,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_12_lower_z_min",
+        "center_m": [
+          -0.01929181,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_12_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.2445115,
+      "model_hash": "0260f4730744450fd02f88aecdf08b980cf0a90f258105f9a500998f5dbe72b7",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_13_lower_z_min",
+        "center_m": [
+          -0.01829181,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_13_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.71470627,
+      "model_hash": "823bd682701772459621cfe53784369a815e9da05a6a6ad224db55ce692cb90f",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_14_lower_z_min",
+        "center_m": [
+          -0.017291809999999998,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_14_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.46778429,
+      "model_hash": "70c12249c22ef870b9ad271daedda5b49645991aeb787532e1b9f5275cf4c0cd",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_15_lower_z_min",
+        "center_m": [
+          -0.016291809999999997,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_15_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40331875,
+      "model_hash": "9a1ab8b173f3cefb90e86722506fd27d05a169f297e82d35f6e6e74d39c4b8fc",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_16_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00035,
+          0.0019562619999999994,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_16_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "dafc7af99c3fe22163c6892042e38580fa23cf44190f2cc74a841a8b2f277d4c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0166885,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_17_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00035,
+          0.0019562619999999994,
+          0.0020969935
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_17_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "b0fabdfa5c4bdbb42c25b9618bb18aeef0787dd4ee42fa0445db1f642b4f22b3",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0166885,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_18_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00035,
+          0.0019562619999999994,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_18_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "94a7c13b14601c0d603fd95db52d9bcc7ef9ccb9e7da90a52660351398110144",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0166885,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_19_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00035,
+          0.0019562619999999994,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_19_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "dafc7af99c3fe22163c6892042e38580fa23cf44190f2cc74a841a8b2f277d4c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0166885,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_20_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00045,
+          0.0020969935
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_20_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.24757221763043133,
+      "max_force_n": 6.59954827,
+      "model_hash": "fe267aa83d52a9ad502eaec550903fbbb862e2c447c5fc38d82ad9baad1ebcf6",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.49514443526086266,
+      "progress_threshold": 0.01777258,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_21_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00045,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0008,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_21_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.24757221763043236,
+      "max_force_n": 6.59954827,
+      "model_hash": "553737f77b7064e81a983f44329b8675ab63fb931f509894f687c9a46301118f",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.4951444352608647,
+      "progress_threshold": 0.01777258,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_22_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00045,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009000000000000001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_22_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.2475722176304613,
+      "max_force_n": 6.59954827,
+      "model_hash": "3b42f6dfa2e4579b2d4e7ecf80c7c7db3e5365400cd2f532e0f353b1f77b1be8",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.4951444352609226,
+      "progress_threshold": 0.01777258,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_23_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00045,
+          0.0020969935
+        ],
+        "protrusion_m": 0.001,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_23_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.24757221763043133,
+      "max_force_n": 6.59954827,
+      "model_hash": "fe267aa83d52a9ad502eaec550903fbbb862e2c447c5fc38d82ad9baad1ebcf6",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.49514443526086266,
+      "progress_threshold": 0.01777258,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_24_side_y_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.015927904799999996,
+          0.00035,
+          0.0025163921999999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_24_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 1,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.24047487270824547,
+      "max_force_n": 3.62188239,
+      "model_hash": "92751dee9d8b3d06487f6520f0e0667b2be920a13fbe8b71fa3040dbd01200ac",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.48094974541649094,
+      "progress_threshold": 0.01795804,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_25_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_25_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 1,
+      "combined_positive_tp": 1,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 6,
+      "key_standalone_positive_tp": 1,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03214800658733995,
+      "max_force_n": 4.79742232,
+      "model_hash": "c4e2fc8947915c868f4e1ffcafd7127787ff6c4256dd5306a593d006a859218b",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0642960131746799,
+      "progress_threshold": 0.009259335,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_26_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.0139369167,
+          0.0019562619999999994,
+          0.0003675
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_26_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.009215592379720545,
+      "max_force_n": 8.79466066,
+      "model_hash": "4caff14cb247448943bdbbbc338e6fe54554cc37475c81e8da0b1557c01eb4b6",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.01843118475944109,
+      "progress_threshold": 0.01668843,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_27_lower_z_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.014600579399999999,
+          0.0019562619999999994,
+          0.00038500000000000003
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_27_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.56988504,
+      "model_hash": "22af2a4ced510e5ac28cea473dbe64dd8f37466c2882b05b29874d3d34b1a3ed",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_28_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00040249999999999997,
+          0.0019562619999999994,
+          0.0024115425249999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_28_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "b3f9a22ee01f1c345fdec4b6c5ca77b95b7ffef47bc3f71e29fb76cc7740a92b",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.01668692,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_29_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.015927904799999996,
+          0.00045,
+          0.0025163921999999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_29_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.3184741863754872,
+      "max_force_n": 3.74512033,
+      "model_hash": "18c1c3497be75417f4adab3ef9a62084f10941b1b5947aed29c177c104f476d7",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.6369483727509744,
+      "progress_threshold": 0.0188853,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_30_side_y_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00035,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_30_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.15718696089557926,
+      "max_force_n": 3.52473212,
+      "model_hash": "1299df14f8bfb96ff0560e78b05545ba7c634cfc358b09f2dafd5134c08b9830",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.31437392179115853,
+      "progress_threshold": 0.017799685,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_31_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.0139369167,
+          0.00035,
+          0.002201843175
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_31_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.02704992,
+      "model_hash": "3bcb0186fcfcf9264787039fd71eb1030217c3bbffa97649441dd47777e73f59",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_32_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.014600579399999999,
+          0.0019562619999999994,
+          0.00038500000000000003
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_32_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.008598898401287152,
+      "max_force_n": 7.37323025,
+      "model_hash": "2e26fc5a5a50dd05f707834a7e0cdd1f8e1e071588b1a54ab126f95381ebaef0",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.017197796802574303,
+      "progress_threshold": 0.01668753,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_33_lower_z_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.015264242099999997,
+          0.0019562619999999994,
+          0.00040249999999999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_33_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.96098794,
+      "model_hash": "e287a584ece1b68e21b9286f427d9dbde5af638ae44d0bcede30b7b27f2c32f0",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_34_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00041999999999999996,
+          0.0019562619999999994,
+          0.0025163921999999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_34_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "a3591def94ba3062c83f07d152795161703a882c5fd3f75cb6f8e4b2998265bd",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.016686725,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_35_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.013273253999999998,
+          0.00045,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_35_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.2475722176304613,
+      "max_force_n": 6.59954827,
+      "model_hash": "3b42f6dfa2e4579b2d4e7ecf80c7c7db3e5365400cd2f532e0f353b1f77b1be8",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.4951444352609226,
+      "progress_threshold": 0.01777258,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_36_side_y_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.0139369167,
+          0.00035,
+          0.002201843175
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_36_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.1760461188802076,
+      "max_force_n": 3.3881408,
+      "model_hash": "adadfc3f1b2dfebe7ee7f22131e02c6bbb2d3dec92fbd86cac9bc837388d83af",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.3520922377604152,
+      "progress_threshold": 0.017805095,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_37_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.014600579399999999,
+          0.00035,
+          0.00230669285
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_37_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 3,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 5,
+      "key_standalone_positive_tp": 3,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.03273373777283259,
+      "max_force_n": 3.50068275,
+      "model_hash": "ff2038565e6aa7c7684dfe037878739987b0e3cf98a6b2ee87e016bb35e19c2e",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.06546747554566518,
+      "progress_threshold": 0.009242715,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_38_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.015264242099999997,
+          0.0019562619999999994,
+          0.00040249999999999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_38_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.009151466827196322,
+      "max_force_n": 8.12961098,
+      "model_hash": "ccef9adb88fe6886f39cb95248804e880099c927ef82e5ed82a18904047bcb70",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.018302933654392645,
+      "progress_threshold": 0.01668767,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_39_lower_z_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.015927904799999996,
+          0.0019562619999999994,
+          0.00041999999999999996
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_39_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.45287365,
+      "model_hash": "1bad0e63be151d7d2b6a65d37ee9c910b15196530037abf060a07b3d2c5f2555",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_40_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.00035,
+          0.0019562619999999994,
+          0.0020969935
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_40_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "dafc7af99c3fe22163c6892042e38580fa23cf44190f2cc74a841a8b2f277d4c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0166885,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_41_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.0139369167,
+          0.00045,
+          0.002201843175
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_41_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 2,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.2610491475860585,
+      "max_force_n": 3.42331778,
+      "model_hash": "09c24b5070680a0de4fb3bb31cab7475f58a4c047b31f58a8a097d0447aea78c",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.522098295172117,
+      "progress_threshold": 0.017994345,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_42_side_y_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00450529,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_min",
+        "half_size_m": [
+          0.014600579399999999,
+          0.00035,
+          0.00230669285
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_42_side_y_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 4,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 1,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.1961950178095692,
+      "max_force_n": 3.57772573,
+      "model_hash": "03d29128c78f2bdab7636618e3a4ddd121e2f1b7f2ee04a9c1fbda86838e5ccc",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.3923900356191384,
+      "progress_threshold": 0.017807945,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_43_side_y_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.01039461,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "side_y_max",
+        "half_size_m": [
+          0.015264242099999997,
+          0.00035,
+          0.0024115425249999997
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_43_side_y_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.99851999,
+      "model_hash": "7761f7889ab5430ab8aea05df7c317375c36982f1c78f4a789a88ce2954f6ade",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "candidate_id": "key_strip_44_top_z_max",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.011839480000000001
+        ],
+        "damping": 0.45,
+        "face_type": "top_z_max",
+        "half_size_m": [
+          0.015927904799999996,
+          0.0019562619999999994,
+          0.00041999999999999996
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_44_top_z_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 5,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": null,
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 4,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 1,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.009710807224354086,
+      "max_force_n": 8.09029399,
+      "model_hash": "b367dcb1dac7da32e5c37d940f7d675ccb89ec2b053469d8020d17faff85d91d",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.01942161444870817,
+      "progress_threshold": 0.016686905,
+      "status": "PASS"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "candidate_id": "key_strip_45_lower_z_min",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.00554807
+        ],
+        "damping": 0.45,
+        "face_type": "lower_z_min",
+        "half_size_m": [
+          0.013273253999999998,
+          0.0019562619999999994,
+          0.00035
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_45_lower_z_min",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 0,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 4.3897606,
+      "model_hash": "cacb7cc1c9ccdc605dea032e25ce5bb9a4fb6da5630e1727cf4a024df68e7298",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.0,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_46_leading_x_max",
+        "center_m": [
+          -0.00289375,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "leading_x_max",
+        "half_size_m": [
+          0.0003675,
+          0.0019562619999999994,
+          0.002201843175
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_46_leading_x_max",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 0,
+      "key_standalone_positive_tp": 0,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.0,
+      "max_force_n": 3.40872011,
+      "model_hash": "a1e9aefe1190ebda742a901dee4059a4b9cb5bbb492dda693108a167bb7f8855",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.0,
+      "progress_threshold": 0.016688225,
+      "status": "FAIL"
+    },
+    {
+      "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+      "candidate": {
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "candidate_id": "key_strip_47_centerline_x_strip",
+        "center_m": [
+          -0.017791809999999998,
+          0.00744995,
+          0.008693775
+        ],
+        "damping": 0.45,
+        "face_type": "centerline_x_strip",
+        "half_size_m": [
+          0.014600579399999999,
+          0.00045,
+          0.00230669285
+        ],
+        "protrusion_m": 0.0009,
+        "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+        "sensor_type": "passive_key_rail_contact_strip",
+        "stiffness": 150.0,
+        "travel_m": 0.0025
+      },
+      "candidate_id": "key_strip_47_centerline_x_strip",
+      "combined_breakdown": {
+        "lateral": 0,
+        "pitch": 0,
+        "roll": 0,
+        "shallow": 0,
+        "wrong_key": 0,
+        "yaw": 0
+      },
+      "combined_negative_false_positives": 0,
+      "combined_positive_total": 5,
+      "combined_positive_tp": 0,
+      "combined_wrong_key_false_positives": 0,
+      "episodes_attempted": 11,
+      "failure_reason": "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_standalone_other_fp": 3,
+      "key_standalone_positive_tp": 5,
+      "key_standalone_shallow_fp": 0,
+      "key_standalone_wrong_key_fp": 0,
+      "key_threshold": 0.2757530931565483,
+      "max_force_n": 4.80343385,
+      "model_hash": "1e830607accf35eb91e3af9a7ef2b6154e71b067f9916703fa172d9d5fc94d39",
+      "model_hash_changed": true,
+      "positive_min_key_signal": 0.5515061863130966,
+      "progress_threshold": 0.01825058,
+      "status": "FAIL"
+    }
+  ],
+  "combined_negative_false_positives": 0,
+  "combined_positive_total": 5,
+  "combined_positive_tp": 5,
+  "combined_wrong_key_false_positives": 0,
+  "failure": null,
+  "key_standalone_other_fp": 4,
+  "key_standalone_positive_tp": 5,
+  "key_standalone_shallow_fp": 1,
+  "key_standalone_wrong_key_fp": 0,
+  "key_strip_calibrated_candidates": 48,
+  "key_strip_candidates": 48,
+  "positive_min_key_signal": 0.01942161444870817,
+  "selected": {
+    "baseline_model_hash": "b67222d3177bcf25c143dddfa3f4a6acc45e2a54c2db734eb9a26f22b5439fbe",
+    "candidate": {
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "candidate_id": "key_strip_44_top_z_max",
+      "center_m": [
+        -0.017791809999999998,
+        0.00744995,
+        0.011839480000000001
+      ],
+      "damping": 0.45,
+      "face_type": "top_z_max",
+      "half_size_m": [
+        0.015927904799999996,
+        0.0019562619999999994,
+        0.00041999999999999996
+      ],
+      "protrusion_m": 0.0009,
+      "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+      "sensor_type": "passive_key_rail_contact_strip",
+      "stiffness": 150.0,
+      "travel_m": 0.0025
+    },
+    "candidate_id": "key_strip_44_top_z_max",
+    "combined_breakdown": {
+      "lateral": 0,
+      "pitch": 0,
+      "roll": 0,
+      "shallow": 0,
+      "wrong_key": 0,
+      "yaw": 0
+    },
+    "combined_negative_false_positives": 0,
+    "combined_positive_total": 5,
+    "combined_positive_tp": 5,
+    "combined_wrong_key_false_positives": 0,
+    "episodes_attempted": 11,
+    "failure_reason": null,
+    "initial_penetration": {
+      "max_initial_pin_qpos_m": 0.0,
+      "max_initial_touch_n": 0.0,
+      "pin_initial_penetration_mm": 0.0,
+      "status": "PASS"
+    },
+    "key_standalone_other_fp": 4,
+    "key_standalone_positive_tp": 5,
+    "key_standalone_shallow_fp": 1,
+    "key_standalone_wrong_key_fp": 0,
+    "key_threshold": 0.009710807224354086,
+    "max_force_n": 8.09029399,
+    "model_hash": "b367dcb1dac7da32e5c37d940f7d675ccb89ec2b053469d8020d17faff85d91d",
+    "model_hash_changed": true,
+    "positive_min_key_signal": 0.01942161444870817,
+    "progress_threshold": 0.016686905,
+    "status": "PASS"
+  },
+  "selected_key_strip_id": "key_strip_44_top_z_max",
+  "status": "PASS"
+}

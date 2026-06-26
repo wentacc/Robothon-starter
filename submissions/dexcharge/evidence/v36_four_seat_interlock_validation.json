@@ -1,0 +1,27 @@
+{
+  "failed_negative_classes": [],
+  "four_seat_rule": "PASS",
+  "intended_positive_count": 20,
+  "negative_breakdown": {
+    "lateral": 0,
+    "pitch": 0,
+    "roll": 0,
+    "shallow": 0,
+    "wrong_key": 0,
+    "yaw": 0
+  },
+  "negative_false_positives": 0,
+  "nonzero_thresholds": "PASS",
+  "positive_min_seat_compression": 0.32298902000920016,
+  "positive_total": 20,
+  "positive_true_positives": 20,
+  "status": "PASS",
+  "thresholds": {
+    "max_left_right_diff": 0.014954679712722128,
+    "max_spread": 0.020260169972091097,
+    "max_upper_lower_diff": 0.005322564085060265,
+    "max_velocity_mps": 0.02,
+    "min_progress_m": 0.01669562,
+    "min_seat_compression": 0.3181578280167442
+  }
+}
