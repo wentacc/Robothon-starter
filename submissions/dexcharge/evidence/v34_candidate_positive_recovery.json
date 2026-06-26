@@ -1,0 +1,104 @@
+{
+  "blocked_candidates_examined": [
+    {
+      "candidate_id": "geom_004",
+      "positive_false_negative_count": 5,
+      "positive_truth_count": 0,
+      "terminal_reasons": [
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_insertion_depth",
+        "controller_did_not_reach_terminal_state",
+        "tactile_controller_did_not_claim_seat",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "tactile_controller_did_not_claim_seat",
+        "controller_did_not_reach_terminal_state"
+      ]
+    },
+    {
+      "candidate_id": "geom_005",
+      "positive_false_negative_count": 5,
+      "positive_truth_count": 0,
+      "terminal_reasons": [
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_insertion_depth",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state"
+      ]
+    },
+    {
+      "candidate_id": "geom_007",
+      "positive_false_negative_count": 5,
+      "positive_truth_count": 0,
+      "terminal_reasons": [
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "tactile_controller_did_not_claim_seat",
+        "controller_did_not_reach_terminal_state"
+      ]
+    },
+    {
+      "candidate_id": "geom_008",
+      "positive_false_negative_count": 5,
+      "positive_truth_count": 0,
+      "terminal_reasons": [
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "insufficient_insertion_depth",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "tactile_controller_did_not_claim_seat",
+        "controller_did_not_reach_terminal_state"
+      ]
+    },
+    {
+      "candidate_id": "geom_009",
+      "positive_false_negative_count": 5,
+      "positive_truth_count": 0,
+      "terminal_reasons": [
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_active_fingers_after_grasp",
+        "insufficient_insertion_depth",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state",
+        "controller_did_not_reach_terminal_state"
+      ]
+    }
+  ],
+  "diagnostic_variants_requested": [
+    "pins disabled in contact but still visible/sensored",
+    "pins enabled with stiffness reduced by 10x",
+    "pins enabled with protrusion halved",
+    "seat pins only",
+    "key pin only"
+  ],
+  "executed": false,
+  "reason": "no passing candidate; full-duration positives did not reach canonical success before geometry selection",
+  "status": "FAIL"
+}

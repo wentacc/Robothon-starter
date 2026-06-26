@@ -1,0 +1,116 @@
+{
+  "best_candidate_id": "geom_013",
+  "best_key_pin_position": [
+    -0.14167569,
+    0.0032,
+    -0.04625876
+  ],
+  "best_key_x_mm": -141.67569,
+  "best_pin_axes": {
+    "key": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "seat": {
+      "lower_left": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lower_right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "upper_left": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "upper_right": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "best_positive_truth_count": 5,
+  "best_seat_pin_positions": {
+    "lower_left": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "protrusion_m": 0.0015,
+      "socket_local_position_m": [
+        -0.09384862,
+        0.00446505,
+        -0.03318162
+      ],
+      "surface": "body",
+      "travel_m": 0.003
+    },
+    "lower_right": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "protrusion_m": 0.0015,
+      "socket_local_position_m": [
+        -0.09384862,
+        -0.00446505,
+        -0.03318162
+      ],
+      "surface": "body",
+      "travel_m": 0.003
+    },
+    "upper_left": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "protrusion_m": 0.0015,
+      "socket_local_position_m": [
+        -0.09384862,
+        0.00446505,
+        0.03318162
+      ],
+      "surface": "body",
+      "travel_m": 0.003
+    },
+    "upper_right": {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "protrusion_m": 0.0015,
+      "socket_local_position_m": [
+        -0.09384862,
+        -0.00446505,
+        0.03318162
+      ],
+      "surface": "body",
+      "travel_m": 0.003
+    }
+  },
+  "best_seat_x_mm": [
+    -93.84862,
+    -93.84862,
+    -93.84862,
+    -93.84862
+  ],
+  "conclusion": "V33 selected upstream swept-volume points and its builder left geom/site protrusion on local +X for non-X slide axes.",
+  "fixed_local_x_protrusion_source": [
+    "src/dexcharge/v33_model.py:111:geom.set(\"fromto\", _fmt([-0.0006, 0.0, 0.0, protrusion, 0.0, 0.0]))",
+    "src/dexcharge/v33_model.py:113:geom.set(\"pos\", _fmt([protrusion, 0.0, 0.0]))",
+    "src/dexcharge/v33_model.py:115:site.set(\"pos\", _fmt([protrusion, 0.0, 0.0]))"
+  ],
+  "positive_min_key_compression": 0.0,
+  "positive_min_seat_compression": 0.0,
+  "status": "PASS"
+}

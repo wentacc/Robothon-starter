@@ -1,0 +1,182 @@
+{
+  "best_candidate": {
+    "baseline_model_hash": "9f34307ebdff8bf119888f8d65ca2154ae7b57544cb0518c126298d488c202f2",
+    "candidate_id": "geom_012",
+    "candidate_positive_max_time_s": 34.0,
+    "compiled": true,
+    "episodes_attempted": 11,
+    "failed_negative_classes": [],
+    "failure_reason": "full-duration candidate did not meet positive compression/key/touch, force, and non-retention requirements",
+    "initial_penetration_mm": 0.0,
+    "initial_penetration_status": "PASS",
+    "key_candidate": {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "candidate_id": "key_00_1",
+      "positive_key_swept_rows": 5533,
+      "protrusion_m": 0.0012,
+      "socket_local_position_m": [
+        -0.0321073,
+        0.00467777,
+        0.00622372
+      ],
+      "socket_local_tip_rest_position": [
+        -0.0321073,
+        0.00467777,
+        0.00622372
+      ],
+      "status": "PASS",
+      "synthesis_basis": "key-rail swept volume, not original key contact rows",
+      "travel_m": 0.0025,
+      "wrong_key_rows": 12900
+    },
+    "key_candidate_id": "key_00_1",
+    "max_single_pin_force_n": 1.0234063763970997,
+    "max_total_pin_force_n": 1.0234063763970997,
+    "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+    "model_hash_changed": true,
+    "negative_false_positives": 0,
+    "non_retention": {
+      "best_loaded_case": "positive_small_0",
+      "reason": "reverse-load non-retention cycle not implemented for temporary model candidate",
+      "status": "FAIL"
+    },
+    "non_retention_status": "FAIL",
+    "pin_direction_evidence_present": true,
+    "positive_false_negative_count": 0,
+    "positive_intended_count": 5,
+    "positive_min_key_compression": 0.0,
+    "positive_min_seat_compression": 0.33389498599319517,
+    "positive_min_touch": 0.0,
+    "positive_truth_count": 5,
+    "seat_layout": {
+      "layout_id": "seat_layout_00",
+      "near_seat_x_envelope_m": [
+        -0.05890289,
+        -0.00074995
+      ],
+      "negative_activation_count": 32,
+      "pins": {
+        "lower_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ],
+          "socket_local_tip_rest_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "lower_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ],
+          "socket_local_tip_rest_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_left": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ],
+          "socket_local_tip_rest_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        },
+        "upper_right": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "protrusion_m": 0.0015,
+          "socket_local_position_m": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ],
+          "socket_local_tip_rest_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ],
+          "surface": "nose",
+          "travel_m": 0.003
+        }
+      },
+      "positive_coverage_count": 31,
+      "rejection_reason": null,
+      "source_surface": "nose",
+      "status": "PASS",
+      "synthesis_basis": "positive near-seat swept connector surface envelope"
+    },
+    "seat_layout_id": "seat_layout_00",
+    "status": "FAIL",
+    "terminal_reasons": [
+      "seated_hold_not_established",
+      "seated_hold_not_established",
+      "seated_hold_not_established",
+      "seated_hold_not_established",
+      "seated_hold_not_established",
+      "tactile_controller_did_not_claim_seat",
+      "tactile_controller_did_not_claim_seat",
+      "controller_did_not_reach_terminal_state",
+      "tactile_controller_did_not_claim_seat",
+      "controller_did_not_reach_terminal_state",
+      "controller_did_not_reach_terminal_state"
+    ],
+    "terminal_times": [
+      15.082,
+      15.082,
+      15.082,
+      15.142,
+      15.082,
+      33.262,
+      27.742,
+      34.0,
+      16.182,
+      34.0,
+      34.0
+    ],
+    "uses_real_handheld_data_ctrl_calibration": true
+  },
+  "not_selected_reason": "no measured temporary-MJCF candidate satisfied full-duration positive-truth interlock requirements",
+  "status": "FAIL"
+}

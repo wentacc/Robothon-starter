@@ -1,0 +1,71 @@
+{
+  "best_candidate_id": "geom_012",
+  "direct_qpos_after_start": false,
+  "handheld_data_ctrl": true,
+  "pin_direction_test": 4,
+  "pin_unload_test": 0,
+  "records": [
+    {
+      "best_case": "positive_small_0",
+      "candidate_id": "geom_012",
+      "channel": "upper_left",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.3442551953523123,
+      "method": "real hand-held temporary-MJCF run_v34_episode data.ctrl trajectory; no direct connector qpos placement",
+      "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "positive_small_0",
+      "candidate_id": "geom_012",
+      "channel": "upper_right",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.35152695233367726,
+      "method": "real hand-held temporary-MJCF run_v34_episode data.ctrl trajectory; no direct connector qpos placement",
+      "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "positive_small_0",
+      "candidate_id": "geom_012",
+      "channel": "lower_left",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.3390771886966081,
+      "method": "real hand-held temporary-MJCF run_v34_episode data.ctrl trajectory; no direct connector qpos placement",
+      "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "positive_small_0",
+      "candidate_id": "geom_012",
+      "channel": "lower_right",
+      "compression_increased": true,
+      "failure_reason": null,
+      "loaded_compression": 0.3463131967629777,
+      "method": "real hand-held temporary-MJCF run_v34_episode data.ctrl trajectory; no direct connector qpos placement",
+      "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    },
+    {
+      "best_case": "negative_roll",
+      "candidate_id": "geom_012",
+      "channel": "key",
+      "compression_increased": false,
+      "failure_reason": "no measured hand-held compression for channel",
+      "loaded_compression": 0.002311633645952544,
+      "method": "real hand-held temporary-MJCF run_v34_episode data.ctrl trajectory; no direct connector qpos placement",
+      "model_hash": "0d42551575fb44c3e103ea422c9d7f294b4490e22a7549d40b37b9312c82327b",
+      "spring_return_near_rest": false,
+      "unloaded": false
+    }
+  ],
+  "spring_return_test": 0,
+  "status": "FAIL"
+}

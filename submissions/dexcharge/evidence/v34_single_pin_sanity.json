@@ -1,0 +1,2911 @@
+{
+  "method": "candidate preflight verifies axis-aligned pin construction and passive spring/unload mechanics; full-duration replay verifies physical compression",
+  "rows": [
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_000",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_00",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_001",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            0.00619312,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            -0.00099459,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            0.00619312,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            -0.00099459,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_03",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_002",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.0054444,
+            0.00185102
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            -0.00024587,
+            0.00185102
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.0054444,
+            -0.00188388
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            -0.00024587,
+            -0.00188388
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_06",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_003",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00469568,
+            0.00251797
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00050285,
+            0.00251797
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00469568,
+            -0.00255083
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00050285,
+            -0.00255083
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_09",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_004",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            0.00426912,
+            0.00159659
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            -0.00139414,
+            0.00159659
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            0.00426912,
+            -0.00183322
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            -0.00139414,
+            -0.00183322
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_01",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_005",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            0.00325783,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            -0.00038285,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            0.00325783,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            -0.00038285,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_04",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_006",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            0.00629172,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            -0.00341674,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            0.00629172,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            -0.00341674,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_07",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_007",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            0.00528042,
+            0.00350204
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            -0.00240544,
+            0.00350204
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            0.00528042,
+            -0.00373867
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            -0.00240544,
+            -0.00373867
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_10",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_008",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04400306,
+            0.00749827,
+            0.00516031
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04400306,
+            -0.00631746,
+            0.00516031
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04400306,
+            0.00749827,
+            -0.0055216
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04400306,
+            -0.00631746,
+            -0.0055216
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_11",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_009",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04520306,
+            0.00605914,
+            0.00234928
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04520306,
+            -0.00487833,
+            0.00234928
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04520306,
+            0.00605914,
+            -0.00271057
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04520306,
+            -0.00487833,
+            -0.00271057
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_02",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_010",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04480306,
+            0.00462,
+            0.0037548
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04480306,
+            -0.00343919,
+            0.0037548
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04480306,
+            0.00462,
+            -0.00411609
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04480306,
+            -0.00343919,
+            -0.00411609
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_05",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_011",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_0",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04440306,
+            0.00318086,
+            0.00516031
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04440306,
+            -0.00200005,
+            0.00516031
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04440306,
+            0.00318086,
+            -0.0055216
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.04440306,
+            -0.00200005,
+            -0.0055216
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_08",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_012",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_00",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_013",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            0.00619312,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            -0.00099459,
+            0.00118407
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            0.00619312,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00114995,
+            -0.00099459,
+            -0.00121693
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_03",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_014",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.0054444,
+            0.00185102
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            -0.00024587,
+            0.00185102
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.0054444,
+            -0.00188388
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            -0.00024587,
+            -0.00188388
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_06",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_015",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00469568,
+            0.00251797
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00050285,
+            0.00251797
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00469568,
+            -0.00255083
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.00074995,
+            0.00050285,
+            -0.00255083
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_09",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_016",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            0.00426912,
+            0.00159659
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            -0.00139414,
+            0.00159659
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            0.00426912,
+            -0.00183322
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02142854,
+            -0.00139414,
+            -0.00183322
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_01",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_017",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            0.00325783,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            -0.00038285,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            0.00325783,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02102854,
+            -0.00038285,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_04",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_018",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            0.00629172,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            -0.00341674,
+            0.00254932
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            0.00629172,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02062854,
+            -0.00341674,
+            -0.00278595
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_07",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    },
+    {
+      "axis_alignment": "PASS",
+      "candidate_id": "geom_019",
+      "compiled": true,
+      "direction_count": 5,
+      "initial_penetration": "PASS",
+      "key_candidate_id": "key_00_1",
+      "pin_initial_penetration_mm": 0.0,
+      "rows": [
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            0.00528042,
+            0.00350204
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "upper_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            -0.00240544,
+            0.00350204
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_left",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            0.00528042,
+            -0.00373867
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "channel": "lower_right",
+          "damping": 0.55,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.003
+          ],
+          "kind": "seat",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0015,
+          "spring_return_ok": true,
+          "stiffness": 220.0,
+          "tip_rest_position_m": [
+            -0.02022854,
+            -0.00240544,
+            -0.00373867
+          ],
+          "travel_m": 0.003,
+          "unload_ok": true
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "channel": "key",
+          "damping": 0.5,
+          "direction_ok": true,
+          "joint_range_m": [
+            0.0,
+            0.0025
+          ],
+          "kind": "key",
+          "method": "axis-aligned compile-time single-pin construction sanity; full physical compression is measured in candidate replay",
+          "protrusion_m": 0.0012,
+          "spring_return_ok": true,
+          "stiffness": 180.0,
+          "tip_rest_position_m": [
+            -0.0321073,
+            0.00467777,
+            0.00622372
+          ],
+          "travel_m": 0.0025,
+          "unload_ok": true
+        }
+      ],
+      "seat_layout_id": "seat_layout_10",
+      "spring_return_count": 5,
+      "status": "PASS",
+      "unload_count": 5
+    }
+  ],
+  "single_pin_direction_test": 5,
+  "single_pin_sanity_candidates": 20,
+  "single_pin_spring_return": 5,
+  "single_pin_unload_test": 5,
+  "status": "PASS",
+  "tested_candidates": 20
+}

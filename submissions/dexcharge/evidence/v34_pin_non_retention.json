@@ -1,0 +1,5 @@
+{
+  "candidate_count": 10,
+  "reason": "reverse-load non-retention cycle not implemented for temporary candidate models",
+  "status": "FAIL"
+}

@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_unit_length": 1.0,
+      "geom_tip_axis_dot": 0.0015,
+      "geom_tip_parallel_to_axis": true,
+      "geom_tip_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "joint": "seat_pin_upper_left_slide",
+      "local_x_fallback_for_non_x_axis": false,
+      "site_parallel_to_axis": true,
+      "site_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_unit_length": 1.0,
+      "geom_tip_axis_dot": 0.0015,
+      "geom_tip_parallel_to_axis": true,
+      "geom_tip_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "joint": "seat_pin_upper_right_slide",
+      "local_x_fallback_for_non_x_axis": false,
+      "site_parallel_to_axis": true,
+      "site_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_unit_length": 1.0,
+      "geom_tip_axis_dot": 0.0015,
+      "geom_tip_parallel_to_axis": true,
+      "geom_tip_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "joint": "seat_pin_lower_left_slide",
+      "local_x_fallback_for_non_x_axis": false,
+      "site_parallel_to_axis": true,
+      "site_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axis_unit_length": 1.0,
+      "geom_tip_axis_dot": 0.0015,
+      "geom_tip_parallel_to_axis": true,
+      "geom_tip_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "joint": "seat_pin_lower_right_slide",
+      "local_x_fallback_for_non_x_axis": false,
+      "site_parallel_to_axis": true,
+      "site_vector": [
+        0.0015,
+        0.0,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "axis_unit_length": 1.0,
+      "geom_tip_axis_dot": 0.0012,
+      "geom_tip_parallel_to_axis": true,
+      "geom_tip_vector": [
+        0.0,
+        -0.0012,
+        0.0
+      ],
+      "joint": "key_interlock_pin_slide",
+      "local_x_fallback_for_non_x_axis": false,
+      "site_parallel_to_axis": true,
+      "site_vector": [
+        0.0,
+        -0.0012,
+        0.0
+      ],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
