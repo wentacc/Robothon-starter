@@ -1,0 +1,1745 @@
+{
+  "checks": {
+    "axis_alignment": true,
+    "combined_interlock": false,
+    "connector_free_joint": true,
+    "development_blocked_until_axis": true,
+    "four_seat_rule": true,
+    "holdout_blocked_until_freeze": true,
+    "initial_penetration": true,
+    "key_strip_axes": true,
+    "key_strip_candidate_count": true,
+    "key_strip_face_types": true,
+    "key_strip_full_duration_rows": true,
+    "key_strip_selected": false,
+    "no_connector_hand_equality": true,
+    "nonzero_thresholds": false,
+    "original_socket_geom_parity": true,
+    "runtime_firewall": true,
+    "runtime_source_scan": true,
+    "seat_pins_frozen": true,
+    "v34_forensics": true
+  },
+  "failure": "key_strip_selected",
+  "gate_r_ready": "FAIL",
+  "metrics": {
+    "axis": {
+      "not_run": true,
+      "not_run_reason": "nominal gate did not pass",
+      "status": "FAIL"
+    },
+    "combined": {
+      "combined_interlock": "FAIL",
+      "four_seat_rule": "PASS",
+      "interlock_negative_false_positives": "not-run",
+      "interlock_positive_total": 0,
+      "interlock_positive_tp": 0,
+      "key_strip_selected": "FAIL",
+      "lateral_rejection": "FAIL",
+      "nonzero_thresholds": "FAIL",
+      "pitch_rejection": "FAIL",
+      "roll_rejection": "FAIL",
+      "shallow_rejection": "FAIL",
+      "status": "FAIL",
+      "wrong_key_rejection": "FAIL",
+      "yaw_rejection": "FAIL"
+    },
+    "development": {
+      "not_run": true,
+      "not_run_reason": "axis 17/17 gate did not pass",
+      "status": "FAIL"
+    },
+    "forensics": {
+      "best_candidate_id": "geom_012",
+      "best_four_seat_pin_axes": {
+        "lower_left": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "lower_right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "upper_left": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "upper_right": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "best_four_seat_pin_positions": {
+        "lower_left": [
+          -0.00154995,
+          0.00394696,
+          -0.00121693
+        ],
+        "lower_right": [
+          -0.00154995,
+          0.00125157,
+          -0.00121693
+        ],
+        "upper_left": [
+          -0.00154995,
+          0.00394696,
+          0.00118407
+        ],
+        "upper_right": [
+          -0.00154995,
+          0.00125157,
+          0.00118407
+        ]
+      },
+      "best_positive_truth_count": 5,
+      "conclusion": "freeze the measured V34 geom_012 four seat pins and replace the zero-signal key point plunger with a key-rail contact strip",
+      "key_candidate_axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "key_candidate_position": [
+        -0.0321073,
+        0.00467777,
+        0.00622372
+      ],
+      "near_seat_key_rail_envelope": {
+        "center_x_range_mm": [
+          -18.45484,
+          -17.08728
+        ],
+        "front_x_range_mm": [
+          -4.36981,
+          -3.04375
+        ],
+        "max_m": [
+          -0.00304375,
+          0.01024461,
+          0.01168948
+        ],
+        "min_m": [
+          -0.03253987,
+          0.00465529,
+          0.00569807
+        ],
+        "rows": 5533,
+        "y_range_mm": [
+          4.65529,
+          10.24461
+        ],
+        "z_range_mm": [
+          5.69807,
+          11.68948
+        ]
+      },
+      "positive_min_key_compression": 0.0,
+      "positive_min_seat_compression": 0.33389498599319517,
+      "positive_min_touch": 0.0,
+      "status": "PASS"
+    },
+    "four_seat": {
+      "calibration_scope": "four frozen V34 seat pins only",
+      "four_seat_rule": "PASS",
+      "independent_key_requirement_removed": true,
+      "limitation": "V35 has not yet expanded this to the requested 20 canonical positives and five-per-class negatives",
+      "negative_false_positives": 0,
+      "nonzero_thresholds": "PASS",
+      "positive_min_seat_compression": 0.33389498599319517,
+      "positive_total": 5,
+      "positive_true_positives": 5,
+      "status": "PASS",
+      "thresholds": {
+        "min_key_signal": "not-used-in-four-seat-rule",
+        "min_seat_compression": 0.25042123949489636
+      }
+    },
+    "freeze": {
+      "not_run": true,
+      "not_run_reason": "development gate did not pass",
+      "status": "FAIL"
+    },
+    "geometry": {
+      "axis_aligned_pin_builder": "PASS",
+      "axis_alignment": {
+        "rows": [
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_unit_length": 1.0,
+            "geom_tip_axis_dot": 0.0015,
+            "geom_tip_parallel_to_axis": true,
+            "geom_tip_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "joint": "seat_pin_upper_left_slide",
+            "local_x_fallback_for_non_x_axis": false,
+            "site_parallel_to_axis": true,
+            "site_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_unit_length": 1.0,
+            "geom_tip_axis_dot": 0.0015,
+            "geom_tip_parallel_to_axis": true,
+            "geom_tip_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "joint": "seat_pin_upper_right_slide",
+            "local_x_fallback_for_non_x_axis": false,
+            "site_parallel_to_axis": true,
+            "site_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_unit_length": 1.0,
+            "geom_tip_axis_dot": 0.0015,
+            "geom_tip_parallel_to_axis": true,
+            "geom_tip_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "joint": "seat_pin_lower_left_slide",
+            "local_x_fallback_for_non_x_axis": false,
+            "site_parallel_to_axis": true,
+            "site_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          {
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "axis_unit_length": 1.0,
+            "geom_tip_axis_dot": 0.0015,
+            "geom_tip_parallel_to_axis": true,
+            "geom_tip_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "joint": "seat_pin_lower_right_slide",
+            "local_x_fallback_for_non_x_axis": false,
+            "site_parallel_to_axis": true,
+            "site_vector": [
+              0.0015,
+              0.0,
+              0.0
+            ],
+            "status": "PASS"
+          },
+          {
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "axis_unit_length": 1.0,
+            "geom_tip_axis_dot": 0.001,
+            "geom_tip_parallel_to_axis": true,
+            "geom_tip_vector": [
+              0.0,
+              -0.001,
+              0.0
+            ],
+            "joint": "key_strip_slide",
+            "local_x_fallback_for_non_x_axis": false,
+            "site_parallel_to_axis": true,
+            "site_vector": [
+              0.0,
+              -0.001,
+              0.0
+            ],
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      },
+      "connector_free_joint": "PASS",
+      "connector_hand_equality_count": 0,
+      "frozen_from_candidate_id": "geom_012",
+      "initial_penetration": {
+        "max_initial_pin_qpos_m": 0.0,
+        "max_initial_touch_n": 0.0,
+        "pin_initial_penetration_mm": 0.0,
+        "status": "PASS"
+      },
+      "key_contact_strip_present": "PASS",
+      "key_interlock_pin_present": "FAIL",
+      "key_sensor_type": "passive_key_rail_contact_strip",
+      "max_pin_force_nominal_n": 0.36300000000000004,
+      "model": "models/dexcharge_v35_key_contact_strip.xml",
+      "original_socket_geom_hash_v27": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+      "original_socket_geom_hash_v32": "4bcef76f184fa05043d8ed30a919722b0963c2883e9a317f7bf0e9ba4ec8d277",
+      "original_socket_geom_parity": "PASS",
+      "passive_pin_joints": "PASS",
+      "pin_escape_direction": "positive slide along each measured gauge axis; no hook, no undercut, no actuator",
+      "pin_initial_penetration_mm": 0.0,
+      "pin_non_retention_design": "sensor plungers only; no equality, no tendon, no latch, no hidden constraint",
+      "pins": {
+        "key_strip_slide": {
+          "axis": "0 -1 0",
+          "body": "key_strip_body",
+          "body_pos": "-0.0178 0.00565 0.0087",
+          "damping": 0.45,
+          "force_at_55pct_n": 0.20625000000000002,
+          "geom": "key_strip_pad",
+          "geom_type": "box",
+          "passive": "no actuator targets this joint",
+          "range_m": [
+            0.0,
+            0.0025
+          ],
+          "site": "key_strip_touch_site",
+          "stiffness_n_per_m": 150.0
+        },
+        "seat_pin_lower_left_slide": {
+          "axis": "1 0 0",
+          "body": "seat_pin_lower_left_body",
+          "body_pos": "-0.00304995 0.00394696 -0.00121693",
+          "damping": 0.55,
+          "force_at_55pct_n": 0.36300000000000004,
+          "geom": "seat_pin_lower_left_tip",
+          "geom_type": "capsule",
+          "passive": "no actuator targets this joint",
+          "range_m": [
+            0.0,
+            0.003
+          ],
+          "site": "seat_pin_lower_left_touch_site",
+          "stiffness_n_per_m": 220.0
+        },
+        "seat_pin_lower_right_slide": {
+          "axis": "1 0 0",
+          "body": "seat_pin_lower_right_body",
+          "body_pos": "-0.00304995 0.00125157 -0.00121693",
+          "damping": 0.55,
+          "force_at_55pct_n": 0.36300000000000004,
+          "geom": "seat_pin_lower_right_tip",
+          "geom_type": "capsule",
+          "passive": "no actuator targets this joint",
+          "range_m": [
+            0.0,
+            0.003
+          ],
+          "site": "seat_pin_lower_right_touch_site",
+          "stiffness_n_per_m": 220.0
+        },
+        "seat_pin_upper_left_slide": {
+          "axis": "1 0 0",
+          "body": "seat_pin_upper_left_body",
+          "body_pos": "-0.00304995 0.00394696 0.00118407",
+          "damping": 0.55,
+          "force_at_55pct_n": 0.36300000000000004,
+          "geom": "seat_pin_upper_left_tip",
+          "geom_type": "capsule",
+          "passive": "no actuator targets this joint",
+          "range_m": [
+            0.0,
+            0.003
+          ],
+          "site": "seat_pin_upper_left_touch_site",
+          "stiffness_n_per_m": 220.0
+        },
+        "seat_pin_upper_right_slide": {
+          "axis": "1 0 0",
+          "body": "seat_pin_upper_right_body",
+          "body_pos": "-0.00304995 0.00125157 0.00118407",
+          "damping": 0.55,
+          "force_at_55pct_n": 0.36300000000000004,
+          "geom": "seat_pin_upper_right_tip",
+          "geom_type": "capsule",
+          "passive": "no actuator targets this joint",
+          "range_m": [
+            0.0,
+            0.003
+          ],
+          "site": "seat_pin_upper_right_touch_site",
+          "stiffness_n_per_m": 220.0
+        }
+      },
+      "seat_pins_frozen_from_v34": "PASS",
+      "seat_plunger_count": 4,
+      "status": "PASS",
+      "total_pin_force_nominal_n": 1.4520000000000002
+    },
+    "holdout": {
+      "not_run": true,
+      "not_run_reason": "holdout blocked until parameter freeze",
+      "status": "FAIL"
+    },
+    "key_candidates": {
+      "axes": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "candidates": [
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_00_side_y_min",
+          "center_m": [
+            -0.01929181,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_01_side_y_min",
+          "center_m": [
+            -0.01829181,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_02_side_y_min",
+          "center_m": [
+            -0.017291809999999998,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_03_side_y_min",
+          "center_m": [
+            -0.016291809999999997,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_04_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_05_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_06_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_07_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_08_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_09_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_10_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_11_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_12_lower_z_min",
+          "center_m": [
+            -0.01929181,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_13_lower_z_min",
+          "center_m": [
+            -0.01829181,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_14_lower_z_min",
+          "center_m": [
+            -0.017291809999999998,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_15_lower_z_min",
+          "center_m": [
+            -0.016291809999999997,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_16_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00035,
+            0.0019562619999999994,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_17_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00035,
+            0.0019562619999999994,
+            0.0020969935
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_18_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00035,
+            0.0019562619999999994,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_19_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00035,
+            0.0019562619999999994,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_20_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00045,
+            0.0020969935
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_21_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00045,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_22_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00045,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009000000000000001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_23_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00045,
+            0.0020969935
+          ],
+          "protrusion_m": 0.001,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_24_side_y_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.015927904799999996,
+            0.00035,
+            0.0025163921999999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_25_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_26_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.0139369167,
+            0.0019562619999999994,
+            0.0003675
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_27_lower_z_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.014600579399999999,
+            0.0019562619999999994,
+            0.00038500000000000003
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_28_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00040249999999999997,
+            0.0019562619999999994,
+            0.0024115425249999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_29_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.015927904799999996,
+            0.00045,
+            0.0025163921999999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_30_side_y_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_31_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.0139369167,
+            0.00035,
+            0.002201843175
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_32_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.014600579399999999,
+            0.0019562619999999994,
+            0.00038500000000000003
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_33_lower_z_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.015264242099999997,
+            0.0019562619999999994,
+            0.00040249999999999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_34_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00041999999999999996,
+            0.0019562619999999994,
+            0.0025163921999999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_35_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00045,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_36_side_y_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.0139369167,
+            0.00035,
+            0.002201843175
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_37_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.014600579399999999,
+            0.00035,
+            0.00230669285
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_38_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.015264242099999997,
+            0.0019562619999999994,
+            0.00040249999999999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_39_lower_z_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.015927904799999996,
+            0.0019562619999999994,
+            0.00041999999999999996
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_40_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.00035,
+            0.0019562619999999994,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_41_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.0139369167,
+            0.00045,
+            0.002201843175
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_42_side_y_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.014600579399999999,
+            0.00035,
+            0.00230669285
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_43_side_y_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.01039461,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_max",
+          "half_size_m": [
+            0.015264242099999997,
+            0.00035,
+            0.0024115425249999997
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "candidate_id": "key_strip_44_top_z_max",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.011839480000000001
+          ],
+          "damping": 0.45,
+          "face_type": "top_z_max",
+          "half_size_m": [
+            0.015927904799999996,
+            0.0019562619999999994,
+            0.00041999999999999996
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "candidate_id": "key_strip_45_lower_z_min",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.00554807
+          ],
+          "damping": 0.45,
+          "face_type": "lower_z_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.0019562619999999994,
+            0.00035
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_46_leading_x_max",
+          "center_m": [
+            -0.00289375,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "leading_x_max",
+          "half_size_m": [
+            0.0003675,
+            0.0019562619999999994,
+            0.002201843175
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_47_centerline_x_strip",
+          "center_m": [
+            -0.017791809999999998,
+            0.00744995,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "centerline_x_strip",
+          "half_size_m": [
+            0.014600579399999999,
+            0.00045,
+            0.00230669285
+          ],
+          "protrusion_m": 0.0009,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        }
+      ],
+      "face_types": [
+        "centerline_x_strip",
+        "leading_x_max",
+        "lower_z_min",
+        "side_y_max",
+        "side_y_min",
+        "top_z_max"
+      ],
+      "key_strip_candidates": 48,
+      "near_seat_key_rail_envelope": {
+        "center_x_range_mm": [
+          -18.45484,
+          -17.08728
+        ],
+        "front_x_range_mm": [
+          -4.36981,
+          -3.04375
+        ],
+        "max_m": [
+          -0.00304375,
+          0.01024461,
+          0.01168948
+        ],
+        "min_m": [
+          -0.03253987,
+          0.00465529,
+          0.00569807
+        ],
+        "rows": 5533,
+        "y_range_mm": [
+          4.65529,
+          10.24461
+        ],
+        "z_range_mm": [
+          5.69807,
+          11.68948
+        ]
+      },
+      "status": "PASS"
+    },
+    "key_validation": {
+      "best_candidate": {
+        "candidate": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "candidate_id": "key_strip_00_side_y_min",
+          "center_m": [
+            -0.01929181,
+            0.00450529,
+            0.008693775
+          ],
+          "damping": 0.45,
+          "face_type": "side_y_min",
+          "half_size_m": [
+            0.013273253999999998,
+            0.00035,
+            0.0020969935
+          ],
+          "protrusion_m": 0.0008,
+          "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+          "sensor_type": "passive_key_rail_contact_strip",
+          "stiffness": 150.0,
+          "travel_m": 0.0025
+        },
+        "candidate_id": "key_strip_00_side_y_min",
+        "episodes_attempted": 11,
+        "failure_reason": "key strip did not produce a nonzero positive signal under limited full-duration calibration",
+        "initial_penetration": {
+          "max_initial_pin_qpos_m": 0.0,
+          "max_initial_touch_n": 0.0,
+          "model_hash": "5a72a4595a9b12540e600f66829539b0960272a271e1b0a00a39a3690ffdcb5d",
+          "pin_initial_penetration_mm": 0.0,
+          "status": "PASS"
+        },
+        "other_negative_false_positives": 2,
+        "positive_min_key_compression": 0.01588634303691159,
+        "positive_min_key_signal": 0.3150322177869661,
+        "positive_min_touch": 0.3150322177869661,
+        "positive_truth_count": 5,
+        "shallow_false_positives": 1,
+        "status": "FAIL",
+        "wrong_key_false_positives": 1
+      },
+      "calibrated_candidates": 1,
+      "failure": "no key strip candidate has yet shown a nonzero positive key signal without negative activation",
+      "key_other_negative_false_positives": 2,
+      "key_positive_tp": "5/5",
+      "key_shallow_false_positives": 1,
+      "key_strip_candidates": 48,
+      "key_strip_non_retention": "not-run",
+      "key_strip_selected": "FAIL",
+      "key_wrong_key_false_positives": 1,
+      "positive_min_key_signal": 0.3150322177869661,
+      "selected": null,
+      "status": "FAIL"
+    },
+    "nominal": {
+      "not_run": true,
+      "not_run_reason": "combined physical interlock did not pass",
+      "status": "FAIL"
+    }
+  },
+  "source_scan": {
+    "hits": [],
+    "status": "PASS"
+  },
+  "status": "NOT_READY"
+}

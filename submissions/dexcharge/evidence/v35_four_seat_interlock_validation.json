@@ -1,0 +1,16 @@
+{
+  "calibration_scope": "four frozen V34 seat pins only",
+  "four_seat_rule": "PASS",
+  "independent_key_requirement_removed": true,
+  "limitation": "V35 has not yet expanded this to the requested 20 canonical positives and five-per-class negatives",
+  "negative_false_positives": 0,
+  "nonzero_thresholds": "PASS",
+  "positive_min_seat_compression": 0.33389498599319517,
+  "positive_total": 5,
+  "positive_true_positives": 5,
+  "status": "PASS",
+  "thresholds": {
+    "min_key_signal": "not-used-in-four-seat-rule",
+    "min_seat_compression": 0.25042123949489636
+  }
+}

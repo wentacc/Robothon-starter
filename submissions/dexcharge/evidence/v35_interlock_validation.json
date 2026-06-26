@@ -1,0 +1,16 @@
+{
+  "combined_interlock": "FAIL",
+  "four_seat_rule": "PASS",
+  "interlock_negative_false_positives": "not-run",
+  "interlock_positive_total": 0,
+  "interlock_positive_tp": 0,
+  "key_strip_selected": "FAIL",
+  "lateral_rejection": "FAIL",
+  "nonzero_thresholds": "FAIL",
+  "pitch_rejection": "FAIL",
+  "roll_rejection": "FAIL",
+  "shallow_rejection": "FAIL",
+  "status": "FAIL",
+  "wrong_key_rejection": "FAIL",
+  "yaw_rejection": "FAIL"
+}

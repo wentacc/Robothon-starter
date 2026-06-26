@@ -1,0 +1,59 @@
+{
+  "best_candidate": {
+    "candidate": {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "candidate_id": "key_strip_00_side_y_min",
+      "center_m": [
+        -0.01929181,
+        0.00450529,
+        0.008693775
+      ],
+      "damping": 0.45,
+      "face_type": "side_y_min",
+      "half_size_m": [
+        0.013273253999999998,
+        0.00035,
+        0.0020969935
+      ],
+      "protrusion_m": 0.0008,
+      "selection_basis": "near-seat key-rail swept envelope faces, not original key contact pairs",
+      "sensor_type": "passive_key_rail_contact_strip",
+      "stiffness": 150.0,
+      "travel_m": 0.0025
+    },
+    "candidate_id": "key_strip_00_side_y_min",
+    "episodes_attempted": 11,
+    "failure_reason": "key strip did not produce a nonzero positive signal under limited full-duration calibration",
+    "initial_penetration": {
+      "max_initial_pin_qpos_m": 0.0,
+      "max_initial_touch_n": 0.0,
+      "model_hash": "5a72a4595a9b12540e600f66829539b0960272a271e1b0a00a39a3690ffdcb5d",
+      "pin_initial_penetration_mm": 0.0,
+      "status": "PASS"
+    },
+    "other_negative_false_positives": 2,
+    "positive_min_key_compression": 0.01588634303691159,
+    "positive_min_key_signal": 0.3150322177869661,
+    "positive_min_touch": 0.3150322177869661,
+    "positive_truth_count": 5,
+    "shallow_false_positives": 1,
+    "status": "FAIL",
+    "wrong_key_false_positives": 1
+  },
+  "calibrated_candidates": 1,
+  "failure": "no key strip candidate has yet shown a nonzero positive key signal without negative activation",
+  "key_other_negative_false_positives": 2,
+  "key_positive_tp": "5/5",
+  "key_shallow_false_positives": 1,
+  "key_strip_candidates": 48,
+  "key_strip_non_retention": "not-run",
+  "key_strip_selected": "FAIL",
+  "key_wrong_key_false_positives": 1,
+  "positive_min_key_signal": 0.3150322177869661,
+  "selected": null,
+  "status": "FAIL"
+}

@@ -1,0 +1,92 @@
+{
+  "best_candidate_id": "geom_012",
+  "best_four_seat_pin_axes": {
+    "lower_left": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "lower_right": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "upper_left": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "upper_right": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "best_four_seat_pin_positions": {
+    "lower_left": [
+      -0.00154995,
+      0.00394696,
+      -0.00121693
+    ],
+    "lower_right": [
+      -0.00154995,
+      0.00125157,
+      -0.00121693
+    ],
+    "upper_left": [
+      -0.00154995,
+      0.00394696,
+      0.00118407
+    ],
+    "upper_right": [
+      -0.00154995,
+      0.00125157,
+      0.00118407
+    ]
+  },
+  "best_positive_truth_count": 5,
+  "conclusion": "freeze the measured V34 geom_012 four seat pins and replace the zero-signal key point plunger with a key-rail contact strip",
+  "key_candidate_axis": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "key_candidate_position": [
+    -0.0321073,
+    0.00467777,
+    0.00622372
+  ],
+  "near_seat_key_rail_envelope": {
+    "center_x_range_mm": [
+      -18.45484,
+      -17.08728
+    ],
+    "front_x_range_mm": [
+      -4.36981,
+      -3.04375
+    ],
+    "max_m": [
+      -0.00304375,
+      0.01024461,
+      0.01168948
+    ],
+    "min_m": [
+      -0.03253987,
+      0.00465529,
+      0.00569807
+    ],
+    "rows": 5533,
+    "y_range_mm": [
+      4.65529,
+      10.24461
+    ],
+    "z_range_mm": [
+      5.69807,
+      11.68948
+    ]
+  },
+  "positive_min_key_compression": 0.0,
+  "positive_min_seat_compression": 0.33389498599319517,
+  "positive_min_touch": 0.0,
+  "status": "PASS"
+}

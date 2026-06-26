@@ -5,6 +5,10 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 PY="$SCRIPT_DIR/.venv/bin/python"
+if [[ ! -x "$PY" && -x "/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python" ]]; then
+  PY="/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python"
+fi
+export PYTHONPATH="$SCRIPT_DIR/src:${PYTHONPATH:-}"
 cmd="${1:-help}"
 
 case "$cmd" in
@@ -533,6 +537,57 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v34-pin-direction || true
     bash "$SCRIPT_DIR/run.sh" v34-pin-calibrate || true
     bash "$SCRIPT_DIR/run.sh" v34-validate || true
+    ;;
+  v35-v34-forensics)
+    "$PY" -m dexcharge.v35_evaluate v34-forensics
+    ;;
+  v35-pin-geometry)
+    "$PY" -m dexcharge.v35_evaluate pin-geometry
+    ;;
+  v35-four-seat-calibrate)
+    "$PY" -m dexcharge.v35_evaluate four-seat-calibrate
+    ;;
+  v35-key-strip-candidates)
+    "$PY" -m dexcharge.v35_evaluate key-strip-candidates
+    ;;
+  v35-key-strip-calibrate)
+    "$PY" -m dexcharge.v35_evaluate key-strip-calibrate
+    ;;
+  v35-combined-interlock)
+    "$PY" -m dexcharge.v35_evaluate combined-interlock
+    ;;
+  v35-nominal)
+    "$PY" -m dexcharge.v35_evaluate nominal
+    ;;
+  v35-single-axis)
+    "$PY" -m dexcharge.v35_evaluate single-axis
+    ;;
+  v35-corners)
+    "$PY" -m dexcharge.v35_evaluate corners
+    ;;
+  v35-axis)
+    "$PY" -m dexcharge.v35_evaluate axis
+    ;;
+  v35-development)
+    "$PY" -m dexcharge.v35_evaluate development
+    ;;
+  v35-freeze)
+    "$PY" -m dexcharge.v35_evaluate freeze
+    ;;
+  v35-holdout)
+    "$PY" -m dexcharge.v35_evaluate holdout
+    ;;
+  v35-validate)
+    "$PY" -m dexcharge.v35_validate
+    ;;
+  v35-all)
+    bash "$SCRIPT_DIR/run.sh" v35-v34-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v35-pin-geometry || true
+    bash "$SCRIPT_DIR/run.sh" v35-four-seat-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v35-key-strip-candidates || true
+    bash "$SCRIPT_DIR/run.sh" v35-key-strip-calibrate || true
+    bash "$SCRIPT_DIR/run.sh" v35-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v35-validate || true
     ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick

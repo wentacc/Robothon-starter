@@ -1,0 +1,5 @@
+{
+  "not_run": true,
+  "not_run_reason": "combined physical interlock did not pass",
+  "status": "FAIL"
+}
