@@ -1,0 +1,473 @@
+{
+  "rows": [
+    {
+      "axis": "Y",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "pitch",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "pitch",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "roll",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "roll",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "pitch",
+      "case": "y_neg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "Y",
+      "case": "y_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "y_pos",
+      "ok": true,
+      "selected_scale": 0.0009
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "y_pos",
+      "ok": true,
+      "selected_scale": 0.001125
+    },
+    {
+      "axis": "Z",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "pitch",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "roll",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "roll",
+      "case": "z_neg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "Z",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "z_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "roll_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "roll_pos",
+      "ok": true,
+      "selected_scale": 0.0009
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "roll_pos",
+      "ok": true,
+      "selected_scale": 0.001125
+    },
+    {
+      "axis": "Z",
+      "case": "pitch_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "pitch_neg",
+      "ok": true,
+      "selected_scale": 0.0009
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "pitch_neg",
+      "ok": true,
+      "selected_scale": 0.001125
+    },
+    {
+      "axis": "Z",
+      "case": "pitch_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "pitch_pos",
+      "ok": true,
+      "selected_scale": 0.0009
+    },
+    {
+      "axis": "X_RESEAT",
+      "case": "pitch_pos",
+      "ok": true,
+      "selected_scale": 0.001125
+    },
+    {
+      "axis": "Y",
+      "case": "yaw_neg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "roll",
+      "case": "yaw_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "yaw_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "yaw_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "yaw_neg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Y",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "pitch",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "pitch",
+      "case": "yaw_pos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "roll",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.001
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 0.001
+    },
+    {
+      "axis": "roll",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "roll",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "pitch",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "pitch",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "pitch",
+      "case": "corner_yneg_zneg",
+      "ok": true,
+      "selected_scale": 1.0
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Y",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "pitch",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "pitch",
+      "case": "corner_yneg_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "corner_ypos_zneg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Y",
+      "case": "corner_ypos_zneg",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_ypos_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_ypos_zneg",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Y",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "Z",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.0005
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "yaw",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "roll",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.5
+    },
+    {
+      "axis": "Z",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.001
+    },
+    {
+      "axis": "Y",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.001
+    },
+    {
+      "axis": "Y",
+      "case": "corner_ypos_zpos",
+      "ok": true,
+      "selected_scale": 0.001
+    }
+  ],
+  "status": "PASS"
+}

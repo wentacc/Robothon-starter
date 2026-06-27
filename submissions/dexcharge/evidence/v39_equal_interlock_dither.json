@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "achieved_x_dither_m": {
+        "baseline": 0.00034096604547777243,
+        "negative": 0.00038680933275507534,
+        "positive": 0.00032629511055030924
+      },
+      "axis": "Y",
+      "case": "y_pos",
+      "commit_or_recorded_rollback": true,
+      "cycle": 1,
+      "equal_x_dither": true,
+      "selected_direction": "baseline",
+      "unload_between_candidates": true
+    },
+    {
+      "achieved_x_dither_m": {
+        "baseline": 0.0002910643284374931,
+        "negative": 0.000282220541013109,
+        "positive": 0.00026967143818101835
+      },
+      "axis": "yaw",
+      "case": "roll_pos",
+      "commit_or_recorded_rollback": true,
+      "cycle": 1,
+      "equal_x_dither": true,
+      "selected_direction": "baseline",
+      "unload_between_candidates": true
+    },
+    {
+      "achieved_x_dither_m": {
+        "baseline": 0.00029013391653656684,
+        "negative": 0.00027812052720595226,
+        "positive": 0.00027075847116818375
+      },
+      "axis": "Z",
+      "case": "pitch_neg",
+      "commit_or_recorded_rollback": true,
+      "cycle": 1,
+      "equal_x_dither": true,
+      "selected_direction": "baseline",
+      "unload_between_candidates": true
+    },
+    {
+      "achieved_x_dither_m": {
+        "baseline": 0.00029121192812089913,
+        "negative": 0.0002851097241167583,
+        "positive": 0.0002791957861884159
+      },
+      "axis": "Z",
+      "case": "pitch_pos",
+      "commit_or_recorded_rollback": true,
+      "cycle": 1,
+      "equal_x_dither": true,
+      "selected_direction": "baseline",
+      "unload_between_candidates": true
+    }
+  ],
+  "status": "PASS",
+  "triplet_count": 4
+}

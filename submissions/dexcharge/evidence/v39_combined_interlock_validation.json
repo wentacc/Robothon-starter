@@ -1,0 +1,122 @@
+{
+  "combined_interlock": "PASS",
+  "combined_wrong_key_false_positives": 0,
+  "interlock_negative_false_positives": 0,
+  "interlock_positive_total": 5,
+  "interlock_positive_tp": 5,
+  "key_only_false_positives_harmless": true,
+  "lateral_rejection": "PASS",
+  "min_key_compression_without_touch": 0.033,
+  "nonzero_thresholds": "PASS",
+  "pitch_rejection": "PASS",
+  "positive_min_key_signal": 0.01942161444870817,
+  "positive_min_seat_compression": 0.32298902000920016,
+  "roll_rejection": "PASS",
+  "runtime_guard_rows": [
+    {
+      "case": "key_strip_44_top_z_max_positive_nominal_0",
+      "category": "positive",
+      "decision_valid": true,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": 0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": true
+    },
+    {
+      "case": "key_strip_44_top_z_max_positive_nominal_1",
+      "category": "positive",
+      "decision_valid": true,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": 0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": true
+    },
+    {
+      "case": "key_strip_44_top_z_max_positive_nominal_2",
+      "category": "positive",
+      "decision_valid": true,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": 0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": true
+    },
+    {
+      "case": "key_strip_44_top_z_max_positive_small_0",
+      "category": "positive",
+      "decision_valid": true,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": 0.03645630308083529,
+      "key_valid": true,
+      "truth_positive": true
+    },
+    {
+      "case": "key_strip_44_top_z_max_positive_small_1",
+      "category": "positive",
+      "decision_valid": true,
+      "key_compression_without_touch_margin": 0.008855346562398968,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": true
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_shallow",
+      "category": "shallow",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": 0.008855999999999996,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": false
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_lateral",
+      "category": "lateral",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": 0.10756202913522114,
+      "key_valid": true,
+      "truth_positive": false
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_roll",
+      "category": "roll",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": 0.008763978256832006,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": false
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_pitch",
+      "category": "pitch",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": 0.008763978256832006,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": false
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_yaw",
+      "category": "yaw",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": 0.008855999999999996,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": true,
+      "truth_positive": false
+    },
+    {
+      "case": "key_strip_44_top_z_max_negative_wrong_key",
+      "category": "wrong_key",
+      "decision_valid": false,
+      "key_compression_without_touch_margin": -0.033,
+      "key_touch_margin": -0.009710807224354086,
+      "key_valid": false,
+      "truth_positive": false
+    }
+  ],
+  "runtime_key_guard_validation": "PASS",
+  "selected_key_strip_id": "key_strip_44_top_z_max",
+  "shallow_rejection": "PASS",
+  "status": "PASS",
+  "wrong_key_rejection": "PASS",
+  "yaw_rejection": "PASS"
+}
