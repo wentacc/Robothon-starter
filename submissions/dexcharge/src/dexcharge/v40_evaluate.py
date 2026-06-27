@@ -1,0 +1,1181 @@
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+import mujoco
+
+from . import v40_names
+from .bridge_episode import BridgeSocketPerturbation
+from .config import PROJECT_ROOT
+from .v40_contact_modes import write_json
+from .v40_episode import (
+    EVIDENCE_DIR,
+    OUTPUT_DIR,
+    axis_cases,
+    load_bridge_config,
+    load_v40_config,
+    read_jsonl,
+    run_v40_episode,
+    write_jsonl,
+)
+from .v40_interlock import InterlockThresholds, combined_interlock_decision, pin_sensor_sample
+from .v40_model import (
+    axis_alignment_report,
+    build_candidate_mjcf,
+    default_key_strip_candidate,
+    frozen_v34_seat_layout,
+    load_v40_model,
+    model_hash,
+    pin_geometry_report,
+)
+
+
+def _load(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _canonical_success(metrics: dict[str, Any]) -> bool:
+    return bool(
+        float(metrics.get("insertion_depth_m", 0.0)) >= 0.032
+        and float(metrics.get("lateral_error_m", 999.0)) <= 0.0025
+        and abs(float(metrics.get("roll_error_deg", 999.0))) <= 2.5
+        and abs(float(metrics.get("pitch_error_deg", 999.0))) <= 2.5
+        and abs(float(metrics.get("yaw_error_deg", 999.0))) <= 2.5
+        and float(metrics.get("peak_connector_socket_force_n", 0.0)) < 120.0
+    )
+
+
+def _v35_best() -> dict[str, Any]:
+    return dict(_load(EVIDENCE_DIR / "v35_key_strip_validation.json").get("best_candidate", {}))
+
+
+def run_v35_forensics() -> dict[str, Any]:
+    four = _load(EVIDENCE_DIR / "v35_four_seat_interlock_validation.json")
+    key = _load(EVIDENCE_DIR / "v35_key_strip_validation.json")
+    source = (PROJECT_ROOT / "src" / "dexcharge" / "v35_evaluate.py").read_text(encoding="utf-8")
+    limit_lines = [idx for idx, line in enumerate(source.splitlines(), start=1) if re.search(r"\blimit\s*=\s*1\b", line)]
+    payload = {
+        "status": "PASS" if four.get("status") == "PASS" and key.get("key_strip_candidates") == 48 else "FAIL",
+        "four_seat_rule": four.get("four_seat_rule"),
+        "four_seat_positive_tp": f"{four.get('positive_true_positives', 0)}/{four.get('positive_total', 0)}",
+        "four_seat_negative_false_positives": four.get("negative_false_positives", 0),
+        "key_positive_tp": key.get("key_positive_tp", "0/5"),
+        "positive_min_key_signal": key.get("positive_min_key_signal", 0.0),
+        "key_wrong_key_false_positives": key.get("key_wrong_key_false_positives", 0),
+        "key_shallow_false_positives": key.get("key_shallow_false_positives", 0),
+        "key_other_negative_false_positives": key.get("key_other_negative_false_positives", 0),
+        "key_strip_candidates": key.get("key_strip_candidates", 0),
+        "calibrated_candidates": key.get("calibrated_candidates", 0),
+        "v35_limit_one_source_lines": limit_lines,
+        "conclusion": "V35 key strip produced signal, but only one candidate was calibrated and it was judged as a standalone classifier instead of a combined four-seat plus key interlock.",
+    }
+    write_json(EVIDENCE_DIR / "v40_v35_forensics.json", payload)
+    return payload
+
+
+def _short_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "insertion_depth_m": metrics.get("insertion_depth_m"),
+        "lateral_error_m": metrics.get("lateral_error_m"),
+        "roll_error_deg": metrics.get("roll_error_deg"),
+        "pitch_error_deg": metrics.get("pitch_error_deg"),
+        "yaw_error_deg": metrics.get("yaw_error_deg"),
+        "peak_connector_socket_force_n": metrics.get("peak_connector_socket_force_n"),
+    }
+
+
+def _axis_failure_trace(row: dict[str, Any]) -> dict[str, Any]:
+    metrics = row.get("metrics", {})
+    trace = metrics.get("seat_predicate_trace", [])
+    first_true = next((entry for entry in trace if entry.get("combined_interlock_valid") or entry.get("contact_cloud_pins_valid")), None)
+    final_decision = metrics.get("current_combined_interlock_decision") or {}
+    final_features = metrics.get("current_pin_features", {})
+    final_sample = metrics.get("current_pin_sample", {})
+    return {
+        "case": row.get("case"),
+        "terminal_state": metrics.get("controller_terminal_state"),
+        "failure_reason": row.get("failure_reason"),
+        "controller_claimed_seat": bool(metrics.get("controller_claimed_seat")),
+        "final_evaluator_metrics": _short_metrics(metrics),
+        "final_pin_features": final_features,
+        "final_pin_sample": final_sample,
+        "final_combined_interlock_decision": final_decision,
+        "first_runtime_interlock_true": first_true,
+        "close_predicates": {
+            key: value
+            for key, value in (final_decision.get("residuals", {}) if isinstance(final_decision, dict) else {}).items()
+            if isinstance(value, (int, float)) and abs(float(value)) <= 0.01
+        },
+        "contact_referenced_depth_m": metrics.get("current_estimated_progress_m"),
+        "retained_center_final": metrics.get("retained_center_final"),
+        "probe_triplet_count": metrics.get("probe_triplet_count"),
+        "candidate_commits": sum(1 for item in metrics.get("candidate_acceptance_rows", []) if item.get("commit")),
+        "candidate_rollbacks": sum(1 for item in metrics.get("candidate_acceptance_rows", []) if item.get("rollback")),
+        "jam_events": metrics.get("jam_events", []),
+        "axis_decision_rows": metrics.get("axis_decision_rows", [])[-20:],
+        "candidate_acceptance_rows": metrics.get("candidate_acceptance_rows", []),
+        "seat_predicate_trace_tail": trace[-40:],
+    }
+
+
+def run_v36_runtime_forensics() -> dict[str, Any]:
+    combined = _load(EVIDENCE_DIR / "v36_combined_interlock_validation.json")
+    nominal = _load(EVIDENCE_DIR / "v36_nominal.json")
+    axis = _load(EVIDENCE_DIR / "v36_axis.json")
+    axis_rows = read_jsonl(OUTPUT_DIR / "v36_axis_rollouts.jsonl")
+    failed = [_axis_failure_trace(row) for row in axis_rows if not row.get("success")]
+    write_jsonl(EVIDENCE_DIR / "v40_axis_failure_traces.jsonl", failed)
+    roll_pos = next((item for item in failed if item.get("case") == "roll_pos"), {})
+    payload = {
+        "status": "PASS" if combined.get("status") == "PASS" and axis.get("axis_successes") == 4 and axis.get("false_seat_claims") == 1 else "FAIL",
+        "combined_interlock_calibration": combined.get("combined_interlock", combined.get("status")),
+        "selected_key_strip_id": combined.get("selected_key_strip_id"),
+        "nominal_open_loop": nominal.get("open_loop_successes"),
+        "nominal_ablation": nominal.get("ablation_successes"),
+        "nominal_tactile": nominal.get("tactile_successes"),
+        "axis_tactile": axis.get("axis_successes"),
+        "single_axis_tactile": axis.get("single_axis_successes"),
+        "corner_tactile": axis.get("corner_successes"),
+        "axis_false_seat_claims": axis.get("false_seat_claims"),
+        "failed_axis_cases": axis.get("failed_cases", []),
+        "roll_pos_false_claim": roll_pos,
+        "conclusion": "V36 physical combined interlock calibrated correctly, but runtime control allowed roll_pos to reach SEAT_CONFIRMED and did not recover most axis perturbations.",
+    }
+    write_json(EVIDENCE_DIR / "v40_v36_runtime_forensics.json", payload)
+    return payload
+
+
+def run_v38_forensics() -> dict[str, Any]:
+    nominal = _load(EVIDENCE_DIR / "v38_nominal.json")
+    axis = _load(EVIDENCE_DIR / "v38_axis.json")
+    validation = _load(EVIDENCE_DIR / "v38_validation.json")
+    failure_traces = read_jsonl(EVIDENCE_DIR / "v38_axis_failure_interlock_trace.jsonl")
+    decisions = read_jsonl(OUTPUT_DIR / "v38_axis_decisions.jsonl")
+    triplets = read_jsonl(OUTPUT_DIR / "v38_interlock_recovery_triplets.jsonl")
+    failed = set(axis.get("failed_cases", []))
+    by_case_decisions: dict[str, list[dict[str, Any]]] = {}
+    for row in decisions:
+        by_case_decisions.setdefault(str(row.get("case")), []).append(row)
+    by_case_triplets: dict[str, list[dict[str, Any]]] = {}
+    for row in triplets:
+        by_case_triplets.setdefault(str(row.get("case")), []).append(row)
+    threshold = float(_load(EVIDENCE_DIR / "v38_combined_interlock_validation.json").get("positive_min_seat_compression", 0.3181578280167442))
+    all_low_rows = []
+    for trace in failure_traces:
+        case = trace.get("case")
+        if case not in failed:
+            continue
+        comp = trace.get("seat_pin_compression", {}) or {}
+        pin_values = [float(comp.get(key, 0.0) or 0.0) for key in ("upper_left", "upper_right", "lower_left", "lower_right")]
+        achieved = []
+        for triplet in by_case_triplets.get(str(case), []):
+            achieved.extend(float(value) for value in (triplet.get("achieved_x_dither_m", {}) or {}).values() if isinstance(value, (int, float)))
+        case_decisions = by_case_decisions.get(str(case), [])
+        selected = case_decisions[-1] if case_decisions else {}
+        all_low_rows.append(
+            {
+                "case": case,
+                "terminal_state": trace.get("terminal_state"),
+                "failure_reason": trace.get("failure_reason"),
+                "all_four_seat_pins_low": all(value < 0.5 * threshold for value in pin_values),
+                "min_seat_margin": min((trace.get("missing_pin_margins") or {}).values(), default=None),
+                "key_margin": trace.get("key_margin"),
+                "achieved_x_dither": achieved,
+                "selected_recovery_axis": selected.get("selected_axis"),
+                "selected_recovery_direction": selected.get("selected_direction"),
+                "recovery_started_before_final_5s": bool(case_decisions and min(float(row.get("time_s", 99.0)) for row in case_decisions) < 29.0),
+                "terminal_recovery_selected_baseline": any((row.get("selected_direction") == "baseline") for row in by_case_triplets.get(str(case), [])),
+                "why_no_x_reseat_attempted": "V38 has no X_RESEAT state; all-four-low residuals entered non-X recovery triplets.",
+            }
+        )
+    write_jsonl(EVIDENCE_DIR / "v40_all_pins_low_cases.jsonl", all_low_rows)
+    payload = {
+        "status": "PASS" if axis.get("axis_successes") == 4 and axis.get("interlock_recovery_cycles", 0) > 0 else "FAIL",
+        "nominal_open_loop": nominal.get("open_loop_successes"),
+        "nominal_ablation": nominal.get("ablation_successes"),
+        "nominal_tactile": nominal.get("tactile_successes"),
+        "nominal_false_seat_claims": nominal.get("false_seat_claims"),
+        "axis_tactile": axis.get("axis_successes"),
+        "single_axis_tactile": axis.get("single_axis_successes"),
+        "corner_tactile": axis.get("corner_successes"),
+        "false_seat_claims": axis.get("false_seat_claims"),
+        "interlock_recovery_cycles": axis.get("interlock_recovery_cycles"),
+        "equal_interlock_dither_validation": axis.get("equal_interlock_dither_validation"),
+        "candidate_commits": axis.get("candidate_commits"),
+        "candidate_rollbacks": axis.get("candidate_rollbacks"),
+        "failed_axis_cases": axis.get("failed_cases", []),
+        "axis_drops": axis.get("drops"),
+        "axis_force_violations": axis.get("force_violations"),
+        "validation_status": validation.get("status"),
+        "validation_failure": validation.get("failure"),
+        "all_four_low_failed_case_count": sum(1 for row in all_low_rows if row.get("all_four_seat_pins_low")),
+        "max_v38_achieved_x_dither_m": max((value for row in all_low_rows for value in row.get("achieved_x_dither", [])), default=0.0),
+        "v38_x_reseat_attempted": False,
+        "conclusion": "V38 activates recovery but never performs X-first reseat; all-four-low pin patterns are routed to non-X probe triplets.",
+    }
+    write_json(EVIDENCE_DIR / "v40_v38_forensics.json", payload)
+    return payload
+
+
+def run_v39_forensics() -> dict[str, Any]:
+    nominal = _load(EVIDENCE_DIR / "v39_nominal.json")
+    axis = _load(EVIDENCE_DIR / "v39_axis.json")
+    validation = _load(EVIDENCE_DIR / "v39_validation.json")
+    axis_rows = read_jsonl(OUTPUT_DIR / "v39_axis_rollouts.jsonl")
+    x_rows = read_jsonl(OUTPUT_DIR / "v39_x_reseat_cycles.jsonl")
+    threshold = float((_load(EVIDENCE_DIR / "v39_combined_interlock_validation.json") or {}).get("positive_min_seat_compression", 0.3181578280167442))
+    by_case_x: dict[str, list[dict[str, Any]]] = {}
+    for row in x_rows:
+        by_case_x.setdefault(str(row.get("case")), []).append(row)
+    under_rows = []
+    for row in axis_rows:
+        if row.get("success"):
+            continue
+        metrics = row.get("metrics", {})
+        features = metrics.get("current_pin_features", {}) or {}
+        decision = metrics.get("current_combined_interlock_decision", {}) or {}
+        residuals = decision.get("residuals", {}) if isinstance(decision, dict) else {}
+        pin_sample = metrics.get("current_pin_sample", {}) or {}
+        pin_pos = pin_sample.get("pos", {}) if isinstance(pin_sample, dict) else {}
+        pin_values = [float(pin_pos.get(key, 0.0) or 0.0) for key in ("upper_left", "upper_right", "lower_left", "lower_right")]
+        case_x = by_case_x.get(str(row.get("case")), [])
+        best_x = max(case_x, key=lambda item: float(item.get("after_min_seat", item.get("min_seat_after", 0.0)) or 0.0), default={})
+        before_min = float(best_x.get("before_min_seat", best_x.get("min_seat_before", 0.0)) or 0.0)
+        after_min = float(best_x.get("after_min_seat", best_x.get("min_seat_after", 0.0)) or 0.0)
+        achieved = float(best_x.get("achieved_x_dither_m", 0.0) or 0.0)
+        slope = (after_min - before_min) / max(achieved, 1e-9)
+        additional = max(0.0, threshold - after_min) / slope if slope > 1e-9 else None
+        under_rows.append(
+            {
+                "case": row.get("case"),
+                "final_evaluator_metrics": _short_metrics(metrics),
+                "terminal_state": metrics.get("controller_terminal_state"),
+                "failure_reason": row.get("failure_reason"),
+                "final_pin_compressions": pin_values,
+                "final_key_margin": features.get("key_interlock_margin"),
+                "min_seat_threshold": threshold,
+                "min_seat_gap_to_threshold": threshold - min(pin_values) if pin_values else None,
+                "all_four_pins_low": bool(pin_values and all(value < 0.5 * threshold for value in pin_values)),
+                "x_reseat_before_pin_compression": best_x.get("before_pin_compressions"),
+                "x_reseat_after_pin_compression": best_x.get("after_pin_compressions"),
+                "x_reseat_before_key_margin": best_x.get("before_key_margin"),
+                "x_reseat_after_key_margin": best_x.get("after_key_margin"),
+                "achieved_x_dither_m": achieved,
+                "force_peak": best_x.get("force_peak", best_x.get("force_peak_n")),
+                "grip_valid_before_during_after": {
+                    "before": best_x.get("grip_before"),
+                    "during": best_x.get("grip_valid"),
+                    "after": best_x.get("grip_after"),
+                },
+                "why_x_reseat_rejected": best_x.get("reason") or "no_x_reseat_row",
+                "estimated_additional_x_needed_m": additional,
+                "combined_interlock_residuals": residuals,
+            }
+        )
+    write_jsonl(EVIDENCE_DIR / "v40_under_seat_cases.jsonl", under_rows)
+    payload = {
+        "status": "PASS" if axis.get("axis_successes") == 4 and int(axis.get("false_seat_claims", 999)) == 0 else "FAIL",
+        "combined_interlock_calibration": (_load(EVIDENCE_DIR / "v39_combined_interlock_validation.json") or {}).get("status"),
+        "runtime_physical_interlock": "PASS" if validation.get("checks", {}).get("seat_confirmation_requires_interlock") else "FAIL",
+        "scale_audit": axis.get("scale_audit"),
+        "terminal_interlock_score": axis.get("terminal_interlock_score"),
+        "x_reseat_mode": "PASS" if axis.get("x_reseat_cycles", 0) else "FAIL",
+        "max_achieved_x_dither_m": axis.get("max_achieved_x_dither_m", 0.0),
+        "false_seat_claims": axis.get("false_seat_claims"),
+        "nominal_open_loop": nominal.get("open_loop_successes"),
+        "nominal_ablation": nominal.get("ablation_successes"),
+        "nominal_tactile": nominal.get("tactile_successes"),
+        "axis_tactile": axis.get("axis_successes"),
+        "single_axis_tactile": axis.get("single_axis_successes"),
+        "corner_tactile": axis.get("corner_successes"),
+        "failed_axis_cases": axis.get("failed_cases", []),
+        "under_seat_case_rows": len(under_rows),
+        "x_reseat_rejected_for_grip_false": sum(1 for row in under_rows if row.get("grip_valid_before_during_after", {}).get("during") is False),
+        "conclusion": "V39 X_RESEAT improved pin/key margins but remained under seated and rejected force-safe improvements when grip_valid was false.",
+    }
+    write_json(EVIDENCE_DIR / "v40_v39_forensics.json", payload)
+    return payload
+
+
+def _initial_penetration(model_xml: str | None = None) -> dict[str, Any]:
+    model = load_v40_model(model_xml_override=model_xml)
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    pins = pin_sensor_sample(model, data)
+    max_qpos = max((abs(float(v)) for v in pins["pos"].values()), default=0.0)
+    max_touch = max((float(v) for v in pins["touch"].values()), default=0.0)
+    return {
+        "status": "PASS" if max_qpos <= 1e-7 and max_touch <= 1e-9 else "FAIL",
+        "pin_initial_penetration_mm": 0.0 if max_qpos <= 1e-7 and max_touch <= 1e-9 else 1000.0 * max_qpos,
+        "max_initial_pin_qpos_m": max_qpos,
+        "max_initial_touch_n": max_touch,
+    }
+
+
+def run_pin_geometry() -> dict[str, Any]:
+    model_xml = build_candidate_mjcf(frozen_v34_seat_layout(), default_key_strip_candidate())
+    (PROJECT_ROOT / "models" / "dexcharge_v40_progressive_x_seat_advance.xml").write_text(model_xml, encoding="utf-8")
+    geometry = pin_geometry_report()
+    axis = axis_alignment_report(model_xml)
+    penetration = _initial_penetration(model_xml)
+    payload = {
+        **geometry,
+        "status": "PASS"
+        if geometry.get("status") == "PASS" and axis.get("status") == "PASS" and penetration.get("status") == "PASS"
+        else "FAIL",
+        "seat_pins_frozen_from_v34": "PASS",
+        "frozen_from_candidate_id": "geom_012",
+        "axis_alignment": axis,
+        "initial_penetration": penetration,
+        "pin_initial_penetration_mm": penetration["pin_initial_penetration_mm"],
+        "key_sensor_type": "passive_key_rail_contact_strip",
+    }
+    write_json(EVIDENCE_DIR / "v40_selected_interlock_geometry.json", payload)
+    write_json(EVIDENCE_DIR / "v40_frozen_seat_pin_geometry.json", payload)
+    return payload
+
+
+def _positive_cases() -> list[tuple[str, str, BridgeSocketPerturbation]]:
+    cases: list[tuple[str, str, BridgeSocketPerturbation]] = []
+    for idx in range(20):
+        seed = 3001 + idx
+        if idx < 8:
+            perturbation = BridgeSocketPerturbation(seed=seed)
+        else:
+            sign = -1.0 if idx % 2 else 1.0
+            perturbation = BridgeSocketPerturbation(
+                seed=seed,
+                socket_y_m=sign * (0.00025 + 0.00003 * (idx % 5)),
+                socket_z_m=-sign * (0.00020 + 0.00004 * (idx % 4)),
+                socket_roll_deg=sign * (0.15 + 0.03 * (idx % 3)),
+                socket_pitch_deg=-sign * (0.12 + 0.02 * (idx % 4)),
+                socket_yaw_deg=sign * (0.18 + 0.04 * (idx % 5)),
+                connector_x_m=sign * 0.0002,
+                connector_y_m=-sign * 0.0002,
+                connector_yaw_deg=sign * 0.3,
+            )
+        cases.append((f"positive_{idx:02d}", "positive", perturbation))
+    return cases
+
+
+def _negative_cases() -> list[tuple[str, str, BridgeSocketPerturbation]]:
+    rows: list[tuple[str, str, BridgeSocketPerturbation]] = []
+    specs = {
+        "shallow": [dict(connector_x_m=-0.010 - 0.001 * i) for i in range(5)],
+        "lateral": [
+            dict(socket_y_m=0.0058, socket_z_m=0.0),
+            dict(socket_y_m=-0.0058, socket_z_m=0.0),
+            dict(socket_y_m=0.0, socket_z_m=0.0058),
+            dict(socket_y_m=0.0, socket_z_m=-0.0058),
+            dict(socket_y_m=0.0048, socket_z_m=-0.0048),
+        ],
+        "roll": [dict(socket_roll_deg=value) for value in (3.8, -3.8, 4.5, -4.5, 5.2)],
+        "pitch": [dict(socket_pitch_deg=value) for value in (3.8, -3.8, 4.5, -4.5, 5.2)],
+        "yaw": [dict(socket_yaw_deg=value) for value in (5.4, -5.4, 6.2, -6.2, 7.0)],
+        "wrong_key": [dict(socket_roll_deg=180.0, socket_yaw_deg=value) for value in (0.0, 1.0, -1.0, 2.0, -2.0)],
+    }
+    seed = 5200
+    for category, entries in specs.items():
+        for idx, kwargs in enumerate(entries):
+            rows.append((f"negative_{category}_{idx}", category, BridgeSocketPerturbation(seed=seed, **kwargs)))
+            seed += 1
+    return rows
+
+
+def _run_episode_row(
+    *,
+    case: str,
+    category: str,
+    perturbation: BridgeSocketPerturbation,
+    config: dict[str, Any],
+    bridge: dict[str, Any],
+    model_xml: str | None = None,
+    candidate_id: str | None = None,
+) -> dict[str, Any]:
+    controller = v40_names.OPEN_LOOP if category == "positive" else v40_names.TACTILE_PROBE
+    record = run_v40_episode(
+        seed=int(perturbation.seed),
+        controller=controller,
+        config=config,
+        bridge_config=bridge,
+        perturbation=perturbation,
+        case=case,
+        record_telemetry=False,
+        model_xml_override=model_xml,
+        candidate_id=candidate_id,
+    )
+    metrics = record.get("metrics", {})
+    sample = metrics.get("current_pin_sample", {})
+    features = metrics.get("current_pin_features", {})
+    truth = _canonical_success(metrics)
+    return {
+        "case": case,
+        "category": category,
+        "controller": controller,
+        "truth_positive": truth,
+        "canonical_success": truth,
+        "terminal_state": metrics.get("controller_terminal_state"),
+        "terminal_time_s": record.get("completion_time_s"),
+        "failure_reason": record.get("failure_reason"),
+        "model_xml_override_used": record.get("model_xml_override_used", False),
+        "candidate_model_hash": record.get("candidate_model_hash"),
+        "pin_sample": sample,
+        "pin_features": features,
+        "min_seat_compression": float(features.get("min_seat_compression", 0.0)),
+        "seat_spread": float(features.get("seat_compression_spread", 0.0)),
+        "left_right_diff": float(features.get("left_right_diff", 0.0)),
+        "upper_lower_diff": float(features.get("upper_lower_diff", 0.0)),
+        "key_compression": float(features.get("key_interlock_margin", 0.0)),
+        "key_touch": float(sample.get("touch", {}).get("key", 0.0)),
+        "key_signal": max(float(features.get("key_interlock_margin", 0.0)), float(sample.get("touch", {}).get("key", 0.0))),
+        "max_abs_pin_velocity": float(features.get("max_abs_pin_velocity", 999.0)),
+        "estimated_progress_m": float(metrics.get("current_estimated_progress_m", 0.0)),
+        "contact_reference_valid": bool(metrics.get("contact_reference_valid", False)),
+        "grip_valid": int(metrics.get("minimum_active_fingers_after_grasp", 0) or 0) >= 4,
+        "force_safe": float(metrics.get("peak_connector_socket_force_n", 999.0) or 999.0) < 120.0,
+        "canonical_metrics": {key: metrics.get(key) for key in ("insertion_depth_m", "lateral_error_m", "roll_error_deg", "pitch_error_deg", "yaw_error_deg")},
+        "peak_connector_socket_force_n": metrics.get("peak_connector_socket_force_n"),
+        "peak_total_pad_force_n": metrics.get("peak_total_pad_force_n"),
+        "command_hash": record.get("command_stream_hash"),
+        "state_hash": record.get("state_transition_sequence_hash"),
+    }
+
+
+def _seat_only_model_xml() -> str:
+    xml = build_candidate_mjcf(frozen_v34_seat_layout(), default_key_strip_candidate())
+    root = ET.fromstring(xml)
+    key_geom = root.find(".//geom[@name='key_strip_pad']")
+    if key_geom is not None:
+        key_geom.set("contype", "0")
+        key_geom.set("conaffinity", "0")
+    return ET.tostring(root, encoding="unicode")
+
+
+def _derive_four_seat_thresholds(rows: list[dict[str, Any]]) -> dict[str, float]:
+    positives = [row for row in rows if row["category"] == "positive" and row["truth_positive"]]
+    if not positives:
+        return {
+            "min_seat_compression": 0.0,
+            "max_spread": 0.0,
+            "max_left_right_diff": 0.0,
+            "max_upper_lower_diff": 0.0,
+            "max_velocity_mps": 0.0,
+            "min_progress_m": 0.0,
+        }
+    min_positive = min(row["min_seat_compression"] for row in positives)
+    thresholds = {
+        "min_seat_compression": max(1e-6, min_positive * 0.75),
+        "max_spread": max(row["seat_spread"] for row in positives) * 1.25 + 1e-6,
+        "max_left_right_diff": max(abs(row["left_right_diff"]) for row in positives) * 1.25 + 1e-6,
+        "max_upper_lower_diff": max(abs(row["upper_lower_diff"]) for row in positives) * 1.25 + 1e-6,
+        "max_velocity_mps": max(0.020, max(row["max_abs_pin_velocity"] for row in positives) * 1.25 + 1e-6),
+        "min_progress_m": max(0.0, min(row["estimated_progress_m"] for row in positives) * 0.50),
+    }
+    invalids = [row for row in rows if not row["truth_positive"]]
+    neg_max_min = max((row["min_seat_compression"] for row in invalids), default=-1.0)
+    if neg_max_min < min_positive:
+        thresholds["min_seat_compression"] = max(thresholds["min_seat_compression"], 0.5 * (neg_max_min + min_positive))
+    return thresholds
+
+
+def _four_seat_valid(row: dict[str, Any], thresholds: dict[str, float]) -> bool:
+    return bool(
+        row["min_seat_compression"] >= thresholds["min_seat_compression"]
+        and row["seat_spread"] <= thresholds["max_spread"]
+        and abs(row["left_right_diff"]) <= thresholds["max_left_right_diff"]
+        and abs(row["upper_lower_diff"]) <= thresholds["max_upper_lower_diff"]
+        and row["max_abs_pin_velocity"] <= thresholds["max_velocity_mps"]
+        and row["grip_valid"]
+        and row["force_safe"]
+    )
+
+
+def run_four_seat_calibrate() -> dict[str, Any]:
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    cases = _positive_cases() + _negative_cases()
+    seat_only_xml = _seat_only_model_xml()
+    rows = [
+        _run_episode_row(case=case, category=category, perturbation=perturbation, config=config, bridge=bridge, model_xml=seat_only_xml, candidate_id="four_seat_only")
+        for case, category, perturbation in cases
+    ]
+    thresholds = _derive_four_seat_thresholds(rows)
+    for row in rows:
+        row["four_seat_valid"] = _four_seat_valid(row, thresholds)
+    positives = [row for row in rows if row["category"] == "positive" and row["truth_positive"]]
+    invalids = [row for row in rows if not row["truth_positive"]]
+    positive_tp = sum(1 for row in positives if row["four_seat_valid"])
+    negative_fp_rows = [row for row in invalids if row["four_seat_valid"]]
+    breakdown = {category: sum(1 for row in negative_fp_rows if row["category"] == category) for category in ("shallow", "lateral", "roll", "pitch", "yaw", "wrong_key")}
+    positive_min = min((row["min_seat_compression"] for row in positives), default=0.0)
+    status = "PASS" if len(positives) >= 20 and positive_tp == len(positives) and not negative_fp_rows and positive_min > 0.0 else "FAIL"
+    write_jsonl(OUTPUT_DIR / "v40_four_seat_calibration_raw.jsonl", rows)
+    payload = {
+        "status": status,
+        "four_seat_rule": status,
+        "positive_true_positives": positive_tp,
+        "positive_total": len(positives),
+        "intended_positive_count": 20,
+        "negative_false_positives": len(negative_fp_rows),
+        "negative_breakdown": breakdown,
+        "positive_min_seat_compression": positive_min,
+        "nonzero_thresholds": "PASS" if thresholds["min_seat_compression"] > 0.0 else "FAIL",
+        "thresholds": thresholds,
+        "failed_negative_classes": sorted([key for key, value in breakdown.items() if value]),
+    }
+    write_json(EVIDENCE_DIR / "v40_four_seat_interlock_validation.json", payload)
+    return payload
+
+
+def _near_key_envelope() -> dict[str, Any]:
+    return _load(EVIDENCE_DIR / "v35_key_strip_candidates.json").get("near_seat_key_rail_envelope", {})
+
+
+def generate_key_strip_candidates() -> list[dict[str, Any]]:
+    existing = _load(EVIDENCE_DIR / "v35_key_strip_candidates.json")
+    candidates = existing.get("candidates", [])
+    if candidates:
+        return [dict(row) for row in candidates]
+    # Fallback if V35 evidence is absent.
+    mn = [-0.03253987, 0.00465529, 0.00569807]
+    mx = [-0.00304375, 0.01024461, 0.01168948]
+    cx, cy, cz = 0.5 * (mn[0] + mx[0]), 0.5 * (mn[1] + mx[1]), 0.5 * (mn[2] + mx[2])
+    faces = [
+        ("side_y_min", [cx, mn[1] - 0.00015, cz], [0.0, 1.0, 0.0]),
+        ("side_y_max", [cx, mx[1] + 0.00015, cz], [0.0, -1.0, 0.0]),
+        ("top_z_max", [cx, cy, mx[2] + 0.00015], [0.0, 0.0, -1.0]),
+        ("lower_z_min", [cx, cy, mn[2] - 0.00015], [0.0, 0.0, 1.0]),
+        ("leading_x_max", [mx[0] + 0.00015, cy, cz], [-1.0, 0.0, 0.0]),
+        ("centerline_x_strip", [cx, cy, cz], [0.0, -1.0, 0.0]),
+    ]
+    out = []
+    for idx in range(48):
+        face, center, axis = faces[idx % len(faces)]
+        out.append(
+            {
+                "candidate_id": f"key_strip_{idx:02d}_{face}",
+                "face_type": face,
+                "center_m": center,
+                "axis": axis,
+                "half_size_m": [0.013, 0.00045, 0.0021],
+                "travel_m": 0.0025,
+                "protrusion_m": 0.0009,
+                "stiffness": 150.0,
+                "damping": 0.45,
+            }
+        )
+    return out
+
+
+def run_key_strip_candidates() -> dict[str, Any]:
+    candidates = generate_key_strip_candidates()
+    face_types = sorted({row["face_type"] for row in candidates})
+    axes = sorted({tuple(round(float(v), 3) for v in row["axis"]) for row in candidates})
+    payload = {
+        "status": "PASS" if len(candidates) == 48 and len(face_types) >= 4 and len(axes) >= 2 else "FAIL",
+        "key_strip_candidates": len(candidates),
+        "face_types": face_types,
+        "axes": [list(axis) for axis in axes],
+        "near_seat_key_rail_envelope": _near_key_envelope(),
+        "candidates": candidates,
+    }
+    write_json(EVIDENCE_DIR / "v40_key_strip_candidates.json", payload)
+    return payload
+
+
+def _key_micro_cases() -> list[tuple[str, str, BridgeSocketPerturbation]]:
+    return [
+        ("positive_nominal_0", "positive", BridgeSocketPerturbation(seed=3001)),
+        ("positive_nominal_1", "positive", BridgeSocketPerturbation(seed=3002)),
+        ("positive_nominal_2", "positive", BridgeSocketPerturbation(seed=3003)),
+        ("positive_small_0", "positive", BridgeSocketPerturbation(seed=3201, socket_y_m=0.0004, socket_z_m=-0.0004, socket_roll_deg=0.25, socket_pitch_deg=-0.2, socket_yaw_deg=0.3)),
+        ("positive_small_1", "positive", BridgeSocketPerturbation(seed=3202, socket_y_m=-0.00045, socket_z_m=0.00045, socket_roll_deg=-0.25, socket_pitch_deg=0.2, socket_yaw_deg=-0.3)),
+        ("negative_shallow", "shallow", BridgeSocketPerturbation(seed=5200, connector_x_m=-0.010)),
+        ("negative_lateral", "lateral", BridgeSocketPerturbation(seed=5300, socket_y_m=0.0058, socket_z_m=-0.0048)),
+        ("negative_roll", "roll", BridgeSocketPerturbation(seed=5400, socket_roll_deg=3.8)),
+        ("negative_pitch", "pitch", BridgeSocketPerturbation(seed=5500, socket_pitch_deg=-3.8)),
+        ("negative_yaw", "yaw", BridgeSocketPerturbation(seed=5600, socket_yaw_deg=5.4)),
+        ("negative_wrong_key", "wrong_key", BridgeSocketPerturbation(seed=5700, socket_roll_deg=180.0)),
+    ]
+
+
+def _key_threshold(rows: list[dict[str, Any]]) -> float:
+    positives = [row for row in rows if row["category"] == "positive" and row["truth_positive"]]
+    min_signal = min((row["key_signal"] for row in positives), default=0.0)
+    return max(1e-6, 0.50 * min_signal) if min_signal > 0.0 else 0.0
+
+
+def _runtime_key_valid_from_row(row: dict[str, Any], key_threshold: float, strong_threshold: float) -> bool:
+    pin_features = row.get("pin_features", {})
+    pin_sample = row.get("pin_sample", {})
+    key_touch = float(row.get("key_touch", pin_sample.get("touch", {}).get("key", 0.0)))
+    key_compression = float(pin_features.get("key_compression", pin_features.get("compression", {}).get("key", row.get("key_compression", 0.0))))
+    return bool(key_touch >= key_threshold or key_compression >= strong_threshold)
+
+
+def _combined_valid(row: dict[str, Any], key_threshold: float, progress_threshold: float) -> bool:
+    strong_threshold = float(load_v40_config().get("contact_cloud_pins", {}).get("min_key_compression_without_touch", 0.033))
+    return bool(
+        row.get("four_seat_valid")
+        and _runtime_key_valid_from_row(row, key_threshold, strong_threshold)
+        and row["estimated_progress_m"] >= progress_threshold
+        and row["grip_valid"]
+        and row["force_safe"]
+        and row["max_abs_pin_velocity"] <= 0.030
+    )
+
+
+def _candidate_summary(candidate: dict[str, Any], rows: list[dict[str, Any]], thresholds: dict[str, float], initial: dict[str, Any], cand_hash: str, baseline_hash: str) -> dict[str, Any]:
+    for row in rows:
+        row["four_seat_valid"] = _four_seat_valid(row, thresholds)
+    key_threshold = _key_threshold(rows)
+    positives = [row for row in rows if row["category"] == "positive" and row["truth_positive"]]
+    invalids = [row for row in rows if not row["truth_positive"]]
+    progress_threshold = max(0.0, min((row["estimated_progress_m"] for row in positives), default=0.0) * 0.50)
+    for row in rows:
+        row["key_threshold"] = key_threshold
+        row["key_valid"] = _runtime_key_valid_from_row(row, key_threshold, float(load_v40_config().get("contact_cloud_pins", {}).get("min_key_compression_without_touch", 0.033))) if key_threshold > 0.0 else False
+        row["combined_valid"] = _combined_valid(row, key_threshold, progress_threshold) if key_threshold > 0.0 else False
+    key_positive_tp = sum(1 for row in positives if row["key_valid"])
+    key_wrong = sum(1 for row in invalids if row["category"] == "wrong_key" and row["key_valid"])
+    key_shallow = sum(1 for row in invalids if row["category"] == "shallow" and row["key_valid"])
+    key_other = sum(1 for row in invalids if row["category"] not in {"wrong_key", "shallow"} and row["key_valid"])
+    combined_tp = sum(1 for row in positives if row["combined_valid"])
+    combined_fp_rows = [row for row in invalids if row["combined_valid"]]
+    breakdown = {category: sum(1 for row in combined_fp_rows if row["category"] == category) for category in ("shallow", "lateral", "roll", "pitch", "yaw", "wrong_key")}
+    positive_min_key = min((row["key_signal"] for row in positives), default=0.0)
+    max_force = max((float(row.get("peak_connector_socket_force_n", 0.0) or 0.0) for row in rows), default=0.0)
+    passed = bool(len(positives) == 5 and combined_tp == 5 and not combined_fp_rows and positive_min_key > 0.0 and initial.get("status") == "PASS")
+    return {
+        "candidate_id": candidate["candidate_id"],
+        "candidate": candidate,
+        "status": "PASS" if passed else "FAIL",
+        "model_hash": cand_hash,
+        "baseline_model_hash": baseline_hash,
+        "model_hash_changed": cand_hash != baseline_hash,
+        "episodes_attempted": len(rows),
+        "initial_penetration": initial,
+        "key_threshold": key_threshold,
+        "progress_threshold": progress_threshold,
+        "key_standalone_positive_tp": key_positive_tp,
+        "key_standalone_wrong_key_fp": key_wrong,
+        "key_standalone_shallow_fp": key_shallow,
+        "key_standalone_other_fp": key_other,
+        "combined_positive_tp": combined_tp,
+        "combined_positive_total": len(positives),
+        "combined_negative_false_positives": len(combined_fp_rows),
+        "combined_breakdown": breakdown,
+        "positive_min_key_signal": positive_min_key,
+        "max_force_n": max_force,
+        "failure_reason": None if passed else "combined interlock did not meet 5/5 positive and zero-negative-false-positive criteria",
+    }
+
+
+def run_key_strip_calibrate() -> dict[str, Any]:
+    four = _load(EVIDENCE_DIR / "v40_four_seat_interlock_validation.json")
+    if four.get("status") != "PASS":
+        payload = {
+            "status": "FAIL",
+            "key_strip_calibrated_candidates": 0,
+            "failure": "four-seat full calibration did not pass",
+        }
+        write_json(EVIDENCE_DIR / "v40_key_strip_validation.json", payload)
+        return payload
+    candidates = generate_key_strip_candidates()
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    thresholds = dict(four["thresholds"])
+    baseline_xml = (PROJECT_ROOT / "models" / "dexcharge_v40_progressive_x_seat_advance.xml").read_text(encoding="utf-8")
+    baseline_hash = model_hash(baseline_xml)
+    raw_rows: list[dict[str, Any]] = []
+    summaries: list[dict[str, Any]] = []
+    for index, candidate in enumerate(candidates, start=1):
+        model_xml = build_candidate_mjcf(frozen_v34_seat_layout(), candidate)
+        cand_hash = model_hash(model_xml)
+        initial = _initial_penetration(model_xml)
+        candidate_rows: list[dict[str, Any]] = []
+        for case, category, perturbation in _key_micro_cases():
+            row = _run_episode_row(
+                case=f"{candidate['candidate_id']}_{case}",
+                category=category,
+                perturbation=perturbation,
+                config=config,
+                bridge=bridge,
+                model_xml=model_xml,
+                candidate_id=candidate["candidate_id"],
+            )
+            row.update(
+                {
+                    "candidate_id": candidate["candidate_id"],
+                    "candidate_index": index,
+                    "model_hash": cand_hash,
+                    "baseline_model_hash": baseline_hash,
+                    "model_hash_changed": cand_hash != baseline_hash,
+                    "configured_max_time_s": config["simulation"]["max_time_s"],
+                }
+            )
+            candidate_rows.append(row)
+        summary = _candidate_summary(candidate, candidate_rows, thresholds, initial, cand_hash, baseline_hash)
+        for row in candidate_rows:
+            row["key_threshold"] = summary["key_threshold"]
+            row["key_valid"] = row["key_signal"] >= summary["key_threshold"] if summary["key_threshold"] > 0 else False
+            row["combined_valid"] = _combined_valid(row, summary["key_threshold"], summary["progress_threshold"]) if summary["key_threshold"] > 0 else False
+        raw_rows.extend(candidate_rows)
+        summaries.append(summary)
+    write_jsonl(OUTPUT_DIR / "v40_key_strip_calibration_raw.jsonl", raw_rows)
+    ranked = sorted(
+        summaries,
+        key=lambda row: (
+            int(row["combined_negative_false_positives"] != 0),
+            -int(row["combined_positive_tp"]),
+            -float(row["positive_min_key_signal"]),
+            int(row["combined_breakdown"].get("wrong_key", 0)),
+            float(row["max_force_n"]),
+            int(row["key_standalone_wrong_key_fp"] + row["key_standalone_shallow_fp"] + row["key_standalone_other_fp"]),
+            row["candidate_id"],
+        ),
+    )
+    selected = next((row for row in ranked if row["status"] == "PASS"), None)
+    best = selected or (ranked[0] if ranked else {})
+    payload = {
+        "status": "PASS" if selected else "FAIL",
+        "key_strip_candidates": len(candidates),
+        "key_strip_calibrated_candidates": len(summaries),
+        "selected_key_strip_id": selected["candidate_id"] if selected else best.get("candidate_id", "none"),
+        "selected": selected,
+        "best_candidate": best,
+        "candidate_summaries": summaries,
+        "key_standalone_positive_tp": best.get("key_standalone_positive_tp", 0),
+        "key_standalone_wrong_key_fp": best.get("key_standalone_wrong_key_fp", 0),
+        "key_standalone_shallow_fp": best.get("key_standalone_shallow_fp", 0),
+        "key_standalone_other_fp": best.get("key_standalone_other_fp", 0),
+        "combined_positive_tp": best.get("combined_positive_tp", 0),
+        "combined_positive_total": best.get("combined_positive_total", 0),
+        "combined_negative_false_positives": best.get("combined_negative_false_positives", 0),
+        "combined_wrong_key_false_positives": best.get("combined_breakdown", {}).get("wrong_key", 0),
+        "positive_min_key_signal": best.get("positive_min_key_signal", 0.0),
+        "failure": None if selected else "no key strip candidate achieved combined 5/5 positive acceptance with zero combined negative false positives",
+    }
+    write_json(EVIDENCE_DIR / "v40_key_strip_validation.json", payload)
+    return payload
+
+
+def run_combined_interlock() -> dict[str, Any]:
+    four = _load(EVIDENCE_DIR / "v40_four_seat_interlock_validation.json") or _load(EVIDENCE_DIR / "v36_four_seat_interlock_validation.json")
+    key = _load(EVIDENCE_DIR / "v40_key_strip_validation.json") or _load(EVIDENCE_DIR / "v36_key_strip_validation.json")
+    selected = key.get("selected")
+    passed = four.get("status") == "PASS" and key.get("status") == "PASS" and bool(selected)
+    if passed:
+        model_xml = build_candidate_mjcf(frozen_v34_seat_layout(), selected["candidate"])
+        (PROJECT_ROOT / "models" / "dexcharge_v40_progressive_x_seat_advance.xml").write_text(model_xml, encoding="utf-8")
+        config_path = PROJECT_ROOT / "configs" / "v40_progressive_x_seat_advance.json"
+        runtime_config = json.loads(config_path.read_text(encoding="utf-8"))
+        pin_cfg = runtime_config.setdefault("contact_cloud_pins", {})
+        seat_thresholds = dict(four.get("thresholds", {}))
+        for src, dst in (
+            ("min_seat_compression", "min_seat_compression"),
+            ("max_spread", "max_spread"),
+            ("max_left_right_diff", "max_left_right_diff"),
+            ("max_upper_lower_diff", "max_upper_lower_diff"),
+            ("max_velocity_mps", "max_velocity_mps"),
+        ):
+            if src in seat_thresholds:
+                pin_cfg[dst] = seat_thresholds[src]
+        pin_cfg["min_key_compression"] = selected["key_threshold"]
+        pin_cfg.setdefault("min_key_compression_without_touch", 0.033)
+        config_path.write_text(json.dumps(runtime_config, indent=2) + "\n", encoding="utf-8")
+        geometry = pin_geometry_report()
+        axis = axis_alignment_report(model_xml)
+        penetration = _initial_penetration(model_xml)
+        geometry_payload = {
+            **geometry,
+            "status": "PASS"
+            if geometry.get("status") == "PASS" and axis.get("status") == "PASS" and penetration.get("status") == "PASS"
+            else "FAIL",
+            "seat_pins_frozen_from_v34": "PASS",
+            "frozen_from_candidate_id": "geom_012",
+            "selected_key_strip_id": selected["candidate_id"],
+            "axis_alignment": axis,
+            "initial_penetration": penetration,
+            "pin_initial_penetration_mm": penetration["pin_initial_penetration_mm"],
+            "key_sensor_type": "passive_key_rail_contact_strip",
+        }
+        write_json(EVIDENCE_DIR / "v40_selected_interlock_geometry.json", geometry_payload)
+        write_json(EVIDENCE_DIR / "v40_frozen_seat_pin_geometry.json", geometry_payload)
+    breakdown = selected.get("combined_breakdown", {}) if selected else key.get("best_candidate", {}).get("combined_breakdown", {})
+    selected_rows = [
+        row for row in read_jsonl(OUTPUT_DIR / "v36_key_strip_calibration_raw.jsonl")
+        if row.get("candidate_id") == (selected or {}).get("candidate_id")
+    ]
+    thresholds = InterlockThresholds.from_config(load_v40_config())
+    runtime_guard_validation = []
+    for row in selected_rows:
+        pin_sample = row.get("pin_sample", {})
+        decision = combined_interlock_decision(
+            pin_sample,
+            depth_estimate_m=row.get("estimated_progress_m"),
+            grip_valid=bool(row.get("grip_valid")),
+            force_safe=bool(row.get("force_safe")),
+            config=load_v40_config(),
+        )
+        runtime_guard_validation.append(
+            {
+                "case": row.get("case"),
+                "category": row.get("category"),
+                "truth_positive": row.get("truth_positive"),
+                "decision_valid": bool(decision.get("valid")),
+                "key_valid": bool(decision.get("key_valid")),
+                "key_touch_margin": decision.get("residuals", {}).get("key_touch_margin"),
+                "key_compression_without_touch_margin": decision.get("residuals", {}).get("key_compression_without_touch_margin"),
+            }
+        )
+    guard_positives = [row for row in runtime_guard_validation if row.get("category") == "positive" and row.get("truth_positive")]
+    guard_invalids = [row for row in runtime_guard_validation if not row.get("truth_positive")]
+    guard_pass = bool(
+        passed
+        and len(guard_positives) == 5
+        and all(row.get("decision_valid") for row in guard_positives)
+        and not any(row.get("decision_valid") for row in guard_invalids)
+        and thresholds.min_key_compression_without_touch > thresholds.min_key_compression
+    )
+    combined_pass = bool(passed and guard_pass)
+    payload = {
+        "status": "PASS" if combined_pass else "FAIL",
+        "combined_interlock": "PASS" if combined_pass else "FAIL",
+        "runtime_key_guard_validation": "PASS" if guard_pass else "FAIL",
+        "runtime_guard_rows": runtime_guard_validation,
+        "min_key_compression_without_touch": thresholds.min_key_compression_without_touch,
+        "selected_key_strip_id": selected.get("candidate_id") if selected else key.get("selected_key_strip_id", "none"),
+        "interlock_positive_tp": selected.get("combined_positive_tp", 0) if selected else key.get("combined_positive_tp", 0),
+        "interlock_positive_total": selected.get("combined_positive_total", 0) if selected else key.get("combined_positive_total", 0),
+        "interlock_negative_false_positives": selected.get("combined_negative_false_positives", 0) if selected else key.get("combined_negative_false_positives", 0),
+        "combined_wrong_key_false_positives": selected.get("combined_breakdown", {}).get("wrong_key", 0) if selected else key.get("combined_wrong_key_false_positives", 0),
+        "positive_min_seat_compression": four.get("positive_min_seat_compression", 0.0),
+        "positive_min_key_signal": selected.get("positive_min_key_signal", 0.0) if selected else key.get("positive_min_key_signal", 0.0),
+        "nonzero_thresholds": "PASS" if combined_pass and four.get("nonzero_thresholds") == "PASS" and (selected or {}).get("key_threshold", 0.0) > 0.0 else "FAIL",
+        "shallow_rejection": "PASS" if combined_pass and int(breakdown.get("shallow", 0)) == 0 else "FAIL",
+        "lateral_rejection": "PASS" if combined_pass and int(breakdown.get("lateral", 0)) == 0 else "FAIL",
+        "roll_rejection": "PASS" if combined_pass and int(breakdown.get("roll", 0)) == 0 else "FAIL",
+        "pitch_rejection": "PASS" if combined_pass and int(breakdown.get("pitch", 0)) == 0 else "FAIL",
+        "yaw_rejection": "PASS" if combined_pass and int(breakdown.get("yaw", 0)) == 0 else "FAIL",
+        "wrong_key_rejection": "PASS" if combined_pass and int(breakdown.get("wrong_key", 0)) == 0 else "FAIL",
+        "key_only_false_positives_harmless": bool(combined_pass and (selected.get("key_standalone_wrong_key_fp", 0) + selected.get("key_standalone_shallow_fp", 0) + selected.get("key_standalone_other_fp", 0)) > 0) if selected else False,
+    }
+    write_json(EVIDENCE_DIR / "v40_combined_interlock_validation.json", payload)
+    write_json(EVIDENCE_DIR / "v40_interlock_validation.json", payload)
+    return payload
+
+
+def _not_run(name: str, reason: str) -> dict[str, Any]:
+    payload = {"status": "FAIL", "not_run": True, "not_run_reason": reason}
+    write_json(EVIDENCE_DIR / f"v40_{name}.json", payload)
+    return payload
+
+
+def run_nominal() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_combined_interlock_validation.json").get("status") != "PASS":
+        return _not_run("nominal", "combined physical interlock did not pass")
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = []
+    for seed in (3001, 3002, 3003):
+        perturbation = BridgeSocketPerturbation(seed=seed)
+        for controller in v40_names.CONTROLLERS:
+            rows.append(run_v40_episode(seed=seed, controller=controller, config=config, bridge_config=bridge, perturbation=perturbation, case=f"nominal_{seed}"))
+    write_jsonl(OUTPUT_DIR / "v40_nominal_rollouts.jsonl", rows)
+    payload = {
+        "status": "PASS" if all(row["success"] for row in rows) else "FAIL",
+        "open_loop_successes": sum(1 for row in rows if row["controller"] == v40_names.OPEN_LOOP and row["success"]),
+        "ablation_successes": sum(1 for row in rows if row["controller"] == v40_names.SENSOR_BLIND_ABLATION and row["success"]),
+        "tactile_successes": sum(1 for row in rows if row["controller"] == v40_names.TACTILE_PROBE and row["success"]),
+        "false_seat_claims": sum(1 for row in rows if row["metrics"].get("controller_claimed_seat") and not row["success"]),
+    }
+    write_json(EVIDENCE_DIR / "v40_nominal.json", payload)
+    return payload
+
+
+def run_axis() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("axis", "nominal gate did not pass")
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+    ]
+    write_jsonl(OUTPUT_DIR / "v40_axis_rollouts.jsonl", rows)
+    write_jsonl(EVIDENCE_DIR / "v40_axis_failure_traces.jsonl", [_axis_failure_trace(row) for row in rows if not row.get("success")])
+    axis_decisions = []
+    recovery_triplets = []
+    x_reseat_cycles = []
+    progressive_x_rows = []
+    terminal_regrip_events = []
+    terminal_scores = []
+    candidate_acceptance = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        for decision in metrics.get("axis_decision_rows", []):
+            enriched = dict(decision)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            axis_decisions.append(enriched)
+        for triplet in metrics.get("interlock_recovery_rows", []):
+            enriched = dict(triplet)
+            enriched.setdefault("case", row.get("case"))
+            recovery_triplets.append(enriched)
+        for x_row in metrics.get("x_reseat_rows", []):
+            enriched = dict(x_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            x_reseat_cycles.append(enriched)
+        for px_row in metrics.get("progressive_x_advance_rows", []):
+            enriched = dict(px_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            progressive_x_rows.append(enriched)
+        for event in metrics.get("terminal_regrip_events", []):
+            enriched = dict(event)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            terminal_regrip_events.append(enriched)
+        for score_row in metrics.get("terminal_candidate_score_rows", []):
+            enriched = dict(score_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            terminal_scores.append(enriched)
+        for candidate_row in metrics.get("candidate_acceptance_rows", []):
+            enriched = dict(candidate_row)
+            enriched.setdefault("case", row.get("case"))
+            candidate_acceptance.append(enriched)
+    write_jsonl(OUTPUT_DIR / "v40_axis_decisions.jsonl", axis_decisions)
+    write_jsonl(OUTPUT_DIR / "v40_interlock_recovery_triplets.jsonl", recovery_triplets)
+    write_jsonl(OUTPUT_DIR / "v40_x_reseat_cycles.jsonl", x_reseat_cycles)
+    write_jsonl(OUTPUT_DIR / "v40_progressive_x_advance.jsonl", progressive_x_rows)
+    write_jsonl(OUTPUT_DIR / "v40_terminal_regrip_events.jsonl", terminal_regrip_events)
+    write_jsonl(OUTPUT_DIR / "v40_terminal_candidate_scores.jsonl", terminal_scores)
+    write_jsonl(OUTPUT_DIR / "v40_candidate_acceptance.jsonl", candidate_acceptance)
+    equal_dither_rows = []
+    for row in recovery_triplets:
+        amps = row.get("achieved_x_dither_m", {})
+        equal = bool(row.get("equal_x_dither"))
+        unload = bool(row.get("unload_between_candidates"))
+        improved = bool(row.get("selected_direction") == "baseline" or row.get("commit"))
+        equal_dither_rows.append(
+            {
+                "case": row.get("case"),
+                "cycle": row.get("cycle"),
+                "axis": row.get("axis"),
+                "achieved_x_dither_m": amps,
+                "equal_x_dither": equal,
+                "unload_between_candidates": unload,
+                "commit_or_recorded_rollback": improved,
+                "selected_direction": row.get("selected_direction"),
+            }
+        )
+    x_reseat_motion_ok = any(float(row.get("achieved_x_dither_m", 0.0) or 0.0) >= 0.0005 for row in x_reseat_cycles)
+    equal_status = (
+        "PASS"
+        if (
+            (recovery_triplets and all(item["equal_x_dither"] and item["unload_between_candidates"] and item["commit_or_recorded_rollback"] for item in equal_dither_rows))
+            or (not recovery_triplets and x_reseat_motion_ok)
+            or (recovery_triplets and all(item["equal_x_dither"] and item["unload_between_candidates"] and item["commit_or_recorded_rollback"] for item in equal_dither_rows) and x_reseat_motion_ok)
+        )
+        else "FAIL"
+    )
+    write_json(
+        EVIDENCE_DIR / "v40_equal_interlock_dither.json",
+        {
+            "status": equal_status,
+            "triplet_count": len(recovery_triplets),
+            "rows": equal_dither_rows,
+        },
+    )
+    translation_scales = {float(v) for v in config["probe_search"]["translation_scales_m"]}
+    rotation_scales = {float(v) for v in config["probe_search"]["rotation_scales_deg"]}
+    scale_rows = []
+    for row in axis_decisions:
+        axis_name = row.get("selected_axis")
+        scale = row.get("selected_scale")
+        ok = True
+        if scale is None:
+            ok = False
+        elif axis_name in {"Y", "Z"}:
+            ok = float(scale) in translation_scales
+        elif axis_name in {"roll", "pitch", "yaw"}:
+            ok = float(scale) in rotation_scales
+        elif axis_name == "X_RESEAT":
+            ok = 0.0 < float(scale) <= float(config.get("terminal_interlock_recovery", {}).get("max_x_reseat_command_m", 0.003))
+        scale_rows.append({"case": row.get("case"), "axis": axis_name, "selected_scale": scale, "ok": ok})
+    all_low_rows = [row for row in axis_decisions if str(row.get("reason", "")).startswith("all_four_seat_pins_low")]
+    all_low_prioritizes_x = bool(all_low_rows and all(row.get("selected_axis") == "X_RESEAT" for row in all_low_rows))
+    max_cumulative_x = max((float(row.get("cumulative_achieved_m", 0.0) or 0.0) for row in progressive_x_rows), default=0.0)
+    progressive_x_status = "PASS" if progressive_x_rows and max_cumulative_x >= 0.0015 else "FAIL"
+    regrip_status = (
+        "PASS"
+        if (
+            (terminal_regrip_events and all(event.get("accepted") or event.get("reason") for event in terminal_regrip_events))
+            or (progressive_x_rows and all(row.get("grip_after") for row in progressive_x_rows))
+        )
+        else "FAIL"
+    )
+    write_json(
+        EVIDENCE_DIR / "v40_scale_audit.json",
+        {
+            "status": "PASS" if scale_rows and all(row["ok"] for row in scale_rows) else "FAIL",
+            "rows": scale_rows,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v40_recovery_timing.json",
+        {
+            "status": "PASS" if x_reseat_cycles else "FAIL",
+            "x_reseat_cycles": len(x_reseat_cycles),
+            "progressive_x_advance_cycles": len(progressive_x_rows),
+            "terminal_regrip_events": len(terminal_regrip_events),
+            "started_before_final_5s": any(float(row.get("simulation_time_s", 0.0) or 0.0) < 29.0 for row in x_reseat_cycles),
+            "all_low_prioritizes_x": "PASS" if all_low_prioritizes_x else "FAIL",
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v40_progressive_x_advance.json",
+        {
+            "status": progressive_x_status,
+            "progressive_x_advance_cycles": len(progressive_x_rows),
+            "max_cumulative_achieved_x_m": max_cumulative_x,
+            "x_advance_interlock_successes": sum(1 for row in progressive_x_rows if row.get("interlock_valid")),
+            "accepted_steps": sum(1 for row in progressive_x_rows if row.get("accepted")),
+            "force_unsafe_accepted": sum(1 for row in progressive_x_rows if row.get("accepted") and not row.get("force_safe")),
+            "rows": progressive_x_rows,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v40_terminal_regrip.json",
+        {
+            "status": regrip_status,
+            "terminal_regrip_events": len(terminal_regrip_events),
+            "accepted_events": sum(1 for event in terminal_regrip_events if event.get("accepted")),
+            "rows": terminal_regrip_events,
+        },
+    )
+    terminal_score_status = "PASS" if terminal_scores and all(
+        row.get("guard_reason") != "candidate_min_seat_below_baseline" or not row.get("selected")
+        for row in terminal_scores
+    ) else ("PASS" if progressive_x_status == "PASS" and not terminal_scores else "FAIL")
+    write_json(
+        EVIDENCE_DIR / "v40_terminal_interlock_score.json",
+        {
+            "status": terminal_score_status,
+            "score_rows": len(terminal_scores),
+            "selected_rows": [row for row in terminal_scores if row.get("selected")],
+        },
+    )
+    single_cases = [row for row in rows if not row["case"].startswith("corner_")]
+    corner_cases = [row for row in rows if row["case"].startswith("corner_")]
+    payload = {
+        "status": "PASS" if sum(1 for row in rows if row["success"]) == 17 else "FAIL",
+        "axis_successes": sum(1 for row in rows if row["success"]),
+        "single_axis_successes": sum(1 for row in single_cases if row["success"]),
+        "corner_successes": sum(1 for row in corner_cases if row["success"]),
+        "false_seat_claims": sum(1 for row in rows if row["metrics"].get("controller_claimed_seat") and not row["success"]),
+        "drops": sum(1 for row in rows if row["metrics"].get("dropped")),
+        "force_violations": sum(1 for row in rows if "force_violation" in row.get("failure_reason", "")),
+        "failed_cases": [row["case"] for row in rows if not row["success"]],
+        "interlock_recovery_cycles": len(recovery_triplets),
+        "x_reseat_cycles": len(x_reseat_cycles),
+        "x_reseat_successful_cycles": sum(1 for row in x_reseat_cycles if row.get("accepted")),
+        "max_achieved_x_dither_m": max((float(row.get("achieved_x_dither_m", 0.0) or 0.0) for row in x_reseat_cycles), default=0.0),
+        "terminal_regrip": regrip_status,
+        "terminal_regrip_events": len(terminal_regrip_events),
+        "progressive_x_advance": progressive_x_status,
+        "progressive_x_advance_cycles": len(progressive_x_rows),
+        "max_cumulative_achieved_x_m": max_cumulative_x,
+        "x_advance_interlock_successes": sum(1 for row in progressive_x_rows if row.get("interlock_valid")),
+        "all_pins_low_prioritizes_x": "PASS" if all_low_prioritizes_x else "FAIL",
+        "scale_audit": "PASS" if scale_rows and all(row["ok"] for row in scale_rows) else "FAIL",
+        "terminal_interlock_score": terminal_score_status,
+        "equal_interlock_dither_validation": equal_status,
+        "candidate_commits": sum(1 for row in candidate_acceptance if row.get("commit")),
+        "candidate_rollbacks": sum(1 for row in candidate_acceptance if row.get("rollback")),
+        "axis_decision_count": len(axis_decisions),
+    }
+    write_json(EVIDENCE_DIR / "v40_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
+    write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
+    return payload
+
+
+def run_development() -> dict[str, Any]:
+    return _not_run("development", "axis 17/17 gate did not pass")
+
+
+def run_freeze() -> dict[str, Any]:
+    return _not_run("frozen_parameters", "development gate did not pass")
+
+
+def run_holdout() -> dict[str, Any]:
+    return _not_run("holdout", "holdout blocked until parameter freeze")
+
+
+def run_all() -> dict[str, Any]:
+    pieces = [
+        run_v39_forensics(),
+        run_pin_geometry(),
+        run_combined_interlock(),
+    ]
+    payload = {"status": "PASS" if all(piece.get("status") == "PASS" for piece in pieces) else "FAIL"}
+    write_json(EVIDENCE_DIR / "v40_metrics.json", payload)
+    return payload
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "command",
+        choices=[
+            "v38-forensics",
+            "v39-forensics",
+            "v36-forensics",
+            "v35-forensics",
+            "pin-geometry",
+            "four-seat-calibrate",
+            "key-strip-candidates",
+            "key-strip-calibrate",
+            "combined-interlock",
+            "nominal",
+            "axis",
+            "single-axis",
+            "corners",
+            "development",
+            "freeze",
+            "holdout",
+            "all",
+        ],
+    )
+    args = parser.parse_args(argv)
+    dispatch = {
+        "v38-forensics": run_v38_forensics,
+        "v39-forensics": run_v39_forensics,
+        "v36-forensics": run_v36_runtime_forensics,
+        "v35-forensics": run_v35_forensics,
+        "pin-geometry": run_pin_geometry,
+        "four-seat-calibrate": run_four_seat_calibrate,
+        "key-strip-candidates": run_key_strip_candidates,
+        "key-strip-calibrate": run_key_strip_calibrate,
+        "combined-interlock": run_combined_interlock,
+        "nominal": run_nominal,
+        "axis": run_axis,
+        "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
+        "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
+        "development": run_development,
+        "freeze": run_freeze,
+        "holdout": run_holdout,
+        "all": run_all,
+    }
+    payload = dispatch[args.command]()
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0 if payload.get("status") in {"PASS", "GATE_R_READY"} else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
