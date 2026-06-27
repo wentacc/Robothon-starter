@@ -303,6 +303,63 @@ def run_v39_forensics() -> dict[str, Any]:
     return payload
 
 
+def run_v40b_forensics() -> dict[str, Any]:
+    rows = read_jsonl(OUTPUT_DIR / "v40_axis_rollouts.jsonl")
+    progressive = read_jsonl(OUTPUT_DIR / "v40_progressive_x_advance.jsonl")
+    threshold = float((load_v40_config().get("contact_cloud_pins", {}) or {}).get("min_seat_compression", 0.0))
+    eps = float((load_v40_config().get("terminal_interlock_recovery", {}) or {}).get("strict_x_acceptance_eps", 0.005))
+    accepted_regressions = [
+        row for row in progressive
+        if row.get("accepted") and float(row.get("min_seat_after", 0.0) or 0.0) < float(row.get("min_seat_before", 0.0) or 0.0) - eps
+    ]
+    key_only_regressions = [
+        row for row in progressive
+        if float(row.get("key_after", 0.0) or 0.0) > float(row.get("key_before", 0.0) or 0.0) + eps
+        and float(row.get("min_seat_after", 0.0) or 0.0) < float(row.get("min_seat_before", 0.0) or 0.0) - eps
+    ]
+    failed_without_progressive = []
+    failed_probe_or_withdraw = []
+    failed_final_states = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        if row.get("success"):
+            continue
+        has_progressive = bool(metrics.get("progressive_x_advance_rows"))
+        terminal_state = metrics.get("controller_terminal_state")
+        if not has_progressive:
+            failed_without_progressive.append(row.get("case"))
+        if str(terminal_state).startswith("PROBE_") or terminal_state == "SAFE_WITHDRAW":
+            failed_probe_or_withdraw.append(row.get("case"))
+        failed_final_states.append(
+            {
+                "case": row.get("case"),
+                "terminal_state": terminal_state,
+                "final_evaluator_metrics": _short_metrics(metrics),
+                "final_pin_features": metrics.get("current_pin_features", {}),
+                "final_combined_interlock": metrics.get("current_combined_interlock_decision", {}),
+                "progressive_x_recovery": has_progressive,
+            }
+        )
+    payload = {
+        "status": "PASS" if rows and accepted_regressions else "FAIL",
+        "axis_rows": len(rows),
+        "min_seat_threshold": threshold,
+        "accepted_x_seat_regressions": len(accepted_regressions),
+        "accepted_regression_rows": accepted_regressions,
+        "key_improved_min_seat_decreased_rows": key_only_regressions,
+        "retained_center_updated_after_regression_rows": [
+            row for row in accepted_regressions
+            if row.get("retained_center_after") != row.get("retained_center_before")
+        ],
+        "failed_cases_never_entered_progressive_x": failed_without_progressive,
+        "failed_cases_ending_probe_or_safe_withdraw": failed_probe_or_withdraw,
+        "failed_final_states": failed_final_states,
+        "conclusion": "V40 accepted key-only X advances that reduced four-seat minimum compression and many old probe-loop failures never reached progressive X recovery.",
+    }
+    write_json(EVIDENCE_DIR / "v40b_v40_forensics.json", payload)
+    return payload
+
+
 def _initial_penetration(model_xml: str | None = None) -> dict[str, Any]:
     model = load_v40_model(model_xml_override=model_xml)
     data = mujoco.MjData(model)
@@ -915,6 +972,7 @@ def run_axis() -> dict[str, Any]:
     recovery_triplets = []
     x_reseat_cycles = []
     progressive_x_rows = []
+    x_rollback_events = []
     terminal_regrip_events = []
     terminal_scores = []
     candidate_acceptance = []
@@ -936,6 +994,10 @@ def run_axis() -> dict[str, Any]:
             enriched = dict(px_row)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
             progressive_x_rows.append(enriched)
+        for rollback in metrics.get("x_rollback_events", []):
+            enriched = dict(rollback)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            x_rollback_events.append(enriched)
         for event in metrics.get("terminal_regrip_events", []):
             enriched = dict(event)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
@@ -952,6 +1014,8 @@ def run_axis() -> dict[str, Any]:
     write_jsonl(OUTPUT_DIR / "v40_interlock_recovery_triplets.jsonl", recovery_triplets)
     write_jsonl(OUTPUT_DIR / "v40_x_reseat_cycles.jsonl", x_reseat_cycles)
     write_jsonl(OUTPUT_DIR / "v40_progressive_x_advance.jsonl", progressive_x_rows)
+    write_jsonl(OUTPUT_DIR / "v40b_progressive_x_advance.jsonl", progressive_x_rows)
+    write_jsonl(OUTPUT_DIR / "v40b_x_rollback_events.jsonl", x_rollback_events)
     write_jsonl(OUTPUT_DIR / "v40_terminal_regrip_events.jsonl", terminal_regrip_events)
     write_jsonl(OUTPUT_DIR / "v40_terminal_candidate_scores.jsonl", terminal_scores)
     write_jsonl(OUTPUT_DIR / "v40_candidate_acceptance.jsonl", candidate_acceptance)
@@ -1011,6 +1075,14 @@ def run_axis() -> dict[str, Any]:
     all_low_prioritizes_x = bool(all_low_rows and all(row.get("selected_axis") == "X_RESEAT" for row in all_low_rows))
     max_cumulative_x = max((float(row.get("cumulative_achieved_m", 0.0) or 0.0) for row in progressive_x_rows), default=0.0)
     progressive_x_status = "PASS" if progressive_x_rows and max_cumulative_x >= 0.0015 else "FAIL"
+    strict_eps = float(config.get("terminal_interlock_recovery", {}).get("strict_x_acceptance_eps", 0.005))
+    accepted_x_seat_regressions = sum(
+        1 for row in progressive_x_rows
+        if row.get("accepted") and (
+            row.get("accepted_x_seat_regression")
+            or float(row.get("min_seat_after", 0.0) or 0.0) < float(row.get("min_seat_before", 0.0) or 0.0) - strict_eps
+        )
+    )
     regrip_status = (
         "PASS"
         if (
@@ -1040,13 +1112,37 @@ def run_axis() -> dict[str, Any]:
     write_json(
         EVIDENCE_DIR / "v40_progressive_x_advance.json",
         {
-            "status": progressive_x_status,
+            "status": progressive_x_status if accepted_x_seat_regressions == 0 else "FAIL",
             "progressive_x_advance_cycles": len(progressive_x_rows),
             "max_cumulative_achieved_x_m": max_cumulative_x,
             "x_advance_interlock_successes": sum(1 for row in progressive_x_rows if row.get("interlock_valid")),
             "accepted_steps": sum(1 for row in progressive_x_rows if row.get("accepted")),
+            "accepted_x_seat_regressions": accepted_x_seat_regressions,
             "force_unsafe_accepted": sum(1 for row in progressive_x_rows if row.get("accepted") and not row.get("force_safe")),
             "rows": progressive_x_rows,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v40b_progressive_x_advance.json",
+        {
+            "status": progressive_x_status if accepted_x_seat_regressions == 0 else "FAIL",
+            "progressive_x_advance_cycles": len(progressive_x_rows),
+            "max_cumulative_achieved_x_m": max_cumulative_x,
+            "x_advance_interlock_successes": sum(1 for row in progressive_x_rows if row.get("interlock_valid")),
+            "accepted_steps": sum(1 for row in progressive_x_rows if row.get("accepted")),
+            "accepted_x_seat_regressions": accepted_x_seat_regressions,
+            "rows": progressive_x_rows,
+        },
+    )
+    rollback_status = "PASS" if all(event.get("status") == "PASS" for event in x_rollback_events) and (
+        x_rollback_events or not any(row.get("rollback_triggered") for row in progressive_x_rows)
+    ) else "FAIL"
+    write_json(
+        EVIDENCE_DIR / "v40b_x_rollback.json",
+        {
+            "status": rollback_status,
+            "x_rollback_events": len(x_rollback_events),
+            "events": x_rollback_events,
         },
     )
     write_json(
@@ -1072,6 +1168,30 @@ def run_axis() -> dict[str, Any]:
     )
     single_cases = [row for row in rows if not row["case"].startswith("corner_")]
     corner_cases = [row for row in rows if row["case"].startswith("corner_")]
+    progressive_cases = sorted({row.get("case") for row in progressive_x_rows if row.get("case")})
+    v40_forensics = _load(EVIDENCE_DIR / "v40b_v40_forensics.json")
+    v40_progressive_cases = set(v40_forensics.get("failed_cases_never_entered_progressive_x", []))
+    # V40 had 5 failed cases with progressive X; derive from the forensics complement when available.
+    v40_failed_count = len(v40_forensics.get("failed_final_states", []))
+    v40_without = len(v40_forensics.get("failed_cases_never_entered_progressive_x", []))
+    v40_progressive_count = max(0, v40_failed_count - v40_without) or 5
+    failed_without_recovery = []
+    for row in rows:
+        if row.get("success"):
+            continue
+        metrics = row.get("metrics", {})
+        if not metrics.get("progressive_x_advance_rows") and not metrics.get("interlock_recovery_rows"):
+            terminal = metrics.get("controller_terminal_state")
+            reason = "weak_grip_unrecoverable" if terminal == "SAFE_WITHDRAW" else "time_exhausted_before_safe_recovery" if row.get("completion_time_s", 0.0) >= 33.5 else "no_contact_or_probe_loop_exit"
+            failed_without_recovery.append({"case": row.get("case"), "terminal_state": terminal, "reason": reason})
+    recovery_coverage_payload = {
+        "status": "PASS" if len(progressive_cases) > v40_progressive_count else "FAIL",
+        "v40_failed_cases_with_progressive_x_recovery": v40_progressive_count,
+        "v40b_failed_cases_with_progressive_x_recovery": len(progressive_cases),
+        "progressive_x_recovery_cases": progressive_cases,
+        "failed_cases_without_recovery": failed_without_recovery,
+    }
+    write_json(EVIDENCE_DIR / "v40b_recovery_coverage.json", recovery_coverage_payload)
     payload = {
         "status": "PASS" if sum(1 for row in rows if row["success"]) == 17 else "FAIL",
         "axis_successes": sum(1 for row in rows if row["success"]),
@@ -1091,6 +1211,12 @@ def run_axis() -> dict[str, Any]:
         "progressive_x_advance_cycles": len(progressive_x_rows),
         "max_cumulative_achieved_x_m": max_cumulative_x,
         "x_advance_interlock_successes": sum(1 for row in progressive_x_rows if row.get("interlock_valid")),
+        "strict_x_acceptance": "PASS" if accepted_x_seat_regressions == 0 else "FAIL",
+        "accepted_x_seat_regressions": accepted_x_seat_regressions,
+        "x_rollback": rollback_status,
+        "x_rollback_events": len(x_rollback_events),
+        "recovery_coverage": recovery_coverage_payload["status"],
+        "failed_cases_without_recovery": [row["case"] for row in failed_without_recovery],
         "all_pins_low_prioritizes_x": "PASS" if all_low_prioritizes_x else "FAIL",
         "scale_audit": "PASS" if scale_rows and all(row["ok"] for row in scale_rows) else "FAIL",
         "terminal_interlock_score": terminal_score_status,
@@ -1100,8 +1226,62 @@ def run_axis() -> dict[str, Any]:
         "axis_decision_count": len(axis_decisions),
     }
     write_json(EVIDENCE_DIR / "v40_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v40b_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
     write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
+    return payload
+
+
+def run_quick5() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("quick5", "nominal gate did not pass")
+    target_names = {"y_pos", "roll_pos", "pitch_pos", "yaw_neg", "z_pos"}
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in target_names
+    ]
+    write_jsonl(OUTPUT_DIR / "v40b_quick5_rollouts.jsonl", rows)
+    progressive = []
+    rollback_events = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        for px_row in metrics.get("progressive_x_advance_rows", []):
+            enriched = dict(px_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed")})
+            progressive.append(enriched)
+        for rollback in metrics.get("x_rollback_events", []):
+            enriched = dict(rollback)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed")})
+            rollback_events.append(enriched)
+    eps = float(config.get("terminal_interlock_recovery", {}).get("strict_x_acceptance_eps", 0.005))
+    accepted_regressions = sum(
+        1 for row in progressive
+        if row.get("accepted") and (
+            row.get("accepted_x_seat_regression")
+            or float(row.get("min_seat_after", 0.0) or 0.0) < float(row.get("min_seat_before", 0.0) or 0.0) - eps
+        )
+    )
+    improves_without_key_damage = any(
+        float(row.get("min_seat_after", 0.0) or 0.0) > float(row.get("min_seat_before", 0.0) or 0.0)
+        and float(row.get("key_after", 0.0) or 0.0) >= float(row.get("key_before", 0.0) or 0.0) - eps
+        for row in progressive
+    )
+    payload = {
+        "status": "PASS" if accepted_regressions == 0 and rollback_events and improves_without_key_damage else "FAIL",
+        "quick5_successes": sum(1 for row in rows if row.get("success")),
+        "quick5_total": len(rows),
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "accepted_x_seat_regressions": accepted_regressions,
+        "rollback_events": len(rollback_events),
+        "improves_min_seat_without_key_damage": improves_without_key_damage,
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+    }
+    write_jsonl(OUTPUT_DIR / "v40b_quick5_progressive_x.jsonl", progressive)
+    write_jsonl(OUTPUT_DIR / "v40b_quick5_x_rollback_events.jsonl", rollback_events)
+    write_json(EVIDENCE_DIR / "v40b_quick5.json", payload)
     return payload
 
 
@@ -1135,6 +1315,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=[
             "v38-forensics",
             "v39-forensics",
+            "v40-forensics",
             "v36-forensics",
             "v35-forensics",
             "pin-geometry",
@@ -1144,6 +1325,7 @@ def main(argv: list[str] | None = None) -> int:
             "combined-interlock",
             "nominal",
             "axis",
+            "quick5",
             "single-axis",
             "corners",
             "development",
@@ -1156,6 +1338,7 @@ def main(argv: list[str] | None = None) -> int:
     dispatch = {
         "v38-forensics": run_v38_forensics,
         "v39-forensics": run_v39_forensics,
+        "v40-forensics": run_v40b_forensics,
         "v36-forensics": run_v36_runtime_forensics,
         "v35-forensics": run_v35_forensics,
         "pin-geometry": run_pin_geometry,
@@ -1165,6 +1348,7 @@ def main(argv: list[str] | None = None) -> int:
         "combined-interlock": run_combined_interlock,
         "nominal": run_nominal,
         "axis": run_axis,
+        "quick5": run_quick5,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

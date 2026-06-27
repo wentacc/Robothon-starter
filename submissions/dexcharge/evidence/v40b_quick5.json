@@ -1,0 +1,16 @@
+{
+  "accepted_x_seat_regressions": 0,
+  "failed_cases": [
+    "y_pos",
+    "z_pos",
+    "roll_pos",
+    "pitch_pos",
+    "yaw_neg"
+  ],
+  "false_seat_claims": 0,
+  "improves_min_seat_without_key_damage": false,
+  "quick5_successes": 0,
+  "quick5_total": 5,
+  "rollback_events": 3,
+  "status": "FAIL"
+}

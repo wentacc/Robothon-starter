@@ -533,6 +533,7 @@ def run_v40_episode(
         "interlock_recovery_rows": list(getattr(controller_obj, "interlock_recovery_rows", [])) if controller_obj is not None else [],
         "x_reseat_rows": list(getattr(controller_obj, "x_reseat_rows", [])) if controller_obj is not None else [],
         "progressive_x_advance_rows": list(getattr(controller_obj, "progressive_x_advance_rows", [])) if controller_obj is not None else [],
+        "x_rollback_events": list(getattr(controller_obj, "x_rollback_events", [])) if controller_obj is not None else [],
         "terminal_regrip_events": list(getattr(controller_obj, "terminal_regrip_events", [])) if controller_obj is not None else [],
         "terminal_candidate_score_rows": list(getattr(controller_obj, "terminal_candidate_score_rows", [])) if controller_obj is not None else [],
         "axis_decision_rows": list(getattr(controller_obj, "axis_decision_rows", [])) if controller_obj is not None else [],

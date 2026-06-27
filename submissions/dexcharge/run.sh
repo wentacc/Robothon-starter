@@ -780,6 +780,30 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v40-combined-interlock || true
     bash "$SCRIPT_DIR/run.sh" v40-validate || true
     ;;
+  v40b-forensics)
+    "$PY" -m dexcharge.v40_evaluate v40-forensics
+    ;;
+  v40b-combined-interlock)
+    "$PY" -m dexcharge.v40_evaluate combined-interlock
+    ;;
+  v40b-quick5)
+    "$PY" -m dexcharge.v40_evaluate quick5
+    ;;
+  v40b-nominal)
+    "$PY" -m dexcharge.v40_evaluate nominal
+    ;;
+  v40b-axis)
+    "$PY" -m dexcharge.v40_evaluate axis
+    ;;
+  v40b-validate)
+    "$PY" -m dexcharge.v40b_validate
+    ;;
+  v40b-all)
+    bash "$SCRIPT_DIR/run.sh" v40b-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v40b-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v40b-quick5 || true
+    bash "$SCRIPT_DIR/run.sh" v40b-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

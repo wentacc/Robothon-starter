@@ -81,6 +81,7 @@ class V40BaseController:
         self.interlock_recovery_rows: list[dict[str, Any]] = []
         self.x_reseat_rows: list[dict[str, Any]] = []
         self.progressive_x_advance_rows: list[dict[str, Any]] = []
+        self.x_rollback_events: list[dict[str, Any]] = []
         self.terminal_regrip_events: list[dict[str, Any]] = []
         self.terminal_candidate_score_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
@@ -527,7 +528,12 @@ class V40BaseController:
             "PROBE_RETURN_BASELINE_2",
             "PROBE_SELECT",
         }:
-            target, reason = self._probe_step(obs)
+            if self._probe_terminal_recovery_ready(obs, seat):
+                self._start_terminal_interlock_recovery(obs, seat)
+                target = np.array(self._terminal_interlock["unload_target"], dtype=float)
+                reason = "old_probe_loop_start_terminal_interlock_recovery"
+            else:
+                target, reason = self._probe_step(obs)
         elif self.state == "CENTER_APPLY_AND_VERIFY":
             target = contact + np.array(self._pending_candidate["proposed_center"], dtype=float)
             if self._stage_converged(obs, target, tol=0.0015):
@@ -653,6 +659,10 @@ class V40BaseController:
                 target = np.array(self._terminal_interlock["x_reseat_load_target"], dtype=float)
                 self._set_state("TERMINAL_INTERLOCK_X_RESEAT_LOAD", obs)
                 reason = "progressive_x_continue_next_increment"
+            elif action == "rollback":
+                target = np.array(self._terminal_interlock.get("x_reseat_rollback_target", obs.stage_qpos[:6]), dtype=float)
+                self._set_state("TERMINAL_INTERLOCK_X_ROLLBACK", obs)
+                reason = "progressive_x_rejected_start_physical_rollback"
             elif row.get("accepted"):
                 target = seat + self._policy_offset()
                 self._set_state("TERMINAL_INTERLOCK_VERIFY", obs)
@@ -675,6 +685,22 @@ class V40BaseController:
                     else:
                         self._set_state("TERMINAL_INTERLOCK_SELECT_AXIS", obs)
                         reason = "progressive_x_no_improvement_recompute_residual_axis"
+        elif self.state == "TERMINAL_INTERLOCK_X_ROLLBACK":
+            target = np.array(self._terminal_interlock.get("x_reseat_rollback_target", obs.stage_qpos[:6]), dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= 0.08) or obs.time_s - self._state_enter_time >= 0.45:
+                self._finish_terminal_x_rollback(obs)
+                action = self._terminal_interlock.get("x_reseat_post_rollback_action", "terminate")
+                if action == "continue":
+                    self._prepare_next_progressive_x_increment(obs)
+                    target = np.array(self._terminal_interlock["x_reseat_load_target"], dtype=float)
+                    self._set_state("TERMINAL_INTERLOCK_X_RESEAT_LOAD", obs)
+                    reason = "rollback_complete_continue_progressive_x"
+                elif action == "spatial":
+                    self._set_state("TERMINAL_INTERLOCK_SELECT_AXIS", obs)
+                    reason = "rollback_complete_recompute_spatial_residual"
+                else:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "rollback_complete_under_seated_terminate_neutral"
         elif self.state == "TERMINAL_REGRIP_SETTLE":
             target = self._terminal_regrip_target.copy() if self._terminal_regrip_target is not None else np.array(obs.stage_qpos[:6], dtype=float)
             if obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("terminal_regrip_s", 0.4)):
@@ -837,6 +863,42 @@ class V40BaseController:
             and np.max(np.abs(qvel)) <= 0.018
         )
 
+    def _probe_axis_repeat_count(self) -> int:
+        if not self.probe_triplets:
+            return 0
+        last_axis = self.probe_triplets[-1].get("axis")
+        count = 0
+        for row in reversed(self.probe_triplets):
+            if row.get("axis") != last_axis:
+                break
+            count += 1
+        return count
+
+    def _probe_terminal_recovery_ready(self, obs: V40Observation, seat: np.ndarray) -> bool:
+        if self.controller_name != v40_names.TACTILE_PROBE or not self._terminal_recovery_available():
+            return False
+        if not self._can_start_terminal_recovery_now(obs):
+            return False
+        sample = self._safe_sample(obs)
+        summary = self._terminal_pin_summary(sample)
+        near_contact = bool(
+            float(sample.get("estimated_progress_m", 0.0)) >= 0.010
+            or float(sample.get("nose_total_n", 0.0)) > 0.01
+            or float(summary.get("key_margin", -1.0)) >= 0.0
+            or max(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")) > 0.02
+        )
+        if not near_contact:
+            return False
+        max_triplets = self.max_probe_triplets if self.max_probe_triplets is not None else int(self.config["probe_search"].get("max_initial_triplets", 6))
+        near_seat_invalid = self._near_seat_target(obs, seat + self._policy_offset()) and not bool(sample.get("interlock_valid"))
+        return bool(
+            self._remaining_episode_time_s(obs) < 8.0
+            or self._probe_index >= max_triplets
+            or (self._probe_axis_repeat_count() > 2 and self._consecutive_no_improve_probes > 0)
+            or self._terminal_all_pins_low(summary)
+            or near_seat_invalid
+        )
+
     def _early_interlock_recovery_ready(self, obs: V40Observation, target: np.ndarray) -> bool:
         if self.controller_name != v40_names.TACTILE_PROBE or not self._terminal_recovery_available():
             self._near_seat_interlock_invalid_s = 0.0
@@ -879,10 +941,15 @@ class V40BaseController:
             "yaw": abs(summary["left_right_diff"]) + 0.75 * max(-summary["key_margin"], 0.0),
         }
         reason = "largest_normalized_interlock_residual"
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        min_seat_compression = min(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
+        near_seated = min_seat_compression >= float(self._terminal_recovery_config().get("x_depth_spatial_probe_fraction", 0.8)) * threshold
         if all_low:
             reason = "all_four_seat_pins_low_prioritize_x_reseat"
-        elif depth_short:
+        elif depth_short and not near_seated:
             reason = "negative_seat_depth_margin_prioritize_progressive_x_advance"
+        elif depth_short and near_seated:
+            reason = "near_threshold_depth_short_use_spatial_interlock_residual"
         elif sample.get("four_seat_valid") and not sample.get("key_valid"):
             scores["roll"] += 1.0
             scores["yaw"] += 0.75
@@ -891,7 +958,7 @@ class V40BaseController:
             scores["roll"] += 0.75
             reason = "diagonal_missing_pins_prioritize_roll"
         selected = max(scores.items(), key=lambda item: item[1])[0]
-        if all_low or depth_short:
+        if all_low or (depth_short and not near_seated):
             selected = "X_RESEAT"
         self.axis_decision_rows.append(
             {
@@ -992,13 +1059,23 @@ class V40BaseController:
         grip_valid = bool(all(sample.get("grip_valid", False) for sample in samples) and grip_after)
         min_required = float(cfg.get("min_achieved_x_reseat_m", 0.0005))
         min_improvement = float(cfg.get("progressive_x_min_improvement", 0.015))
-        key_improved = after_summary["key_margin"] > before_summary["key_margin"] + 1e-5
+        eps = float(cfg.get("strict_x_acceptance_eps", 0.005))
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        seat_regressed = min_after < min_before - eps
+        near_seated = min_before >= float(cfg.get("x_depth_spatial_probe_fraction", 0.8)) * threshold
+        key_improved = after_summary["key_margin"] >= before_summary["key_margin"] + eps
+        key_preserved = after_summary["key_margin"] >= before_summary["key_margin"] - eps
         seat_improved = min_after >= min_before + min_improvement
         interlock_valid = bool(after.get("interlock_valid"))
-        improved = bool(seat_improved or key_improved or interlock_valid)
+        deepening_improvement = bool(seat_improved and key_preserved)
+        near_threshold_preservation = bool(near_seated and not seat_regressed and key_improved)
+        improved = bool(interlock_valid or deepening_improvement or near_threshold_preservation)
         force_safe = force_peak <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
         needs_regrip = bool(achieved >= min_required and force_safe and not (grip_valid or terminal_grip_after))
         accepted = bool(achieved >= min_required and improved and force_safe and (grip_valid or terminal_grip_after))
+        if seat_regressed and not interlock_valid:
+            accepted = False
+            needs_regrip = False
         reserve = float(cfg.get("progressive_x_max_cumulative_m", cfg.get("max_x_reseat_command_m", 0.003)))
         hard_reserve = float(cfg.get("max_x_reseat_command_m", 0.003))
         if accepted and attempted_cumulative > min(reserve, hard_reserve) + 1e-9:
@@ -1030,6 +1107,7 @@ class V40BaseController:
             rec["progressive_x_no_improve_count"] = no_improve
             self._retained_center = previous_center.copy()
             stopped_reason = "needs_regrip" if needs_regrip else "no_safe_progressive_x_improvement"
+        rollback_needed = bool(not accepted and achieved >= min_required and force_safe)
         row = {
             "simulation_time_s": round(float(obs.time_s), 6),
             "case_cycle": int(rec.get("cycle", 0)),
@@ -1059,14 +1137,32 @@ class V40BaseController:
             "pending_regrip": needs_regrip,
             "force_safe": force_safe,
             "accepted": accepted,
+            "accepted_x_seat_regression": bool(accepted and seat_regressed),
             "rejected": not accepted,
             "interlock_valid": interlock_valid,
             "stopped_reason": stopped_reason,
+            "stage_x_before": float(step_start[0]) if step_start else None,
+            "stage_x_after": float(obs.stage_qpos[0]),
+            "seat_target_x": float(rec.get("seat_target", [0.0])[0]),
+            "unload_target_x": float(rec.get("x_reseat_unload_target", [0.0])[0]),
+            "load_target_x": float(rec.get("x_reseat_load_target", [0.0])[0]),
+            "retained_center_before": [float(v) for v in previous_center],
+            "retained_center_after": [float(v) for v in self._retained_center],
+            "estimated_progress_before": float(before.get("estimated_progress_m", 0.0)),
+            "estimated_progress_after": float(after.get("estimated_progress_m", 0.0)),
+            "rollback_triggered": rollback_needed,
+            "rollback_status": "pending" if rollback_needed else "not-needed",
             "reason": (
-                "progressive_x_advance_improved_pin_or_key_margin"
+                "progressive_x_advance_combined_interlock_valid"
+                if accepted and interlock_valid
+                else "progressive_x_advance_deepened_seat_preserved_key"
+                if accepted and deepening_improvement
+                else "progressive_x_advance_near_threshold_key_gain_without_seat_regression"
                 if accepted
                 else "progressive_x_needs_terminal_regrip_before_rejection"
                 if needs_regrip
+                else "progressive_x_rejected_seat_regression"
+                if seat_regressed
                 else "progressive_x_no_safe_physical_improvement"
                 if achieved >= min_required
                 else "progressive_x_achieved_motion_below_minimum"
@@ -1103,6 +1199,8 @@ class V40BaseController:
             next_action = "continue"
         elif accepted:
             next_action = "verify"
+        elif rollback_needed:
+            next_action = "rollback"
         elif (
             force_safe
             and achieved >= 0.0
@@ -1120,6 +1218,14 @@ class V40BaseController:
         else:
             next_action = "continue"
         rec["x_reseat_next_action"] = next_action
+        rec["x_reseat_post_rollback_action"] = (
+            "spatial"
+            if min_after >= float(cfg.get("x_depth_spatial_probe_fraction", 0.8)) * threshold
+            else "terminate"
+            if min_after < float(cfg.get("x_depth_terminate_fraction", 0.5)) * threshold
+            else "continue"
+        )
+        rec["x_reseat_rollback_target"] = [float(v) for v in np.array(rec.get("progressive_x_previous_safe_target", obs.stage_qpos[:6]), dtype=float)]
         rec["regrip_target"] = [float(v) for v in obs.stage_qpos[:6]]
         rec["x_reseat_row"] = row
         self.x_reseat_rows.append(row)
@@ -1136,10 +1242,48 @@ class V40BaseController:
                 "commit": accepted,
                 "rollback": not accepted,
                 "selected_direction": "positive_x" if accepted else "baseline",
-                "scores": {"before_min_seat": min_before, "after_min_seat": min_after},
+                "scores": {
+                    "before_min_seat": min_before,
+                    "after_min_seat": min_after,
+                    "before_key_margin": before_summary["key_margin"],
+                    "after_key_margin": after_summary["key_margin"],
+                },
                 "rejected_reason": None if accepted else row["reason"],
             }
         )
+
+    def _finish_terminal_x_rollback(self, obs: V40Observation) -> None:
+        rec = self._terminal_interlock
+        row = rec.get("x_reseat_row", {})
+        rollback = self._safe_sample(obs)
+        rollback_summary = self._terminal_pin_summary(rollback)
+        previous_center = np.array(rec.get("progressive_x_previous_safe_center", self._retained_center), dtype=float)
+        self._retained_center = previous_center.copy()
+        target = np.array(rec.get("x_reseat_rollback_target", obs.stage_qpos[:6]), dtype=float)
+        force_unload = float(rollback.get("force_peak_n", 0.0)) <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+        status = "PASS" if (self._stage_converged(obs, target, tol=0.0012) or force_unload) else "FAIL"
+        row["rollback_triggered"] = True
+        row["rollback_status"] = status
+        row["retained_center_after"] = [float(v) for v in self._retained_center]
+        event = {
+            "case_cycle": int(rec.get("cycle", 0)),
+            "simulation_time_s": round(float(obs.time_s), 6),
+            "before_target_qpos": rec.get("progressive_step_start_qpos") or rec.get("x_reseat_unload_qpos"),
+            "rejected_target_qpos": rec.get("x_reseat_load_target"),
+            "rollback_target_qpos": rec.get("x_reseat_rollback_target"),
+            "rollback_actual_qpos": [float(v) for v in obs.stage_qpos[:6]],
+            "min_seat_before": float(row.get("min_seat_before", 0.0) or 0.0),
+            "min_seat_after_rejected": float(row.get("min_seat_after", 0.0) or 0.0),
+            "min_seat_after_rollback": min(rollback_summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")),
+            "key_before": float(row.get("key_before", 0.0) or 0.0),
+            "key_after_rejected": float(row.get("key_after", 0.0) or 0.0),
+            "key_after_rollback": rollback_summary["key_margin"],
+            "force_unload": force_unload,
+            "retained_center_before": row.get("retained_center_before"),
+            "retained_center_after": [float(v) for v in self._retained_center],
+            "status": status,
+        }
+        self.x_rollback_events.append(event)
 
     def _prepare_next_progressive_x_increment(self, obs: V40Observation) -> None:
         rec = self._terminal_interlock

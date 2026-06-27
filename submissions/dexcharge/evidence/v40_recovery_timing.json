@@ -1,8 +1,8 @@
 {
   "all_low_prioritizes_x": "PASS",
-  "progressive_x_advance_cycles": 24,
+  "progressive_x_advance_cycles": 18,
   "started_before_final_5s": true,
   "status": "PASS",
-  "terminal_regrip_events": 0,
-  "x_reseat_cycles": 24
+  "terminal_regrip_events": 5,
+  "x_reseat_cycles": 18
 }
