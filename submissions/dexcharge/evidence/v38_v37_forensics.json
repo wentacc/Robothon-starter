@@ -1,0 +1,28 @@
+{
+  "axis_tactile": 4,
+  "combined_interlock_calibration": "PASS",
+  "conclusion": "V37 detected invalid combined interlock but did not enter terminal recovery from PHYSICAL_INTERLOCK_VERIFY timeout.",
+  "corner_tactile": 0,
+  "failed_axis_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "false_seat_claims": 0,
+  "interlock_recovery_cycles": 0,
+  "nominal_ablation": 3,
+  "nominal_open_loop": 3,
+  "nominal_tactile": 3,
+  "single_axis_tactile": 4,
+  "status": "PASS"
+}
