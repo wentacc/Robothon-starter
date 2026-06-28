@@ -1,5 +1,11 @@
 {
-  "failed_cases_without_recovery": [],
+  "failed_cases_without_recovery": [
+    {
+      "case": "yaw_neg",
+      "reason": "time_exhausted_before_safe_recovery",
+      "terminal_state": "TERMINAL_INTERLOCK_PROBE_POS"
+    }
+  ],
   "progressive_x_recovery_cases": [
     "corner_yneg_zneg",
     "corner_yneg_zpos",
@@ -10,12 +16,11 @@
     "roll_pos",
     "y_neg",
     "y_pos",
-    "yaw_neg",
     "yaw_pos",
     "z_neg",
     "z_pos"
   ],
   "status": "PASS",
   "v40_failed_cases_with_progressive_x_recovery": 5,
-  "v40b_failed_cases_with_progressive_x_recovery": 13
+  "v40b_failed_cases_with_progressive_x_recovery": 12
 }

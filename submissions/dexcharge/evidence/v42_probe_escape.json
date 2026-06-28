@@ -1,0 +1,24 @@
+{
+  "leadin_recovery_cases": [
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos",
+    "y_neg",
+    "yaw_neg",
+    "yaw_pos",
+    "z_neg",
+    "z_pos"
+  ],
+  "severe_under_depth_cases": [
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos",
+    "yaw_neg",
+    "yaw_pos",
+    "z_pos"
+  ],
+  "severe_under_depth_without_recovery": [],
+  "status": "PASS"
+}

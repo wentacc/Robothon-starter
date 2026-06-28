@@ -84,10 +84,21 @@ class V40BaseController:
         self.x_rollback_events: list[dict[str, Any]] = []
         self.terminal_regrip_events: list[dict[str, Any]] = []
         self.terminal_candidate_score_rows: list[dict[str, Any]] = []
+        self.leadin_recovery_rows: list[dict[str, Any]] = []
+        self.leadin_axis_decision_rows: list[dict[str, Any]] = []
+        self.terminal_grip_stabilization_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
         self._near_seat_interlock_invalid_s = 0.0
         self._terminal_regrip_before: dict[str, Any] | None = None
         self._terminal_regrip_target: np.ndarray | None = None
+        self._leadin_recovery_count = 0
+        self._leadin_recovery: dict[str, Any] | None = None
+        self._leadin_recovery_samples: list[dict[str, Any]] = []
+        self._leadin_progress_history: list[tuple[float, float]] = []
+        self._leadin_axis_attempts: dict[str, int] = {}
+        self._terminal_grip_stabilization_before: dict[str, Any] | None = None
+        self._terminal_grip_stabilization_target: np.ndarray | None = None
+        self._terminal_grip_stabilized_this_episode = False
         self._policy = PolicyState()
         self.policy_updates: list[dict[str, Any]] = []
 
@@ -528,7 +539,11 @@ class V40BaseController:
             "PROBE_RETURN_BASELINE_2",
             "PROBE_SELECT",
         }:
-            if self._probe_terminal_recovery_ready(obs, seat):
+            if self._probe_leadin_recovery_ready(obs) or self._shallow_leadin_jam_detected(obs):
+                self._start_leadin_recovery(obs, seat, "probe_loop_shallow_leadin_jam_escape")
+                target = np.array(self._leadin_recovery["unload_target"], dtype=float)
+                reason = "old_probe_loop_start_leadin_recovery"
+            elif self._probe_terminal_recovery_ready(obs, seat):
                 self._start_terminal_interlock_recovery(obs, seat)
                 target = np.array(self._terminal_interlock["unload_target"], dtype=float)
                 reason = "old_probe_loop_start_terminal_interlock_recovery"
@@ -554,9 +569,17 @@ class V40BaseController:
                 reason = "center_candidate_rolled_back"
         elif self.state == "AXIAL_INSERT":
             target = seat + self._policy_offset()
-            if not self._grip_ok(obs):
+            if self._near_depth_grip_stabilization_ready(obs):
+                self._start_terminal_grip_stabilization(obs, "near_depth_before_terminal_recovery")
+                target = np.array(obs.stage_qpos[:6], dtype=float)
+                reason = "near_depth_interlock_invalid_start_grip_stabilization"
+            elif not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_insert"
+            elif self._shallow_leadin_jam_detected(obs):
+                self._start_leadin_recovery(obs, seat, "axial_insert_shallow_leadin_jam")
+                target = np.array(self._leadin_recovery["unload_target"], dtype=float)
+                reason = "shallow_leadin_jam_start_recovery"
             elif self._jam_detected(obs):
                 self._start_axial_jam_backoff(obs)
                 reason = "progress_stall_load_rise"
@@ -581,6 +604,10 @@ class V40BaseController:
             if self._seat_persistence_s >= float(self.config.get("contact_cloud_pins", {}).get("persistence_s", self.config["seat_monitor"]["continuous_s"])):
                 self._set_state("SEAT_CONFIRMED", obs)
                 reason = "continuous_physical_pin_interlock"
+            elif self._near_depth_grip_stabilization_ready(obs):
+                self._start_terminal_grip_stabilization(obs, "physical_interlock_verify_before_recovery")
+                target = np.array(obs.stage_qpos[:6], dtype=float)
+                reason = "physical_interlock_invalid_start_grip_stabilization"
             elif (
                 not seat_ok
                 and obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("early_invalid_s", 0.2))
@@ -596,6 +623,45 @@ class V40BaseController:
                 else:
                     self._set_state("ATTEMPT_FINISHED", obs)
                     reason = "physical_interlock_timeout_recovery_budget_exhausted"
+        elif self.state == "LEADIN_RECOVERY_UNLOAD":
+            target = np.array(self._leadin_recovery["unload_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0015) and obs.time_s - self._state_enter_time >= 0.08) or obs.time_s - self._state_enter_time >= 0.45:
+                self._set_state("LEADIN_RECOVERY_SWEEP_PREP", obs)
+                reason = "leadin_recovery_unloaded"
+        elif self.state == "LEADIN_RECOVERY_SWEEP_PREP":
+            self._prepare_leadin_triplet(obs)
+            target = np.array(self._leadin_recovery["baseline_unload_target"], dtype=float)
+            self._set_state("LEADIN_RECOVERY_TEST_BASELINE", obs)
+            reason = "leadin_recovery_axis_selected"
+        elif self.state == "LEADIN_RECOVERY_TEST_BASELINE":
+            target, reason = self._leadin_candidate_step(obs, "baseline", "LEADIN_RECOVERY_TEST_NEG")
+        elif self.state == "LEADIN_RECOVERY_TEST_NEG":
+            target, reason = self._leadin_candidate_step(obs, "negative", "LEADIN_RECOVERY_TEST_POS")
+        elif self.state == "LEADIN_RECOVERY_TEST_POS":
+            target, reason = self._leadin_candidate_step(obs, "positive", "LEADIN_RECOVERY_SELECT")
+        elif self.state == "LEADIN_RECOVERY_SELECT":
+            self._finish_leadin_triplet(obs)
+            target = np.array(self._leadin_recovery["baseline_unload_target"], dtype=float)
+            self._set_state("LEADIN_RECOVERY_APPLY", obs)
+            reason = "leadin_recovery_candidate_selected"
+        elif self.state == "LEADIN_RECOVERY_APPLY":
+            target = self._leadin_apply_target(obs)
+            reason = "leadin_recovery_apply_candidate"
+        elif self.state == "LEADIN_RECOVERY_RETRY_INSERT":
+            target = seat + self._policy_offset()
+            self._set_state("AXIAL_INSERT", obs)
+            reason = "leadin_recovery_retry_insert"
+        elif self.state == "TERMINAL_GRIP_STABILIZE":
+            target = self._terminal_grip_stabilization_target.copy() if self._terminal_grip_stabilization_target is not None else np.array(obs.stage_qpos[:6], dtype=float)
+            if obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("terminal_regrip_s", 0.4)):
+                self._finish_terminal_grip_stabilization(obs)
+                if self._terminal_recovery_available():
+                    self._start_terminal_interlock_recovery(obs, seat)
+                    target = np.array(self._terminal_interlock["unload_target"], dtype=float)
+                    reason = "terminal_grip_stabilized_start_interlock_recovery"
+                else:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "terminal_grip_stabilized_recovery_budget_exhausted"
         elif self.state == "TERMINAL_INTERLOCK_RECOVERY_UNLOAD":
             target = np.array(self._terminal_interlock["unload_target"], dtype=float)
             if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= 0.10) or obs.time_s - self._state_enter_time >= 0.35:
@@ -778,6 +844,30 @@ class V40BaseController:
     def _terminal_recovery_config(self) -> dict[str, Any]:
         return dict(self.config.get("terminal_interlock_recovery", {}))
 
+    def _leadin_recovery_config(self) -> dict[str, Any]:
+        cfg = {
+            "enabled": True,
+            "max_cycles": 4,
+            "unload_x_m": 0.0015,
+            "x_dither_m": 0.0010,
+            "hold_s": 0.12,
+            "minimum_samples": 5,
+            "move_timeout_s": 1.2,
+            "max_progress_m": 0.018,
+            "stall_window_s": 0.18,
+            "stall_progress_m": 0.00025,
+            "minimum_progress_improvement_m": 0.00015,
+            "force_improvement_n": 0.03,
+            "nose_asymmetry_improvement": 0.04,
+            "minimum_remaining_time_s": 3.0,
+            "translation_scales_m": [0.001, 0.002, 0.0035],
+            "yaw_scales_deg": [1.0, 2.0, 4.0],
+            "roll_scales_deg": [1.0, 2.0],
+            "apply_beta": 0.8,
+        }
+        cfg.update(self.config.get("leadin_recovery", {}))
+        return cfg
+
     def _terminal_recovery_available(self) -> bool:
         cfg = self._terminal_recovery_config()
         return bool(
@@ -851,6 +941,93 @@ class V40BaseController:
         max_x_reseats = int(self._terminal_recovery_config().get("max_x_reseat_cycles", 2))
         summary = self._terminal_pin_summary(self._safe_sample(obs))
         return bool(self._terminal_all_pins_low(summary) and self._terminal_x_reseat_count < max_x_reseats)
+
+    def _leadin_recovery_available(self, obs: V40Observation) -> bool:
+        cfg = self._leadin_recovery_config()
+        return bool(
+            cfg.get("enabled", True)
+            and self.controller_name == v40_names.TACTILE_PROBE
+            and self._leadin_recovery_count < int(cfg.get("max_cycles", 4))
+            and self._remaining_episode_time_s(obs) >= float(cfg.get("minimum_remaining_time_s", 3.0))
+        )
+
+    def _leadin_progress_stalled(self, obs: V40Observation, progress: float) -> bool:
+        now = float(obs.time_s)
+        if not self._leadin_progress_history or abs(self._leadin_progress_history[-1][0] - now) > 1e-9:
+            self._leadin_progress_history.append((now, float(progress)))
+        window_s = float(self._leadin_recovery_config().get("stall_window_s", 0.18))
+        self._leadin_progress_history = [(t, p) for t, p in self._leadin_progress_history if now - t <= max(window_s, 0.02)]
+        if len(self._leadin_progress_history) < 4:
+            return False
+        values = [p for _, p in self._leadin_progress_history]
+        return bool(max(values) - min(values) <= float(self._leadin_recovery_config().get("stall_progress_m", 0.00025)))
+
+    def _shallow_leadin_jam_detected(self, obs: V40Observation) -> bool:
+        if not self._leadin_recovery_available(obs) or self._contact_stage_qpos is None:
+            return False
+        sample = self._safe_sample(obs)
+        summary = self._terminal_pin_summary(sample)
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        if progress >= float(self._leadin_recovery_config().get("max_progress_m", 0.018)):
+            return False
+        if sample.get("interlock_valid"):
+            return False
+        all_low = self._terminal_all_pins_low(summary) or max(
+            summary["upper_left"], summary["upper_right"], summary["lower_left"], summary["lower_right"]
+        ) < 0.08
+        if not all_low:
+            return False
+        seat_target = self._target_stage("bridge_nominal_seat_stage") + self._policy_offset()
+        advancing = float(seat_target[0]) > float(obs.stage_qpos[0]) + 0.0004
+        contact_load = bool(
+            float(sample.get("nose_total_n", 0.0)) > float(self.config.get("contact", {}).get("nose_noise_n", 0.003))
+            or float(sample.get("delta_force_n", 0.0)) > 0.05
+            or float(sample.get("delta_torque_nm", 0.0)) > 0.006
+            or float(sample.get("delta_compliance_yz_m", 0.0)) > 0.00004
+            or float(summary.get("key_margin", -1.0)) >= 0.0
+        )
+        return bool(advancing and contact_load and self._leadin_progress_stalled(obs, progress))
+
+    def _probe_leadin_recovery_ready(self, obs: V40Observation) -> bool:
+        if not self._leadin_recovery_available(obs) or self._contact_stage_qpos is None:
+            return False
+        sample = self._safe_sample(obs)
+        summary = self._terminal_pin_summary(sample)
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        if progress >= float(self._leadin_recovery_config().get("max_progress_m", 0.018)):
+            return False
+        if sample.get("interlock_valid"):
+            return False
+        all_low = self._terminal_all_pins_low(summary) or max(
+            summary["upper_left"], summary["upper_right"], summary["lower_left"], summary["lower_right"]
+        ) < 0.08
+        contact_load = bool(
+            float(sample.get("nose_total_n", 0.0)) > float(self.config.get("contact", {}).get("nose_noise_n", 0.003))
+            or float(sample.get("delta_force_n", 0.0)) > 0.05
+            or float(sample.get("delta_torque_nm", 0.0)) > 0.006
+            or float(sample.get("delta_compliance_yz_m", 0.0)) > 0.00004
+            or float(summary.get("key_margin", -1.0)) >= 0.0
+        )
+        return bool(all_low and contact_load)
+
+    def _near_depth_grip_stabilization_ready(self, obs: V40Observation) -> bool:
+        if self.controller_name != v40_names.TACTILE_PROBE or self._terminal_grip_stabilized_this_episode:
+            return False
+        if self._grip_ok(obs):
+            return False
+        sample = self._safe_sample(obs)
+        if sample.get("interlock_valid"):
+            return False
+        if float(sample.get("estimated_progress_m", 0.0)) < 0.028:
+            return False
+        if self._remaining_episode_time_s(obs) < 1.0:
+            return False
+        summary = self._terminal_pin_summary(sample)
+        near_or_keyed = bool(
+            max(summary["upper_left"], summary["upper_right"], summary["lower_left"], summary["lower_right"]) > 0.08
+            or float(summary.get("key_margin", -1.0)) >= -0.005
+        )
+        return bool(near_or_keyed)
 
     def _near_seat_target(self, obs: V40Observation, target: np.ndarray) -> bool:
         qpos = np.array(obs.stage_qpos[:6], dtype=float)
@@ -973,6 +1150,302 @@ class V40BaseController:
             }
         )
         return selected, reason, summary
+
+    def _leadin_axis_from_residuals(self, obs: V40Observation) -> tuple[str, float, str, dict[str, float]]:
+        sample = self._safe_sample(obs)
+        nose = sample.get("nose_touch", {})
+        residuals = {
+            "Y": abs(float(sample.get("signed_lr_touch_n", 0.0))) + 0.35 * abs(float(sample.get("delta_torque_z_nm", 0.0))) + 60.0 * abs(float(sample.get("delta_compliance_y_m", 0.0))),
+            "Z": abs(float(sample.get("signed_tb_touch_n", 0.0))) + 0.35 * abs(float(sample.get("delta_torque_y_nm", 0.0))) + 60.0 * abs(float(sample.get("delta_compliance_z_m", 0.0))),
+            "yaw": abs(float(sample.get("signed_lr_touch_n", 0.0))) + 0.25 * abs(float(sample.get("delta_torque_z_nm", 0.0))) + 0.10 * float(nose.get("key", 0.0)),
+            "roll": 0.4 * abs(float(sample.get("delta_torque_x_nm", 0.0))) + 0.25 * float(nose.get("key", 0.0)),
+        }
+        ordered = sorted(residuals.items(), key=lambda item: item[1], reverse=True)
+        axis = ordered[0][0] if ordered else "Y"
+        if axis == "roll" and residuals["roll"] < max(residuals["Y"], residuals["Z"], residuals["yaw"], 1e-9) * 1.15:
+            axis = max(("Y", "Z", "yaw"), key=lambda key: residuals[key])
+        attempts = int(self._leadin_axis_attempts.get(axis, 0))
+        cfg = self._leadin_recovery_config()
+        if axis in {"Y", "Z"}:
+            scales = [float(v) for v in cfg.get("translation_scales_m", [0.001, 0.002, 0.0035])]
+        elif axis == "yaw":
+            scales = [float(v) for v in cfg.get("yaw_scales_deg", [1.0, 2.0, 4.0])]
+        else:
+            scales = [float(v) for v in cfg.get("roll_scales_deg", [1.0, 2.0])]
+        scale = scales[min(attempts, len(scales) - 1)]
+        reason = "shallow_leadin_progress_stall_residual_priority"
+        row = {
+            "time_s": round(float(obs.time_s), 6),
+            "residual_vector": {key: round(float(value), 8) for key, value in residuals.items()},
+            "selected_axis": axis,
+            "selected_scale": scale,
+            "reason": reason,
+            "current_progress_m": float(sample.get("estimated_progress_m", 0.0)),
+            "nose_asymmetry": float(sample.get("nose_asymmetry", 0.0)),
+            "force_n": float(sample.get("delta_force_n", 0.0)),
+            "previous_correction_center": [float(v) for v in self._retained_center],
+        }
+        self.leadin_axis_decision_rows.append(row)
+        return axis, scale, reason, residuals
+
+    def _start_leadin_recovery(self, obs: V40Observation, seat: np.ndarray, source_reason: str) -> None:
+        self._leadin_recovery_count += 1
+        cfg = self._leadin_recovery_config()
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        unload = current.copy()
+        unload[0] -= float(cfg.get("unload_x_m", 0.0015))
+        sample = self._safe_sample(obs)
+        self._leadin_recovery = {
+            "cycle": self._leadin_recovery_count,
+            "start_time_s": round(float(obs.time_s), 6),
+            "source_reason": source_reason,
+            "start_sample": sample,
+            "seat_target": [float(v) for v in (seat + self._policy_offset())],
+            "unload_target": [float(v) for v in unload],
+            "baseline_unload_target": [float(v) for v in unload],
+            "retained_center_before": [float(v) for v in self._retained_center],
+            "candidates": {},
+            "x_dither_m": float(cfg.get("x_dither_m", 0.0010)),
+        }
+        self._leadin_recovery_samples = []
+        self._set_state("LEADIN_RECOVERY_UNLOAD", obs)
+
+    def _prepare_leadin_triplet(self, obs: V40Observation) -> None:
+        rec = self._leadin_recovery
+        axis, scale, reason, residuals = self._leadin_axis_from_residuals(obs)
+        self._leadin_axis_attempts[axis] = int(self._leadin_axis_attempts.get(axis, 0)) + 1
+        delta = stage_delta(axis, scale)
+        baseline = np.array(rec["baseline_unload_target"], dtype=float)
+        rec.update(
+            {
+                "axis": axis,
+                "scale": scale,
+                "axis_reason": reason,
+                "residuals": {key: float(value) for key, value in residuals.items()},
+                "delta": [float(v) for v in delta],
+                "baseline_unload_target": [float(v) for v in baseline],
+                "negative_unload_target": [float(v) for v in baseline - delta],
+                "positive_unload_target": [float(v) for v in baseline + delta],
+                "candidates": {},
+            }
+        )
+
+    def _leadin_candidate_targets(self, name: str) -> tuple[np.ndarray, np.ndarray]:
+        rec = self._leadin_recovery
+        unload = np.array(rec[f"{name}_unload_target"], dtype=float)
+        load = unload.copy()
+        load[0] += float(rec["x_dither_m"])
+        return unload, load
+
+    def _leadin_candidate_step(self, obs: V40Observation, name: str, next_state: str) -> tuple[np.ndarray, str]:
+        rec = self._leadin_recovery
+        cfg = self._leadin_recovery_config()
+        unload, load = self._leadin_candidate_targets(name)
+        candidate = rec.setdefault("candidates", {}).setdefault(name, {"samples": []})
+        phase = candidate.get("phase", "move_unload")
+        timeout_s = float(cfg.get("move_timeout_s", 1.2))
+        if phase == "move_unload":
+            if self._stage_converged(obs, unload, tol=0.0015) or obs.time_s - self._state_enter_time >= timeout_s:
+                candidate["unload_qpos_before"] = [float(v) for v in obs.stage_qpos[:6]]
+                candidate["phase"] = "move_load"
+                candidate["phase_time_s"] = float(obs.time_s)
+            return unload, f"leadin_{name}_move_unload"
+        if phase == "move_load":
+            if self._stage_converged(obs, load, tol=0.0015) or float(obs.time_s) - float(candidate.get("phase_time_s", self._state_enter_time)) >= timeout_s:
+                candidate["load_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                candidate["phase"] = "hold_load"
+                candidate["phase_time_s"] = float(obs.time_s)
+                self._leadin_recovery_samples = []
+            return load, f"leadin_{name}_move_load"
+        if phase == "hold_load":
+            self._leadin_recovery_samples.append(self._safe_sample(obs))
+            if (
+                float(obs.time_s) - float(candidate.get("phase_time_s", self._state_enter_time)) >= float(cfg.get("hold_s", 0.12))
+                and len(self._leadin_recovery_samples) >= int(cfg.get("minimum_samples", 5))
+            ):
+                candidate["samples"] = list(self._leadin_recovery_samples)
+                candidate["aggregate"] = robust_aggregate(self._leadin_recovery_samples)
+                candidate["hold_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                candidate["phase"] = "return_unload"
+                candidate["phase_time_s"] = float(obs.time_s)
+            return load, f"leadin_{name}_hold_load"
+        if self._stage_converged(obs, unload, tol=0.0015) or float(obs.time_s) - float(candidate.get("phase_time_s", self._state_enter_time)) >= timeout_s:
+            candidate["unload_qpos_after"] = [float(v) for v in obs.stage_qpos[:6]]
+            candidate["force_unloaded"] = self._safe_sample(obs)["delta_force_n"] <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+            candidate["achieved_x_dither_m"] = float(candidate.get("load_qpos", [0.0])[0]) - float(candidate.get("unload_qpos_before", [0.0])[0])
+            self._set_state(next_state, obs)
+        return unload, f"leadin_{name}_return_unload"
+
+    def leadin_recovery_score(self, aggregate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        def scalar(row: dict[str, Any], key: str, field: str = "median", default: float = 0.0) -> float:
+            value = row.get(key, default)
+            if isinstance(value, dict):
+                return float(value.get(field, value.get("median", default)))
+            return float(value)
+
+        base = baseline or {}
+        progress = scalar(aggregate, "estimated_progress_m")
+        base_progress = scalar(base, "estimated_progress_m")
+        force = scalar(aggregate, "force_peak_n", "max")
+        base_force = scalar(base, "force_peak_n", "max")
+        nose_asym = scalar(aggregate, "nose_asymmetry")
+        base_nose_asym = scalar(base, "nose_asymmetry")
+        torque = scalar(aggregate, "delta_torque_nm")
+        base_torque = scalar(base, "delta_torque_nm")
+        grip = float(aggregate.get("grip_valid_fraction", 1.0 if aggregate.get("grip_valid") else 0.0))
+        failed_unload = 1.0 if aggregate.get("_force_unloaded") is False else 0.0
+        progress_response = progress - base_progress
+        force_response = base_force - force
+        nose_response = base_nose_asym - nose_asym
+        torque_response = base_torque - torque
+        score = 900.0 * progress_response + 0.15 * force_response + 0.4 * nose_response + 0.25 * torque_response + 0.2 * grip - failed_unload
+        return {
+            "score": float(score),
+            "progress": float(progress),
+            "progress_response": float(progress_response),
+            "force": float(force),
+            "force_response": float(force_response),
+            "nose_asymmetry": float(nose_asym),
+            "nose_asymmetry_response": float(nose_response),
+            "torque": float(torque),
+            "torque_response": float(torque_response),
+            "grip_fraction": float(grip),
+            "failed_unload": float(failed_unload),
+        }
+
+    def _finish_leadin_triplet(self, obs: V40Observation) -> None:
+        rec = self._leadin_recovery
+        cfg = self._leadin_recovery_config()
+        baseline = dict(rec["candidates"].get("baseline", {}).get("aggregate", {}))
+        baseline["_force_unloaded"] = bool(rec["candidates"].get("baseline", {}).get("force_unloaded", False))
+        baseline_score = self.leadin_recovery_score(baseline, baseline)
+        scores: dict[str, dict[str, float]] = {"baseline": baseline_score}
+        eligible: dict[str, bool] = {}
+        x_amplitudes: dict[str, float] = {}
+        for name in ("baseline", "negative", "positive"):
+            cand = rec["candidates"].get(name, {})
+            aggregate = dict(cand.get("aggregate", {}))
+            aggregate["_force_unloaded"] = bool(cand.get("force_unloaded", False))
+            scores[name] = self.leadin_recovery_score(aggregate, baseline)
+            x_amplitudes[name] = float(cand.get("achieved_x_dither_m", 0.0))
+            eligible[name] = bool(
+                int(aggregate.get("sample_count", 0)) >= int(cfg.get("minimum_samples", 5))
+                and float(cand.get("achieved_x_dither_m", 0.0)) >= 0.00035
+                and cand.get("force_unloaded", False)
+                and float(aggregate.get("grip_valid_fraction", 0.0)) > 0.6
+                and float(aggregate.get("force_peak_n", {}).get("max", 999.0)) <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+            )
+        achieved_values = list(x_amplitudes.values())
+        equal_x = bool(all(name in rec["candidates"] for name in ("baseline", "negative", "positive")) and float(rec.get("x_dither_m", 0.0)) > 0.0)
+        selected = "baseline"
+        accept_reason = "no_candidate_improved_leadin_progress_or_load"
+        if equal_x:
+            choices = []
+            for name in ("negative", "positive"):
+                detail = scores[name]
+                progress_ok = detail["progress_response"] >= float(cfg.get("minimum_progress_improvement_m", 0.00015))
+                load_ok = (
+                    detail["progress_response"] >= -0.00005
+                    and (
+                        detail["force_response"] >= float(cfg.get("force_improvement_n", 0.03))
+                        or detail["nose_asymmetry_response"] >= float(cfg.get("nose_asymmetry_improvement", 0.04))
+                    )
+                )
+                if eligible.get(name) and (progress_ok or load_ok) and detail["score"] > baseline_score["score"]:
+                    choices.append(name)
+            if choices:
+                selected = max(choices, key=lambda name: scores[name]["score"])
+                accept_reason = "candidate_improved_leadin_progress" if scores[selected]["progress_response"] > 0.0 else "candidate_reduced_leadin_load"
+        old_center = np.array(self._retained_center, dtype=float)
+        proposed = old_center.copy()
+        if selected != "baseline":
+            sign = -1.0 if selected == "negative" else 1.0
+            proposed = self._clamp_center(old_center + float(cfg.get("apply_beta", 0.8)) * sign * stage_delta(str(rec["axis"]), float(rec["scale"])))
+        row = {
+            "simulation_time_s": round(float(obs.time_s), 6),
+            "cycle": int(rec.get("cycle", 0)),
+            "source_reason": rec.get("source_reason"),
+            "axis": rec.get("axis"),
+            "scale": rec.get("scale"),
+            "x_dither_m": rec.get("x_dither_m"),
+            "achieved_x_dither_m": x_amplitudes,
+            "achieved_x_dither_spread_m": max(achieved_values) - min(achieved_values) if achieved_values else 0.0,
+            "commanded_equal_x_dither": True,
+            "equal_x_dither": equal_x,
+            "unload_between_candidates": True,
+            "scores": {name: {key: round(float(value), 8) for key, value in detail.items()} for name, detail in scores.items()},
+            "candidate_eligible": eligible,
+            "selected_direction": selected,
+            "commit": selected != "baseline",
+            "rollback": selected == "baseline",
+            "retained_center_before": rec.get("retained_center_before"),
+            "retained_center_after": [float(v) for v in (proposed if selected != "baseline" else old_center)],
+            "proposed_center": [float(v) for v in proposed],
+            "reason": accept_reason,
+        }
+        rec["decision"] = row
+        rec["selected_direction"] = selected
+        rec["proposed_center"] = [float(v) for v in proposed]
+        self.leadin_recovery_rows.append(row)
+        self.candidate_acceptance_rows.append({**row, "leadin_recovery": True})
+
+    def _leadin_apply_target(self, obs: V40Observation) -> np.ndarray:
+        rec = self._leadin_recovery
+        if "decision" not in rec:
+            self._finish_leadin_triplet(obs)
+        selected = rec.get("selected_direction", "baseline")
+        target = np.array(rec.get(f"{selected}_unload_target", rec["baseline_unload_target"]), dtype=float)
+        if selected == "baseline" or self._stage_converged(obs, target, tol=0.0015) or obs.time_s - self._state_enter_time >= 0.5:
+            if selected != "baseline":
+                self._retained_center = np.array(rec["proposed_center"], dtype=float)
+                self._last_correction_tick = self._control_tick
+            self._set_state("LEADIN_RECOVERY_RETRY_INSERT", obs)
+        return target
+
+    def _start_terminal_grip_stabilization(self, obs: V40Observation, source_reason: str) -> None:
+        self._terminal_grip_stabilized_this_episode = True
+        self._terminal_grip_stabilization_before = self._safe_sample(obs)
+        self._terminal_grip_stabilization_target = np.array(obs.stage_qpos[:6], dtype=float)
+        self._terminal_grip_stabilization_source_reason = source_reason
+        self._set_state("TERMINAL_GRIP_STABILIZE", obs)
+
+    def _finish_terminal_grip_stabilization(self, obs: V40Observation) -> None:
+        before = self._terminal_grip_stabilization_before or {}
+        after = self._safe_sample(obs)
+        thresholds = self.bridge_config["controller"]["evaluator_touch_activation_n"]
+        before_touch = before.get("fingertip_touch", {}) if isinstance(before.get("fingertip_touch"), dict) else {}
+        non_thumb_before = sum(1 for digit, value in before_touch.items() if digit != "thumb" and float(value) >= float(thresholds[digit])) if before_touch else 0
+        non_thumb_after = sum(1 for digit, value in obs.fingertip_touch.items() if digit != "thumb" and float(value) >= float(thresholds[digit]))
+        thumb_before = float(before_touch.get("thumb", 0.0)) >= float(thresholds["thumb"]) if before_touch else False
+        thumb_after = float(obs.fingertip_touch.get("thumb", 0.0)) >= float(thresholds["thumb"])
+        force_safe = bool(after.get("delta_force_n", 999.0) <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0)))
+        accepted = bool(self._terminal_regrip_ok(obs) and force_safe)
+        self.terminal_grip_stabilization_rows.append(
+            {
+                "time_s": round(float(obs.time_s), 6),
+                "source_reason": getattr(self, "_terminal_grip_stabilization_source_reason", "near_depth_interlock_invalid"),
+                "active_fingers_before": int(non_thumb_before),
+                "active_fingers_after": int(non_thumb_after),
+                "thumb_touch_before": bool(thumb_before),
+                "thumb_touch_after": bool(thumb_after),
+                "fingertip_touch_before": before_touch,
+                "fingertip_touch_after": {key: float(value) for key, value in obs.fingertip_touch.items()},
+                "pin_key_before": {
+                    "pin": before.get("seat_pin_compression", {}),
+                    "key_margin": before.get("key_interlock_margin"),
+                },
+                "pin_key_after": {
+                    "pin": after.get("seat_pin_compression", {}),
+                    "key_margin": after.get("key_interlock_margin"),
+                },
+                "force_n": float(after.get("delta_force_n", 0.0)),
+                "accepted": accepted,
+                "rejected": not accepted,
+                "reason": "terminal_grip_stabilized" if accepted else "terminal_grip_stabilization_failed",
+            }
+        )
+        self._terminal_grip_stabilization_before = None
+        self._terminal_grip_stabilization_target = None
 
     def _start_terminal_interlock_recovery(self, obs: V40Observation, seat: np.ndarray) -> None:
         cfg = self._terminal_recovery_config()

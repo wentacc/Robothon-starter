@@ -1,0 +1,193 @@
+{
+  "cases": {
+    "corner_yneg_zneg": {
+      "final_depth_m": 0.00630147,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "corner_yneg_zpos": {
+      "final_depth_m": 0.00601574,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "corner_ypos_zneg": {
+      "final_depth_m": 0.00999915,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "corner_ypos_zpos": {
+      "final_depth_m": 0.01048753,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs top/bottom lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs top/bottom lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "pitch_neg": {
+      "final_depth_m": 0.03072417,
+      "final_min_seat_compression": 0.09744094933841083,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "GRIP_SLIP",
+      "v41_secondary_class": "STAGE_MOVES_CONNECTOR_DOES_NOT"
+    },
+    "pitch_pos": {
+      "final_depth_m": 0.03008489,
+      "final_min_seat_compression": 0.04434072367863673,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "GRIP_SLIP",
+      "v41_secondary_class": "STAGE_MOVES_CONNECTOR_DOES_NOT"
+    },
+    "roll_pos": {
+      "final_depth_m": 0.03012287,
+      "final_min_seat_compression": 0.047274139224273024,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "GRIP_SLIP",
+      "v41_secondary_class": "STAGE_MOVES_CONNECTOR_DOES_NOT"
+    },
+    "y_neg": {
+      "final_depth_m": 0.00325641,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "SOCKET_LEADIN_JAM",
+      "v41_secondary_class": "INSUFFICIENT_X_ADVANCE"
+    },
+    "y_pos": {
+      "final_depth_m": 0.03035607,
+      "final_min_seat_compression": 0.057137384581904926,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "GRIP_SLIP",
+      "v41_secondary_class": "STAGE_MOVES_CONNECTOR_DOES_NOT"
+    },
+    "yaw_neg": {
+      "final_depth_m": 0.0105499,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "yaw_pos": {
+      "final_depth_m": 0.00836596,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    },
+    "z_neg": {
+      "final_depth_m": 0.01309811,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "SOCKET_LEADIN_JAM",
+      "v41_secondary_class": "INSUFFICIENT_X_ADVANCE"
+    },
+    "z_pos": {
+      "final_depth_m": 0.00769898,
+      "final_min_seat_compression": 0.0,
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "v41_max_depth_m": null,
+      "v41_primary_class": "INSUFFICIENT_X_ADVANCE",
+      "v41_secondary_class": "OTHER"
+    }
+  },
+  "failed_case_groups": {
+    "leadin_jam": [
+      "y_neg",
+      "z_neg"
+    ],
+    "near_depth_grip_slip": [
+      "y_pos",
+      "roll_pos",
+      "pitch_neg",
+      "pitch_pos"
+    ],
+    "other": [],
+    "severe_under_depth": [
+      "z_pos",
+      "yaw_neg",
+      "yaw_pos",
+      "corner_yneg_zneg",
+      "corner_yneg_zpos",
+      "corner_ypos_zneg",
+      "corner_ypos_zpos"
+    ]
+  },
+  "hardware_changes": false,
+  "interlock_threshold_changes": false,
+  "status": "PASS",
+  "v40b_axis": {
+    "axis_tactile": "4/17",
+    "drops": 0,
+    "failed_cases": [
+      "y_neg",
+      "y_pos",
+      "z_neg",
+      "z_pos",
+      "roll_pos",
+      "pitch_neg",
+      "pitch_pos",
+      "yaw_neg",
+      "yaw_pos",
+      "corner_yneg_zneg",
+      "corner_yneg_zpos",
+      "corner_ypos_zneg",
+      "corner_ypos_zpos"
+    ],
+    "false_seat_claims": 0,
+    "force_violations": 0
+  },
+  "v40b_nominal": {
+    "ablation": "3/3",
+    "false_seat_claims": 0,
+    "open_loop": "3/3",
+    "tactile": "3/3"
+  },
+  "v41_diagnostic_basis": {
+    "dominant_failure_class": "INSUFFICIENT_X_ADVANCE",
+    "failure_class_counts": {
+      "ANTI_ROTATION_RIB_JAM": 0,
+      "COMPLIANCE_ABSORPTION": 0,
+      "GRIP_SLIP": 4,
+      "INSUFFICIENT_X_ADVANCE": 7,
+      "KEY_STRIP_OR_PIN_OBSTRUCTION": 0,
+      "NO_STAGE_ADVANCE": 0,
+      "ORIENTATION_MISALIGNMENT_AT_SEAT_PLANE": 0,
+      "OTHER": 0,
+      "SEAT_PIN_PLANE_MISSED_LATERAL": 0,
+      "SEAT_PIN_PLANE_MISSED_VERTICAL": 0,
+      "SOCKET_LEADIN_JAM": 2,
+      "SOCKET_WALL_JAM": 0,
+      "STAGE_MOVES_CONNECTOR_DOES_NOT": 0,
+      "SUCCESS_BUT_RUNTIME_INTERLOCK_TOO_STRICT": 0
+    },
+    "recommended_next_fix": "REPAIR_APPROACH_SEARCH"
+  }
+}

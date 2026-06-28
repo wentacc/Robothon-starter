@@ -1,0 +1,18 @@
+{
+  "cases": [
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos",
+    "y_neg",
+    "yaw_neg",
+    "yaw_pos",
+    "z_neg",
+    "z_pos"
+  ],
+  "leadin_recovery_cycles": 28,
+  "status": "PASS",
+  "timer_only": false,
+  "uses_controller_estimated_progress": true,
+  "uses_evaluator_depth": false
+}

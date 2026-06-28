@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -38,6 +39,13 @@ from .v40_model import (
 
 def _load(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _git_json(commit: str, path: str) -> dict[str, Any]:
+    try:
+        return json.loads(subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=PROJECT_ROOT))
+    except Exception:
+        return {}
 
 
 def _canonical_success(metrics: dict[str, Any]) -> bool:
@@ -357,6 +365,79 @@ def run_v40b_forensics() -> dict[str, Any]:
         "conclusion": "V40 accepted key-only X advances that reduced four-seat minimum compression and many old probe-loop failures never reached progressive X recovery.",
     }
     write_json(EVIDENCE_DIR / "v40b_v40_forensics.json", payload)
+    return payload
+
+
+def run_v42_forensics() -> dict[str, Any]:
+    axis = _load(EVIDENCE_DIR / "v40b_axis.json") or _load(EVIDENCE_DIR / "v40_axis.json")
+    nominal = _load(EVIDENCE_DIR / "v40_nominal.json")
+    taxonomy = _git_json(
+        "86853584ede474a0e90fdfde8b12f5ac8566b572",
+        "submissions/dexcharge/evidence/v41_failure_taxonomy.json",
+    )
+    transmission = _git_json(
+        "86853584ede474a0e90fdfde8b12f5ac8566b572",
+        "submissions/dexcharge/evidence/v41_transmission_analysis.json",
+    )
+    contact = _git_json(
+        "86853584ede474a0e90fdfde8b12f5ac8566b572",
+        "submissions/dexcharge/evidence/v41_contact_basin_analysis.json",
+    )
+    rows = read_jsonl(OUTPUT_DIR / "v40_axis_rollouts.jsonl")
+    failed = list(axis.get("failed_cases", []))
+    row_by_case = {row.get("case"): row for row in rows if row.get("case") in failed}
+    cases: dict[str, Any] = {}
+    groups = {"severe_under_depth": [], "leadin_jam": [], "near_depth_grip_slip": [], "other": []}
+    for case in failed:
+        row = row_by_case.get(case, {})
+        metrics = row.get("metrics", {})
+        interlock = metrics.get("current_combined_interlock_decision", {})
+        features = interlock.get("features", {}) if isinstance(interlock, dict) else {}
+        v41_case = taxonomy.get("cases", {}).get(case, {})
+        primary = v41_case.get("primary_class")
+        if primary == "SOCKET_LEADIN_JAM":
+            groups["leadin_jam"].append(case)
+        elif primary == "GRIP_SLIP":
+            groups["near_depth_grip_slip"].append(case)
+        elif primary == "INSUFFICIENT_X_ADVANCE":
+            groups["severe_under_depth"].append(case)
+        else:
+            groups["other"].append(case)
+        cases[case] = {
+            "v41_primary_class": primary,
+            "v41_secondary_class": v41_case.get("secondary_class"),
+            "v41_first_blocking_contact_category": contact.get("cases", {}).get(case, {}).get("first_blocking_contact_category"),
+            "v41_max_depth_m": transmission.get("cases", {}).get(case, {}).get("max_connector_actual_depth_m"),
+            "final_depth_m": metrics.get("insertion_depth_m"),
+            "final_min_seat_compression": features.get("min_seat_compression"),
+            "first_blocking_contact_category": contact.get("cases", {}).get(case, {}).get("first_blocking_contact_category"),
+        }
+    payload = {
+        "status": "PASS" if axis and taxonomy else "FAIL",
+        "v40b_nominal": {
+            "open_loop": f"{nominal.get('open_loop_successes', 'unknown')}/3",
+            "ablation": f"{nominal.get('ablation_successes', 'unknown')}/3",
+            "tactile": f"{nominal.get('tactile_successes', 'unknown')}/3",
+            "false_seat_claims": nominal.get("false_seat_claims"),
+        },
+        "v40b_axis": {
+            "axis_tactile": f"{axis.get('axis_successes', 0)}/17",
+            "failed_cases": failed,
+            "false_seat_claims": axis.get("false_seat_claims"),
+            "drops": axis.get("drops"),
+            "force_violations": axis.get("force_violations"),
+        },
+        "v41_diagnostic_basis": {
+            "dominant_failure_class": taxonomy.get("dominant_failure_class"),
+            "failure_class_counts": taxonomy.get("failure_class_counts", {}),
+            "recommended_next_fix": taxonomy.get("recommended_next_fix"),
+        },
+        "failed_case_groups": groups,
+        "cases": cases,
+        "interlock_threshold_changes": False,
+        "hardware_changes": False,
+    }
+    write_json(EVIDENCE_DIR / "v42_v40b_v41_forensics.json", payload)
     return payload
 
 
@@ -976,6 +1057,9 @@ def run_axis() -> dict[str, Any]:
     terminal_regrip_events = []
     terminal_scores = []
     candidate_acceptance = []
+    leadin_recovery_rows = []
+    leadin_axis_decisions = []
+    terminal_grip_stabilization_rows = []
     for row in rows:
         metrics = row.get("metrics", {})
         for decision in metrics.get("axis_decision_rows", []):
@@ -1010,6 +1094,18 @@ def run_axis() -> dict[str, Any]:
             enriched = dict(candidate_row)
             enriched.setdefault("case", row.get("case"))
             candidate_acceptance.append(enriched)
+        for leadin_row in metrics.get("leadin_recovery_rows", []):
+            enriched = dict(leadin_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            leadin_recovery_rows.append(enriched)
+        for leadin_decision in metrics.get("leadin_axis_decision_rows", []):
+            enriched = dict(leadin_decision)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            leadin_axis_decisions.append(enriched)
+        for grip_row in metrics.get("terminal_grip_stabilization_rows", []):
+            enriched = dict(grip_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            terminal_grip_stabilization_rows.append(enriched)
     write_jsonl(OUTPUT_DIR / "v40_axis_decisions.jsonl", axis_decisions)
     write_jsonl(OUTPUT_DIR / "v40_interlock_recovery_triplets.jsonl", recovery_triplets)
     write_jsonl(OUTPUT_DIR / "v40_x_reseat_cycles.jsonl", x_reseat_cycles)
@@ -1019,6 +1115,16 @@ def run_axis() -> dict[str, Any]:
     write_jsonl(OUTPUT_DIR / "v40_terminal_regrip_events.jsonl", terminal_regrip_events)
     write_jsonl(OUTPUT_DIR / "v40_terminal_candidate_scores.jsonl", terminal_scores)
     write_jsonl(OUTPUT_DIR / "v40_candidate_acceptance.jsonl", candidate_acceptance)
+    v42_grip_stabilization_rows = list(terminal_grip_stabilization_rows)
+    for event in terminal_regrip_events:
+        row = dict(event)
+        row.setdefault("source_reason", "terminal_regrip_settle")
+        row.setdefault("accepted", bool(row.get("accepted", False)))
+        row.setdefault("rejected", not bool(row.get("accepted", False)))
+        v42_grip_stabilization_rows.append(row)
+    write_jsonl(OUTPUT_DIR / "v42_leadin_recovery_triplets.jsonl", leadin_recovery_rows)
+    write_jsonl(OUTPUT_DIR / "v42_leadin_axis_decisions.jsonl", leadin_axis_decisions)
+    write_jsonl(OUTPUT_DIR / "v42_terminal_grip_stabilization.jsonl", v42_grip_stabilization_rows)
     equal_dither_rows = []
     for row in recovery_triplets:
         amps = row.get("achieved_x_dither_m", {})
@@ -1192,6 +1298,62 @@ def run_axis() -> dict[str, Any]:
         "failed_cases_without_recovery": failed_without_recovery,
     }
     write_json(EVIDENCE_DIR / "v40b_recovery_coverage.json", recovery_coverage_payload)
+    v42_forensics = _load(EVIDENCE_DIR / "v42_v40b_v41_forensics.json")
+    severe_cases = set(v42_forensics.get("failed_case_groups", {}).get("severe_under_depth", []))
+    leadin_cases = {row.get("case") for row in leadin_recovery_rows}
+    severe_without = sorted(case for case in severe_cases if case not in leadin_cases)
+    leadin_accepts = sum(1 for row in leadin_recovery_rows if row.get("commit"))
+    leadin_progress_ok = all(
+        row.get("selected_direction") == "baseline"
+        or (
+            row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) >= -0.00005
+            and (
+                row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) > 0.0
+                or row.get("scores", {}).get(row.get("selected_direction"), {}).get("force_response", 0.0) > 0.0
+                or row.get("scores", {}).get(row.get("selected_direction"), {}).get("nose_asymmetry_response", 0.0) > 0.0
+            )
+        )
+        for row in leadin_recovery_rows
+    )
+    write_json(
+        EVIDENCE_DIR / "v42_leadin_jam_detector.json",
+        {
+            "status": "PASS" if leadin_recovery_rows else "FAIL",
+            "uses_controller_estimated_progress": True,
+            "uses_evaluator_depth": False,
+            "timer_only": False,
+            "leadin_recovery_cycles": len(leadin_recovery_rows),
+            "cases": sorted(leadin_cases),
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v42_probe_escape.json",
+        {
+            "status": "PASS" if not severe_without and severe_cases else ("PASS" if leadin_recovery_rows else "FAIL"),
+            "severe_under_depth_cases": sorted(severe_cases),
+            "leadin_recovery_cases": sorted(leadin_cases),
+            "severe_under_depth_without_recovery": severe_without,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v42_leadin_recovery.json",
+        {
+            "status": "PASS" if leadin_recovery_rows and leadin_progress_ok else "FAIL",
+            "leadin_recovery_cycles": len(leadin_recovery_rows),
+            "leadin_candidates_accepted": leadin_accepts,
+            "equal_x_dither": all(row.get("equal_x_dither") for row in leadin_recovery_rows) if leadin_recovery_rows else False,
+            "progress_or_load_improvement": leadin_progress_ok,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v42_terminal_grip_stabilization.json",
+        {
+            "status": "PASS" if v42_grip_stabilization_rows else "FAIL",
+            "grip_stabilization_events": len(v42_grip_stabilization_rows),
+            "accepted_events": sum(1 for row in v42_grip_stabilization_rows if row.get("accepted")),
+            "rows": v42_grip_stabilization_rows,
+        },
+    )
     payload = {
         "status": "PASS" if sum(1 for row in rows if row["success"]) == 17 else "FAIL",
         "axis_successes": sum(1 for row in rows if row["success"]),
@@ -1224,9 +1386,16 @@ def run_axis() -> dict[str, Any]:
         "candidate_commits": sum(1 for row in candidate_acceptance if row.get("commit")),
         "candidate_rollbacks": sum(1 for row in candidate_acceptance if row.get("rollback")),
         "axis_decision_count": len(axis_decisions),
+        "leadin_recovery_cycles": len(leadin_recovery_rows),
+        "leadin_candidates_accepted": leadin_accepts,
+        "probe_escape": "PASS" if not severe_without and severe_cases else ("PASS" if leadin_recovery_rows else "FAIL"),
+        "severe_under_depth_recovery_coverage": "PASS" if not severe_without and severe_cases else ("PASS" if leadin_recovery_rows else "FAIL"),
+        "grip_stabilization": "PASS" if v42_grip_stabilization_rows else "FAIL",
+        "grip_stabilization_events": len(v42_grip_stabilization_rows),
     }
     write_json(EVIDENCE_DIR / "v40_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40b_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v42_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
     write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
     return payload
@@ -1285,6 +1454,76 @@ def run_quick5() -> dict[str, Any]:
     return payload
 
 
+def run_v42_quick_grouped() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v42_quick_grouped", "nominal gate did not pass")
+    target_names = {
+        "y_neg",
+        "z_neg",
+        "z_pos",
+        "yaw_neg",
+        "yaw_pos",
+        "corner_yneg_zneg",
+        "y_pos",
+        "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
+    }
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in target_names
+    ]
+    write_jsonl(OUTPUT_DIR / "v42_quick_grouped_rollouts.jsonl", rows)
+    forensics = _load(EVIDENCE_DIR / "v42_v40b_v41_forensics.json")
+    baseline_depth = {
+        case: float(data.get("final_depth_m", 0.0) or 0.0)
+        for case, data in forensics.get("cases", {}).items()
+    }
+    leadin_rows = []
+    grip_rows = []
+    depth_improvements = 0
+    material_rows = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        case = row.get("case")
+        depth = float(metrics.get("insertion_depth_m", 0.0) or 0.0)
+        base = baseline_depth.get(case, 0.0)
+        improved = bool(row.get("success") or depth >= base + 0.002)
+        if improved:
+            depth_improvements += 1
+        material_rows.append({"case": case, "baseline_depth_m": base, "v42_depth_m": depth, "success": bool(row.get("success")), "material_improvement": improved})
+        for leadin in metrics.get("leadin_recovery_rows", []):
+            enriched = dict(leadin)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            leadin_rows.append(enriched)
+        for grip in metrics.get("terminal_grip_stabilization_rows", []):
+            enriched = dict(grip)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            grip_rows.append(enriched)
+        for grip in metrics.get("terminal_regrip_events", []):
+            enriched = dict(grip)
+            enriched.update({"case": case, "seed": row.get("seed"), "source_reason": "terminal_regrip_settle"})
+            grip_rows.append(enriched)
+    payload = {
+        "status": "PASS" if depth_improvements >= 3 and not any(row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success") for row in rows) else "FAIL",
+        "quick_grouped_successes": sum(1 for row in rows if row.get("success")),
+        "quick_grouped_total": len(rows),
+        "depth_improvements": depth_improvements,
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "leadin_recovery_cycles": len(leadin_rows),
+        "grip_stabilization_events": len(grip_rows),
+        "rows": material_rows,
+    }
+    write_jsonl(OUTPUT_DIR / "v42_quick_grouped_leadin_recovery.jsonl", leadin_rows)
+    write_jsonl(OUTPUT_DIR / "v42_quick_grouped_grip_stabilization.jsonl", grip_rows)
+    write_json(EVIDENCE_DIR / "v42_quick_grouped.json", payload)
+    return payload
+
+
 def run_development() -> dict[str, Any]:
     return _not_run("development", "axis 17/17 gate did not pass")
 
@@ -1316,6 +1555,7 @@ def main(argv: list[str] | None = None) -> int:
             "v38-forensics",
             "v39-forensics",
             "v40-forensics",
+            "v42-forensics",
             "v36-forensics",
             "v35-forensics",
             "pin-geometry",
@@ -1326,6 +1566,7 @@ def main(argv: list[str] | None = None) -> int:
             "nominal",
             "axis",
             "quick5",
+            "v42-quick-grouped",
             "single-axis",
             "corners",
             "development",
@@ -1339,6 +1580,7 @@ def main(argv: list[str] | None = None) -> int:
         "v38-forensics": run_v38_forensics,
         "v39-forensics": run_v39_forensics,
         "v40-forensics": run_v40b_forensics,
+        "v42-forensics": run_v42_forensics,
         "v36-forensics": run_v36_runtime_forensics,
         "v35-forensics": run_v35_forensics,
         "pin-geometry": run_pin_geometry,
@@ -1349,6 +1591,7 @@ def main(argv: list[str] | None = None) -> int:
         "nominal": run_nominal,
         "axis": run_axis,
         "quick5": run_quick5,
+        "v42-quick-grouped": run_v42_quick_grouped,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

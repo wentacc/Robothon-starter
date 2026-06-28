@@ -14,14 +14,16 @@
     "limitations_disclosed": true,
     "model_compiles": true,
     "no_git_history_dependency": true,
-    "public_noise_scan": true,
+    "public_noise_scan": false,
     "registration_valid": true,
     "video_decodes": true,
     "video_source_linkage": true,
     "zero_drops_and_force_violations": true
   },
   "core_behavior_hashes": "PASS",
-  "failure": null,
+  "failure": [
+    "public_noise_scan"
+  ],
   "limitations_disclosed": true,
   "metrics_document_consistency": {
     "checks": {
@@ -40,13 +42,18 @@
     "status": "PASS"
   },
   "public_noise_scan": {
-    "issue_count": 0,
-    "issues": [],
+    "issue_count": 1,
+    "issues": [
+      {
+        "file": "run.sh",
+        "reason": "local volume path"
+      }
+    ],
     "registration_mode": "registered",
-    "status": "PASS"
+    "status": "FAIL"
   },
   "registration_mode": "registered",
-  "release_state": "FIRST_SCORE_READY_REGISTERED",
+  "release_state": "NOT_READY",
   "uuid_match": "PASS",
   "video": {
     "actual_mujoco_fraction_ok": true,
