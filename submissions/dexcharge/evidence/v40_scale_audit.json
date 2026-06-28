@@ -7,12 +7,6 @@
       "selected_scale": 0.0005
     },
     {
-      "axis": "X_RESEAT",
-      "case": "y_neg",
-      "ok": true,
-      "selected_scale": 0.0006
-    },
-    {
       "axis": "Y",
       "case": "y_pos",
       "ok": true,
@@ -25,28 +19,10 @@
       "selected_scale": 0.0006
     },
     {
-      "axis": "X_RESEAT",
-      "case": "z_neg",
-      "ok": true,
-      "selected_scale": 0.0006
-    },
-    {
-      "axis": "X_RESEAT",
-      "case": "z_neg",
-      "ok": true,
-      "selected_scale": 0.0006
-    },
-    {
       "axis": "Z",
       "case": "z_pos",
       "ok": true,
       "selected_scale": 0.0005
-    },
-    {
-      "axis": "X_RESEAT",
-      "case": "z_pos",
-      "ok": true,
-      "selected_scale": 0.0006
     },
     {
       "axis": "yaw",
@@ -92,27 +68,9 @@
     },
     {
       "axis": "Y",
-      "case": "yaw_neg",
-      "ok": true,
-      "selected_scale": 0.0005
-    },
-    {
-      "axis": "Y",
       "case": "yaw_pos",
       "ok": true,
       "selected_scale": 0.0005
-    },
-    {
-      "axis": "Y",
-      "case": "yaw_pos",
-      "ok": true,
-      "selected_scale": 0.0005
-    },
-    {
-      "axis": "X_RESEAT",
-      "case": "yaw_pos",
-      "ok": true,
-      "selected_scale": 0.0006
     },
     {
       "axis": "Y",
@@ -143,12 +101,6 @@
       "case": "corner_yneg_zpos",
       "ok": true,
       "selected_scale": 0.0005
-    },
-    {
-      "axis": "X_RESEAT",
-      "case": "corner_yneg_zpos",
-      "ok": true,
-      "selected_scale": 0.0006
     },
     {
       "axis": "Z",
@@ -173,12 +125,6 @@
       "case": "corner_ypos_zpos",
       "ok": true,
       "selected_scale": 0.0005
-    },
-    {
-      "axis": "X_RESEAT",
-      "case": "corner_ypos_zpos",
-      "ok": true,
-      "selected_scale": 0.0006
     }
   ],
   "status": "PASS"

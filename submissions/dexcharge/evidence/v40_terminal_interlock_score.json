@@ -1,5 +1,5 @@
 {
-  "score_rows": 15,
+  "score_rows": 12,
   "selected_rows": [
     {
       "axis": "Y",
@@ -108,33 +108,6 @@
       "simulation_time_s": 27.34,
       "spread": 0.021834841280785333,
       "upper_lower_imbalance": 0.019508201451694518
-    },
-    {
-      "axis": "Y",
-      "baseline_score": -0.07492351790410295,
-      "candidate": "baseline",
-      "case": "yaw_pos",
-      "controller": "V40PhysicalProbeController",
-      "cycle": 1,
-      "diagonal_imbalance": 0.00026147030408518734,
-      "eligible": true,
-      "failed_unload": false,
-      "force": 0.3786896640775487,
-      "grip_fraction": 1.0,
-      "guard_reason": "physical_cycle_complete",
-      "interlock_valid_fraction": 0.0,
-      "key_margin": 0.007216838953219194,
-      "left_right_imbalance": 0.05542891265984623,
-      "min_seat": 0.23849136676889396,
-      "min_seat_margin": -0.07966646124785023,
-      "pin_velocity": 4.776784246051176e-05,
-      "progress_response": 0.0,
-      "score": -0.07492351790410295,
-      "seed": 4610,
-      "selected": true,
-      "simulation_time_s": 28.58,
-      "spread": 0.05862774204961238,
-      "upper_lower_imbalance": 0.003198829389766178
     }
   ],
   "status": "PASS"

@@ -55,22 +55,8 @@
       "equal_x_dither": true,
       "selected_direction": "baseline",
       "unload_between_candidates": true
-    },
-    {
-      "achieved_x_dither_m": {
-        "baseline": 0.0002687079095465422,
-        "negative": 0.00026167118313195903,
-        "positive": 0.00029609520834741887
-      },
-      "axis": "Y",
-      "case": "yaw_pos",
-      "commit_or_recorded_rollback": true,
-      "cycle": 1,
-      "equal_x_dither": true,
-      "selected_direction": "baseline",
-      "unload_between_candidates": true
     }
   ],
   "status": "PASS",
-  "triplet_count": 5
+  "triplet_count": 4
 }

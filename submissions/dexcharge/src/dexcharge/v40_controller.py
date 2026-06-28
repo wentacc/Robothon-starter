@@ -87,6 +87,7 @@ class V40BaseController:
         self.leadin_recovery_rows: list[dict[str, Any]] = []
         self.leadin_axis_decision_rows: list[dict[str, Any]] = []
         self.terminal_grip_stabilization_rows: list[dict[str, Any]] = []
+        self.final_seat_advance_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
         self._near_seat_interlock_invalid_s = 0.0
         self._terminal_regrip_before: dict[str, Any] | None = None
@@ -99,6 +100,9 @@ class V40BaseController:
         self._terminal_grip_stabilization_before: dict[str, Any] | None = None
         self._terminal_grip_stabilization_target: np.ndarray | None = None
         self._terminal_grip_stabilized_this_episode = False
+        self._final_seat_advance_count = 0
+        self._final_seat_advance: dict[str, Any] | None = None
+        self._final_seat_samples: list[dict[str, Any]] = []
         self._policy = PolicyState()
         self.policy_updates: list[dict[str, Any]] = []
 
@@ -580,6 +584,10 @@ class V40BaseController:
                 self._start_leadin_recovery(obs, seat, "axial_insert_shallow_leadin_jam")
                 target = np.array(self._leadin_recovery["unload_target"], dtype=float)
                 reason = "shallow_leadin_jam_start_recovery"
+            elif self._lead_in_recovered_near_seat(obs):
+                self._start_final_seat_advance(obs, seat, "axial_insert_leadin_recovered_near_seat")
+                target = np.array(self._final_seat_advance["hold_target"], dtype=float)
+                reason = "lead_in_recovered_near_seat_start_final_seat_advance"
             elif self._jam_detected(obs):
                 self._start_axial_jam_backoff(obs)
                 reason = "progress_stall_load_rise"
@@ -608,6 +616,10 @@ class V40BaseController:
                 self._start_terminal_grip_stabilization(obs, "physical_interlock_verify_before_recovery")
                 target = np.array(obs.stage_qpos[:6], dtype=float)
                 reason = "physical_interlock_invalid_start_grip_stabilization"
+            elif self._lead_in_recovered_near_seat(obs):
+                self._start_final_seat_advance(obs, seat, "physical_interlock_verify_leadin_recovered_near_seat")
+                target = np.array(self._final_seat_advance["hold_target"], dtype=float)
+                reason = "physical_interlock_invalid_start_final_seat_advance"
             elif (
                 not seat_ok
                 and obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("early_invalid_s", 0.2))
@@ -648,14 +660,83 @@ class V40BaseController:
             target = self._leadin_apply_target(obs)
             reason = "leadin_recovery_apply_candidate"
         elif self.state == "LEADIN_RECOVERY_RETRY_INSERT":
-            target = seat + self._policy_offset()
-            self._set_state("AXIAL_INSERT", obs)
-            reason = "leadin_recovery_retry_insert"
+            if self._lead_in_recovered_near_seat(obs):
+                self._start_final_seat_advance(obs, seat, "leadin_recovery_retry_near_seat")
+                target = np.array(self._final_seat_advance["hold_target"], dtype=float)
+                reason = "leadin_recovery_retry_start_final_seat_advance"
+            else:
+                target = seat + self._policy_offset()
+                self._set_state("AXIAL_INSERT", obs)
+                reason = "leadin_recovery_retry_insert"
+        elif self.state == "FINAL_SEAT_STABILIZE_GRIP":
+            target = np.array(self._final_seat_advance.get("hold_target", obs.stage_qpos[:6]), dtype=float)
+            if obs.time_s - self._state_enter_time >= float(self._final_seat_advance_config().get("grip_settle_s", 0.30)):
+                self._prepare_final_seat_increment(obs)
+                target = np.array(self._final_seat_advance["load_target"], dtype=float)
+                self._set_state("FINAL_SEAT_ADVANCE_STEP", obs)
+                reason = "final_seat_grip_stabilized_start_x_increment"
+        elif self.state == "FINAL_SEAT_ADVANCE_STEP":
+            target = np.array(self._final_seat_advance.get("load_target", obs.stage_qpos[:6]), dtype=float)
+            if self._stage_converged(obs, target, tol=0.0010) or obs.time_s - self._state_enter_time >= float(self._final_seat_advance_config().get("move_timeout_s", 0.75)):
+                self._final_seat_samples = []
+                self._set_state("FINAL_SEAT_ADVANCE_HOLD", obs)
+                reason = "final_seat_x_increment_reached_hold"
+        elif self.state == "FINAL_SEAT_ADVANCE_HOLD":
+            target = np.array(self._final_seat_advance.get("load_target", obs.stage_qpos[:6]), dtype=float)
+            self._final_seat_samples.append(self._safe_sample(obs))
+            cfg = self._final_seat_advance_config()
+            if obs.time_s - self._state_enter_time >= float(cfg.get("hold_s", 0.12)) and len(self._final_seat_samples) >= int(cfg.get("minimum_samples", 5)):
+                self._finish_final_seat_increment(obs)
+                action = self._final_seat_advance.get("next_action")
+                if action == "verify":
+                    self._seat_persistence_s = 0.0
+                    self._set_state("FINAL_SEAT_VERIFY_INTERLOCK", obs)
+                    reason = "final_seat_increment_verify_interlock"
+                elif action == "continue":
+                    self._prepare_final_seat_increment(obs)
+                    target = np.array(self._final_seat_advance["load_target"], dtype=float)
+                    self._set_state("FINAL_SEAT_ADVANCE_STEP", obs)
+                    reason = "final_seat_increment_continue"
+                elif action == "rollback":
+                    target = np.array(self._final_seat_advance.get("rollback_target", obs.stage_qpos[:6]), dtype=float)
+                    self._set_state("FINAL_SEAT_ROLLBACK_OR_EXIT", obs)
+                    reason = "final_seat_increment_rejected_rollback"
+                else:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "final_seat_advance_exit_neutral"
+        elif self.state == "FINAL_SEAT_VERIFY_INTERLOCK":
+            target = np.array(self._final_seat_advance.get("verify_target", obs.stage_qpos[:6]), dtype=float)
+            if self._seat_evidence_ok(obs):
+                self._seat_persistence_s += float(self.config["simulation"]["control_dt_s"])
+            else:
+                self._seat_persistence_s = 0.0
+            if self._seat_persistence_s >= float(self.config.get("contact_cloud_pins", {}).get("persistence_s", self.config["seat_monitor"]["continuous_s"])):
+                self._set_state("SEAT_CONFIRMED", obs)
+                reason = "final_seat_advance_verified_physical_interlock"
+            elif obs.time_s - self._state_enter_time >= float(self._final_seat_advance_config().get("verify_timeout_s", 0.35)):
+                if self._final_seat_can_continue():
+                    self._prepare_final_seat_increment(obs)
+                    target = np.array(self._final_seat_advance["load_target"], dtype=float)
+                    self._set_state("FINAL_SEAT_ADVANCE_STEP", obs)
+                    reason = "final_seat_verify_timeout_continue_x_increment"
+                else:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "final_seat_verify_timeout_exit_neutral"
+        elif self.state == "FINAL_SEAT_ROLLBACK_OR_EXIT":
+            target = np.array(self._final_seat_advance.get("rollback_target", obs.stage_qpos[:6]), dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= 0.08) or obs.time_s - self._state_enter_time >= 0.45:
+                self._finish_final_seat_rollback(obs)
+                self._set_state("ATTEMPT_FINISHED", obs)
+                reason = "final_seat_rollback_complete_exit_neutral"
         elif self.state == "TERMINAL_GRIP_STABILIZE":
             target = self._terminal_grip_stabilization_target.copy() if self._terminal_grip_stabilization_target is not None else np.array(obs.stage_qpos[:6], dtype=float)
             if obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("terminal_regrip_s", 0.4)):
                 self._finish_terminal_grip_stabilization(obs)
-                if self._terminal_recovery_available():
+                if self._lead_in_recovered_near_seat(obs):
+                    self._start_final_seat_advance(obs, seat, "terminal_grip_stabilized_partial_pin_near_seat")
+                    target = np.array(self._final_seat_advance["hold_target"], dtype=float)
+                    reason = "terminal_grip_stabilized_start_final_seat_advance"
+                elif self._terminal_recovery_available():
                     self._start_terminal_interlock_recovery(obs, seat)
                     target = np.array(self._terminal_interlock["unload_target"], dtype=float)
                     reason = "terminal_grip_stabilized_start_interlock_recovery"
@@ -867,6 +948,243 @@ class V40BaseController:
         }
         cfg.update(self.config.get("leadin_recovery", {}))
         return cfg
+
+    def _final_seat_advance_config(self) -> dict[str, Any]:
+        cfg = {
+            "enabled": True,
+            "max_cycles": 3,
+            "progress_threshold_m": 0.030,
+            "target_progress_m": 0.030,
+            "pin_near_seat_response": 0.020,
+            "key_near_margin": -0.006,
+            "key_hint_min_progress_m": 0.030,
+            "grip_settle_s": 0.30,
+            "increment_m": 0.0004,
+            "max_increments": 4,
+            "max_cumulative_m": 0.0016,
+            "hard_x_reserve_m": 0.003,
+            "hold_s": 0.12,
+            "minimum_samples": 5,
+            "move_timeout_s": 0.75,
+            "verify_timeout_s": 0.35,
+            "min_seat_improvement": 0.006,
+            "strict_eps": 0.005,
+            "no_improve_limit": 2,
+        }
+        cfg.update(self.config.get("final_seat_advance", {}))
+        return cfg
+
+    def _lead_in_recovered_near_seat(self, obs: V40Observation) -> bool:
+        cfg = self._final_seat_advance_config()
+        if not bool(cfg.get("enabled", True)):
+            return False
+        if self.controller_name != v40_names.TACTILE_PROBE:
+            return False
+        if self._final_seat_advance_count >= int(cfg.get("max_cycles", 3)):
+            return False
+        if self._leadin_recovery_count <= 0:
+            return False
+        if self._remaining_episode_time_s(obs) < 1.0:
+            return False
+        sample = self._safe_sample(obs)
+        if sample.get("interlock_valid"):
+            return False
+        if not self._terminal_regrip_ok(obs):
+            return False
+        if float(sample.get("force_peak_n", sample.get("delta_force_n", 0.0))) > float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0)):
+            return False
+        summary = self._terminal_pin_summary(sample)
+        pin_max = max(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        leadin_improved = False
+        for row in self.leadin_recovery_rows:
+            scores = row.get("scores", {})
+            selected = row.get("selected_direction", "baseline")
+            detail = scores.get(selected, {}) if isinstance(scores, dict) else {}
+            if row.get("commit") or float(detail.get("progress_response", 0.0) or 0.0) > 0.0001:
+                leadin_improved = True
+                break
+        near_progress = progress >= float(cfg.get("progress_threshold_m", 0.026))
+        near_pin = pin_max >= float(cfg.get("pin_near_seat_response", 0.020))
+        # The key strip can signal during shallow wrong basins, so it is only a
+        # near-seat hint after meaningful contact-referenced progress exists.
+        near_key_with_progress = bool(progress >= float(cfg.get("key_hint_min_progress_m", 0.022)) and summary["key_margin"] >= float(cfg.get("key_near_margin", -0.006)))
+        source_ok = bool(leadin_improved or self._leadin_recovery_count > 0)
+        return bool(source_ok and near_pin and (near_progress or near_key_with_progress))
+
+    def _start_final_seat_advance(self, obs: V40Observation, seat: np.ndarray, source_reason: str) -> None:
+        self._final_seat_advance_count += 1
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        sample = self._safe_sample(obs)
+        summary = self._terminal_pin_summary(sample)
+        self._final_seat_advance = {
+            "cycle": self._final_seat_advance_count,
+            "start_time_s": round(float(obs.time_s), 6),
+            "source_reason": source_reason,
+            "seat_target": [float(v) for v in (seat + self._policy_offset())],
+            "hold_target": [float(v) for v in current],
+            "verify_target": [float(v) for v in current],
+            "previous_safe_target": [float(v) for v in current],
+            "previous_safe_center": [float(v) for v in self._retained_center],
+            "start_center": [float(v) for v in self._retained_center],
+            "increment_index": 0,
+            "cumulative_achieved_m": 0.0,
+            "attempted_cumulative_m": 0.0,
+            "no_improve_count": 0,
+            "start_sample": sample,
+            "previous_min_seat": min(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")),
+            "previous_key_margin": summary["key_margin"],
+            "next_action": "continue",
+        }
+        self._final_seat_samples = []
+        self._set_state("FINAL_SEAT_STABILIZE_GRIP", obs)
+
+    def _final_seat_can_continue(self) -> bool:
+        rec = self._final_seat_advance or {}
+        cfg = self._final_seat_advance_config()
+        return bool(
+            int(rec.get("increment_index", 0)) < int(cfg.get("max_increments", 4))
+            and float(rec.get("cumulative_achieved_m", 0.0)) < float(cfg.get("max_cumulative_m", 0.0016)) - 1e-9
+            and int(rec.get("no_improve_count", 0)) < int(cfg.get("no_improve_limit", 2))
+        )
+
+    def _prepare_final_seat_increment(self, obs: V40Observation) -> None:
+        rec = self._final_seat_advance
+        cfg = self._final_seat_advance_config()
+        before = self._safe_sample(obs)
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        increment = float(cfg.get("increment_m", 0.0004))
+        hard_reserve = float(cfg.get("hard_x_reserve_m", 0.003))
+        start_center = np.array(rec.get("start_center", self._retained_center), dtype=float)
+        attempted = float(rec.get("attempted_cumulative_m", 0.0)) + increment
+        allowed = min(float(cfg.get("max_cumulative_m", 0.0016)), hard_reserve)
+        load = current.copy()
+        load[0] += max(0.0, min(increment, allowed - float(rec.get("attempted_cumulative_m", 0.0))))
+        rec.update(
+            {
+                "increment_index": int(rec.get("increment_index", 0)) + 1,
+                "step_start_qpos": [float(v) for v in current],
+                "load_target": [float(v) for v in load],
+                "verify_target": [float(v) for v in load],
+                "before_sample": before,
+                "before_center": [float(v) for v in self._retained_center],
+                "rollback_target": [float(v) for v in current],
+                "rollback_center": [float(v) for v in self._retained_center],
+                "requested_increment_m": float(load[0] - current[0]),
+                "attempted_cumulative_m": min(attempted, allowed),
+                "start_center": [float(v) for v in start_center],
+            }
+        )
+        self._final_seat_samples = []
+
+    def _finish_final_seat_increment(self, obs: V40Observation) -> None:
+        rec = self._final_seat_advance
+        cfg = self._final_seat_advance_config()
+        before = rec.get("before_sample", {})
+        after = self._safe_sample(obs)
+        before_summary = self._terminal_pin_summary(before)
+        after_summary = self._terminal_pin_summary(after)
+        min_before = min(before_summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
+        min_after = min(after_summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
+        step_start = np.array(rec.get("step_start_qpos", obs.stage_qpos[:6]), dtype=float)
+        achieved = float(obs.stage_qpos[0]) - float(step_start[0])
+        cumulative = max(0.0, float(rec.get("cumulative_achieved_m", 0.0)) + max(0.0, achieved))
+        samples = list(self._final_seat_samples)
+        force_peak = max([float(sample.get("force_peak_n", 0.0)) for sample in samples] + [float(after.get("force_peak_n", 0.0))])
+        force_safe = force_peak <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+        grip_valid = bool(all(sample.get("grip_valid", False) for sample in samples) and self._terminal_regrip_ok(obs))
+        eps = float(cfg.get("strict_eps", 0.005))
+        min_improvement = float(cfg.get("min_seat_improvement", 0.006))
+        seat_regressed = min_after < min_before - eps
+        seat_improved = min_after >= min_before + min_improvement
+        key_improved = after_summary["key_margin"] >= before_summary["key_margin"] + eps
+        key_preserved = after_summary["key_margin"] >= before_summary["key_margin"] - eps
+        progress_improved = float(after.get("estimated_progress_m", 0.0)) >= float(before.get("estimated_progress_m", 0.0)) + float(cfg.get("min_progress_improvement_m", 0.00010))
+        interlock_valid = bool(after.get("interlock_valid"))
+        accepted = bool(force_safe and grip_valid and (interlock_valid or (seat_improved and key_preserved) or (progress_improved and not seat_regressed) or (key_improved and not seat_regressed)))
+        if seat_regressed and not interlock_valid:
+            accepted = False
+        hard_reserve = float(cfg.get("hard_x_reserve_m", 0.003))
+        max_cumulative = min(float(cfg.get("max_cumulative_m", 0.0016)), hard_reserve)
+        if accepted:
+            start_center = np.array(rec.get("start_center", self._retained_center), dtype=float)
+            self._retained_center = np.array(self._retained_center, dtype=float)
+            self._retained_center[0] = float(np.clip(start_center[0] + cumulative, 0.0, hard_reserve))
+            rec["previous_safe_center"] = [float(v) for v in self._retained_center]
+            rec["previous_safe_target"] = [float(v) for v in obs.stage_qpos[:6]]
+            rec["previous_min_seat"] = min_after
+            rec["previous_key_margin"] = after_summary["key_margin"]
+            rec["cumulative_achieved_m"] = cumulative
+            rec["no_improve_count"] = 0 if (seat_improved or key_improved or progress_improved or interlock_valid) else int(rec.get("no_improve_count", 0)) + 1
+        else:
+            rec["no_improve_count"] = int(rec.get("no_improve_count", 0)) + 1
+            self._retained_center = np.array(rec.get("rollback_center", self._retained_center), dtype=float)
+        action = "exit"
+        if interlock_valid and force_safe and grip_valid:
+            action = "verify"
+        elif not accepted and achieved > 0.00005:
+            action = "rollback"
+        elif accepted and self._final_seat_can_continue() and cumulative < max_cumulative - 1e-9:
+            action = "continue"
+        elif accepted:
+            action = "verify"
+        elif int(rec.get("no_improve_count", 0)) < int(cfg.get("no_improve_limit", 2)) and force_safe and grip_valid and cumulative < max_cumulative - 1e-9:
+            action = "continue"
+        row = {
+            "simulation_time_s": round(float(obs.time_s), 6),
+            "cycle": int(rec.get("cycle", 0)),
+            "increment_index": int(rec.get("increment_index", 0)),
+            "source_reason": rec.get("source_reason"),
+            "requested_x_increment_m": float(rec.get("requested_increment_m", 0.0)),
+            "achieved_x_increment_m": achieved,
+            "cumulative_achieved_x_m": cumulative,
+            "estimated_progress_before": float(before.get("estimated_progress_m", 0.0)),
+            "estimated_progress_after": float(after.get("estimated_progress_m", 0.0)),
+            "min_seat_before": min_before,
+            "min_seat_after": min_after,
+            "key_before": before_summary["key_margin"],
+            "key_after": after_summary["key_margin"],
+            "interlock_valid": interlock_valid,
+            "force_peak": force_peak,
+            "force_safe": force_safe,
+            "grip_valid": grip_valid,
+            "seat_regressed": seat_regressed,
+            "seat_improved": seat_improved,
+            "key_improved": key_improved,
+            "progress_improved": progress_improved,
+            "accepted": accepted,
+            "action": action,
+            "reason": (
+                "combined_interlock_valid"
+                if interlock_valid
+                else "seat_compression_improved"
+                if accepted and seat_improved
+                else "contact_progress_improved"
+                if accepted and progress_improved
+                else "key_improved_without_seat_regression"
+                if accepted and key_improved
+                else "seat_regression_rejected"
+                if seat_regressed
+                else "force_or_grip_unsafe"
+                if not (force_safe and grip_valid)
+                else "no_final_seat_progress"
+            ),
+        }
+        rec["next_action"] = action
+        rec["last_row"] = row
+        self.final_seat_advance_rows.append(row)
+
+    def _finish_final_seat_rollback(self, obs: V40Observation) -> None:
+        rec = self._final_seat_advance or {}
+        row = rec.get("last_row", {})
+        rollback = self._safe_sample(obs)
+        rollback_summary = self._terminal_pin_summary(rollback)
+        self._retained_center = np.array(rec.get("rollback_center", self._retained_center), dtype=float)
+        row["rollback_triggered"] = True
+        row["rollback_actual_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+        row["min_seat_after_rollback"] = min(rollback_summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
+        row["key_after_rollback"] = rollback_summary["key_margin"]
+        row["rollback_status"] = "PASS"
 
     def _terminal_recovery_available(self) -> bool:
         cfg = self._terminal_recovery_config()

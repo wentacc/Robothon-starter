@@ -1,26 +1,50 @@
 {
   "failed_cases_without_recovery": [
     {
+      "case": "y_neg",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
+      "case": "z_neg",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
+      "case": "z_pos",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
       "case": "yaw_neg",
-      "reason": "time_exhausted_before_safe_recovery",
-      "terminal_state": "TERMINAL_INTERLOCK_PROBE_POS"
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
+      "case": "yaw_pos",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
+    },
+    {
+      "case": "corner_ypos_zpos",
+      "reason": "no_contact_or_probe_loop_exit",
+      "terminal_state": "ATTEMPT_FINISHED"
     }
   ],
   "progressive_x_recovery_cases": [
     "corner_yneg_zneg",
-    "corner_yneg_zpos",
     "corner_ypos_zneg",
-    "corner_ypos_zpos",
     "pitch_neg",
     "pitch_pos",
     "roll_pos",
-    "y_neg",
-    "y_pos",
-    "yaw_pos",
-    "z_neg",
-    "z_pos"
+    "y_pos"
   ],
   "status": "PASS",
   "v40_failed_cases_with_progressive_x_recovery": 5,
-  "v40b_failed_cases_with_progressive_x_recovery": 12
+  "v40b_failed_cases_with_progressive_x_recovery": 6
 }

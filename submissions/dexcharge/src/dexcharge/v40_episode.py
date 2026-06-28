@@ -539,6 +539,7 @@ def run_v40_episode(
         "leadin_recovery_rows": list(getattr(controller_obj, "leadin_recovery_rows", [])) if controller_obj is not None else [],
         "leadin_axis_decision_rows": list(getattr(controller_obj, "leadin_axis_decision_rows", [])) if controller_obj is not None else [],
         "terminal_grip_stabilization_rows": list(getattr(controller_obj, "terminal_grip_stabilization_rows", [])) if controller_obj is not None else [],
+        "final_seat_advance_rows": list(getattr(controller_obj, "final_seat_advance_rows", [])) if controller_obj is not None else [],
         "axis_decision_rows": list(getattr(controller_obj, "axis_decision_rows", [])) if controller_obj is not None else [],
         "axial_diagnostic_events": list(getattr(controller_obj, "axial_diagnostic_events", [])) if controller_obj is not None else [],
         "axial_diagnostic_used": bool(getattr(controller_obj, "_axial_diagnostic_used", False)) if controller_obj is not None else False,

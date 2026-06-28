@@ -1,0 +1,104 @@
+{
+  "depth_improvements": 6,
+  "false_seat_claims": 0,
+  "final_seat_advance_cycles": 9,
+  "final_seat_interlock_successes": 0,
+  "force_violations": 0,
+  "grip_stabilization_events": 5,
+  "leadin_recovery_cycles": 19,
+  "quick_grouped_successes": 0,
+  "quick_grouped_total": 10,
+  "rows": [
+    {
+      "baseline_depth_m": 0.00325641,
+      "case": "y_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.02975164
+    },
+    {
+      "baseline_depth_m": 0.03035607,
+      "case": "y_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "success": false,
+      "v43_depth_m": 0.03035607
+    },
+    {
+      "baseline_depth_m": 0.01309811,
+      "case": "z_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.03044122
+    },
+    {
+      "baseline_depth_m": 0.00769898,
+      "case": "z_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.02966055
+    },
+    {
+      "baseline_depth_m": 0.03012287,
+      "case": "roll_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "success": false,
+      "v43_depth_m": 0.03012287
+    },
+    {
+      "baseline_depth_m": 0.03072417,
+      "case": "pitch_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "success": false,
+      "v43_depth_m": 0.03072417
+    },
+    {
+      "baseline_depth_m": 0.03008489,
+      "case": "pitch_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "success": false,
+      "v43_depth_m": 0.03008489
+    },
+    {
+      "baseline_depth_m": 0.0105499,
+      "case": "yaw_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.03022029
+    },
+    {
+      "baseline_depth_m": 0.00836596,
+      "case": "yaw_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.02972937
+    },
+    {
+      "baseline_depth_m": 0.00630147,
+      "case": "corner_yneg_zneg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "success": false,
+      "v43_depth_m": 0.00961986
+    }
+  ],
+  "status": "FAIL"
+}

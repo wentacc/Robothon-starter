@@ -17,12 +17,12 @@
   "base": "upstream/main",
   "commands": {
     "demo": {
-      "runtime_s": 32.874,
+      "runtime_s": 31.863,
       "status": "PASS",
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
     "evaluate": {
-      "runtime_s": 430.193,
+      "runtime_s": 429.807,
       "status": "PASS",
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
@@ -37,7 +37,7 @@
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
     "validate": {
-      "runtime_s": 0.866,
+      "runtime_s": 0.87,
       "status": "NOT_READY",
       "timestamp_utc_note": "runtime recorded by release wrapper"
     }
