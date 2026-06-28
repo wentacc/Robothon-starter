@@ -804,6 +804,24 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v40b-quick5 || true
     bash "$SCRIPT_DIR/run.sh" v40b-validate || true
     ;;
+  v41-reproduction)
+    "$PY" -m dexcharge.v41_forensics reproduction
+    ;;
+  v41-physical-trace)
+    "$PY" -m dexcharge.v41_forensics physical-trace
+    ;;
+  v41-analyze)
+    "$PY" -m dexcharge.v41_forensics analyze
+    ;;
+  v41-validate)
+    "$PY" -m dexcharge.v41_validate
+    ;;
+  v41-all)
+    bash "$SCRIPT_DIR/run.sh" v41-reproduction
+    bash "$SCRIPT_DIR/run.sh" v41-physical-trace
+    bash "$SCRIPT_DIR/run.sh" v41-analyze
+    bash "$SCRIPT_DIR/run.sh" v41-validate
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

@@ -1,0 +1,1071 @@
+{
+  "cases": {
+    "corner_yneg_zneg": {
+      "max_depth_m": 0.00794704,
+      "max_depth_time_s": 11.502,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.01007492,
+          "nearest_surface_delta_m": [
+            -0.00791561,
+            0.00549069,
+            -0.00294949
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02484331,
+          "nearest_surface_delta_m": [
+            -0.02415747,
+            -0.00512171,
+            -0.00271568
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02443042,
+          "nearest_surface_delta_m": [
+            -0.02415747,
+            -0.00242632,
+            -0.00271568
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02521895,
+          "nearest_surface_delta_m": [
+            -0.02415747,
+            -0.00512171,
+            -0.00511668
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02481231,
+          "nearest_surface_delta_m": [
+            -0.02415747,
+            -0.00242632,
+            -0.00511668
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00377401,
+        "z_m": -0.00391618
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "corner_yneg_zpos": {
+      "max_depth_m": 0.00609806,
+      "max_depth_time_s": 12.102,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.01297005,
+          "nearest_surface_delta_m": [
+            -0.01245753,
+            0.00126939,
+            -0.00337947
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02659493,
+          "nearest_surface_delta_m": [
+            -0.02579447,
+            -0.00461638,
+            0.00454142
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02626156,
+          "nearest_surface_delta_m": [
+            -0.02579447,
+            -0.00192099,
+            0.00454142
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02629158,
+          "nearest_surface_delta_m": [
+            -0.02579447,
+            -0.00461638,
+            0.00214042
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02595431,
+          "nearest_surface_delta_m": [
+            -0.02579447,
+            -0.00192099,
+            0.00214042
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00326868,
+        "z_m": 0.00334092
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "corner_ypos_zneg": {
+      "max_depth_m": 0.00999915,
+      "max_depth_time_s": 11.662,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00802262,
+          "nearest_surface_delta_m": [
+            -0.00558152,
+            0.00478437,
+            -0.0032123
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01174357
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02313481,
+          "nearest_surface_delta_m": [
+            -0.02182338,
+            -0.00707848,
+            -0.00297564
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0224572,
+          "nearest_surface_delta_m": [
+            -0.02182338,
+            -0.00438309,
+            -0.00297564
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02356423,
+          "nearest_surface_delta_m": [
+            -0.02182338,
+            -0.00707848,
+            -0.00537664
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02289934,
+          "nearest_surface_delta_m": [
+            -0.02182338,
+            -0.00438309,
+            -0.00537664
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00573079,
+        "z_m": -0.00417614
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "corner_ypos_zpos": {
+      "max_depth_m": 0.01065631,
+      "max_depth_time_s": 9.182,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00894316,
+          "nearest_surface_delta_m": [
+            -0.00797261,
+            -0.00248928,
+            -0.00319704
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02262814,
+          "nearest_surface_delta_m": [
+            -0.02109132,
+            0.00659632,
+            0.00486596
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02240788,
+          "nearest_surface_delta_m": [
+            -0.02109132,
+            -0.00579583,
+            0.00486596
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02223581,
+          "nearest_surface_delta_m": [
+            -0.02109132,
+            0.00659632,
+            0.00246496
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02201162,
+          "nearest_surface_delta_m": [
+            -0.02109132,
+            -0.00579583,
+            0.00246496
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00040025,
+        "z_m": 0.00366546
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "pitch_neg": {
+      "max_depth_m": 0.03230263,
+      "max_depth_time_s": 13.862,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00512741,
+          "nearest_surface_delta_m": [
+            -0.00339186,
+            0.00368604,
+            -0.00109487
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01207278
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00683387,
+          "nearest_surface_delta_m": [
+            -0.00081553,
+            0.00480508,
+            -0.0047904
+          ],
+          "tip_socket_position": [
+            -0.00053815,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00755797,
+          "nearest_surface_delta_m": [
+            -0.00085602,
+            -0.00578292,
+            -0.0047904
+          ],
+          "tip_socket_position": [
+            -0.00049766,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0061196,
+          "nearest_surface_delta_m": [
+            -0.00292587,
+            0.00110492,
+            0.00526003
+          ],
+          "tip_socket_position": [
+            -0.00048921,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00713535,
+          "nearest_surface_delta_m": [
+            -0.00296697,
+            0.00380031,
+            0.00526003
+          ],
+          "tip_socket_position": [
+            -0.00044811,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00245262,
+        "z_m": 0.00023481
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "pitch_pos": {
+      "max_depth_m": 0.03230198,
+      "max_depth_time_s": 13.682,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00582414,
+          "nearest_surface_delta_m": [
+            -0.00329508,
+            0.00363966,
+            -0.00313304
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.0117826
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0074139,
+          "nearest_surface_delta_m": [
+            -0.00355135,
+            0.00103907,
+            0.0064245
+          ],
+          "tip_socket_position": [
+            -0.00046936,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00825619,
+          "nearest_surface_delta_m": [
+            -0.00359781,
+            0.00373446,
+            0.0064245
+          ],
+          "tip_socket_position": [
+            -0.0004229,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00542711,
+          "nearest_surface_delta_m": [
+            -0.00349075,
+            0.00103907,
+            0.0040235
+          ],
+          "tip_socket_position": [
+            -0.00052996,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00652998,
+          "nearest_surface_delta_m": [
+            -0.00353636,
+            0.00373446,
+            0.0040235
+          ],
+          "tip_socket_position": [
+            -0.00048435,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00238676,
+        "z_m": 0.005224
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "roll_pos": {
+      "max_depth_m": 0.03231181,
+      "max_depth_time_s": 13.722,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00575466,
+          "nearest_surface_delta_m": [
+            -0.00361432,
+            0.00394385,
+            -0.00212105
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01176793
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00724321,
+          "nearest_surface_delta_m": [
+            -0.00099925,
+            0.00502937,
+            -0.00511576
+          ],
+          "tip_socket_position": [
+            -0.00049916,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00796252,
+          "nearest_surface_delta_m": [
+            -0.00104479,
+            -0.00601158,
+            -0.00511576
+          ],
+          "tip_socket_position": [
+            -0.00045362,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00599576,
+          "nearest_surface_delta_m": [
+            -0.00329412,
+            0.00125436,
+            0.00485021
+          ],
+          "tip_socket_position": [
+            -0.00050442,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00709069,
+          "nearest_surface_delta_m": [
+            -0.00333958,
+            0.00394975,
+            0.00485021
+          ],
+          "tip_socket_position": [
+            -0.00045896,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00260205,
+        "z_m": -0.00013277
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "y_neg": {
+      "max_depth_m": 0.00469327,
+      "max_depth_time_s": 8.222,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0139418,
+          "nearest_surface_delta_m": [
+            -0.01383986,
+            0.00122975,
+            -0.00114885
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02817737,
+          "nearest_surface_delta_m": [
+            -0.02714264,
+            -0.00455014,
+            -0.00604464
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02786935,
+          "nearest_surface_delta_m": [
+            -0.02714264,
+            -0.00185475,
+            -0.00604464
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02785537,
+          "nearest_surface_delta_m": [
+            -0.02714264,
+            -0.00455014,
+            0.00430058
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02754375,
+          "nearest_surface_delta_m": [
+            -0.02714264,
+            -0.00185475,
+            0.00430058
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00320244,
+        "z_m": -0.00087203
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "y_pos": {
+      "max_depth_m": 0.03277706,
+      "max_depth_time_s": 12.122,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00509802,
+          "nearest_surface_delta_m": [
+            -0.00258959,
+            0.00362867,
+            -0.00247317
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01178718
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00776561,
+          "nearest_surface_delta_m": [
+            -0.00050437,
+            0.00590883,
+            -0.00501359
+          ],
+          "tip_socket_position": [
+            -0.00018249,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00807474,
+          "nearest_surface_delta_m": [
+            -0.00065945,
+            -0.00629527,
+            -0.00501359
+          ],
+          "tip_socket_position": [
+            -2.741e-05,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00599269,
+          "nearest_surface_delta_m": [
+            -0.0033088,
+            0.0004787,
+            0.00497343
+          ],
+          "tip_socket_position": [
+            -0.00018645,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00684161,
+          "nearest_surface_delta_m": [
+            -0.00346378,
+            0.00317409,
+            0.00497343
+          ],
+          "tip_socket_position": [
+            -3.147e-05,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00182639,
+        "z_m": -2.008e-05
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "yaw_neg": {
+      "max_depth_m": 0.01134665,
+      "max_depth_time_s": 9.142,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0083175,
+          "nearest_surface_delta_m": [
+            -0.00734353,
+            -0.0034466,
+            -0.00183695
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02234473,
+          "nearest_surface_delta_m": [
+            -0.0200809,
+            0.00769341,
+            0.00607092
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02193613,
+          "nearest_surface_delta_m": [
+            -0.0200809,
+            -0.00641056,
+            0.00607092
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02181512,
+          "nearest_surface_delta_m": [
+            -0.0200809,
+            0.00769341,
+            0.00366992
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0213964,
+          "nearest_surface_delta_m": [
+            -0.0200809,
+            -0.00641056,
+            0.00366992
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00064143,
+        "z_m": 0.00487042
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "yaw_pos": {
+      "max_depth_m": 0.00972036,
+      "max_depth_time_s": 8.502,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00873688,
+          "nearest_surface_delta_m": [
+            -0.00852487,
+            0.00137976,
+            -0.00132513
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02394435,
+          "nearest_surface_delta_m": [
+            -0.02268025,
+            -0.00465289,
+            -0.00610646
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02356935,
+          "nearest_surface_delta_m": [
+            -0.02268025,
+            -0.0019575,
+            -0.00610646
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02352045,
+          "nearest_surface_delta_m": [
+            -0.02268025,
+            -0.00465289,
+            0.00414348
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02313858,
+          "nearest_surface_delta_m": [
+            -0.02268025,
+            -0.0019575,
+            0.00414348
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00330519,
+        "z_m": -0.00098149
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "z_neg": {
+      "max_depth_m": 0.01316491,
+      "max_depth_time_s": 10.182,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.00490487,
+          "nearest_surface_delta_m": [
+            -0.00245028,
+            0.00361751,
+            -0.00222878
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01177581
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02014426,
+          "nearest_surface_delta_m": [
+            -0.01869214,
+            0.0071205,
+            -0.00238609
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.01955011,
+          "nearest_surface_delta_m": [
+            -0.01869214,
+            -0.00520744,
+            -0.00238609
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0205673,
+          "nearest_surface_delta_m": [
+            -0.01869214,
+            0.0071205,
+            -0.00478709
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.01998574,
+          "nearest_surface_delta_m": [
+            -0.01869214,
+            -0.00520744,
+            -0.00478709
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": 0.00095653,
+        "z_m": -0.00358659
+      },
+      "small_additional_x_could_contact_pins": false
+    },
+    "z_pos": {
+      "max_depth_m": 0.00776185,
+      "max_depth_time_s": 8.502,
+      "pin_distances": {
+        "key": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.01143708,
+          "nearest_surface_delta_m": [
+            -0.01091044,
+            -0.00067175,
+            -0.0033642
+          ],
+          "tip_socket_position": [
+            -0.01779181,
+            0.00744995,
+            0.01173484
+          ]
+        },
+        "lower_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02509832,
+          "nearest_surface_delta_m": [
+            -0.02386185,
+            -0.00634936,
+            0.00449702
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            -0.00121693
+          ]
+        },
+        "lower_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.0245553,
+          "nearest_surface_delta_m": [
+            -0.02386185,
+            -0.00365397,
+            0.00449702
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            -0.00121693
+          ]
+        },
+        "upper_left": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02478095,
+          "nearest_surface_delta_m": [
+            -0.02386185,
+            -0.00634936,
+            0.00209602
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00394696,
+            0.00118407
+          ]
+        },
+        "upper_right": {
+          "additional_x_to_nearest_surface_m": 0.0,
+          "min_distance_m": 0.02423082,
+          "nearest_surface_delta_m": [
+            -0.02386185,
+            -0.00365397,
+            0.00209602
+          ],
+          "tip_socket_position": [
+            -0.00154995,
+            0.00125157,
+            0.00118407
+          ]
+        }
+      },
+      "required_correction_evaluator_only": {
+        "roll_pitch_yaw": "requires contact-normal fit; not passed to runtime",
+        "y_m": -0.00500166,
+        "z_m": 0.00329652
+      },
+      "small_additional_x_could_contact_pins": false
+    }
+  },
+  "status": "PASS"
+}

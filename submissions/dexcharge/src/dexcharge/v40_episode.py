@@ -318,6 +318,7 @@ def run_v40_episode(
     record_telemetry: bool = False,
     model_xml_override: str | None = None,
     candidate_id: str | None = None,
+    diagnostic_recorder: Any | None = None,
 ) -> dict[str, Any]:
     config = json.loads(json.dumps(config or load_v40_config()))
     bridge_config = bridge_config or load_bridge_config()
@@ -445,6 +446,36 @@ def run_v40_episode(
                     "connector_socket_contacts": contact_cloud,
                     "swept_volume": connector_swept_volume_sample(model, data),
                 }
+            )
+        if diagnostic_recorder is not None and step % control_steps == 0:
+            diagnostic_recorder.sample(
+                model,
+                data,
+                {
+                    "time_s": float(data.time),
+                    "step": int(step),
+                    "case": case,
+                    "seed": seed,
+                    "controller": controller,
+                    "state": last_state,
+                    "grasp_acquired": bool(grasp_acquired),
+                    "contact_confirmed": bool(contact_confirmed),
+                    "contact_reference_x": contact_reference_x,
+                    "pose_metrics": pose_metrics,
+                    "bridge_contacts": contacts,
+                    "hand_contact_audit": audit,
+                    "v40_contact_audit": v40_audit,
+                    "active_fingers": int(active),
+                    "estimated_progress_m": 0.0
+                    if contact_reference_x is None
+                    else max(
+                        0.0,
+                        float(stage_positions(model, data)[0])
+                        - float(contact_reference_x[0])
+                        + float(compliance_positions(model, data)[0])
+                        - float(contact_reference_x[1]),
+                    ),
+                },
             )
         if last_state in v40_names.TERMINAL_STATES and float(data.time) > 4.2:
             min_hold_s = float(bridge_config["success"]["min_seated_hold_s"])

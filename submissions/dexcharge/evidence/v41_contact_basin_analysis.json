@@ -1,0 +1,214 @@
+{
+  "cases": {
+    "corner_yneg_zneg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.662,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 20.08387174,
+        "no significant contact": 2061.0585107
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 1.93928875,
+        "no significant contact": 2.12883223
+      }
+    },
+    "corner_yneg_zpos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.782,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 29.53773304,
+        "no significant contact": 1877.3826001
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 1.835865,
+        "no significant contact": 2.12883223
+      }
+    },
+    "corner_ypos_zneg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 8.322,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 6.18988023,
+        "connector nose vs top/bottom lead-in": 2.54364725,
+        "no significant contact": 1717.8777567
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 1.56966257,
+        "connector nose vs top/bottom lead-in": 0.99187797,
+        "no significant contact": 2.12883223
+      }
+    },
+    "corner_ypos_zpos": {
+      "first_blocking_contact_category": "connector nose vs top/bottom lead-in",
+      "first_blocking_contact_time_s": 8.822,
+      "force_impulse_by_category": {
+        "connector body vs wall": 39.15868215,
+        "connector nose vs top/bottom lead-in": 4.85123673,
+        "no significant contact": 1473.75454422
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector body vs wall": 0.90319217,
+        "connector nose vs top/bottom lead-in": 1.86119867,
+        "no significant contact": 2.12883223
+      }
+    },
+    "pitch_neg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 8.502,
+      "force_impulse_by_category": {
+        "connector body vs wall": 3.7363286,
+        "connector nose vs left/right lead-in": 205.46401705,
+        "no significant contact": 5114.37983601
+      },
+      "max_force_category": "connector nose vs left/right lead-in",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector body vs wall": 1.68209557,
+        "connector nose vs left/right lead-in": 2.41144917,
+        "no significant contact": 2.12883223
+      }
+    },
+    "pitch_pos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.922,
+      "force_impulse_by_category": {
+        "connector body vs wall": 7.81011399,
+        "connector nose vs left/right lead-in": 190.67091758,
+        "no significant contact": 4883.30606559
+      },
+      "max_force_category": "connector body vs wall",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector body vs wall": 3.43406503,
+        "connector nose vs left/right lead-in": 2.56810166,
+        "no significant contact": 2.12883223
+      }
+    },
+    "roll_pos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.922,
+      "force_impulse_by_category": {
+        "connector body vs wall": 11.51285622,
+        "connector nose vs left/right lead-in": 197.4937448,
+        "no significant contact": 4892.76441257
+      },
+      "max_force_category": "connector body vs wall",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector body vs wall": 3.45277541,
+        "connector nose vs left/right lead-in": 2.35094567,
+        "no significant contact": 2.12883223
+      }
+    },
+    "y_neg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.662,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 20.3245195,
+        "no significant contact": 1493.69667108
+      },
+      "max_force_category": "connector nose vs left/right lead-in",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 2.355127,
+        "no significant contact": 2.12883223
+      }
+    },
+    "y_pos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 8.622,
+      "force_impulse_by_category": {
+        "connector body vs wall": 0.59946177,
+        "connector nose vs left/right lead-in": 5.93601188,
+        "no significant contact": 5202.12840477
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector body vs wall": 0.59946177,
+        "connector nose vs left/right lead-in": 1.21593363,
+        "no significant contact": 2.12883223
+      }
+    },
+    "yaw_neg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 8.622,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 2.09531937,
+        "no significant contact": 1804.8436443
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 0.86366642,
+        "no significant contact": 2.12883223
+      }
+    },
+    "yaw_pos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.662,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 19.42476055,
+        "no significant contact": 1749.38542427
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 1.91768697,
+        "no significant contact": 2.12883223
+      }
+    },
+    "z_neg": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.902,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 123.21095257,
+        "connector nose vs top/bottom lead-in": 6.08850577,
+        "no significant contact": 1895.9841084
+      },
+      "max_force_category": "connector nose vs left/right lead-in",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 3.57308978,
+        "connector nose vs top/bottom lead-in": 1.01201789,
+        "no significant contact": 2.12883223
+      }
+    },
+    "z_pos": {
+      "first_blocking_contact_category": "connector nose vs left/right lead-in",
+      "first_blocking_contact_time_s": 7.922,
+      "force_impulse_by_category": {
+        "connector nose vs left/right lead-in": 9.15751042,
+        "no significant contact": 1228.55271367
+      },
+      "max_force_category": "no significant contact",
+      "normal_opposed_insertion": true,
+      "normal_pushes_toward_missing_pins": "unknown",
+      "peak_force_by_category": {
+        "connector nose vs left/right lead-in": 1.11027978,
+        "no significant contact": 2.12883223
+      }
+    }
+  },
+  "status": "PASS"
+}
