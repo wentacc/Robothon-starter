@@ -1,0 +1,27 @@
+{
+  "outside_scope": [],
+  "paths": [
+    "submissions/dexcharge/evidence/v40_axis.json",
+    "submissions/dexcharge/evidence/v40_axis_failure_traces.jsonl",
+    "submissions/dexcharge/evidence/v40b_axis.json",
+    "submissions/dexcharge/evidence/v40b_recovery_coverage.json",
+    "submissions/dexcharge/evidence/v42_axis.json",
+    "submissions/dexcharge/evidence/v43_axis.json",
+    "submissions/dexcharge/evidence/v43_final_seat_advance.json",
+    "submissions/dexcharge/evidence/v43_near_seat_handoff_detector.json",
+    "submissions/dexcharge/outputs/v40_axis_rollouts.jsonl",
+    "submissions/dexcharge/outputs/v40_nominal_rollouts.jsonl",
+    "submissions/dexcharge/outputs/v43_final_seat_advance.jsonl",
+    "submissions/dexcharge/run.sh",
+    "submissions/dexcharge/src/dexcharge/v40_controller.py",
+    "submissions/dexcharge/src/dexcharge/v40_episode.py",
+    "submissions/dexcharge/src/dexcharge/v40_evaluate.py",
+    "submissions/dexcharge/evidence/v44_axis.json",
+    "submissions/dexcharge/evidence/v44_near_seat_detector.json",
+    "submissions/dexcharge/evidence/v44_pin_basin_score.json",
+    "submissions/dexcharge/evidence/v44_quick_grouped.json",
+    "submissions/dexcharge/evidence/v44_v43_forensics.json",
+    "submissions/dexcharge/src/dexcharge/v44_validate.py"
+  ],
+  "status": "PASS"
+}

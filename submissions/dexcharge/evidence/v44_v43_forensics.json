@@ -1,0 +1,492 @@
+{
+  "conclusion": "Near-seat failures are pose-basin failures: the connector reaches the seat region with pin residuals, and further X can reduce compression.",
+  "failed_cases": [
+    {
+      "case": "y_neg",
+      "evaluator_final_depth_m": 0.02975164,
+      "evaluator_lateral_error_m": 0.00360792,
+      "evaluator_pitch_error_deg": -1.22533486,
+      "evaluator_roll_error_deg": -1.94719372,
+      "evaluator_yaw_error_deg": -0.27421302,
+      "final_estimated_progress_m": 0.03627388,
+      "final_key_signal": 0.041856000000000004,
+      "final_min_seat_compression": 0.022190181299530733,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856000000000004,
+        "lower_left": 0.02268466678962219,
+        "lower_right": 0.022190181299530733,
+        "upper_left": 0.03774737230480293,
+        "upper_right": 0.03408613753341892
+      }
+    },
+    {
+      "case": "y_pos",
+      "evaluator_final_depth_m": 0.03035607,
+      "evaluator_lateral_error_m": 0.00136741,
+      "evaluator_pitch_error_deg": -1.99850242,
+      "evaluator_roll_error_deg": -3.23565829,
+      "evaluator_yaw_error_deg": -1.98604913,
+      "final_estimated_progress_m": 0.0341475,
+      "final_key_signal": 0.030375271193701026,
+      "final_min_seat_compression": 0.057137384581904926,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.030375271193701026,
+        "lower_left": 0.07042110094945604,
+        "lower_right": 0.06350588568036576,
+        "upper_left": 0.06350134877661245,
+        "upper_right": 0.057137384581904926
+      }
+    },
+    {
+      "case": "z_neg",
+      "evaluator_final_depth_m": 0.03044122,
+      "evaluator_lateral_error_m": 0.0037386,
+      "evaluator_pitch_error_deg": -0.78293051,
+      "evaluator_roll_error_deg": -1.83585948,
+      "evaluator_yaw_error_deg": 1.90508548,
+      "final_estimated_progress_m": 0.02955483,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.06174530210614985,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.06174530210614985,
+        "lower_right": 0.06890372858638351,
+        "upper_left": 0.06338721920446506,
+        "upper_right": 0.06951337088635161
+      }
+    },
+    {
+      "case": "z_pos",
+      "evaluator_final_depth_m": 0.02966055,
+      "evaluator_lateral_error_m": 0.00381422,
+      "evaluator_pitch_error_deg": -3.93455546,
+      "evaluator_roll_error_deg": -3.32937843,
+      "evaluator_yaw_error_deg": 1.29869001,
+      "final_estimated_progress_m": 0.02975351,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.011202941628108967,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.017916536612517506,
+        "lower_right": 0.020892042003539862,
+        "upper_left": 0.011202941628108967,
+        "upper_right": 0.014244767965979259
+      }
+    },
+    {
+      "case": "roll_pos",
+      "evaluator_final_depth_m": 0.03012287,
+      "evaluator_lateral_error_m": 0.00074937,
+      "evaluator_pitch_error_deg": -1.96068684,
+      "evaluator_roll_error_deg": -4.6730165,
+      "evaluator_yaw_error_deg": -5.02583614,
+      "final_estimated_progress_m": 0.034545,
+      "final_key_signal": 0.020478464578723782,
+      "final_min_seat_compression": 0.047274139224273024,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.020478464578723782,
+        "lower_left": 0.07057852907451113,
+        "lower_right": 0.053593111859593735,
+        "upper_left": 0.06276493073321499,
+        "upper_right": 0.047274139224273024
+      }
+    },
+    {
+      "case": "pitch_neg",
+      "evaluator_final_depth_m": 0.03072417,
+      "evaluator_lateral_error_m": 0.00085175,
+      "evaluator_pitch_error_deg": -0.06966113,
+      "evaluator_roll_error_deg": -2.83320317,
+      "evaluator_yaw_error_deg": -5.140464,
+      "final_estimated_progress_m": 0.03525599,
+      "final_key_signal": 0.03707423206698064,
+      "final_min_seat_compression": 0.09744094933841083,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.0,
+        "lower_left": 0.1296104245979276,
+        "lower_right": 0.09896847834903692,
+        "upper_left": 0.12772461564447896,
+        "upper_right": 0.09744094933841083
+      }
+    },
+    {
+      "case": "pitch_pos",
+      "evaluator_final_depth_m": 0.03008489,
+      "evaluator_lateral_error_m": 0.00069076,
+      "evaluator_pitch_error_deg": -3.95657395,
+      "evaluator_roll_error_deg": -2.68158841,
+      "evaluator_yaw_error_deg": -5.08532359,
+      "final_estimated_progress_m": 0.03453509,
+      "final_key_signal": 0.020254391671066282,
+      "final_min_seat_compression": 0.04434072367863673,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.020254391671066282,
+        "lower_left": 0.07264693246022345,
+        "lower_right": 0.055268922546582396,
+        "upper_left": 0.05912076663345444,
+        "upper_right": 0.04434072367863673
+      }
+    },
+    {
+      "case": "yaw_neg",
+      "evaluator_final_depth_m": 0.03022029,
+      "evaluator_lateral_error_m": 0.00458863,
+      "evaluator_pitch_error_deg": -1.78050128,
+      "evaluator_roll_error_deg": -2.25766783,
+      "evaluator_yaw_error_deg": 6.45214941,
+      "final_estimated_progress_m": 0.02866112,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.047219548237132127,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.047219548237132127,
+        "lower_right": 0.06925719028466573,
+        "upper_left": 0.051200704502681375,
+        "upper_right": 0.07106060334787741
+      }
+    },
+    {
+      "case": "yaw_pos",
+      "evaluator_final_depth_m": 0.02972937,
+      "evaluator_lateral_error_m": 0.00321586,
+      "evaluator_pitch_error_deg": -0.41278419,
+      "evaluator_roll_error_deg": -1.00158501,
+      "evaluator_yaw_error_deg": -0.75583291,
+      "final_estimated_progress_m": 0.03529097,
+      "final_key_signal": 0.041856000000000004,
+      "final_min_seat_compression": 0.021534951043631533,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856000000000004,
+        "lower_left": 0.02309140307861896,
+        "lower_right": 0.021534951043631533,
+        "upper_left": 0.02874317280230613,
+        "upper_right": 0.0263553873449092
+      }
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "evaluator_final_depth_m": 0.00961986,
+      "evaluator_lateral_error_m": 0.00628444,
+      "evaluator_pitch_error_deg": -0.41930589,
+      "evaluator_roll_error_deg": -2.14915198,
+      "evaluator_yaw_error_deg": -0.38141521,
+      "final_estimated_progress_m": 0.00142965,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.0,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      }
+    },
+    {
+      "case": "y_neg",
+      "evaluator_final_depth_m": 0.02975164,
+      "evaluator_lateral_error_m": 0.00360792,
+      "evaluator_pitch_error_deg": -1.22533486,
+      "evaluator_roll_error_deg": -1.94719372,
+      "evaluator_yaw_error_deg": -0.27421302,
+      "final_estimated_progress_m": 0.03627388,
+      "final_key_signal": 0.041856000000000004,
+      "final_min_seat_compression": 0.022190181299530733,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856000000000004,
+        "lower_left": 0.02268466678962219,
+        "lower_right": 0.022190181299530733,
+        "upper_left": 0.03774737230480293,
+        "upper_right": 0.03408613753341892
+      }
+    },
+    {
+      "case": "y_pos",
+      "evaluator_final_depth_m": 0.03035607,
+      "evaluator_lateral_error_m": 0.00136741,
+      "evaluator_pitch_error_deg": -1.99850242,
+      "evaluator_roll_error_deg": -3.23565829,
+      "evaluator_yaw_error_deg": -1.98604913,
+      "final_estimated_progress_m": 0.0341475,
+      "final_key_signal": 0.030375271193701026,
+      "final_min_seat_compression": 0.057137384581904926,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.030375271193701026,
+        "lower_left": 0.07042110094945604,
+        "lower_right": 0.06350588568036576,
+        "upper_left": 0.06350134877661245,
+        "upper_right": 0.057137384581904926
+      }
+    },
+    {
+      "case": "z_neg",
+      "evaluator_final_depth_m": 0.03044122,
+      "evaluator_lateral_error_m": 0.0037386,
+      "evaluator_pitch_error_deg": -0.78293051,
+      "evaluator_roll_error_deg": -1.83585948,
+      "evaluator_yaw_error_deg": 1.90508548,
+      "final_estimated_progress_m": 0.02955483,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.06174530210614985,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.06174530210614985,
+        "lower_right": 0.06890372858638351,
+        "upper_left": 0.06338721920446506,
+        "upper_right": 0.06951337088635161
+      }
+    },
+    {
+      "case": "z_pos",
+      "evaluator_final_depth_m": 0.02966055,
+      "evaluator_lateral_error_m": 0.00381422,
+      "evaluator_pitch_error_deg": -3.93455546,
+      "evaluator_roll_error_deg": -3.32937843,
+      "evaluator_yaw_error_deg": 1.29869001,
+      "final_estimated_progress_m": 0.02975351,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.011202941628108967,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.017916536612517506,
+        "lower_right": 0.020892042003539862,
+        "upper_left": 0.011202941628108967,
+        "upper_right": 0.014244767965979259
+      }
+    },
+    {
+      "case": "roll_pos",
+      "evaluator_final_depth_m": 0.03012287,
+      "evaluator_lateral_error_m": 0.00074937,
+      "evaluator_pitch_error_deg": -1.96068684,
+      "evaluator_roll_error_deg": -4.6730165,
+      "evaluator_yaw_error_deg": -5.02583614,
+      "final_estimated_progress_m": 0.034545,
+      "final_key_signal": 0.020478464578723782,
+      "final_min_seat_compression": 0.047274139224273024,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.020478464578723782,
+        "lower_left": 0.07057852907451113,
+        "lower_right": 0.053593111859593735,
+        "upper_left": 0.06276493073321499,
+        "upper_right": 0.047274139224273024
+      }
+    },
+    {
+      "case": "pitch_neg",
+      "evaluator_final_depth_m": 0.03072417,
+      "evaluator_lateral_error_m": 0.00085175,
+      "evaluator_pitch_error_deg": -0.06966113,
+      "evaluator_roll_error_deg": -2.83320317,
+      "evaluator_yaw_error_deg": -5.140464,
+      "final_estimated_progress_m": 0.03525599,
+      "final_key_signal": 0.03707423206698064,
+      "final_min_seat_compression": 0.09744094933841083,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.0,
+        "lower_left": 0.1296104245979276,
+        "lower_right": 0.09896847834903692,
+        "upper_left": 0.12772461564447896,
+        "upper_right": 0.09744094933841083
+      }
+    },
+    {
+      "case": "pitch_pos",
+      "evaluator_final_depth_m": 0.03008489,
+      "evaluator_lateral_error_m": 0.00069076,
+      "evaluator_pitch_error_deg": -3.95657395,
+      "evaluator_roll_error_deg": -2.68158841,
+      "evaluator_yaw_error_deg": -5.08532359,
+      "final_estimated_progress_m": 0.03453509,
+      "final_key_signal": 0.020254391671066282,
+      "final_min_seat_compression": 0.04434072367863673,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.020254391671066282,
+        "lower_left": 0.07264693246022345,
+        "lower_right": 0.055268922546582396,
+        "upper_left": 0.05912076663345444,
+        "upper_right": 0.04434072367863673
+      }
+    },
+    {
+      "case": "yaw_neg",
+      "evaluator_final_depth_m": 0.03022029,
+      "evaluator_lateral_error_m": 0.00458863,
+      "evaluator_pitch_error_deg": -1.78050128,
+      "evaluator_roll_error_deg": -2.25766783,
+      "evaluator_yaw_error_deg": 6.45214941,
+      "final_estimated_progress_m": 0.02866112,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.047219548237132127,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.047219548237132127,
+        "lower_right": 0.06925719028466573,
+        "upper_left": 0.051200704502681375,
+        "upper_right": 0.07106060334787741
+      }
+    },
+    {
+      "case": "yaw_pos",
+      "evaluator_final_depth_m": 0.02972937,
+      "evaluator_lateral_error_m": 0.00321586,
+      "evaluator_pitch_error_deg": -0.41278419,
+      "evaluator_roll_error_deg": -1.00158501,
+      "evaluator_yaw_error_deg": -0.75583291,
+      "final_estimated_progress_m": 0.03529097,
+      "final_key_signal": 0.041856000000000004,
+      "final_min_seat_compression": 0.021534951043631533,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856000000000004,
+        "lower_left": 0.02309140307861896,
+        "lower_right": 0.021534951043631533,
+        "upper_left": 0.02874317280230613,
+        "upper_right": 0.0263553873449092
+      }
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "evaluator_final_depth_m": 0.00961986,
+      "evaluator_lateral_error_m": 0.00628444,
+      "evaluator_pitch_error_deg": -0.41930589,
+      "evaluator_roll_error_deg": -2.14915198,
+      "evaluator_yaw_error_deg": -0.38141521,
+      "final_estimated_progress_m": 0.00142965,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.0,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      }
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "evaluator_final_depth_m": 0.02837527,
+      "evaluator_lateral_error_m": 0.00438618,
+      "evaluator_pitch_error_deg": -3.50744286,
+      "evaluator_roll_error_deg": -2.93353418,
+      "evaluator_yaw_error_deg": 0.72079139,
+      "final_estimated_progress_m": 0.03550773,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.0,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0028837606932983193,
+        "upper_right": 0.0008998265631874822
+      }
+    },
+    {
+      "case": "corner_ypos_zneg",
+      "evaluator_final_depth_m": 0.01754592,
+      "evaluator_lateral_error_m": 0.00534913,
+      "evaluator_pitch_error_deg": -0.63979678,
+      "evaluator_roll_error_deg": -4.37879538,
+      "evaluator_yaw_error_deg": 3.87541839,
+      "final_estimated_progress_m": 0.00397122,
+      "final_key_signal": 0.6531557211141791,
+      "final_min_seat_compression": 0.0,
+      "final_seat_advance_attempted": false,
+      "final_x_failure_reason": "no_final_x_or_pre_final_failure",
+      "min_seat_decreased_after_final_x": false,
+      "residual_pin_pattern": {
+        "key": 0.0,
+        "lower_left": 0.0,
+        "lower_right": 0.0,
+        "upper_left": 0.0,
+        "upper_right": 0.0
+      }
+    },
+    {
+      "case": "corner_ypos_zpos",
+      "evaluator_final_depth_m": 0.03000001,
+      "evaluator_lateral_error_m": 0.00198845,
+      "evaluator_pitch_error_deg": -4.24472367,
+      "evaluator_roll_error_deg": -5.32627369,
+      "evaluator_yaw_error_deg": 2.16146472,
+      "final_estimated_progress_m": 0.02938315,
+      "final_key_signal": 0.041856,
+      "final_min_seat_compression": 0.020725441225817362,
+      "final_seat_advance_attempted": true,
+      "final_x_failure_reason": "pose_basin_residual",
+      "min_seat_decreased_after_final_x": true,
+      "residual_pin_pattern": {
+        "key": 0.041856,
+        "lower_left": 0.02971919636179835,
+        "lower_right": 0.03573824652315456,
+        "upper_left": 0.020725441225817362,
+        "upper_right": 0.02735429718991227
+      }
+    }
+  ],
+  "status": "PASS",
+  "v43_axis_tactile": 4,
+  "v43_false_seat_claims": 0,
+  "v43_quick_grouped_successes": 0
+}

@@ -7,8 +7,8 @@
     },
     {
       "case": "z_neg",
-      "reason": "no_contact_or_probe_loop_exit",
-      "terminal_state": "ATTEMPT_FINISHED"
+      "reason": "time_exhausted_before_safe_recovery",
+      "terminal_state": "NEAR_SEAT_CAPTURE_TEST_NEG"
     },
     {
       "case": "z_pos",

@@ -1,13 +1,5 @@
 {
-  "handoff_cases": [
-    "corner_yneg_zpos",
-    "corner_ypos_zpos",
-    "y_neg",
-    "yaw_neg",
-    "yaw_pos",
-    "z_neg",
-    "z_pos"
-  ],
+  "handoff_cases": [],
   "leadin_recovery_cases": [
     "corner_yneg_zneg",
     "corner_yneg_zpos",
@@ -19,7 +11,7 @@
     "z_neg",
     "z_pos"
   ],
-  "status": "PASS",
+  "status": "FAIL",
   "timer_only": false,
   "uses_controller_estimated_progress": true,
   "uses_evaluator_depth": false

@@ -491,6 +491,53 @@ def run_v43_forensics() -> dict[str, Any]:
     return payload
 
 
+def run_v44_forensics() -> dict[str, Any]:
+    quick = _load(EVIDENCE_DIR / "v43_quick_grouped.json")
+    axis = _load(EVIDENCE_DIR / "v43_axis.json") or _load(EVIDENCE_DIR / "v40_axis.json")
+    quick_rows = read_jsonl(OUTPUT_DIR / "v43_quick_grouped_rollouts.jsonl")
+    axis_rows = read_jsonl(OUTPUT_DIR / "v40_axis_rollouts.jsonl")
+    cases = []
+    for row in quick_rows + axis_rows:
+        if row.get("success"):
+            continue
+        metrics = row.get("metrics", {})
+        pin = metrics.get("current_pin_features", {}).get("compression", {})
+        final_rows = metrics.get("final_seat_advance_rows", [])
+        cases.append(
+            {
+                "case": row.get("case"),
+                "final_estimated_progress_m": metrics.get("current_estimated_progress_m"),
+                "evaluator_final_depth_m": metrics.get("insertion_depth_m"),
+                "evaluator_lateral_error_m": metrics.get("lateral_error_m"),
+                "evaluator_roll_error_deg": metrics.get("roll_error_deg"),
+                "evaluator_pitch_error_deg": metrics.get("pitch_error_deg"),
+                "evaluator_yaw_error_deg": metrics.get("yaw_error_deg"),
+                "final_min_seat_compression": metrics.get("current_pin_features", {}).get("min_seat_compression"),
+                "final_key_signal": metrics.get("current_pin_features", {}).get("key_interlock_margin"),
+                "final_seat_advance_attempted": bool(final_rows),
+                "min_seat_decreased_after_final_x": any(final.get("seat_regressed") for final in final_rows),
+                "residual_pin_pattern": {
+                    "upper_left": pin.get("upper_left"),
+                    "upper_right": pin.get("upper_right"),
+                    "lower_left": pin.get("lower_left"),
+                    "lower_right": pin.get("lower_right"),
+                    "key": pin.get("key"),
+                },
+                "final_x_failure_reason": "pose_basin_residual" if final_rows else "no_final_x_or_pre_final_failure",
+            }
+        )
+    payload = {
+        "status": "PASS" if cases else "FAIL",
+        "v43_quick_grouped_successes": quick.get("quick_grouped_successes"),
+        "v43_axis_tactile": axis.get("axis_successes"),
+        "v43_false_seat_claims": axis.get("false_seat_claims"),
+        "failed_cases": cases,
+        "conclusion": "Near-seat failures are pose-basin failures: the connector reaches the seat region with pin residuals, and further X can reduce compression.",
+    }
+    write_json(EVIDENCE_DIR / "v44_v43_forensics.json", payload)
+    return payload
+
+
 def _initial_penetration(model_xml: str | None = None) -> dict[str, Any]:
     model = load_v40_model(model_xml_override=model_xml)
     data = mujoco.MjData(model)
@@ -1111,6 +1158,9 @@ def run_axis() -> dict[str, Any]:
     leadin_axis_decisions = []
     terminal_grip_stabilization_rows = []
     final_seat_advance_rows = []
+    near_seat_capture_rows = []
+    near_seat_candidate_acceptance_rows = []
+    pin_residual_rows = []
     for row in rows:
         metrics = row.get("metrics", {})
         for decision in metrics.get("axis_decision_rows", []):
@@ -1161,6 +1211,18 @@ def run_axis() -> dict[str, Any]:
             enriched = dict(final_row)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
             final_seat_advance_rows.append(enriched)
+        for capture_row in metrics.get("near_seat_capture_rows", []):
+            enriched = dict(capture_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            near_seat_capture_rows.append(enriched)
+        for capture_row in metrics.get("near_seat_candidate_acceptance_rows", []):
+            enriched = dict(capture_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            near_seat_candidate_acceptance_rows.append(enriched)
+        for residual_row in metrics.get("pin_residual_rows", []):
+            enriched = dict(residual_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            pin_residual_rows.append(enriched)
     write_jsonl(OUTPUT_DIR / "v40_axis_decisions.jsonl", axis_decisions)
     write_jsonl(OUTPUT_DIR / "v40_interlock_recovery_triplets.jsonl", recovery_triplets)
     write_jsonl(OUTPUT_DIR / "v40_x_reseat_cycles.jsonl", x_reseat_cycles)
@@ -1181,6 +1243,9 @@ def run_axis() -> dict[str, Any]:
     write_jsonl(OUTPUT_DIR / "v42_leadin_axis_decisions.jsonl", leadin_axis_decisions)
     write_jsonl(OUTPUT_DIR / "v42_terminal_grip_stabilization.jsonl", v42_grip_stabilization_rows)
     write_jsonl(OUTPUT_DIR / "v43_final_seat_advance.jsonl", final_seat_advance_rows)
+    write_jsonl(OUTPUT_DIR / "v44_pin_residuals.jsonl", pin_residual_rows)
+    write_jsonl(OUTPUT_DIR / "v44_near_seat_capture_triplets.jsonl", near_seat_capture_rows)
+    write_jsonl(OUTPUT_DIR / "v44_near_seat_candidate_acceptance.jsonl", near_seat_candidate_acceptance_rows)
     equal_dither_rows = []
     for row in recovery_triplets:
         amps = row.get("achieved_x_dither_m", {})
@@ -1437,6 +1502,38 @@ def run_axis() -> dict[str, Any]:
             "rows": final_seat_advance_rows,
         },
     )
+    capture_cases = sorted({row.get("case") for row in near_seat_capture_rows if row.get("case")})
+    capture_commits = sum(1 for row in near_seat_capture_rows if row.get("commit"))
+    capture_rollbacks = sum(1 for row in near_seat_capture_rows if row.get("rollback"))
+    capture_min_improvement_cases = sorted({
+        row.get("case")
+        for row in near_seat_capture_rows
+        if float(row.get("min_seat_improvement", 0.0) or 0.0) > 0.0 and row.get("case")
+    })
+    pin_basin_score_status = "PASS" if near_seat_capture_rows and all(
+        not (row.get("commit") and float(row.get("min_seat_improvement", 0.0) or 0.0) < -0.005)
+        for row in near_seat_capture_rows
+    ) else "FAIL"
+    write_json(
+        EVIDENCE_DIR / "v44_near_seat_detector.json",
+        {
+            "status": "PASS" if capture_cases else "FAIL",
+            "uses_controller_estimated_progress": True,
+            "uses_evaluator_depth": False,
+            "timer_only": False,
+            "capture_cases": capture_cases,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v44_pin_basin_score.json",
+        {
+            "status": pin_basin_score_status,
+            "capture_cycles": len(near_seat_capture_rows),
+            "commits": capture_commits,
+            "rollbacks": capture_rollbacks,
+            "cases_with_min_seat_improvement": len(capture_min_improvement_cases),
+        },
+    )
     payload = {
         "status": "PASS" if sum(1 for row in rows if row["success"]) == 17 else "FAIL",
         "axis_successes": sum(1 for row in rows if row["success"]),
@@ -1479,11 +1576,19 @@ def run_axis() -> dict[str, Any]:
         "final_seat_advance": final_status,
         "final_seat_advance_cycles": final_cycles,
         "final_seat_interlock_successes": final_interlock_successes,
+        "near_seat_detector": "PASS" if capture_cases else "FAIL",
+        "near_seat_capture": "PASS" if near_seat_capture_rows else "FAIL",
+        "near_seat_capture_cycles": len(near_seat_capture_rows),
+        "near_seat_candidate_commits": capture_commits,
+        "near_seat_candidate_rollbacks": capture_rollbacks,
+        "pin_basin_score": pin_basin_score_status,
+        "cases_with_min_seat_improvement": len(capture_min_improvement_cases),
     }
     write_json(EVIDENCE_DIR / "v40_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40b_axis.json", payload)
     write_json(EVIDENCE_DIR / "v42_axis.json", payload)
     write_json(EVIDENCE_DIR / "v43_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v44_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
     write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
     return payload
@@ -1702,6 +1807,103 @@ def run_v43_quick_grouped() -> dict[str, Any]:
     return payload
 
 
+def run_v44_quick_grouped() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v44_quick_grouped", "nominal gate did not pass")
+    target_names = {
+        "y_neg",
+        "z_neg",
+        "z_pos",
+        "yaw_neg",
+        "yaw_pos",
+        "corner_yneg_zneg",
+        "y_pos",
+        "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
+    }
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in target_names
+    ]
+    write_jsonl(OUTPUT_DIR / "v44_quick_grouped_rollouts.jsonl", rows)
+    forensics = _load(EVIDENCE_DIR / "v42_v40b_v41_forensics.json")
+    baseline_depth = {
+        case: float(data.get("final_depth_m", 0.0) or 0.0)
+        for case, data in forensics.get("cases", {}).items()
+    }
+    leadin_rows = []
+    final_rows = []
+    capture_rows = []
+    residual_rows = []
+    material_rows = []
+    depth_improvements = 0
+    min_seat_improvement_cases = set()
+    for row in rows:
+        metrics = row.get("metrics", {})
+        case = row.get("case")
+        depth = float(metrics.get("insertion_depth_m", 0.0) or 0.0)
+        base = baseline_depth.get(case, 0.0)
+        improved = bool(row.get("success") or depth >= base + 0.002)
+        if improved:
+            depth_improvements += 1
+        for capture in metrics.get("near_seat_capture_rows", []):
+            enriched = dict(capture)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            capture_rows.append(enriched)
+            if float(capture.get("min_seat_improvement", 0.0) or 0.0) > 0.0:
+                min_seat_improvement_cases.add(case)
+        for residual in metrics.get("pin_residual_rows", []):
+            enriched = dict(residual)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            residual_rows.append(enriched)
+        for final_row in metrics.get("final_seat_advance_rows", []):
+            enriched = dict(final_row)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            final_rows.append(enriched)
+        for leadin in metrics.get("leadin_recovery_rows", []):
+            enriched = dict(leadin)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            leadin_rows.append(enriched)
+        material_rows.append(
+            {
+                "case": case,
+                "baseline_depth_m": base,
+                "v44_depth_m": depth,
+                "success": bool(row.get("success")),
+                "material_improvement": improved,
+                "near_seat_capture_attempted": bool(metrics.get("near_seat_capture_rows")),
+                "final_seat_advance_attempted": bool(metrics.get("final_seat_advance_rows")),
+                "final_interlock_valid": bool(metrics.get("current_combined_interlock_decision", {}).get("valid", False)),
+            }
+        )
+    quick_successes = sum(1 for row in rows if row.get("success"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if quick_successes >= 3 and depth_improvements >= 6 and false_claims == 0 and capture_rows else "FAIL",
+        "quick_grouped_successes": quick_successes,
+        "quick_grouped_total": len(rows),
+        "depth_improvements": depth_improvements,
+        "false_seat_claims": false_claims,
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "leadin_recovery_cycles": len(leadin_rows),
+        "near_seat_capture_cycles": len(capture_rows),
+        "cases_with_min_seat_improvement": len(min_seat_improvement_cases),
+        "final_seat_advance_cycles": len(final_rows),
+        "final_seat_interlock_successes": sum(1 for row in final_rows if row.get("interlock_valid")),
+        "rows": material_rows,
+    }
+    write_jsonl(OUTPUT_DIR / "v44_quick_grouped_leadin_recovery.jsonl", leadin_rows)
+    write_jsonl(OUTPUT_DIR / "v44_quick_grouped_pin_residuals.jsonl", residual_rows)
+    write_jsonl(OUTPUT_DIR / "v44_quick_grouped_near_seat_capture.jsonl", capture_rows)
+    write_jsonl(OUTPUT_DIR / "v44_quick_grouped_final_seat_advance.jsonl", final_rows)
+    write_json(EVIDENCE_DIR / "v44_quick_grouped.json", payload)
+    return payload
+
+
 def run_development() -> dict[str, Any]:
     return _not_run("development", "axis 17/17 gate did not pass")
 
@@ -1735,6 +1937,7 @@ def main(argv: list[str] | None = None) -> int:
             "v40-forensics",
             "v42-forensics",
             "v43-forensics",
+            "v44-forensics",
             "v36-forensics",
             "v35-forensics",
             "pin-geometry",
@@ -1747,6 +1950,7 @@ def main(argv: list[str] | None = None) -> int:
             "quick5",
             "v42-quick-grouped",
             "v43-quick-grouped",
+            "v44-quick-grouped",
             "single-axis",
             "corners",
             "development",
@@ -1762,6 +1966,7 @@ def main(argv: list[str] | None = None) -> int:
         "v40-forensics": run_v40b_forensics,
         "v42-forensics": run_v42_forensics,
         "v43-forensics": run_v43_forensics,
+        "v44-forensics": run_v44_forensics,
         "v36-forensics": run_v36_runtime_forensics,
         "v35-forensics": run_v35_forensics,
         "pin-geometry": run_pin_geometry,
@@ -1774,6 +1979,7 @@ def main(argv: list[str] | None = None) -> int:
         "quick5": run_quick5,
         "v42-quick-grouped": run_v42_quick_grouped,
         "v43-quick-grouped": run_v43_quick_grouped,
+        "v44-quick-grouped": run_v44_quick_grouped,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

@@ -88,6 +88,9 @@ class V40BaseController:
         self.leadin_axis_decision_rows: list[dict[str, Any]] = []
         self.terminal_grip_stabilization_rows: list[dict[str, Any]] = []
         self.final_seat_advance_rows: list[dict[str, Any]] = []
+        self.near_seat_capture_rows: list[dict[str, Any]] = []
+        self.near_seat_candidate_acceptance_rows: list[dict[str, Any]] = []
+        self.pin_residual_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
         self._near_seat_interlock_invalid_s = 0.0
         self._terminal_regrip_before: dict[str, Any] | None = None
@@ -103,6 +106,12 @@ class V40BaseController:
         self._final_seat_advance_count = 0
         self._final_seat_advance: dict[str, Any] | None = None
         self._final_seat_samples: list[dict[str, Any]] = []
+        self._near_seat_capture_count = 0
+        self._near_seat_capture: dict[str, Any] | None = None
+        self._near_seat_capture_samples: list[dict[str, Any]] = []
+        self._near_seat_axis_attempts: dict[str, int] = {}
+        self._near_seat_capture_committed = False
+        self._near_seat_final_x_regressed = False
         self._policy = PolicyState()
         self.policy_updates: list[dict[str, Any]] = []
 
@@ -584,6 +593,10 @@ class V40BaseController:
                 self._start_leadin_recovery(obs, seat, "axial_insert_shallow_leadin_jam")
                 target = np.array(self._leadin_recovery["unload_target"], dtype=float)
                 reason = "shallow_leadin_jam_start_recovery"
+            elif self._near_seat_pose_capture_needed(obs):
+                self._start_near_seat_pose_capture(obs, "axial_insert_near_seat_pin_residual")
+                target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+                reason = "near_seat_pin_residual_start_capture"
             elif self._lead_in_recovered_near_seat(obs):
                 self._start_final_seat_advance(obs, seat, "axial_insert_leadin_recovered_near_seat")
                 target = np.array(self._final_seat_advance["hold_target"], dtype=float)
@@ -616,6 +629,10 @@ class V40BaseController:
                 self._start_terminal_grip_stabilization(obs, "physical_interlock_verify_before_recovery")
                 target = np.array(obs.stage_qpos[:6], dtype=float)
                 reason = "physical_interlock_invalid_start_grip_stabilization"
+            elif self._near_seat_pose_capture_needed(obs):
+                self._start_near_seat_pose_capture(obs, "physical_interlock_verify_pin_residual")
+                target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+                reason = "physical_interlock_invalid_start_near_seat_capture"
             elif self._lead_in_recovered_near_seat(obs):
                 self._start_final_seat_advance(obs, seat, "physical_interlock_verify_leadin_recovered_near_seat")
                 target = np.array(self._final_seat_advance["hold_target"], dtype=float)
@@ -660,7 +677,11 @@ class V40BaseController:
             target = self._leadin_apply_target(obs)
             reason = "leadin_recovery_apply_candidate"
         elif self.state == "LEADIN_RECOVERY_RETRY_INSERT":
-            if self._lead_in_recovered_near_seat(obs):
+            if self._near_seat_pose_capture_needed(obs):
+                self._start_near_seat_pose_capture(obs, "leadin_recovery_retry_pin_residual")
+                target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+                reason = "leadin_recovery_retry_start_near_seat_capture"
+            elif self._lead_in_recovered_near_seat(obs):
                 self._start_final_seat_advance(obs, seat, "leadin_recovery_retry_near_seat")
                 target = np.array(self._final_seat_advance["hold_target"], dtype=float)
                 reason = "leadin_recovery_retry_start_final_seat_advance"
@@ -668,6 +689,49 @@ class V40BaseController:
                 target = seat + self._policy_offset()
                 self._set_state("AXIAL_INSERT", obs)
                 reason = "leadin_recovery_retry_insert"
+        elif self.state == "NEAR_SEAT_CAPTURE_PRELOAD":
+            target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0010) and obs.time_s - self._state_enter_time >= float(self._near_seat_capture_config().get("grip_settle_s", 0.25))) or obs.time_s - self._state_enter_time >= 0.55:
+                self._prepare_near_seat_capture_triplet(obs)
+                target = np.array(self._near_seat_capture["baseline_target"], dtype=float)
+                self._set_state("NEAR_SEAT_CAPTURE_TEST_BASELINE", obs)
+                reason = "near_seat_capture_preload_ready"
+        elif self.state == "NEAR_SEAT_CAPTURE_TEST_BASELINE":
+            target, reason = self._near_seat_capture_candidate_step(obs, "baseline", "NEAR_SEAT_CAPTURE_TEST_NEG")
+        elif self.state == "NEAR_SEAT_CAPTURE_TEST_NEG":
+            target, reason = self._near_seat_capture_candidate_step(obs, "negative", "NEAR_SEAT_CAPTURE_TEST_POS")
+        elif self.state == "NEAR_SEAT_CAPTURE_TEST_POS":
+            target, reason = self._near_seat_capture_candidate_step(obs, "positive", "NEAR_SEAT_CAPTURE_SELECT")
+        elif self.state == "NEAR_SEAT_CAPTURE_SELECT":
+            self._finish_near_seat_capture_triplet(obs)
+            target = np.array(self._near_seat_capture.get("baseline_target", obs.stage_qpos[:6]), dtype=float)
+            self._set_state("NEAR_SEAT_CAPTURE_APPLY", obs)
+            reason = "near_seat_capture_candidate_selected"
+        elif self.state == "NEAR_SEAT_CAPTURE_APPLY":
+            target = self._near_seat_capture_apply_target(obs)
+            reason = "near_seat_capture_apply_candidate"
+        elif self.state == "NEAR_SEAT_CAPTURE_VERIFY":
+            target = np.array(self._near_seat_capture.get("verify_target", obs.stage_qpos[:6]), dtype=float)
+            if self._seat_evidence_ok(obs):
+                self._seat_persistence_s += float(self.config["simulation"]["control_dt_s"])
+            else:
+                self._seat_persistence_s = 0.0
+            if self._seat_persistence_s >= float(self.config.get("contact_cloud_pins", {}).get("persistence_s", self.config["seat_monitor"]["continuous_s"])):
+                self._set_state("SEAT_CONFIRMED", obs)
+                reason = "near_seat_capture_verified_physical_interlock"
+            elif obs.time_s - self._state_enter_time >= float(self._near_seat_capture_config().get("verify_s", 0.18)):
+                if self._near_seat_capture_can_start_final(obs):
+                    self._start_final_seat_advance(obs, seat, "near_seat_capture_basin_improved")
+                    target = np.array(self._final_seat_advance["hold_target"], dtype=float)
+                    self._set_state("FINAL_SEAT_STABILIZE_GRIP", obs)
+                    reason = "near_seat_capture_start_final_seat_advance"
+                elif self._near_seat_capture_count < int(self._near_seat_capture_config().get("max_cycles", 6)) and self._near_seat_pose_capture_needed(obs):
+                    self._start_near_seat_pose_capture(obs, "near_seat_capture_retry_residual")
+                    target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+                    reason = "near_seat_capture_retry"
+                else:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "near_seat_capture_no_basin_improvement_exit"
         elif self.state == "FINAL_SEAT_STABILIZE_GRIP":
             target = np.array(self._final_seat_advance.get("hold_target", obs.stage_qpos[:6]), dtype=float)
             if obs.time_s - self._state_enter_time >= float(self._final_seat_advance_config().get("grip_settle_s", 0.30)):
@@ -732,7 +796,11 @@ class V40BaseController:
             target = self._terminal_grip_stabilization_target.copy() if self._terminal_grip_stabilization_target is not None else np.array(obs.stage_qpos[:6], dtype=float)
             if obs.time_s - self._state_enter_time >= float(self._terminal_recovery_config().get("terminal_regrip_s", 0.4)):
                 self._finish_terminal_grip_stabilization(obs)
-                if self._lead_in_recovered_near_seat(obs):
+                if self._near_seat_pose_capture_needed(obs):
+                    self._start_near_seat_pose_capture(obs, "terminal_grip_stabilized_pin_residual")
+                    target = np.array(self._near_seat_capture["preload_target"], dtype=float)
+                    reason = "terminal_grip_stabilized_start_near_seat_capture"
+                elif self._lead_in_recovered_near_seat(obs):
                     self._start_final_seat_advance(obs, seat, "terminal_grip_stabilized_partial_pin_near_seat")
                     target = np.array(self._final_seat_advance["hold_target"], dtype=float)
                     reason = "terminal_grip_stabilized_start_final_seat_advance"
@@ -974,6 +1042,30 @@ class V40BaseController:
         cfg.update(self.config.get("final_seat_advance", {}))
         return cfg
 
+    def _near_seat_capture_config(self) -> dict[str, Any]:
+        cfg = {
+            "enabled": True,
+            "max_cycles": 6,
+            "progress_threshold_m": 0.026,
+            "pin_contact_floor": 0.015,
+            "min_basin_fraction": 0.50,
+            "preload_m": 0.00020,
+            "grip_settle_s": 0.25,
+            "hold_s": 0.12,
+            "minimum_samples": 5,
+            "move_timeout_s": 0.75,
+            "verify_s": 0.18,
+            "score_margin": 0.02,
+            "strict_eps": 0.005,
+            "min_seat_improvement": 0.020,
+            "translation_scales_m": [0.00025, 0.00050, 0.00100],
+            "roll_pitch_scales_deg": [0.25, 0.50, 1.00],
+            "yaw_scales_deg": [0.50, 1.00, 2.00],
+            "apply_beta": 0.85,
+        }
+        cfg.update(self.config.get("near_seat_capture", {}))
+        return cfg
+
     def _lead_in_recovered_near_seat(self, obs: V40Observation) -> bool:
         cfg = self._final_seat_advance_config()
         if not bool(cfg.get("enabled", True)):
@@ -1096,11 +1188,13 @@ class V40BaseController:
         eps = float(cfg.get("strict_eps", 0.005))
         min_improvement = float(cfg.get("min_seat_improvement", 0.006))
         seat_regressed = min_after < min_before - eps
+        interlock_valid = bool(after.get("interlock_valid"))
+        if seat_regressed and not interlock_valid:
+            self._near_seat_final_x_regressed = True
         seat_improved = min_after >= min_before + min_improvement
         key_improved = after_summary["key_margin"] >= before_summary["key_margin"] + eps
         key_preserved = after_summary["key_margin"] >= before_summary["key_margin"] - eps
         progress_improved = float(after.get("estimated_progress_m", 0.0)) >= float(before.get("estimated_progress_m", 0.0)) + float(cfg.get("min_progress_improvement_m", 0.00010))
-        interlock_valid = bool(after.get("interlock_valid"))
         accepted = bool(force_safe and grip_valid and (interlock_valid or (seat_improved and key_preserved) or (progress_improved and not seat_regressed) or (key_improved and not seat_regressed)))
         if seat_regressed and not interlock_valid:
             accepted = False
@@ -1226,6 +1320,285 @@ class V40BaseController:
             "left_right_diff": left_avg - right_avg,
             "upper_lower_diff": upper_avg - lower_avg,
         }
+
+    def _near_seat_pin_vector(self, sample_or_aggregate: dict[str, Any]) -> dict[str, Any]:
+        pins = sample_or_aggregate.get("seat_pin_compression_median") or sample_or_aggregate.get("seat_pin_compression", {})
+        ul = float(pins.get("upper_left", 0.0))
+        ur = float(pins.get("upper_right", 0.0))
+        ll = float(pins.get("lower_left", 0.0))
+        lr = float(pins.get("lower_right", 0.0))
+        values = [ul, ur, ll, lr]
+        left_avg = 0.5 * (ul + ll)
+        right_avg = 0.5 * (ur + lr)
+        upper_avg = 0.5 * (ul + ur)
+        lower_avg = 0.5 * (ll + lr)
+
+        def scalar(key: str, field: str = "median", default: float = 0.0) -> float:
+            value = sample_or_aggregate.get(key, default)
+            if isinstance(value, dict):
+                return float(value.get(field, value.get("median", default)))
+            return float(value)
+
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        key_threshold = float(self.config.get("contact_cloud_pins", {}).get("min_key_compression", 0.0))
+        key_signal = scalar("key_interlock_margin")
+        return {
+            "pins": {"upper_left": ul, "upper_right": ur, "lower_left": ll, "lower_right": lr},
+            "min_seat": min(values),
+            "min_seat_margin": min(values) - threshold,
+            "pins_above_half": sum(1 for value in values if value >= 0.5 * threshold),
+            "spread": max(values) - min(values),
+            "left_right_imbalance": abs(left_avg - right_avg),
+            "upper_lower_imbalance": abs(upper_avg - lower_avg),
+            "diagonal_imbalance": abs((ul + lr) - (ur + ll)),
+            "key_signal": key_signal,
+            "key_margin": key_signal - key_threshold,
+            "force": scalar("force_peak_n", "max"),
+            "grip_fraction": float(sample_or_aggregate.get("grip_valid_fraction", 1.0 if sample_or_aggregate.get("grip_valid") else 0.0)),
+            "progress": scalar("estimated_progress_m"),
+            "interlock_valid_fraction": float(sample_or_aggregate.get("interlock_valid_fraction", 1.0 if sample_or_aggregate.get("interlock_valid") else 0.0)),
+        }
+
+    def near_seat_pin_basin_score(self, sample_or_aggregate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, Any]:
+        vector = self._near_seat_pin_vector(sample_or_aggregate)
+        base = self._near_seat_pin_vector(baseline or {})
+        force_limit = float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+        score = (
+            5.0 * vector["min_seat"]
+            + 0.6 * vector["pins_above_half"]
+            + 2.0 * max(0.0, vector["key_margin"])
+            + 6.0 * (vector["min_seat"] - base["min_seat"])
+            + 1.0 * (vector["key_margin"] - base["key_margin"])
+            + 0.5 * vector["grip_fraction"]
+            - 2.5 * vector["spread"]
+            - 2.0 * vector["left_right_imbalance"]
+            - 2.0 * vector["upper_lower_imbalance"]
+            - 1.5 * vector["diagonal_imbalance"]
+            - 0.04 * max(0.0, vector["force"] - force_limit)
+        )
+        return {**vector, "score": float(score)}
+
+    def _near_seat_pin_basin_good(self, sample: dict[str, Any]) -> bool:
+        vector = self._near_seat_pin_vector(sample)
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        return bool(vector["min_seat"] >= float(self._near_seat_capture_config().get("min_basin_fraction", 0.5)) * threshold and vector["key_margin"] >= -0.02)
+
+    def _near_seat_pose_capture_needed(self, obs: V40Observation) -> bool:
+        cfg = self._near_seat_capture_config()
+        if not bool(cfg.get("enabled", True)):
+            return False
+        if self.controller_name != v40_names.TACTILE_PROBE:
+            return False
+        if self._near_seat_capture_count >= int(cfg.get("max_cycles", 6)):
+            return False
+        if self._remaining_episode_time_s(obs) < 1.25:
+            return False
+        sample = self._safe_sample(obs)
+        if sample.get("interlock_valid"):
+            return False
+        if not self._terminal_regrip_ok(obs):
+            return False
+        if float(sample.get("force_peak_n", 0.0)) > float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0)):
+            return False
+        source_ok = bool(
+            self._leadin_recovery_count > 0
+            or self._terminal_interlock_recovery_count > 0
+            or self._near_seat_capture_count > 0
+            or self._near_seat_final_x_regressed
+        )
+        if not source_ok:
+            return False
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        if progress < float(cfg.get("progress_threshold_m", 0.026)):
+            return False
+        summary = self._terminal_pin_summary(sample)
+        pins = [summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")]
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        has_pin_or_key_signal = bool(max(pins) >= float(cfg.get("pin_contact_floor", 0.015)) or summary["key_margin"] >= -0.02)
+        weak_basin = bool(0.0 < min(pins) < threshold or max(pins) >= float(cfg.get("pin_contact_floor", 0.015)))
+        return bool(has_pin_or_key_signal and (weak_basin or self._near_seat_final_x_regressed))
+
+    def _near_seat_axis_from_residuals(self, obs: V40Observation) -> tuple[str, float, str, dict[str, float]]:
+        sample = self._safe_sample(obs)
+        summary = self._terminal_pin_summary(sample)
+        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
+        missing_left = max(summary["missing_upper_left"], 0.0) + max(summary["missing_lower_left"], 0.0)
+        missing_right = max(summary["missing_upper_right"], 0.0) + max(summary["missing_lower_right"], 0.0)
+        missing_upper = max(summary["missing_upper_left"], 0.0) + max(summary["missing_upper_right"], 0.0)
+        missing_lower = max(summary["missing_lower_left"], 0.0) + max(summary["missing_lower_right"], 0.0)
+        residuals = {
+            "Y": 4.0 * abs(summary["left_right_diff"]) + 0.5 * abs(missing_left - missing_right),
+            "Z": 4.0 * abs(summary["upper_lower_diff"]) + 0.5 * abs(missing_upper - missing_lower),
+            "roll": 6.0 * abs(summary["diagonal_imbalance"]) + 0.5 * max(-summary["key_margin"], 0.0),
+            "pitch": 1.5 * abs(summary["upper_lower_diff"]),
+            "yaw": 1.5 * abs(summary["left_right_diff"]) + 0.75 * max(-summary["key_margin"], 0.0),
+        }
+        if sample.get("four_seat_valid") and not sample.get("key_valid"):
+            residuals["roll"] += 0.5
+            residuals["yaw"] += 0.5
+            reason = "four_seat_present_key_margin_missing"
+        else:
+            reason = "largest_pin_basin_residual"
+        axis = max(residuals.items(), key=lambda item: item[1])[0]
+        cfg = self._near_seat_capture_config()
+        attempts = int(self._near_seat_axis_attempts.get(axis, 0))
+        if axis in {"Y", "Z"}:
+            scales = [float(v) for v in cfg.get("translation_scales_m", [0.00025, 0.0005, 0.001])]
+        elif axis == "yaw":
+            scales = [float(v) for v in cfg.get("yaw_scales_deg", [0.5, 1.0, 2.0])]
+        else:
+            scales = [float(v) for v in cfg.get("roll_pitch_scales_deg", [0.25, 0.5, 1.0])]
+        scale = scales[min(attempts, len(scales) - 1)]
+        row = {
+            "time_s": round(float(obs.time_s), 6),
+            "pin_values": {key: round(float(summary[key]), 8) for key in ("upper_left", "upper_right", "lower_left", "lower_right")},
+            "key_value": round(float(summary["key_margin"]), 8),
+            "residual_vector": {key: round(float(value), 8) for key, value in residuals.items()},
+            "selected_axis": axis,
+            "selected_scale": scale,
+            "reason": reason,
+        }
+        self.pin_residual_rows.append(row)
+        return axis, scale, reason, residuals
+
+    def _start_near_seat_pose_capture(self, obs: V40Observation, source_reason: str) -> None:
+        self._near_seat_capture_count += 1
+        cfg = self._near_seat_capture_config()
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        preload = current.copy()
+        preload[0] += float(cfg.get("preload_m", 0.0002))
+        axis, scale, reason, residuals = self._near_seat_axis_from_residuals(obs)
+        self._near_seat_axis_attempts[axis] = int(self._near_seat_axis_attempts.get(axis, 0)) + 1
+        self._near_seat_capture = {
+            "cycle": self._near_seat_capture_count,
+            "source_reason": source_reason,
+            "axis": axis,
+            "scale": scale,
+            "axis_reason": reason,
+            "residuals": residuals,
+            "start_center": [float(v) for v in self._retained_center],
+            "retained_center_before": [float(v) for v in self._retained_center],
+            "preload_target": [float(v) for v in preload],
+            "baseline_target": [float(v) for v in preload],
+            "candidates": {},
+            "start_sample": self._safe_sample(obs),
+        }
+        self._near_seat_capture_samples = []
+        self._set_state("NEAR_SEAT_CAPTURE_PRELOAD", obs)
+
+    def _prepare_near_seat_capture_triplet(self, obs: V40Observation) -> None:
+        rec = self._near_seat_capture
+        baseline = np.array(rec.get("preload_target", obs.stage_qpos[:6]), dtype=float)
+        delta = stage_delta(str(rec["axis"]), float(rec["scale"]))
+        rec["baseline_target"] = [float(v) for v in baseline]
+        rec["negative_target"] = [float(v) for v in baseline - delta]
+        rec["positive_target"] = [float(v) for v in baseline + delta]
+        for name in ("baseline", "negative", "positive"):
+            rec.setdefault("candidates", {})[name] = {"samples": [], "target": rec[f"{name}_target"]}
+
+    def _near_seat_capture_candidate_step(self, obs: V40Observation, name: str, next_state: str) -> tuple[np.ndarray, str]:
+        rec = self._near_seat_capture
+        cfg = self._near_seat_capture_config()
+        candidate = rec.setdefault("candidates", {}).setdefault(name, {"samples": []})
+        target = np.array(candidate.get("target", rec.get(f"{name}_target", obs.stage_qpos[:6])), dtype=float)
+        phase = candidate.get("phase", "move")
+        if phase == "move":
+            if self._stage_converged(obs, target, tol=0.0010) or obs.time_s - self._state_enter_time >= float(cfg.get("move_timeout_s", 0.75)):
+                candidate["reached_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                candidate["phase"] = "hold"
+                candidate["phase_time_s"] = float(obs.time_s)
+                self._near_seat_capture_samples = []
+            return target, f"near_seat_capture_{name}_move"
+        self._near_seat_capture_samples.append(self._safe_sample(obs))
+        if float(obs.time_s) - float(candidate.get("phase_time_s", self._state_enter_time)) >= float(cfg.get("hold_s", 0.12)) and len(self._near_seat_capture_samples) >= int(cfg.get("minimum_samples", 5)):
+            candidate["samples"] = list(self._near_seat_capture_samples)
+            candidate["aggregate"] = robust_aggregate(self._near_seat_capture_samples)
+            candidate["hold_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+            self._set_state(next_state, obs)
+        return target, f"near_seat_capture_{name}_hold"
+
+    def _finish_near_seat_capture_triplet(self, obs: V40Observation) -> None:
+        rec = self._near_seat_capture
+        cfg = self._near_seat_capture_config()
+        baseline = rec["candidates"].get("baseline", {}).get("aggregate", {})
+        baseline_score = self.near_seat_pin_basin_score(baseline, baseline)
+        scores: dict[str, dict[str, Any]] = {"baseline": baseline_score}
+        eligible: dict[str, bool] = {"baseline": True}
+        eps = float(cfg.get("strict_eps", 0.005))
+        min_improvement = float(cfg.get("min_seat_improvement", 0.020))
+        force_limit = float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+        selected = "baseline"
+        for name in ("negative", "positive"):
+            aggregate = rec["candidates"].get(name, {}).get("aggregate", {})
+            detail = self.near_seat_pin_basin_score(aggregate, baseline)
+            scores[name] = detail
+            min_not_worse = detail["min_seat"] >= baseline_score["min_seat"] - eps
+            key_ok = not (baseline_score["key_margin"] >= 0.0 and detail["key_margin"] < 0.0)
+            force_ok = detail["force"] <= force_limit
+            grip_ok = detail["grip_fraction"] > 0.8
+            improves_min = detail["min_seat"] >= baseline_score["min_seat"] + min_improvement
+            improves_score = detail["score"] >= baseline_score["score"] + float(cfg.get("score_margin", 0.02))
+            eligible[name] = bool(min_not_worse and key_ok and force_ok and grip_ok and (improves_min or improves_score))
+        choices = [name for name in ("negative", "positive") if eligible.get(name)]
+        if choices:
+            selected = max(choices, key=lambda name: (scores[name]["min_seat"] - baseline_score["min_seat"], scores[name]["score"]))
+        old_center = np.array(self._retained_center, dtype=float)
+        proposed = old_center.copy()
+        if selected != "baseline":
+            sign = -1.0 if selected == "negative" else 1.0
+            proposed = self._clamp_center(old_center + float(cfg.get("apply_beta", 0.85)) * sign * stage_delta(str(rec["axis"]), float(rec["scale"])))
+        row = {
+            "simulation_time_s": round(float(obs.time_s), 6),
+            "cycle": int(rec["cycle"]),
+            "axis": rec.get("axis"),
+            "scale": rec.get("scale"),
+            "source_reason": rec.get("source_reason"),
+            "axis_reason": rec.get("axis_reason"),
+            "baseline_target": rec.get("baseline_target"),
+            "negative_target": rec.get("negative_target"),
+            "positive_target": rec.get("positive_target"),
+            "identical_light_x_preload": True,
+            "scores": {name: {key: (round(float(value), 8) if isinstance(value, (int, float)) else value) for key, value in detail.items() if key != "pins"} for name, detail in scores.items()},
+            "candidate_eligible": eligible,
+            "selected_direction": selected,
+            "commit": selected != "baseline",
+            "rollback": selected == "baseline",
+            "proposed_center": [float(v) for v in proposed],
+            "retained_center_before": [float(v) for v in old_center],
+            "retained_center_after": [float(v) for v in (proposed if selected != "baseline" else old_center)],
+            "min_seat_improvement": round(float(scores[selected]["min_seat"] - baseline_score["min_seat"]), 8),
+            "key_margin_change": round(float(scores[selected]["key_margin"] - baseline_score["key_margin"]), 8),
+            "rejected_reason": None if selected != "baseline" else "no_candidate_improved_pin_basin",
+        }
+        rec["decision"] = row
+        rec["selected_direction"] = selected
+        rec["proposed_center"] = [float(v) for v in proposed]
+        self.near_seat_capture_rows.append(row)
+        self.near_seat_candidate_acceptance_rows.append(row)
+
+    def _near_seat_capture_apply_target(self, obs: V40Observation) -> np.ndarray:
+        rec = self._near_seat_capture
+        selected = rec.get("selected_direction", "baseline")
+        if selected == "baseline":
+            rec["verify_target"] = rec.get("baseline_target", [float(v) for v in obs.stage_qpos[:6]])
+            self._seat_persistence_s = 0.0
+            self._set_state("NEAR_SEAT_CAPTURE_VERIFY", obs)
+            return np.array(rec["verify_target"], dtype=float)
+        target = np.array(rec["candidates"][selected].get("target", rec.get(f"{selected}_target", obs.stage_qpos[:6])), dtype=float)
+        if self._stage_converged(obs, target, tol=0.0010) or obs.time_s - self._state_enter_time >= float(self._near_seat_capture_config().get("move_timeout_s", 0.75)):
+            if not rec.get("center_committed"):
+                self._retained_center = np.array(rec["proposed_center"], dtype=float)
+                self._last_correction_tick = self._control_tick
+                self._near_seat_capture_committed = True
+                rec["center_committed"] = True
+            rec["verify_target"] = [float(v) for v in target]
+            self._seat_persistence_s = 0.0
+            self._set_state("NEAR_SEAT_CAPTURE_VERIFY", obs)
+        return target
+
+    def _near_seat_capture_can_start_final(self, obs: V40Observation) -> bool:
+        sample = self._safe_sample(obs)
+        return bool((self._near_seat_capture_committed or self._near_seat_pin_basin_good(sample)) and self._near_seat_pin_basin_good(sample))
 
     def _terminal_all_pins_low(self, summary: dict[str, float]) -> bool:
         cfg = self._terminal_recovery_config()

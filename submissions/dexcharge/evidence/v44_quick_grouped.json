@@ -1,0 +1,115 @@
+{
+  "cases_with_min_seat_improvement": 3,
+  "depth_improvements": 6,
+  "false_seat_claims": 0,
+  "final_seat_advance_cycles": 0,
+  "final_seat_interlock_successes": 0,
+  "force_violations": 0,
+  "leadin_recovery_cycles": 19,
+  "near_seat_capture_cycles": 19,
+  "quick_grouped_successes": 0,
+  "quick_grouped_total": 10,
+  "rows": [
+    {
+      "baseline_depth_m": 0.00325641,
+      "case": "y_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": true,
+      "success": false,
+      "v44_depth_m": 0.02884002
+    },
+    {
+      "baseline_depth_m": 0.03035607,
+      "case": "y_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v44_depth_m": 0.03035607
+    },
+    {
+      "baseline_depth_m": 0.01309811,
+      "case": "z_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": true,
+      "success": false,
+      "v44_depth_m": 0.0287305
+    },
+    {
+      "baseline_depth_m": 0.00769898,
+      "case": "z_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": true,
+      "success": false,
+      "v44_depth_m": 0.02773939
+    },
+    {
+      "baseline_depth_m": 0.03012287,
+      "case": "roll_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v44_depth_m": 0.03012287
+    },
+    {
+      "baseline_depth_m": 0.03072417,
+      "case": "pitch_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v44_depth_m": 0.03072417
+    },
+    {
+      "baseline_depth_m": 0.03008489,
+      "case": "pitch_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v44_depth_m": 0.03008489
+    },
+    {
+      "baseline_depth_m": 0.0105499,
+      "case": "yaw_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": true,
+      "success": false,
+      "v44_depth_m": 0.02904806
+    },
+    {
+      "baseline_depth_m": 0.00836596,
+      "case": "yaw_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": true,
+      "success": false,
+      "v44_depth_m": 0.02839233
+    },
+    {
+      "baseline_depth_m": 0.00630147,
+      "case": "corner_yneg_zneg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "material_improvement": true,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v44_depth_m": 0.00961986
+    }
+  ],
+  "status": "FAIL"
+}
