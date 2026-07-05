@@ -17,6 +17,12 @@ Canonical public evidence lives in `submissions/dexcharge/evidence/`.
 | `demo_manifest.json` | Video hash, frame provenance, MuJoCo-frame fraction, cameras, and linkage summary |
 | `manifest.json` | Release command runtimes and artifact hashes |
 | `validation.json` | Concise release validator result |
+| `v45_baseline_reproduction.json` | V45 reproduction of the preserved official first-score behavior |
+| `v45_physical_interlock_summary.json` | Compact curated evidence for the experimental four-seat-pin and key-strip safety verifier |
+| `v45_interlock_controls.csv` | Tabular summary of interlock controls, false positives, and scope |
+| `v45_limitations.json` | Machine-readable V45 limitation disclosure |
+| `v45_release_validation.json` | V45 command and fresh-export validation summary |
+| `v45_score_risk_assessment.json` | Human-review score-risk assessment for the second-score release candidate |
 
 Media:
 
@@ -37,3 +43,5 @@ bash submissions/dexcharge/run.sh all
 ```
 
 The validator intentionally does not require the 9/17 extreme-axis diagnostic to pass. It requires that the diagnostic be reproduced and disclosed.
+
+The V45 interlock files are a compact safety-extension appendix. They preserve the official first-score behavior as the primary result and disclose that the experimental interlock recovery controller remained 4/17 on the unchanged axis stress suite.

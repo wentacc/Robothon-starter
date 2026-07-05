@@ -1,0 +1,26 @@
+{
+  "phase": "V45 limitation disclosure",
+  "limitations_disclosed": true,
+  "default_release_limitations": {
+    "axis_stress_result": "9/17",
+    "failed_tactile_pilot_seed": 307,
+    "insertion_pilot_scope": "eight paired randomized seeds, no insertion holdout claimed",
+    "post_insertion": "no latch, unplug test, or post-insertion proof load"
+  },
+  "experimental_interlock_limitations": {
+    "axis_stress_result": "4/17",
+    "near_seat_pose_capture": "not solved",
+    "full_recovery_controller": "not complete",
+    "development_executed": false,
+    "holdout_executed": false,
+    "not_default_scoring_path": true,
+    "interlock_thresholds_not_weakened": true
+  },
+  "truthfulness_constraints": {
+    "axis_17_of_17_claimed": false,
+    "development_30_of_32_claimed": false,
+    "holdout_14_of_16_claimed": false,
+    "score_overclaim": false
+  },
+  "recommended_use": "human review of the experimental physical interlock safety evidence, with official first-score behavior preserved as the primary result"
+}

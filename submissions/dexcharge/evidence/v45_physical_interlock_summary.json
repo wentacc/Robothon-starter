@@ -1,0 +1,61 @@
+{
+  "phase": "V45 curated physical interlock evidence",
+  "status": "experimental_safety_extension",
+  "default_scoring_path_changed": false,
+  "hardware_summary": {
+    "seat_sensing": "four passive socket-side seat pins",
+    "key_sensing": "passive key-rail contact strip",
+    "selected_key_strip": "key_strip_44_top_z_max",
+    "hidden_attachment": false,
+    "runtime_hidden_pose_access": false
+  },
+  "four_seat_calibration": {
+    "status": "PASS",
+    "positive_true_positives": 20,
+    "positive_total": 20,
+    "negative_false_positives": 0,
+    "positive_min_seat_compression": 0.32298902000920016,
+    "min_seat_compression_threshold": 0.3181578280167442,
+    "source_evidence": "v36_four_seat_interlock_validation.json"
+  },
+  "key_strip_calibration": {
+    "status": "PASS",
+    "key_strip_candidates": 48,
+    "key_strip_calibrated_candidates": 48,
+    "selected_key_strip": "key_strip_44_top_z_max",
+    "key_standalone_positive_tp": "5/5",
+    "key_standalone_wrong_key_false_positives": 0,
+    "key_standalone_shallow_false_positives": 1,
+    "key_standalone_other_false_positives": 4,
+    "note": "standalone key-strip false positives are not used as seat claims; combined interlock gates them with four-seat and progress predicates",
+    "source_evidence": "v36_key_strip_validation.json"
+  },
+  "combined_interlock_calibration": {
+    "status": "PASS",
+    "positive_true_positives": 5,
+    "positive_total": 5,
+    "negative_false_positives": 0,
+    "wrong_key_false_positives": 0,
+    "positive_min_key_signal": 0.01942161444870817,
+    "positive_min_seat_compression": 0.32298902000920016,
+    "shallow_rejection": "PASS",
+    "lateral_rejection": "PASS",
+    "roll_rejection": "PASS",
+    "pitch_rejection": "PASS",
+    "yaw_rejection": "PASS",
+    "wrong_key_rejection": "PASS",
+    "source_evidence": "v36_combined_interlock_validation.json"
+  },
+  "runtime_safety_summary": {
+    "latest_experimental_axis_false_seat_claims": 0,
+    "v36_axis_false_seat_claims": 1,
+    "v37_to_v44_axis_false_seat_claims": 0,
+    "nominal_open_loop": "3/3",
+    "nominal_ablation": "3/3",
+    "nominal_tactile": "3/3",
+    "experimental_axis_tactile": "4/17",
+    "development_executed": false,
+    "holdout_executed": false
+  },
+  "interpretation": "The physical interlock evidence supports a transparent safety verifier, but the experimental recovery controller is not a complete axis-stress insertion solution."
+}

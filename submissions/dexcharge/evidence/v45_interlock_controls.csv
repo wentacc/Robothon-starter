@@ -1,0 +1,7 @@
+control,positive_tp,negative_false_positives,wrong_key_false_positives,scope,result,source_evidence
+four_seat_rule,20/20,0,0,offline full calibration,PASS,v36_four_seat_interlock_validation.json
+key_strip_key_only,5/5,5,0,standalone key signal calibration,diagnostic_only,v36_key_strip_validation.json
+combined_interlock,5/5,0,0,offline combined calibration,PASS,v36_combined_interlock_validation.json
+nominal_runtime,3/3,0,0,experimental runtime nominal suite,PASS,V36-V44 summarized evidence
+axis_runtime,4/17,0,0,experimental runtime axis stress,not_complete,V44 summarized evidence
+release_default_path,preserved,0,0,official first-score behavior,PASS,metrics.json

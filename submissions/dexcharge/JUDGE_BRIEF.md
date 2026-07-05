@@ -20,6 +20,16 @@ Measured release claims:
 
 The release video uses actual MuJoCo-rendered task footage. It shows the seed-201 free-body grasp and tug, then seed 301 insertion with the same hidden physics for both attempts. In that seed-301 case the open-loop insertion fails on lateral alignment, while the tactile controller succeeds with a physical insertion depth of about 40.19 mm, a 0.322 s seated hold, and about 2.444 N peak connector/socket force.
 
+Experimental physical interlock appendix:
+
+- Four passive seat pins and one passive key-rail contact strip were evaluated as a physical safety verifier.
+- The four-seat rule accepted 20/20 calibration positives with 0 negative false positives.
+- The selected key strip is `key_strip_44_top_z_max` from 48 calibrated key-strip candidates.
+- The combined interlock accepted 5/5 positives with 0 combined negative false positives and 0 combined wrong-key false positives.
+- The combined rule rejects shallow, lateral, roll, pitch, yaw, and wrong-key controls in calibration.
+- The interlock appendix does not use evaluator pose or hidden labels at runtime, and it does not add equality constraints, welds, magnets, or teleport.
+- This is not claimed as a solved full recovery controller: the experimental interlock runtime remained 4/17 on the unchanged axis stress suite.
+
 Limitations are part of the submission evidence. The extreme diagnostic axis stress result is 9/17, tactile pilot seed 307 fails, and the randomized insertion evidence is an eight-seed pilot rather than a full insertion holdout. The controller is deterministic and uses a bounded sensor-conditioned hypothesis library; it is not a learned policy and not a general coordinate optimizer. The hand is a 20-DOF five-digit prismatic tactile prototype, not an anatomical hinge hand. There is no latch, unplug test, or post-insertion proof load.
 
 Run `bash submissions/dexcharge/run.sh all` to regenerate canonical evidence, video, and validation.

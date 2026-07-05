@@ -1,0 +1,31 @@
+{
+  "phase": "V45 clean baseline reproduction",
+  "base_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "release_branch_from_official_base": "PASS",
+  "commands": {
+    "setup": "PASS",
+    "quick": "PASS",
+    "validate": "PASS",
+    "all": "PASS"
+  },
+  "baseline_behavior_preserved": "PASS",
+  "official_metrics_preserved": {
+    "free_body_grasp_adaptive": "16/16",
+    "free_body_grasp_baseline": "13/16",
+    "free_body_grasp_ablation": "11/16",
+    "free_body_grasp_holdout": "31/32",
+    "continuous_4n_tug": "16/16",
+    "nominal_open_loop": "3/3",
+    "nominal_tactile": "3/3",
+    "randomized_pilot_open_loop": "3/8",
+    "randomized_pilot_tactile": "7/8",
+    "axis_stress_disclosed": "9/17",
+    "drops": 0,
+    "force_violations": 0
+  },
+  "existing_video_still_valid": "PASS",
+  "registration_mode": "registered",
+  "uuid_printed": false,
+  "official_pr_338_unchanged": "PASS",
+  "official_pr_created": false
+}

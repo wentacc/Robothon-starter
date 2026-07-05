@@ -57,6 +57,23 @@ Hand-held insertion:
 - Worst successful roll/pitch/yaw errors: 2.24997875 / 1.81803296 / 1.51547128 degrees
 - Minimum successful seated hold: 0.282 s
 
+## Experimental Physical Interlock Extension
+
+This release candidate also includes compact evidence for an experimental physical interlock safety verifier. It is not the default scoring path and it is not presented as a complete recovery controller for every axis perturbation.
+
+The experimental verifier uses four passive seat pins plus a passive key-rail contact strip. The pin and strip signals are physical MuJoCo contacts and passive joint compression signals; they do not use evaluator pose, hidden perturbation, seed lookup, equality constraints, welds, magnets, or object teleport.
+
+Curated interlock evidence:
+
+- Four-seat-pin rule: 20/20 calibration positives accepted, 0 calibration negative false positives.
+- Key strip candidates evaluated: 48.
+- Selected key strip: `key_strip_44_top_z_max`.
+- Combined interlock rule: 5/5 positives accepted, 0 combined negative false positives, and 0 combined wrong-key false positives.
+- Shallow, lateral, roll, pitch, yaw, and wrong-key controls are rejected by the combined calibration.
+- Later experimental runtime axis attempts report 0 false seat claims after an early runtime issue was repaired.
+
+The limitation is explicit: the experimental interlock recovery controller remained 4/17 on the unchanged axis stress suite, near-seat pose capture remains unresolved, and no development or holdout success is claimed for that controller.
+
 ## Limitations
 
 - The extreme diagnostic axis stress result is 9/17, not 17/17.
@@ -67,5 +84,6 @@ Hand-held insertion:
 - The hand is a 20-DOF five-digit prismatic tactile prototype, not an anatomical hinge hand.
 - There is no latch, physical latch completion, unplug test, or post-insertion proof load.
 - The nominal common physical depth is approximately 33.2 mm, above the 32 mm success threshold and below the abandoned 35-36.5 mm engineering target.
+- The experimental physical interlock is a safety verifier and evidence appendix; it does not replace the stable first-score behavior and does not solve full axis recovery.
 
-See `evidence/limitations.json` for the machine-readable limitation record.
+See `evidence/limitations.json` and `evidence/v45_limitations.json` for machine-readable limitation records.

@@ -46,6 +46,22 @@ The validator checks:
 - placeholder UUID remains unchanged for this release candidate
 - video records match the authoritative seed-201 and seed-301 executions
 
+## Experimental Physical Interlock
+
+The V45 release candidate includes a curated safety-extension evidence appendix for a physical interlock. The interlock is additive evidence and does not replace the first-score controller path.
+
+The mechanism uses four passive seat pins to measure balanced physical seating and a passive key-rail contact strip to provide a key-specific contact signal. The intended combined rule is transparent: the four-seat rule, the key signal, contact-referenced progress, grip, velocity, and force safety must agree before a physical seat can be trusted.
+
+Measured calibration evidence:
+
+- Four-seat rule: 20/20 positive true positives and 0 negative false positives.
+- Key-strip search: 48 candidates calibrated, with `key_strip_44_top_z_max` selected.
+- Combined interlock: 5/5 positive true positives, 0 combined negative false positives, and 0 combined wrong-key false positives.
+
+The interlock does not make hidden pose, seed, perturbation, evaluator success, or evaluator depth available to the runtime controller. It also avoids equality constraints, welds, hidden attachments, magnets, and runtime object-pose writes.
+
+The open issue is control, not the verifier: the experimental interlock recovery controller remained 4/17 on the unchanged axis stress suite and is not claimed as a complete randomized-axis insertion solution.
+
 ## Known Limits
 
 The hand-held insertion pilot is intentionally described as an eight-seed pilot. It is not a full insertion holdout suite. The extreme diagnostic axis stress result is 9/17. The pilot fails seed 307. The nominal common depth is about 33.2 mm, which is above the 32 mm success threshold but below the abandoned 35-36.5 mm engineering target. There is no latch, unplug test, or post-insertion proof load.

@@ -1,0 +1,25 @@
+{
+  "phase": "V45 release validation",
+  "status": "PASS",
+  "commands": {
+    "setup": "PASS",
+    "quick": "PASS",
+    "validate": "PASS",
+    "all": "PASS",
+    "fresh_export_setup": "PASS",
+    "fresh_export_quick": "PASS",
+    "fresh_export_validate": "PASS"
+  },
+  "fresh_export_no_git": true,
+  "changed_path_scope": "submissions/dexcharge only",
+  "uuid_printed": false,
+  "official_pr_338_unchanged": "PASS",
+  "official_pr_created": false,
+  "public_noise_scan": "PASS",
+  "limitations_disclosed": "PASS",
+  "default_validation_state": "FIRST_SCORE_READY_REGISTERED",
+  "interlock_demo_command": "skipped",
+  "video_created": false,
+  "video_validation": "skipped",
+  "existing_video_still_valid": "PASS"
+}
