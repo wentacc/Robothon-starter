@@ -913,6 +913,42 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v45-axis || true
     bash "$SCRIPT_DIR/run.sh" v45-validate || true
     ;;
+  v47-forensics)
+    "$PY" -m dexcharge.v40_evaluate v45-forensics
+    ;;
+  v47-combined-interlock)
+    "$PY" -m dexcharge.v40_evaluate combined-interlock
+    ;;
+  v47-nominal)
+    "$PY" -m dexcharge.v40_evaluate nominal
+    ;;
+  v47-quick-grouped)
+    "$PY" -m dexcharge.v40_evaluate v47-quick-grouped
+    ;;
+  v47-official-style-axis-3mm)
+    "$PY" -m dexcharge.v40_evaluate v47-official-style-axis-3mm
+    ;;
+  v47-axis)
+    "$PY" -m dexcharge.v40_evaluate axis
+    ;;
+  v47-single-axis)
+    "$PY" -m dexcharge.v40_evaluate single-axis
+    ;;
+  v47-corners)
+    "$PY" -m dexcharge.v40_evaluate corners
+    ;;
+  v47-validate)
+    "$PY" -m dexcharge.v47_validate
+    ;;
+  v47-all)
+    bash "$SCRIPT_DIR/run.sh" v47-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v47-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v47-nominal || true
+    bash "$SCRIPT_DIR/run.sh" v47-quick-grouped || true
+    bash "$SCRIPT_DIR/run.sh" v47-official-style-axis-3mm || true
+    bash "$SCRIPT_DIR/run.sh" v47-axis || true
+    bash "$SCRIPT_DIR/run.sh" v47-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

@@ -1,0 +1,6 @@
+{
+  "axis_tactile": "4/17",
+  "quick_grouped_tactile": "0/10",
+  "reason": "boundary sweep did not convert any quick grouped case",
+  "recommended_next_step": "release_packaging"
+}

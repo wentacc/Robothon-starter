@@ -1,0 +1,25 @@
+{
+  "axis_tactile": "4/17",
+  "committed_correction_signs": [
+    {
+      "axis": "Y",
+      "selected_direction": "negative"
+    },
+    {
+      "axis": "Z",
+      "selected_direction": "positive"
+    },
+    {
+      "axis": "Y",
+      "selected_direction": "negative"
+    }
+  ],
+  "committed_corrections": 3,
+  "false_seat_claims": 0,
+  "leadin_candidate_acceptance_count": 3,
+  "median_baseline_centering_error": 0.006426680982062843,
+  "official_style_axis_3mm": "4/17",
+  "quick_grouped_tactile": "0/10",
+  "source": "git HEAD V45 evidence before V47 edits",
+  "status": "PASS"
+}

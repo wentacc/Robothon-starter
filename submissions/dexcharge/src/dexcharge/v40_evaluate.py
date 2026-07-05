@@ -1162,6 +1162,11 @@ def run_axis() -> dict[str, Any]:
     near_seat_capture_rows = []
     near_seat_candidate_acceptance_rows = []
     pin_residual_rows = []
+    boundary_y_rows = []
+    boundary_z_rows = []
+    boundary_commit_rows = []
+    boundary_yaw_rows = []
+    boundary_grip_rows = []
     for row in rows:
         metrics = row.get("metrics", {})
         for decision in metrics.get("axis_decision_rows", []):
@@ -1228,6 +1233,26 @@ def run_axis() -> dict[str, Any]:
             enriched = dict(residual_row)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
             pin_residual_rows.append(enriched)
+        for boundary_row in metrics.get("boundary_y_sweep_rows", []):
+            enriched = dict(boundary_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            boundary_y_rows.append(enriched)
+        for boundary_row in metrics.get("boundary_z_sweep_rows", []):
+            enriched = dict(boundary_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            boundary_z_rows.append(enriched)
+        for boundary_row in metrics.get("boundary_center_commit_rows", []):
+            enriched = dict(boundary_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            boundary_commit_rows.append(enriched)
+        for boundary_row in metrics.get("boundary_yaw_estimate_rows", []):
+            enriched = dict(boundary_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            boundary_yaw_rows.append(enriched)
+        for boundary_row in metrics.get("boundary_grip_event_rows", []):
+            enriched = dict(boundary_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            boundary_grip_rows.append(enriched)
     write_jsonl(OUTPUT_DIR / "v40_axis_decisions.jsonl", axis_decisions)
     write_jsonl(OUTPUT_DIR / "v40_interlock_recovery_triplets.jsonl", recovery_triplets)
     write_jsonl(OUTPUT_DIR / "v40_x_reseat_cycles.jsonl", x_reseat_cycles)
@@ -1252,6 +1277,11 @@ def run_axis() -> dict[str, Any]:
     write_jsonl(OUTPUT_DIR / "v44_pin_residuals.jsonl", pin_residual_rows)
     write_jsonl(OUTPUT_DIR / "v44_near_seat_capture_triplets.jsonl", near_seat_capture_rows)
     write_jsonl(OUTPUT_DIR / "v44_near_seat_candidate_acceptance.jsonl", near_seat_candidate_acceptance_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_y_sweeps.jsonl", boundary_y_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_z_sweeps.jsonl", boundary_z_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_center_commits.jsonl", boundary_commit_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_yaw_estimate.jsonl", boundary_yaw_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_grip_events.jsonl", boundary_grip_rows)
     equal_dither_rows = []
     for row in recovery_triplets:
         amps = row.get("achieved_x_dither_m", {})
@@ -1651,6 +1681,14 @@ def run_axis() -> dict[str, Any]:
         "near_seat_candidate_rollbacks": capture_rollbacks,
         "pin_basin_score": pin_basin_score_status,
         "cases_with_min_seat_improvement": len(capture_min_improvement_cases),
+        "boundary_detector": "PASS" if boundary_y_rows or boundary_z_rows else "FAIL",
+        "boundary_y_sweeps": len(boundary_y_rows),
+        "boundary_z_sweeps": len(boundary_z_rows),
+        "boundary_both_sides_found_y": sum(1 for row in boundary_y_rows if row.get("both_boundaries_found")),
+        "boundary_both_sides_found_z": sum(1 for row in boundary_z_rows if row.get("both_boundaries_found")),
+        "boundary_center_commits": len(boundary_commit_rows),
+        "boundary_yaw_estimates": len(boundary_yaw_rows),
+        "boundary_grip_events": len(boundary_grip_rows),
     }
     write_json(EVIDENCE_DIR / "v40_axis.json", payload)
     write_json(EVIDENCE_DIR / "v40b_axis.json", payload)
@@ -1658,6 +1696,17 @@ def run_axis() -> dict[str, Any]:
     write_json(EVIDENCE_DIR / "v43_axis.json", payload)
     write_json(EVIDENCE_DIR / "v44_axis.json", payload)
     write_json(EVIDENCE_DIR / "v45_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v47_axis.json", payload)
+    write_json(
+        EVIDENCE_DIR / "v47_boundary_detector.json",
+        {
+            "status": "PASS" if boundary_y_rows or boundary_z_rows else "FAIL",
+            "uses_controller_estimated_progress": True,
+            "uses_evaluator_depth": False,
+            "timer_only": False,
+            "boundary_sweep_cases": sorted({row.get("case") for row in boundary_y_rows + boundary_z_rows if row.get("case")}),
+        },
+    )
     quick_for_decision = _load(EVIDENCE_DIR / "v45_quick_grouped.json") or _load(EVIDENCE_DIR / "v44_quick_grouped.json")
     quick_successes = int(quick_for_decision.get("quick_grouped_successes", 0) or 0)
     axis_successes = int(payload.get("axis_successes", 0) or 0)
@@ -1678,6 +1727,12 @@ def run_axis() -> dict[str, Any]:
             "quick_grouped_tactile": f"{quick_successes}/{quick_for_decision.get('quick_grouped_total', 10)}",
             "axis_tactile": f"{axis_successes}/17",
         },
+    )
+    v47_quick = _load(EVIDENCE_DIR / "v47_quick_grouped.json") or quick_for_decision
+    _write_v47_decision_log(
+        int(v47_quick.get("quick_grouped_successes", quick_successes) or 0),
+        axis_successes,
+        int(v47_quick.get("quick_grouped_total", 10) or 10),
     )
     write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
     write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
@@ -2141,6 +2196,163 @@ def run_v45_official_style_axis_3mm() -> dict[str, Any]:
     return payload
 
 
+def run_v47_quick_grouped() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v47_quick_grouped", "nominal gate did not pass")
+    target_names = {
+        "y_neg",
+        "z_neg",
+        "z_pos",
+        "yaw_neg",
+        "yaw_pos",
+        "corner_yneg_zneg",
+        "y_pos",
+        "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
+    }
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in target_names
+    ]
+    write_jsonl(OUTPUT_DIR / "v47_quick_grouped_rollouts.jsonl", rows)
+    baseline = _load(EVIDENCE_DIR / "v45_v44_forensics.json")
+    baseline_depth = {
+        row.get("case"): float(row.get("final_depth_m", 0.0) or 0.0)
+        for row in baseline.get("failed_cases", [])
+    }
+    boundary_y_rows = []
+    boundary_z_rows = []
+    boundary_commit_rows = []
+    boundary_yaw_rows = []
+    boundary_grip_rows = []
+    leadin_rows = []
+    final_rows = []
+    material_rows = []
+    depth_improvements = 0
+    for row in rows:
+        metrics = row.get("metrics", {})
+        case = row.get("case")
+        depth = float(metrics.get("insertion_depth_m", 0.0) or 0.0)
+        base = baseline_depth.get(case, 0.0)
+        improved = bool(row.get("success") or depth >= base + 0.002)
+        if improved:
+            depth_improvements += 1
+        for name, target in (
+            ("boundary_y_sweep_rows", boundary_y_rows),
+            ("boundary_z_sweep_rows", boundary_z_rows),
+            ("boundary_center_commit_rows", boundary_commit_rows),
+            ("boundary_yaw_estimate_rows", boundary_yaw_rows),
+            ("boundary_grip_event_rows", boundary_grip_rows),
+            ("leadin_recovery_rows", leadin_rows),
+            ("final_seat_advance_rows", final_rows),
+        ):
+            for item in metrics.get(name, []):
+                enriched = dict(item)
+                enriched.update({"case": case, "seed": row.get("seed"), "controller": row.get("controller")})
+                target.append(enriched)
+        material_rows.append(
+            {
+                "case": case,
+                "baseline_depth_m": base,
+                "v47_depth_m": depth,
+                "success": bool(row.get("success")),
+                "material_improvement": improved,
+                "boundary_y_sweeps": len(metrics.get("boundary_y_sweep_rows", [])),
+                "boundary_z_sweeps": len(metrics.get("boundary_z_sweep_rows", [])),
+                "boundary_center_commits": len(metrics.get("boundary_center_commit_rows", [])),
+                "final_seat_advance_attempted": bool(metrics.get("final_seat_advance_rows")),
+                "final_interlock_valid": bool(metrics.get("current_combined_interlock_decision", {}).get("valid", False)),
+            }
+        )
+    quick_successes = sum(1 for row in rows if row.get("success"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    boundary_success_cases = sorted({row.get("case") for row in boundary_y_rows + boundary_z_rows if row.get("both_boundaries_found")})
+    payload = {
+        "status": "PASS" if quick_successes >= 3 and false_claims == 0 else "FAIL",
+        "quick_grouped_successes": quick_successes,
+        "quick_grouped_total": len(rows),
+        "quick_grouped_tactile": f"{quick_successes}/{len(rows)}",
+        "depth_improvements": depth_improvements,
+        "false_seat_claims": false_claims,
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "boundary_y_sweeps": len(boundary_y_rows),
+        "boundary_z_sweeps": len(boundary_z_rows),
+        "boundary_both_sides_found_y": sum(1 for row in boundary_y_rows if row.get("both_boundaries_found")),
+        "boundary_both_sides_found_z": sum(1 for row in boundary_z_rows if row.get("both_boundaries_found")),
+        "boundary_center_commits": len(boundary_commit_rows),
+        "boundary_yaw_estimates": len(boundary_yaw_rows),
+        "boundary_grip_events": len(boundary_grip_rows),
+        "quick_grouped_boundary_successes": len(boundary_success_cases),
+        "boundary_success_cases": boundary_success_cases,
+        "leadin_recovery_cycles": len(leadin_rows),
+        "final_seat_advance_cycles": len(final_rows),
+        "final_seat_interlock_successes": sum(1 for row in final_rows if row.get("interlock_valid")),
+        "rows": material_rows,
+    }
+    write_jsonl(OUTPUT_DIR / "v47_boundary_y_sweeps.jsonl", boundary_y_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_z_sweeps.jsonl", boundary_z_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_center_commits.jsonl", boundary_commit_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_yaw_estimate.jsonl", boundary_yaw_rows)
+    write_jsonl(OUTPUT_DIR / "v47_boundary_grip_events.jsonl", boundary_grip_rows)
+    write_jsonl(OUTPUT_DIR / "v47_quick_grouped_leadin_recovery.jsonl", leadin_rows)
+    write_jsonl(OUTPUT_DIR / "v47_quick_grouped_final_seat_advance.jsonl", final_rows)
+    write_json(EVIDENCE_DIR / "v47_boundary_detector.json", {"status": "PASS" if boundary_y_rows or boundary_z_rows else "FAIL", "uses_controller_estimated_progress": True, "uses_evaluator_depth": False, "timer_only": False})
+    write_json(EVIDENCE_DIR / "v47_quick_grouped.json", payload)
+    _write_v47_decision_log(quick_successes, None, len(rows))
+    return payload
+
+
+def run_v47_official_style_axis_3mm() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v47_official_style_axis_3mm", "nominal gate did not pass")
+    config = json.loads(json.dumps(load_v40_config()))
+    config["axis_cases"]["y_m"] = [-0.003, 0.003]
+    config["axis_cases"]["z_m"] = [-0.003, 0.003]
+    config["axis_cases"]["corner_yz_m"] = 0.003
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+    ]
+    write_jsonl(OUTPUT_DIR / "v47_official_style_axis_3mm_rollouts.jsonl", rows)
+    payload = {
+        "status": "PASS" if sum(1 for row in rows if row.get("success")) >= 9 else "FAIL",
+        "successes": sum(1 for row in rows if row.get("success")),
+        "total": len(rows),
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "diagnostic_only": True,
+        "axis_yz_m": 0.003,
+    }
+    write_json(EVIDENCE_DIR / "v47_official_style_axis_3mm.json", payload)
+    return payload
+
+
+def _write_v47_decision_log(quick_successes: int, axis_successes: int | None, quick_total: int = 10) -> dict[str, Any]:
+    if quick_successes <= 0:
+        recommended_next_step = "release_packaging"
+        reason = "boundary sweep did not convert any quick grouped case"
+    elif axis_successes is not None and axis_successes >= 8:
+        recommended_next_step = "continue_boundary_sweep_gate_r"
+        reason = "boundary sweep reached the axis checkpoint threshold"
+    else:
+        recommended_next_step = "release_packaging_or_one_micro_repair"
+        reason = "boundary sweep produced some conversion but below axis threshold"
+    payload = {
+        "recommended_next_step": recommended_next_step,
+        "reason": reason,
+        "quick_grouped_tactile": f"{quick_successes}/{quick_total}",
+    }
+    if axis_successes is not None:
+        payload["axis_tactile"] = f"{axis_successes}/17"
+    write_json(EVIDENCE_DIR / "v47_decision_log.json", payload)
+    return payload
+
+
 def run_development() -> dict[str, Any]:
     return _not_run("development", "axis 17/17 gate did not pass")
 
@@ -2191,6 +2403,8 @@ def main(argv: list[str] | None = None) -> int:
             "v44-quick-grouped",
             "v45-quick-grouped",
             "v45-official-style-axis-3mm",
+            "v47-quick-grouped",
+            "v47-official-style-axis-3mm",
             "single-axis",
             "corners",
             "development",
@@ -2223,6 +2437,8 @@ def main(argv: list[str] | None = None) -> int:
         "v44-quick-grouped": run_v44_quick_grouped,
         "v45-quick-grouped": run_v45_quick_grouped,
         "v45-official-style-axis-3mm": run_v45_official_style_axis_3mm,
+        "v47-quick-grouped": run_v47_quick_grouped,
+        "v47-official-style-axis-3mm": run_v47_official_style_axis_3mm,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

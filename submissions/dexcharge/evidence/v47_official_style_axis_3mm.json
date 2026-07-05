@@ -1,0 +1,23 @@
+{
+  "axis_yz_m": 0.003,
+  "diagnostic_only": true,
+  "failed_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "false_seat_claims": 0,
+  "status": "FAIL",
+  "successes": 4,
+  "total": 17
+}
