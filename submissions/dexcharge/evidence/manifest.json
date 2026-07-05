@@ -10,7 +10,7 @@
     "evidence/metrics.json": "94b30f049280d9b8b3bc13f1c72379632c7b79514816776165d50b179e44f54b",
     "evidence/render_observer_equivalence.json": "b01fe88c6045b9706fe3565e609dc6cf4b8686b7f1430956f0902dd6f56d2c25",
     "evidence/reproducibility.json": "092cf3917ab512ce03556faf849d76c9def4e08e8f356a75e23d15c6697fce7e",
-    "evidence/validation.json": "3bba1446bd165127837101a47bb37bc9922d022ba9fdce2894ddc233a3abcaf8",
+    "evidence/validation.json": "f93d3e1c85d6e7cc128c0c1df4f2d292afb49a69c96876137bee2ce9700dce73",
     "media/demo.mp4": "d63f7a810490d4d0cb441b362fce95943b7e5db3494ddf5deec0fd56f3be0afc",
     "media/keyframes.png": "9e87e3b4e9b02c1441f7423625a11e5102e08461574ffe755b7ff9d804ae6505"
   },
@@ -27,7 +27,7 @@
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
     "quick": {
-      "runtime_s": 4.605,
+      "runtime_s": 5.022,
       "status": "PASS",
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
@@ -37,8 +37,8 @@
       "timestamp_utc_note": "runtime recorded by release wrapper"
     },
     "validate": {
-      "runtime_s": 0.935,
-      "status": "NOT_READY",
+      "runtime_s": 1.683,
+      "status": "FIRST_SCORE_READY_REGISTERED",
       "timestamp_utc_note": "runtime recorded by release wrapper"
     }
   },

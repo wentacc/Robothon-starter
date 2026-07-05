@@ -1,0 +1,30 @@
+{
+  "commands": [
+    {
+      "command": "setup",
+      "duration_s": 0,
+      "exit_code": 0,
+      "log_path": "/tmp/dexcharge_external_review_pack_v45_logs/setup.log",
+      "log_recorded_outside_review_pack": true
+    },
+    {
+      "command": "quick",
+      "duration_s": 5,
+      "exit_code": 0,
+      "log_path": "/tmp/dexcharge_external_review_pack_v45_logs/quick.log",
+      "log_recorded_outside_review_pack": true
+    },
+    {
+      "command": "validate",
+      "duration_s": 2,
+      "exit_code": 0,
+      "log_path": "/tmp/dexcharge_external_review_pack_v45_logs/validate.log",
+      "log_recorded_outside_review_pack": true
+    }
+  ],
+  "quick": "PASS",
+  "setup": "PASS",
+  "status": "PASS",
+  "successful_logs_not_copied_into_review_pack": true,
+  "validate": "PASS"
+}

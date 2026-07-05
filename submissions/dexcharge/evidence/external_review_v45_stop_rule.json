@@ -1,0 +1,23 @@
+{
+  "false_seat_claims": 0,
+  "latest_commit": "049b2670e87365bf5e6df67da0a3704da7a1de31",
+  "latest_phase": "V45 Lead-In Centering Repair",
+  "not_allowed": [
+    "official PR update",
+    "threshold weakening",
+    "hidden evaluator pose",
+    "latch/proof/charge additions",
+    "unsupported score claim"
+  ],
+  "reason": "Repeated V36-V45 attempts preserved physical interlock safety but did not break the 4/17 axis plateau; V45 quick grouped conversion was 0/10.",
+  "recommended_next_step": "release_packaging",
+  "review_decisions_allowed": [
+    "CONTINUE_GATE_R",
+    "ARCHITECTURE_PIVOT",
+    "RELEASE_INTERLOCK_FEATURE",
+    "STOP_AND_KEEP_82_7"
+  ],
+  "status": "STOP_RECOMMENDED_FOR_EXTERNAL_REVIEW",
+  "v45_axis_tactile": "4/17",
+  "v45_quick_grouped_tactile": "0/10"
+}

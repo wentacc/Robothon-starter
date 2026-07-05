@@ -1,0 +1,9 @@
+phase,result,evidence,review_note
+Official fallback,82.7 score; PR #338 unchanged,"metrics.json, DESIGN.md",Protected fallback; do not update official PR
+V36,combined interlock calibration PASS,v36_combined_interlock_validation.json,Physical verifier solved zero-FP calibration
+V37-V40B,runtime recovery attempts stayed 4/17,v45_axis.json lineage,"Safety preserved, axis capture not solved"
+V41,diagnostic-only forensics classified physical failures,v42_v40b_v41_forensics.json,Original V41 compact files unavailable in this branch; summary retained
+V42,"lead-in recovery improved depth 6/10, quick success 0/10",v42_quick_grouped.json,Approach depth improved without final success
+V43,"final-seat handoff ran, 0 interlock successes",v43_quick_grouped.json,Near-seat handoff insufficient
+V44,"near-seat capture attempted, axis 4/17",v44_axis.json,Pin residual capture did not convert cases
+V45,"lead-in centering repair; quick 0/10, axis 4/17",v45_validation.json,Recommended next step: release_packaging

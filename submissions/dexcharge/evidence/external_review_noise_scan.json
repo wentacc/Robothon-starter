@@ -1,0 +1,27 @@
+{
+  "changed_path_scope": "submissions/dexcharge only",
+  "changed_paths": [
+    "submissions/dexcharge/evidence/manifest.json",
+    "submissions/dexcharge/evidence/validation.json"
+  ],
+  "changed_paths_outside_submissions_dexcharge": [],
+  "files_scanned": [
+    "submissions/dexcharge/HANDOFF_EXTERNAL_REVIEW.md",
+    "submissions/dexcharge/evidence/external_review_key_questions.md",
+    "submissions/dexcharge/evidence/external_review_light_validation.json",
+    "submissions/dexcharge/evidence/external_review_summary.json",
+    "submissions/dexcharge/evidence/external_review_timeline.csv",
+    "submissions/dexcharge/evidence/external_review_v45_stop_rule.json"
+  ],
+  "huge_raw_log_scan": "PASS",
+  "new_huge_review_files_over_2mb": [],
+  "private_comment_scan": "PASS",
+  "private_phrase_matches": 0,
+  "raw_trace_files_added_by_pack": [],
+  "self_file_excluded_from_input_to_avoid_self_referential_scan_terms": true,
+  "status": "PASS",
+  "unsupported_90_plus_claim_matches": 0,
+  "unsupported_score_claim_scan": "PASS",
+  "uuid_leak_scan": "PASS",
+  "uuid_like_matches_in_review_files": 0
+}

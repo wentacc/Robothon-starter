@@ -1,0 +1,92 @@
+{
+  "axis_tactile": "4/17",
+  "combined_interlock_calibration": "PASS",
+  "compact_evidence_availability": {
+    "v36_combined_interlock_validation.json": true,
+    "v41_contact_basin_analysis.json": "unavailable in this V45 branch",
+    "v41_failure_taxonomy.json": "unavailable in this V45 branch",
+    "v41_transmission_analysis.json": "unavailable in this V45 branch",
+    "v42_quick_grouped.json": true,
+    "v42_v40b_v41_forensics.json": true,
+    "v43_quick_grouped.json": true,
+    "v44_axis.json": true,
+    "v45_axis.json": true,
+    "v45_quick_grouped.json": true,
+    "v45_validation.json": true
+  },
+  "external_review_goal": "architecture decision, not more blind tuning",
+  "generated_at_utc": "2026-07-05T20:03:29.958971Z",
+  "latest_commit": "049b2670e87365bf5e6df67da0a3704da7a1de31",
+  "latest_failed_axis_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "latest_research_phase": "V45 Lead-In Centering Repair",
+  "nominal": "3/3 open-loop, 3/3 ablation, 3/3 tactile",
+  "official_pr": 338,
+  "official_pr_must_remain_unchanged": true,
+  "official_pr_protected_fallback_branch": "submission/dexcharge-official-first-score",
+  "official_pr_protected_fallback_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "official_score": 82.7,
+  "official_stable_metrics": {
+    "disclosed_official_axis_stress": "9/17",
+    "free_body_grasp_adaptive": "16/16",
+    "free_body_grasp_holdout": "31/32",
+    "insertion_false_controller_seat_claims": 0,
+    "insertion_pilot_tactile": "7/8",
+    "insertion_pilot_tactile_only_wins": 4,
+    "stress_suite_comparability_note": "official 9/17 is disclosed diagnostic stress; compare suite definitions before mapping it to later Gate-R research axis results"
+  },
+  "quick_grouped_tactile": "0/10",
+  "repository": "wentacc/Robothon-starter",
+  "research_progression": {
+    "V36": "combined physical interlock calibration PASS with zero combined negative false positives",
+    "V37_V40B": "runtime safety and recovery attempts preserved false-seat safety but remained at 4/17 axis tactile",
+    "V41": "diagnostic-only forensics classified failures: INSUFFICIENT_X_ADVANCE 7, GRIP_SLIP 4, SOCKET_LEADIN_JAM 2",
+    "V42": "lead-in recovery improved depth in 6/10 quick cases, quick success 0/10",
+    "V43": "final-seat handoff ran with 0 interlock successes",
+    "V44": "near-seat capture ran; axis remained 4/17 with 0 axis cases showing min-seat improvement",
+    "V45": "lead-in centering repair ran; quick grouped 0/10, axis 4/17"
+  },
+  "reviewer_decision_options": [
+    "CONTINUE_GATE_R",
+    "ARCHITECTURE_PIVOT",
+    "RELEASE_INTERLOCK_FEATURE",
+    "STOP_AND_KEEP_82_7"
+  ],
+  "runtime_false_seat_claims": 0,
+  "runtime_physical_interlock": "PASS",
+  "v41_failure_classes_from_v42_forensics": {
+    "counts": {
+      "ANTI_ROTATION_RIB_JAM": 0,
+      "COMPLIANCE_ABSORPTION": 0,
+      "GRIP_SLIP": 4,
+      "INSUFFICIENT_X_ADVANCE": 7,
+      "KEY_STRIP_OR_PIN_OBSTRUCTION": 0,
+      "NO_STAGE_ADVANCE": 0,
+      "ORIENTATION_MISALIGNMENT_AT_SEAT_PLANE": 0,
+      "OTHER": 0,
+      "SEAT_PIN_PLANE_MISSED_LATERAL": 0,
+      "SEAT_PIN_PLANE_MISSED_VERTICAL": 0,
+      "SOCKET_LEADIN_JAM": 2,
+      "SOCKET_WALL_JAM": 0,
+      "STAGE_MOVES_CONNECTOR_DOES_NOT": 0,
+      "SUCCESS_BUT_RUNTIME_INTERLOCK_TOO_STRICT": 0
+    },
+    "dominant_failure_class": "INSUFFICIENT_X_ADVANCE",
+    "recommended_next_fix": "REPAIR_APPROACH_SEARCH"
+  },
+  "v45_recommended_next_step": "release_packaging",
+  "working_conclusion": "The project solved physical seat detection with a strict combined interlock, but did not solve robust pose-basin capture in the unchanged Gate-R axis suite. More local tweaks are low-value unless external review identifies a specific code bug or a non-incremental architecture pivot."
+}
