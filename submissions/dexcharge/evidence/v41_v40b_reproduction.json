@@ -1,0 +1,32 @@
+{
+  "accepted_x_seat_regressions": 0,
+  "axis_tactile": 4,
+  "combined_interlock_calibration": "PASS",
+  "drops": 0,
+  "failed_cases": [
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "false_seat_claims": 0,
+  "force_violations": 0,
+  "nominal_ablation": 3,
+  "nominal_open_loop": 3,
+  "nominal_tactile": 3,
+  "rollback": "PASS",
+  "runtime_physical_interlock": "PASS",
+  "status": "PASS",
+  "strict_x_acceptance": "PASS",
+  "v40b_validation_failure": "minimum_v40b_axis_checkpoint",
+  "v40b_validation_status": "FAIL"
+}

@@ -1,0 +1,15 @@
+{
+  "changed_path_scope": "submissions/dexcharge only",
+  "issues": [],
+  "large_unneeded_debug_files": [],
+  "light_quick": "PASS",
+  "light_setup": "PASS",
+  "light_validate": "PASS",
+  "official_pr_created": false,
+  "official_pr_modified": false,
+  "private_noise_scan": "PASS",
+  "registration_uuid_present_but_not_reprinted": true,
+  "status": "PASS",
+  "unsupported_score_claims": "PASS",
+  "uuid_leak_scan": "PASS"
+}

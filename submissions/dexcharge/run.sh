@@ -5,9 +5,6 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 PY="$SCRIPT_DIR/.venv/bin/python"
-if [[ ! -x "$PY" && -x "/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python" ]]; then
-  PY="/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python"
-fi
 export PYTHONPATH="$SCRIPT_DIR/src:${PYTHONPATH:-}"
 cmd="${1:-help}"
 

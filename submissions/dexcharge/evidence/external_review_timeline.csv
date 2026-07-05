@@ -1,0 +1,9 @@
+phase,focus,key_result,axis_or_gate_status,review_note
+V19-V24,physical probes and contact observability,diagnostics improved but axis recovery remained unsolved,not solved,useful context only
+V25-V36,passive four-seat pins and key strip,combined interlock calibration PASS with 0 combined negative false positives,observability solved offline,verifier useful but controller still separate
+V37-V40B,terminal recovery and progressive X attempts,runtime false seat claims eliminated in later attempts,axis plateau 4/17,safety improved without gate recovery
+V41,evaluator-side physical forensics,dominant class INSUFFICIENT_X_ADVANCE with 7 cases plus 4 grip slip and 2 lead-in jam,diagnostic only,do not tune thresholds from these logs
+V42,lead-in approach recovery,depth improved in 6/10 quick cases but quick success stayed 0/10,axis 4/17,approach can escape some shallow basins
+V43,lead-in to final-seat handoff,final-seat advance ran but produced 0 interlock successes,axis 4/17,near-seat depth alone is insufficient
+V44,near-seat pin residual capture,21 capture cycles 5 commits 3 min-seat improvements 0 final interlock successes,axis 4/17,pose-basin capture remains the bottleneck
+V45,clean release candidate packaging,official first-score behavior preserved and interlock framed as safety appendix,review only,better public package but not Gate-R controller fix

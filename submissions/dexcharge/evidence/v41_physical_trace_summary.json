@@ -1,0 +1,145 @@
+{
+  "case_summaries": [
+    {
+      "case": "nominal_0",
+      "completion_time_s": 15.77,
+      "failure_reason": "success",
+      "success": true,
+      "terminal_state": "SEAT_CONFIRMED",
+      "trace_rows": 789
+    },
+    {
+      "case": "roll_neg",
+      "completion_time_s": 15.69,
+      "failure_reason": "success",
+      "success": true,
+      "terminal_state": "SEAT_CONFIRMED",
+      "trace_rows": 785
+    },
+    {
+      "case": "y_neg",
+      "completion_time_s": 10.282,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 515
+    },
+    {
+      "case": "y_pos",
+      "completion_time_s": 33.042,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 1653
+    },
+    {
+      "case": "z_neg",
+      "completion_time_s": 13.062,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 654
+    },
+    {
+      "case": "z_pos",
+      "completion_time_s": 8.682,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 435
+    },
+    {
+      "case": "roll_pos",
+      "completion_time_s": 32.562,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 1629
+    },
+    {
+      "case": "pitch_neg",
+      "completion_time_s": 33.542,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 1678
+    },
+    {
+      "case": "pitch_pos",
+      "completion_time_s": 32.522,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 1627
+    },
+    {
+      "case": "yaw_neg",
+      "completion_time_s": 12.102,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 606
+    },
+    {
+      "case": "yaw_pos",
+      "completion_time_s": 11.882,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 595
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "completion_time_s": 13.502,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 676
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "completion_time_s": 13.402,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 671
+    },
+    {
+      "case": "corner_ypos_zneg",
+      "completion_time_s": 11.662,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 584
+    },
+    {
+      "case": "corner_ypos_zpos",
+      "completion_time_s": 10.522,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "success": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "trace_rows": 527
+    }
+  ],
+  "sample_rate_hz": "control_dt",
+  "selected_cases": [
+    "nominal_0",
+    "roll_neg",
+    "y_neg",
+    "y_pos",
+    "z_neg",
+    "z_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "corner_yneg_zpos",
+    "corner_ypos_zneg",
+    "corner_ypos_zpos"
+  ],
+  "status": "PASS",
+  "trace_hash": "e5481cf523f872f6bea97d3b9543611c7811e8639acb5b90a84a339451cbbfd0",
+  "trace_rows": 13424
+}
