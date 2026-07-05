@@ -1,0 +1,467 @@
+{
+  "axis_tactile": "4/17",
+  "committed_retained_center_per_failed_case": [
+    {
+      "case": "y_neg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "y_pos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "z_neg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "z_pos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "roll_pos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "pitch_neg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "pitch_pos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "yaw_neg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "yaw_pos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "corner_ypos_zneg",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "corner_ypos_zpos",
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "deep_invalid_without_recovery_count": 0,
+  "failed_cases": [
+    {
+      "case": "y_neg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.03585657,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02884002,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00240042,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -3.12068082,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -3.68239889,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -4.19252787
+    },
+    {
+      "case": "y_pos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.0341475,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.03035607,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00136741,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -1.99850242,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -3.23565829,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -1.98604913
+    },
+    {
+      "case": "z_neg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.02837231,
+      "failure_reason": "controller_did_not_reach_terminal_state",
+      "final_depth_m": 0.0287305,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00250768,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -4.03734419,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -4.52045248,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "NEAR_SEAT_CAPTURE_TEST_NEG",
+      "yaw_error_deg": -2.87294592
+    },
+    {
+      "case": "z_pos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.0263265,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02773939,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00479319,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -1.63559995,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -2.02117512,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": 1.1987351
+    },
+    {
+      "case": "roll_pos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.034545,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.03012287,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00074937,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -1.96068684,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -4.6730165,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -5.02583614
+    },
+    {
+      "case": "pitch_neg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.03525599,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.03072417,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00085175,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -0.06966113,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -2.83320317,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -5.140464
+    },
+    {
+      "case": "pitch_pos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.03453509,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.03008489,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00069076,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -3.95657395,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -2.68158841,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -5.08532359
+    },
+    {
+      "case": "yaw_neg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.02793811,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02904806,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00428168,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -3.17503798,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -3.89918712,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": 2.84674941
+    },
+    {
+      "case": "yaw_pos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.03510498,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02839233,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00223415,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -3.77257083,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -4.27152684,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -5.4714615
+    },
+    {
+      "case": "corner_yneg_zneg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.00142965,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.00961986,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00628444,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -0.41930589,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -2.14915198,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": -0.38141521
+    },
+    {
+      "case": "corner_yneg_zpos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.03559332,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02886332,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.0041929,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -1.61057286,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -1.52889894,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": 0.0455134
+    },
+    {
+      "case": "corner_ypos_zneg",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.00397122,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.01754592,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00534913,
+      "near_seat_capture_attempted": false,
+      "pitch_error_deg": -0.63979678,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -4.37879538,
+      "terminal_recovery_attempted": true,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": 3.87541839
+    },
+    {
+      "case": "corner_ypos_zpos",
+      "combined_interlock_valid": false,
+      "current_estimated_progress_m": 0.0271036,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "final_depth_m": 0.02883096,
+      "final_seat_advance_attempted": false,
+      "lateral_error_m": 0.00277221,
+      "near_seat_capture_attempted": true,
+      "pitch_error_deg": -1.75257042,
+      "retained_center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_error_deg": -2.20677206,
+      "terminal_recovery_attempted": false,
+      "terminal_state": "ATTEMPT_FINISHED",
+      "yaw_error_deg": 2.4814632
+    }
+  ],
+  "false_seat_claims": 0,
+  "final_seat_advance_cycles": 0,
+  "final_seat_handoff_starved_after_capture": true,
+  "final_seat_interlock_successes": 0,
+  "near_seat_candidate_commits": 5,
+  "near_seat_candidate_rollbacks": 16,
+  "near_seat_capture_cycles": 21,
+  "phase_a_commands": {
+    "all_exit_status": "FAIL_public_noise_scan_local_volume_path",
+    "v44_axis": "completed",
+    "v44_quick_grouped": "completed",
+    "v44_validate": "completed_allow_fail"
+  },
+  "quick_grouped_depth_improvements": 6,
+  "quick_grouped_tactile": "0/10",
+  "status": "PASS",
+  "validation_status": "FAIL"
+}

@@ -1,0 +1,128 @@
+{
+  "accepted_strong_centering_regressions": 0,
+  "correct_signed_committed_corrections": 2,
+  "depth_improvements": 2,
+  "false_seat_claims": 0,
+  "final_seat_advance_cycles": 4,
+  "final_seat_interlock_successes": 0,
+  "force_violations": 0,
+  "leadin_candidates_accepted": 2,
+  "leadin_recovery_cycles": 28,
+  "leadin_score_rows": 28,
+  "near_seat_capture_cycles": 0,
+  "quick_grouped_successes": 0,
+  "quick_grouped_total": 10,
+  "rows": [
+    {
+      "baseline_depth_m": 0.02884002,
+      "case": "y_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": true,
+      "leadin_recovery_cycles": 6,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.02551023
+    },
+    {
+      "baseline_depth_m": 0.03035607,
+      "case": "y_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 0,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.03035607
+    },
+    {
+      "baseline_depth_m": 0.0287305,
+      "case": "z_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 6,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.01001469
+    },
+    {
+      "baseline_depth_m": 0.02773939,
+      "case": "z_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 6,
+      "material_improvement": true,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.0308458
+    },
+    {
+      "baseline_depth_m": 0.03012287,
+      "case": "roll_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 0,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.03012287
+    },
+    {
+      "baseline_depth_m": 0.03072417,
+      "case": "pitch_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 0,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.03072417
+    },
+    {
+      "baseline_depth_m": 0.03008489,
+      "case": "pitch_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 0,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.03008489
+    },
+    {
+      "baseline_depth_m": 0.02904806,
+      "case": "yaw_neg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 6,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.0309589
+    },
+    {
+      "baseline_depth_m": 0.02839233,
+      "case": "yaw_pos",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 1,
+      "material_improvement": true,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.03083577
+    },
+    {
+      "baseline_depth_m": 0.00961986,
+      "case": "corner_yneg_zneg",
+      "final_interlock_valid": false,
+      "final_seat_advance_attempted": false,
+      "leadin_recovery_cycles": 3,
+      "material_improvement": false,
+      "near_seat_capture_attempted": false,
+      "success": false,
+      "v45_depth_m": 0.00961986
+    }
+  ],
+  "status": "FAIL"
+}

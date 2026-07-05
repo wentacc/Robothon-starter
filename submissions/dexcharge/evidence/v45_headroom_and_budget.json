@@ -1,0 +1,14 @@
+{
+  "controller_max_yz_correction_m": 0.005,
+  "leadin_recovery_max_cycles": 6,
+  "leadin_recovery_max_progress_m": 0.028,
+  "socket_perturbation_y_m": [
+    -0.0035,
+    0.0035
+  ],
+  "socket_perturbation_z_m": [
+    -0.0035,
+    0.0035
+  ],
+  "status": "PASS"
+}

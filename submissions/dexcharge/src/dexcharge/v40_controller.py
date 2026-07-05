@@ -85,6 +85,7 @@ class V40BaseController:
         self.terminal_regrip_events: list[dict[str, Any]] = []
         self.terminal_candidate_score_rows: list[dict[str, Any]] = []
         self.leadin_recovery_rows: list[dict[str, Any]] = []
+        self.leadin_candidate_score_rows: list[dict[str, Any]] = []
         self.leadin_axis_decision_rows: list[dict[str, Any]] = []
         self.terminal_grip_stabilization_rows: list[dict[str, Any]] = []
         self.final_seat_advance_rows: list[dict[str, Any]] = []
@@ -996,16 +997,18 @@ class V40BaseController:
     def _leadin_recovery_config(self) -> dict[str, Any]:
         cfg = {
             "enabled": True,
-            "max_cycles": 4,
+            "max_cycles": 6,
             "unload_x_m": 0.0015,
             "x_dither_m": 0.0010,
             "hold_s": 0.12,
             "minimum_samples": 5,
             "move_timeout_s": 1.2,
-            "max_progress_m": 0.018,
+            "max_progress_m": 0.028,
             "stall_window_s": 0.18,
             "stall_progress_m": 0.00025,
             "minimum_progress_improvement_m": 0.00015,
+            "minimum_centering_response": 0.01,
+            "strong_centering_regression": 0.02,
             "force_improvement_n": 0.03,
             "nose_asymmetry_improvement": 0.04,
             "minimum_remaining_time_s": 3.0,
@@ -1045,8 +1048,9 @@ class V40BaseController:
     def _near_seat_capture_config(self) -> dict[str, Any]:
         cfg = {
             "enabled": True,
-            "max_cycles": 6,
+            "max_cycles": 2,
             "progress_threshold_m": 0.026,
+            "deep_invalid_progress_m": 0.028,
             "pin_contact_floor": 0.015,
             "min_basin_fraction": 0.50,
             "preload_m": 0.00020,
@@ -1066,6 +1070,19 @@ class V40BaseController:
         cfg.update(self.config.get("near_seat_capture", {}))
         return cfg
 
+    def _leadin_recovery_improved(self) -> bool:
+        for row in self.leadin_recovery_rows:
+            scores = row.get("scores", {})
+            selected = row.get("selected_direction", "baseline")
+            detail = scores.get(selected, {}) if isinstance(scores, dict) else {}
+            if (
+                row.get("commit")
+                or float(detail.get("progress_response", 0.0) or 0.0) > 0.0001
+                or float(detail.get("centering_response", 0.0) or 0.0) > 0.01
+            ):
+                return True
+        return False
+
     def _lead_in_recovered_near_seat(self, obs: V40Observation) -> bool:
         cfg = self._final_seat_advance_config()
         if not bool(cfg.get("enabled", True)):
@@ -1073,8 +1090,6 @@ class V40BaseController:
         if self.controller_name != v40_names.TACTILE_PROBE:
             return False
         if self._final_seat_advance_count >= int(cfg.get("max_cycles", 3)):
-            return False
-        if self._leadin_recovery_count <= 0:
             return False
         if self._remaining_episode_time_s(obs) < 1.0:
             return False
@@ -1088,21 +1103,18 @@ class V40BaseController:
         summary = self._terminal_pin_summary(sample)
         pin_max = max(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right"))
         progress = float(sample.get("estimated_progress_m", 0.0))
-        leadin_improved = False
-        for row in self.leadin_recovery_rows:
-            scores = row.get("scores", {})
-            selected = row.get("selected_direction", "baseline")
-            detail = scores.get(selected, {}) if isinstance(scores, dict) else {}
-            if row.get("commit") or float(detail.get("progress_response", 0.0) or 0.0) > 0.0001:
-                leadin_improved = True
-                break
+        leadin_improved = self._leadin_recovery_improved()
         near_progress = progress >= float(cfg.get("progress_threshold_m", 0.026))
         near_pin = pin_max >= float(cfg.get("pin_near_seat_response", 0.020))
         # The key strip can signal during shallow wrong basins, so it is only a
         # near-seat hint after meaningful contact-referenced progress exists.
         near_key_with_progress = bool(progress >= float(cfg.get("key_hint_min_progress_m", 0.022)) and summary["key_margin"] >= float(cfg.get("key_near_margin", -0.006)))
-        source_ok = bool(leadin_improved or self._leadin_recovery_count > 0)
-        return bool(source_ok and near_pin and (near_progress or near_key_with_progress))
+        source_ok = bool(
+            leadin_improved
+            or self._near_seat_capture_committed
+            or self._near_seat_capture_count > 0
+        )
+        return bool(source_ok and (near_progress or near_pin or near_key_with_progress))
 
     def _start_final_seat_advance(self, obs: V40Observation, seat: np.ndarray, source_reason: str) -> None:
         self._final_seat_advance_count += 1
@@ -1400,15 +1412,21 @@ class V40BaseController:
             return False
         if float(sample.get("force_peak_n", 0.0)) > float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0)):
             return False
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        seat_target = self._target_stage("bridge_nominal_seat_stage") + self._policy_offset()
+        deep_invalid_source = bool(
+            progress >= float(cfg.get("deep_invalid_progress_m", 0.028))
+            and self._near_seat_target(obs, seat_target)
+        )
         source_ok = bool(
-            self._leadin_recovery_count > 0
+            self._leadin_recovery_improved()
             or self._terminal_interlock_recovery_count > 0
             or self._near_seat_capture_count > 0
             or self._near_seat_final_x_regressed
+            or deep_invalid_source
         )
         if not source_ok:
             return False
-        progress = float(sample.get("estimated_progress_m", 0.0))
         if progress < float(cfg.get("progress_threshold_m", 0.026)):
             return False
         summary = self._terminal_pin_summary(sample)
@@ -1598,7 +1616,19 @@ class V40BaseController:
 
     def _near_seat_capture_can_start_final(self, obs: V40Observation) -> bool:
         sample = self._safe_sample(obs)
-        return bool((self._near_seat_capture_committed or self._near_seat_pin_basin_good(sample)) and self._near_seat_pin_basin_good(sample))
+        cfg = self._near_seat_capture_config()
+        force_limit = float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))
+        progress = float(sample.get("estimated_progress_m", 0.0))
+        force_safe = float(sample.get("force_peak_n", sample.get("delta_force_n", 0.0))) <= force_limit
+        if sample.get("interlock_valid") or not force_safe or not self._terminal_regrip_ok(obs):
+            return False
+        if self._near_seat_capture_committed:
+            return True
+        last = (self.near_seat_capture_rows[-1] if self.near_seat_capture_rows else {})
+        no_seat_regression = float(last.get("min_seat_improvement", 0.0) or 0.0) >= -float(cfg.get("strict_eps", 0.005))
+        has_pin_contact = max(self._terminal_pin_summary(sample)[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")) >= float(cfg.get("pin_contact_floor", 0.015))
+        near_progress = progress >= float(cfg.get("progress_threshold_m", 0.026))
+        return bool((has_pin_contact and no_seat_regression) or near_progress)
 
     def _terminal_all_pins_low(self, summary: dict[str, float]) -> bool:
         cfg = self._terminal_recovery_config()
@@ -1659,6 +1689,8 @@ class V40BaseController:
         sample = self._safe_sample(obs)
         summary = self._terminal_pin_summary(sample)
         progress = float(sample.get("estimated_progress_m", 0.0))
+        if self._leadin_recovery_count > 0 and not self._leadin_recovery_improved() and progress >= 0.018:
+            return False
         if progress >= float(self._leadin_recovery_config().get("max_progress_m", 0.018)):
             return False
         if sample.get("interlock_valid"):
@@ -1685,6 +1717,8 @@ class V40BaseController:
         sample = self._safe_sample(obs)
         summary = self._terminal_pin_summary(sample)
         progress = float(sample.get("estimated_progress_m", 0.0))
+        if self._leadin_recovery_count > 0 and not self._leadin_recovery_improved() and progress >= 0.018:
+            return False
         if progress >= float(self._leadin_recovery_config().get("max_progress_m", 0.018)):
             return False
         if sample.get("interlock_valid"):
@@ -1775,7 +1809,7 @@ class V40BaseController:
             self._near_seat_interlock_invalid_s = 0.0
             return False
         sample = self._safe_sample(obs)
-        if float(sample.get("estimated_progress_m", 0.0)) < 0.030:
+        if float(sample.get("estimated_progress_m", 0.0)) < 0.028:
             self._near_seat_interlock_invalid_s = 0.0
             return False
         if sample.get("interlock_valid"):
@@ -1979,29 +2013,50 @@ class V40BaseController:
         base_progress = scalar(base, "estimated_progress_m")
         force = scalar(aggregate, "force_peak_n", "max")
         base_force = scalar(base, "force_peak_n", "max")
-        nose_asym = scalar(aggregate, "nose_asymmetry")
-        base_nose_asym = scalar(base, "nose_asymmetry")
-        torque = scalar(aggregate, "delta_torque_nm")
-        base_torque = scalar(base, "delta_torque_nm")
+        lr_touch = scalar(aggregate, "signed_lr_touch_n")
+        tb_touch = scalar(aggregate, "signed_tb_touch_n")
+        torque_y = scalar(aggregate, "delta_torque_y_nm")
+        torque_z = scalar(aggregate, "delta_torque_z_nm")
+        base_lr_touch = scalar(base, "signed_lr_touch_n")
+        base_tb_touch = scalar(base, "signed_tb_touch_n")
+        base_torque_y = scalar(base, "delta_torque_y_nm")
+        base_torque_z = scalar(base, "delta_torque_z_nm")
         grip = float(aggregate.get("grip_valid_fraction", 1.0 if aggregate.get("grip_valid") else 0.0))
         failed_unload = 1.0 if aggregate.get("_force_unloaded") is False else 0.0
+        repeated_axis_penalty = float(aggregate.get("_repeated_axis_penalty", 0.0))
         progress_response = progress - base_progress
-        force_response = base_force - force
-        nose_response = base_nose_asym - nose_asym
-        torque_response = base_torque - torque
-        score = 900.0 * progress_response + 0.15 * force_response + 0.4 * nose_response + 0.25 * torque_response + 0.2 * grip - failed_unload
+        centering_error = abs(lr_touch) + abs(tb_touch) + 0.5 * (abs(torque_y) + abs(torque_z))
+        baseline_centering_error = abs(base_lr_touch) + abs(base_tb_touch) + 0.5 * (abs(base_torque_y) + abs(base_torque_z))
+        centering_response = baseline_centering_error - centering_error
+        force_penalty = max(0.0, force - base_force) * 0.15
+        grip_penalty = max(0.0, 0.8 - grip)
+        unload_failure_penalty = failed_unload
+        score = (
+            10.0 * centering_response
+            + 100.0 * progress_response
+            - force_penalty
+            - grip_penalty
+            - repeated_axis_penalty
+            - unload_failure_penalty
+        )
         return {
             "score": float(score),
             "progress": float(progress),
             "progress_response": float(progress_response),
             "force": float(force),
-            "force_response": float(force_response),
-            "nose_asymmetry": float(nose_asym),
-            "nose_asymmetry_response": float(nose_response),
-            "torque": float(torque),
-            "torque_response": float(torque_response),
+            "force_penalty": float(force_penalty),
+            "baseline_centering_error": float(baseline_centering_error),
+            "centering_error": float(centering_error),
+            "centering_response": float(centering_response),
+            "signed_lr_touch_n": float(lr_touch),
+            "signed_tb_touch_n": float(tb_touch),
+            "delta_torque_y_nm": float(torque_y),
+            "delta_torque_z_nm": float(torque_z),
             "grip_fraction": float(grip),
+            "grip_penalty": float(grip_penalty),
+            "repeated_axis_penalty": float(repeated_axis_penalty),
             "failed_unload": float(failed_unload),
+            "unload_failure_penalty": float(unload_failure_penalty),
         }
 
     def _finish_leadin_triplet(self, obs: V40Observation) -> None:
@@ -2017,6 +2072,7 @@ class V40BaseController:
             cand = rec["candidates"].get(name, {})
             aggregate = dict(cand.get("aggregate", {}))
             aggregate["_force_unloaded"] = bool(cand.get("force_unloaded", False))
+            aggregate["_repeated_axis_penalty"] = 0.05 * max(0, int(self._leadin_axis_attempts.get(str(rec.get("axis")), 1)) - 1)
             scores[name] = self.leadin_recovery_score(aggregate, baseline)
             x_amplitudes[name] = float(cand.get("achieved_x_dither_m", 0.0))
             eligible[name] = bool(
@@ -2035,18 +2091,13 @@ class V40BaseController:
             for name in ("negative", "positive"):
                 detail = scores[name]
                 progress_ok = detail["progress_response"] >= float(cfg.get("minimum_progress_improvement_m", 0.00015))
-                load_ok = (
-                    detail["progress_response"] >= -0.00005
-                    and (
-                        detail["force_response"] >= float(cfg.get("force_improvement_n", 0.03))
-                        or detail["nose_asymmetry_response"] >= float(cfg.get("nose_asymmetry_improvement", 0.04))
-                    )
-                )
-                if eligible.get(name) and (progress_ok or load_ok) and detail["score"] > baseline_score["score"]:
+                centering_ok = detail["centering_response"] > float(cfg.get("minimum_centering_response", 0.01))
+                strong_centering_regression = detail["centering_response"] < -float(cfg.get("strong_centering_regression", 0.02))
+                if eligible.get(name) and (centering_ok or progress_ok) and not strong_centering_regression and detail["score"] > baseline_score["score"]:
                     choices.append(name)
             if choices:
                 selected = max(choices, key=lambda name: scores[name]["score"])
-                accept_reason = "candidate_improved_leadin_progress" if scores[selected]["progress_response"] > 0.0 else "candidate_reduced_leadin_load"
+                accept_reason = "candidate_improved_leadin_centering" if scores[selected]["centering_response"] > 0.01 else "candidate_improved_leadin_progress_without_centering_regression"
         old_center = np.array(self._retained_center, dtype=float)
         proposed = old_center.copy()
         if selected != "baseline":
@@ -2078,6 +2129,22 @@ class V40BaseController:
         rec["selected_direction"] = selected
         rec["proposed_center"] = [float(v) for v in proposed]
         self.leadin_recovery_rows.append(row)
+        score_row = {
+            "simulation_time_s": row["simulation_time_s"],
+            "cycle": row["cycle"],
+            "axis": row.get("axis"),
+            "baseline_centering_error": scores["baseline"]["centering_error"],
+            "negative_centering_error": scores.get("negative", {}).get("centering_error", 0.0),
+            "positive_centering_error": scores.get("positive", {}).get("centering_error", 0.0),
+            "baseline_progress": scores["baseline"]["progress"],
+            "negative_progress": scores.get("negative", {}).get("progress", 0.0),
+            "positive_progress": scores.get("positive", {}).get("progress", 0.0),
+            "selected_direction": selected,
+            "reason": accept_reason,
+            "selected_centering_response": scores[selected]["centering_response"],
+            "selected_progress_response": scores[selected]["progress_response"],
+        }
+        self.leadin_candidate_score_rows.append(score_row)
         self.candidate_acceptance_rows.append({**row, "leadin_recovery": True})
 
     def _leadin_apply_target(self, obs: V40Observation) -> np.ndarray:

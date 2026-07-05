@@ -1,7 +1,7 @@
 {
   "equal_x_dither": true,
-  "leadin_candidates_accepted": 5,
-  "leadin_recovery_cycles": 28,
+  "leadin_candidates_accepted": 3,
+  "leadin_recovery_cycles": 44,
   "progress_or_load_improvement": true,
   "status": "PASS"
 }

@@ -1,0 +1,10 @@
+{
+  "capture_cycles": 0,
+  "capture_path_checks_final_handoff": true,
+  "final_seat_advance_cycles": 5,
+  "handoff_cases": [
+    "corner_ypos_zpos",
+    "y_neg"
+  ],
+  "status": "PASS"
+}

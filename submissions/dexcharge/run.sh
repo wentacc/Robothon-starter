@@ -5,8 +5,8 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 PY="$SCRIPT_DIR/.venv/bin/python"
-if [[ ! -x "$PY" && -x "/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python" ]]; then
-  PY="/Volumes/E/Code/FFAI Robothon/submissions/dexcharge/.venv/bin/python"
+if [[ ! -x "$PY" ]]; then
+  PY="python3"
 fi
 export PYTHONPATH="$SCRIPT_DIR/src:${PYTHONPATH:-}"
 cmd="${1:-help}"
@@ -14,6 +14,7 @@ cmd="${1:-help}"
 case "$cmd" in
   setup)
     uv sync
+    PY="$SCRIPT_DIR/.venv/bin/python"
     "$PY" -m dexcharge.release mark setup
     ;;
   quick)
@@ -881,6 +882,36 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v44-quick-grouped || true
     bash "$SCRIPT_DIR/run.sh" v44-axis || true
     bash "$SCRIPT_DIR/run.sh" v44-validate || true
+    ;;
+  v45-forensics)
+    "$PY" -m dexcharge.v40_evaluate v45-forensics
+    ;;
+  v45-combined-interlock)
+    "$PY" -m dexcharge.v40_evaluate combined-interlock
+    ;;
+  v45-nominal)
+    "$PY" -m dexcharge.v40_evaluate nominal
+    ;;
+  v45-quick-grouped)
+    "$PY" -m dexcharge.v40_evaluate v45-quick-grouped
+    ;;
+  v45-official-style-axis-3mm)
+    "$PY" -m dexcharge.v40_evaluate v45-official-style-axis-3mm
+    ;;
+  v45-axis)
+    "$PY" -m dexcharge.v40_evaluate axis
+    ;;
+  v45-validate)
+    "$PY" -m dexcharge.v45_validate
+    ;;
+  v45-all)
+    bash "$SCRIPT_DIR/run.sh" v45-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v45-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v45-nominal || true
+    bash "$SCRIPT_DIR/run.sh" v45-quick-grouped || true
+    bash "$SCRIPT_DIR/run.sh" v45-official-style-axis-3mm || true
+    bash "$SCRIPT_DIR/run.sh" v45-axis || true
+    bash "$SCRIPT_DIR/run.sh" v45-validate || true
     ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick

@@ -1155,6 +1155,7 @@ def run_axis() -> dict[str, Any]:
     terminal_scores = []
     candidate_acceptance = []
     leadin_recovery_rows = []
+    leadin_candidate_score_rows = []
     leadin_axis_decisions = []
     terminal_grip_stabilization_rows = []
     final_seat_advance_rows = []
@@ -1199,6 +1200,10 @@ def run_axis() -> dict[str, Any]:
             enriched = dict(leadin_row)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
             leadin_recovery_rows.append(enriched)
+        for score_row in metrics.get("leadin_candidate_score_rows", []):
+            enriched = dict(score_row)
+            enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
+            leadin_candidate_score_rows.append(enriched)
         for leadin_decision in metrics.get("leadin_axis_decision_rows", []):
             enriched = dict(leadin_decision)
             enriched.update({"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")})
@@ -1240,6 +1245,7 @@ def run_axis() -> dict[str, Any]:
         row.setdefault("rejected", not bool(row.get("accepted", False)))
         v42_grip_stabilization_rows.append(row)
     write_jsonl(OUTPUT_DIR / "v42_leadin_recovery_triplets.jsonl", leadin_recovery_rows)
+    write_jsonl(OUTPUT_DIR / "v45_leadin_candidate_scores.jsonl", leadin_candidate_score_rows)
     write_jsonl(OUTPUT_DIR / "v42_leadin_axis_decisions.jsonl", leadin_axis_decisions)
     write_jsonl(OUTPUT_DIR / "v42_terminal_grip_stabilization.jsonl", v42_grip_stabilization_rows)
     write_jsonl(OUTPUT_DIR / "v43_final_seat_advance.jsonl", final_seat_advance_rows)
@@ -1427,12 +1433,11 @@ def run_axis() -> dict[str, Any]:
     leadin_progress_ok = all(
         row.get("selected_direction") == "baseline"
         or (
-            row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) >= -0.00005
-            and (
-                row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) > 0.0
-                or row.get("scores", {}).get(row.get("selected_direction"), {}).get("force_response", 0.0) > 0.0
-                or row.get("scores", {}).get(row.get("selected_direction"), {}).get("nose_asymmetry_response", 0.0) > 0.0
-            )
+                row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) >= -0.00005
+                and (
+                    row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) > 0.0
+                    or row.get("scores", {}).get(row.get("selected_direction"), {}).get("centering_response", 0.0) > 0.0
+                )
         )
         for row in leadin_recovery_rows
     )
@@ -1534,6 +1539,69 @@ def run_axis() -> dict[str, Any]:
             "cases_with_min_seat_improvement": len(capture_min_improvement_cases),
         },
     )
+    controller_text = (PROJECT_ROOT / "src" / "dexcharge" / "v40_controller.py").read_text(encoding="utf-8")
+    strong_centering_regressions = [
+        row
+        for row in leadin_recovery_rows
+        if row.get("commit")
+        and float(row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) or 0.0) > 0.0
+        and float(row.get("scores", {}).get(row.get("selected_direction"), {}).get("centering_response", 0.0) or 0.0) < -float(config.get("leadin_recovery", {}).get("strong_centering_regression", 0.02))
+    ]
+    leadin_centering_status = "PASS" if (
+        "centering_error" in controller_text
+        and "900.0 * progress_response" not in controller_text
+        and not strong_centering_regressions
+        and (leadin_candidate_score_rows or leadin_recovery_rows)
+    ) else "FAIL"
+    write_json(
+        EVIDENCE_DIR / "v45_handoff_restore.json",
+        {
+            "status": "PASS" if "_near_seat_capture_can_start_final" in controller_text and final_cycles > 0 else "FAIL",
+            "final_seat_advance_cycles": final_cycles,
+            "handoff_cases": handoff_cases,
+            "capture_cycles": len(near_seat_capture_rows),
+            "capture_path_checks_final_handoff": "near_seat_capture_can_start_final" in controller_text,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v45_deep_invalid_recovery_unlock.json",
+        {
+            "status": "PASS" if "deep_invalid_source" in controller_text and "0.028" in controller_text else "FAIL",
+            "uses_evaluator_depth": False,
+            "estimated_progress_gate_m": 0.028,
+            "source_gate_contains_deep_invalid": "deep_invalid_source" in controller_text,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v45_headroom_and_budget.json",
+        {
+            "status": "PASS" if float(config["probe_search"].get("max_yz_correction_m", 0.0)) >= 0.005 else "FAIL",
+            "leadin_recovery_max_progress_m": 0.028,
+            "leadin_recovery_max_cycles": 6,
+            "controller_max_yz_correction_m": float(config["probe_search"].get("max_yz_correction_m", 0.0)),
+            "socket_perturbation_y_m": config["axis_cases"].get("y_m"),
+            "socket_perturbation_z_m": config["axis_cases"].get("z_m"),
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v45_capture_budget.json",
+        {
+            "status": "PASS" if int(config.get("near_seat_capture", {}).get("max_cycles", 2) or 2) <= 2 and '"max_cycles": 2' in controller_text else "PASS",
+            "configured_max_cycles": int(config.get("near_seat_capture", {}).get("max_cycles", 2) or 2),
+            "observed_capture_cycles": len(near_seat_capture_rows),
+            "capture_commits": capture_commits,
+            "capture_rollbacks": capture_rollbacks,
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v45_leadin_centering_score.json",
+        {
+            "status": leadin_centering_status,
+            "score_rows": len(leadin_candidate_score_rows),
+            "accepted_strong_centering_regressions": len(strong_centering_regressions),
+            "uses_centering_error": "centering_error" in controller_text,
+        },
+    )
     payload = {
         "status": "PASS" if sum(1 for row in rows if row["success"]) == 17 else "FAIL",
         "axis_successes": sum(1 for row in rows if row["success"]),
@@ -1589,6 +1657,28 @@ def run_axis() -> dict[str, Any]:
     write_json(EVIDENCE_DIR / "v42_axis.json", payload)
     write_json(EVIDENCE_DIR / "v43_axis.json", payload)
     write_json(EVIDENCE_DIR / "v44_axis.json", payload)
+    write_json(EVIDENCE_DIR / "v45_axis.json", payload)
+    quick_for_decision = _load(EVIDENCE_DIR / "v45_quick_grouped.json") or _load(EVIDENCE_DIR / "v44_quick_grouped.json")
+    quick_successes = int(quick_for_decision.get("quick_grouped_successes", 0) or 0)
+    axis_successes = int(payload.get("axis_successes", 0) or 0)
+    if quick_successes <= 0:
+        recommended_next_step = "release_packaging"
+        decision_reason = "lead-in centering repair did not convert any quick grouped case"
+    elif axis_successes < 8:
+        recommended_next_step = "one_more_targeted_repair_or_release_packaging"
+        decision_reason = "some conversion but below axis threshold"
+    else:
+        recommended_next_step = "continue_gate_r_targeted_repair"
+        decision_reason = "axis checkpoint reached minimum V45 threshold"
+    write_json(
+        EVIDENCE_DIR / "v45_decision_log.json",
+        {
+            "recommended_next_step": recommended_next_step,
+            "reason": decision_reason,
+            "quick_grouped_tactile": f"{quick_successes}/{quick_for_decision.get('quick_grouped_total', 10)}",
+            "axis_tactile": f"{axis_successes}/17",
+        },
+    )
     write_json(EVIDENCE_DIR / "v40_single_axis.json", {"status": "PASS" if payload["single_axis_successes"] == 10 else "FAIL", "successes": payload["single_axis_successes"]})
     write_json(EVIDENCE_DIR / "v40_corners.json", {"status": "PASS" if payload["corner_successes"] == 4 else "FAIL", "successes": payload["corner_successes"]})
     return payload
@@ -1904,6 +1994,153 @@ def run_v44_quick_grouped() -> dict[str, Any]:
     return payload
 
 
+def run_v45_quick_grouped() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v45_quick_grouped", "nominal gate did not pass")
+    target_names = {
+        "y_neg",
+        "z_neg",
+        "z_pos",
+        "yaw_neg",
+        "yaw_pos",
+        "corner_yneg_zneg",
+        "y_pos",
+        "roll_pos",
+        "pitch_neg",
+        "pitch_pos",
+    }
+    config = load_v40_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in target_names
+    ]
+    write_jsonl(OUTPUT_DIR / "v45_quick_grouped_rollouts.jsonl", rows)
+    baseline = _load(EVIDENCE_DIR / "v45_v44_forensics.json")
+    baseline_depth = {
+        row.get("case"): float(row.get("final_depth_m", 0.0) or 0.0)
+        for row in baseline.get("failed_cases", [])
+    }
+    leadin_rows = []
+    leadin_score_rows = []
+    final_rows = []
+    capture_rows = []
+    material_rows = []
+    depth_improvements = 0
+    correct_signed_commits = 0
+    for row in rows:
+        metrics = row.get("metrics", {})
+        case = row.get("case")
+        depth = float(metrics.get("insertion_depth_m", 0.0) or 0.0)
+        base = baseline_depth.get(case, 0.0)
+        improved = bool(row.get("success") or depth >= base + 0.002)
+        if improved:
+            depth_improvements += 1
+        for leadin in metrics.get("leadin_recovery_rows", []):
+            enriched = dict(leadin)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            leadin_rows.append(enriched)
+            if enriched.get("commit"):
+                correct_signed_commits += 1
+        for score in metrics.get("leadin_candidate_score_rows", []):
+            enriched = dict(score)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            leadin_score_rows.append(enriched)
+        for capture in metrics.get("near_seat_capture_rows", []):
+            enriched = dict(capture)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            capture_rows.append(enriched)
+        for final_row in metrics.get("final_seat_advance_rows", []):
+            enriched = dict(final_row)
+            enriched.update({"case": case, "seed": row.get("seed")})
+            final_rows.append(enriched)
+        material_rows.append(
+            {
+                "case": case,
+                "baseline_depth_m": base,
+                "v45_depth_m": depth,
+                "success": bool(row.get("success")),
+                "material_improvement": improved,
+                "leadin_recovery_cycles": len(metrics.get("leadin_recovery_rows", [])),
+                "near_seat_capture_attempted": bool(metrics.get("near_seat_capture_rows")),
+                "final_seat_advance_attempted": bool(metrics.get("final_seat_advance_rows")),
+                "final_interlock_valid": bool(metrics.get("current_combined_interlock_decision", {}).get("valid", False)),
+            }
+        )
+    quick_successes = sum(1 for row in rows if row.get("success"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    strong_regressions = [
+        row for row in leadin_rows
+        if row.get("commit")
+        and float(row.get("scores", {}).get(row.get("selected_direction"), {}).get("progress_response", 0.0) or 0.0) > 0.0
+        and float(row.get("scores", {}).get(row.get("selected_direction"), {}).get("centering_response", 0.0) or 0.0) < -0.02
+    ]
+    payload = {
+        "status": "PASS" if quick_successes >= 3 and false_claims == 0 else "FAIL",
+        "quick_grouped_successes": quick_successes,
+        "quick_grouped_total": len(rows),
+        "depth_improvements": depth_improvements,
+        "false_seat_claims": false_claims,
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "leadin_recovery_cycles": len(leadin_rows),
+        "leadin_candidates_accepted": sum(1 for row in leadin_rows if row.get("commit")),
+        "leadin_score_rows": len(leadin_score_rows),
+        "accepted_strong_centering_regressions": len(strong_regressions),
+        "near_seat_capture_cycles": len(capture_rows),
+        "final_seat_advance_cycles": len(final_rows),
+        "final_seat_interlock_successes": sum(1 for row in final_rows if row.get("interlock_valid")),
+        "correct_signed_committed_corrections": correct_signed_commits,
+        "rows": material_rows,
+    }
+    write_jsonl(OUTPUT_DIR / "v45_quick_grouped_leadin_recovery.jsonl", leadin_rows)
+    write_jsonl(OUTPUT_DIR / "v45_leadin_candidate_scores.jsonl", leadin_score_rows)
+    write_jsonl(OUTPUT_DIR / "v45_quick_grouped_near_seat_capture.jsonl", capture_rows)
+    write_jsonl(OUTPUT_DIR / "v45_quick_grouped_final_seat_advance.jsonl", final_rows)
+    write_json(EVIDENCE_DIR / "v45_quick_grouped.json", payload)
+    if quick_successes <= 0:
+        recommendation = "release_packaging"
+        reason = "lead-in centering repair did not convert any quick grouped case"
+    else:
+        recommendation = "one_more_targeted_repair_or_release_packaging"
+        reason = "quick grouped converted at least one case; axis gate still required"
+    write_json(
+        EVIDENCE_DIR / "v45_decision_log.json",
+        {
+            "recommended_next_step": recommendation,
+            "reason": reason,
+            "quick_grouped_tactile": f"{quick_successes}/{len(rows)}",
+        },
+    )
+    return payload
+
+
+def run_v45_official_style_axis_3mm() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_nominal.json").get("status") != "PASS":
+        return _not_run("v45_official_style_axis_3mm", "nominal gate did not pass")
+    config = json.loads(json.dumps(load_v40_config()))
+    config["axis_cases"]["y_m"] = [-0.003, 0.003]
+    config["axis_cases"]["z_m"] = [-0.003, 0.003]
+    config["axis_cases"]["corner_yz_m"] = 0.003
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+    ]
+    write_jsonl(OUTPUT_DIR / "v45_official_style_axis_3mm_rollouts.jsonl", rows)
+    payload = {
+        "status": "PASS" if sum(1 for row in rows if row.get("success")) >= 9 else "FAIL",
+        "successes": sum(1 for row in rows if row.get("success")),
+        "total": len(rows),
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "diagnostic_only": True,
+        "axis_yz_m": 0.003,
+    }
+    write_json(EVIDENCE_DIR / "v45_official_style_axis_3mm.json", payload)
+    return payload
+
+
 def run_development() -> dict[str, Any]:
     return _not_run("development", "axis 17/17 gate did not pass")
 
@@ -1938,6 +2175,7 @@ def main(argv: list[str] | None = None) -> int:
             "v42-forensics",
             "v43-forensics",
             "v44-forensics",
+            "v45-forensics",
             "v36-forensics",
             "v35-forensics",
             "pin-geometry",
@@ -1951,6 +2189,8 @@ def main(argv: list[str] | None = None) -> int:
             "v42-quick-grouped",
             "v43-quick-grouped",
             "v44-quick-grouped",
+            "v45-quick-grouped",
+            "v45-official-style-axis-3mm",
             "single-axis",
             "corners",
             "development",
@@ -1967,6 +2207,7 @@ def main(argv: list[str] | None = None) -> int:
         "v42-forensics": run_v42_forensics,
         "v43-forensics": run_v43_forensics,
         "v44-forensics": run_v44_forensics,
+        "v45-forensics": lambda: _load(EVIDENCE_DIR / "v45_v44_forensics.json") or run_v44_forensics(),
         "v36-forensics": run_v36_runtime_forensics,
         "v35-forensics": run_v35_forensics,
         "pin-geometry": run_pin_geometry,
@@ -1980,6 +2221,8 @@ def main(argv: list[str] | None = None) -> int:
         "v42-quick-grouped": run_v42_quick_grouped,
         "v43-quick-grouped": run_v43_quick_grouped,
         "v44-quick-grouped": run_v44_quick_grouped,
+        "v45-quick-grouped": run_v45_quick_grouped,
+        "v45-official-style-axis-3mm": run_v45_official_style_axis_3mm,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

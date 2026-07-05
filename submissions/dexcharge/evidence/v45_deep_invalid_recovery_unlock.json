@@ -1,0 +1,6 @@
+{
+  "estimated_progress_gate_m": 0.028,
+  "source_gate_contains_deep_invalid": true,
+  "status": "PASS",
+  "uses_evaluator_depth": false
+}

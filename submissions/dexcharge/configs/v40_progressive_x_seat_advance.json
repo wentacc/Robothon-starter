@@ -148,7 +148,7 @@
       1.0,
       2.0
     ],
-    "max_yz_correction_m": 0.0035,
+    "max_yz_correction_m": 0.005,
     "max_roll_pitch_correction_deg": 3.0,
     "max_yaw_correction_deg": 5.0,
     "hold_time_s": 0.12,
