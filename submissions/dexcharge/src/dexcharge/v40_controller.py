@@ -523,7 +523,11 @@ class V40BaseController:
                 reason = "bounded_contact_raster_failed"
         elif self.state == "CONTACT_CONFIRM":
             target = contact
-            if self.executes_probe_motion:
+            if self.controller_name == v40_names.TACTILE_PROBE and not self._centered_contact_ok(obs) and self._mouth_boundary_sweep_needed(obs):
+                self._start_boundary_sweep(obs, seat, "contact_confirm_mouth_boundary_sweep")
+                target = np.array(self._boundary_sweep["hold_target"], dtype=float)
+                reason = "start_mouth_boundary_sweep_before_insert"
+            elif self.executes_probe_motion:
                 if self._centered_contact_ok(obs):
                     self._start_axial_diagnostic(obs, contact)
                     reason = "begin_physical_axial_diagnostic"
@@ -560,11 +564,7 @@ class V40BaseController:
             "PROBE_RETURN_BASELINE_2",
             "PROBE_SELECT",
         }:
-            if self._lead_in_boundary_sweep_needed(obs):
-                self._start_boundary_sweep(obs, seat, "probe_loop_shallow_boundary_sweep")
-                target = np.array(self._boundary_sweep["hold_target"], dtype=float)
-                reason = "old_probe_loop_start_boundary_sweep"
-            elif self._probe_leadin_recovery_ready(obs) or self._shallow_leadin_jam_detected(obs):
+            if self._probe_leadin_recovery_ready(obs) or self._shallow_leadin_jam_detected(obs):
                 self._start_leadin_recovery(obs, seat, "probe_loop_shallow_leadin_jam_escape")
                 target = np.array(self._leadin_recovery["unload_target"], dtype=float)
                 reason = "old_probe_loop_start_leadin_recovery"
@@ -601,19 +601,15 @@ class V40BaseController:
             elif not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_insert"
-            elif self._lead_in_boundary_sweep_needed(obs):
-                self._start_boundary_sweep(obs, seat, "axial_insert_shallow_boundary_sweep")
-                target = np.array(self._boundary_sweep["hold_target"], dtype=float)
-                reason = "shallow_leadin_jam_start_boundary_sweep"
-            elif self._shallow_leadin_jam_detected(obs):
+            elif self._shallow_leadin_jam_detected(obs) and not self._mouth_boundary_sweep_succeeded():
                 self._start_leadin_recovery(obs, seat, "axial_insert_shallow_leadin_jam")
                 target = np.array(self._leadin_recovery["unload_target"], dtype=float)
                 reason = "shallow_leadin_jam_start_recovery"
-            elif self._near_seat_pose_capture_needed(obs):
+            elif self._near_seat_pose_capture_needed(obs) and not self._mouth_boundary_sweep_succeeded():
                 self._start_near_seat_pose_capture(obs, "axial_insert_near_seat_pin_residual")
                 target = np.array(self._near_seat_capture["preload_target"], dtype=float)
                 reason = "near_seat_pin_residual_start_capture"
-            elif self._lead_in_recovered_near_seat(obs):
+            elif self._lead_in_recovered_near_seat(obs) and not self._mouth_boundary_sweep_succeeded():
                 self._start_final_seat_advance(obs, seat, "axial_insert_leadin_recovered_near_seat")
                 target = np.array(self._final_seat_advance["hold_target"], dtype=float)
                 reason = "lead_in_recovered_near_seat_start_final_seat_advance"
@@ -705,54 +701,56 @@ class V40BaseController:
                 target = seat + self._policy_offset()
                 self._set_state("AXIAL_INSERT", obs)
                 reason = "leadin_recovery_retry_insert"
-        elif self.state == "BOUNDARY_SWEEP_Y_PREP":
+        elif self.state == "MOUTH_BOUNDARY_PREP":
             target = np.array(self._boundary_sweep["hold_target"], dtype=float)
             if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= float(self._boundary_sweep_config().get("grip_settle_s", 0.25))) or obs.time_s - self._state_enter_time >= 0.55:
                 self._prepare_boundary_axis(obs, "Y")
                 target = np.array(self._boundary_sweep["Y"]["pos_target"], dtype=float)
-                self._set_state("BOUNDARY_SWEEP_Y_POS", obs)
-                reason = "boundary_y_positive_sweep_start"
-        elif self.state == "BOUNDARY_SWEEP_Y_POS":
-            target, reason = self._boundary_axis_step(obs, "Y", "positive", "BOUNDARY_SWEEP_Y_RETURN")
-        elif self.state == "BOUNDARY_SWEEP_Y_RETURN":
+                self._set_state("MOUTH_BOUNDARY_Y_POS", obs)
+                reason = "mouth_boundary_y_positive_sweep_start"
+        elif self.state == "MOUTH_BOUNDARY_Y_POS":
+            target, reason = self._boundary_axis_step(obs, "Y", "positive", "MOUTH_BOUNDARY_Y_RETURN")
+        elif self.state == "MOUTH_BOUNDARY_Y_RETURN":
             target = np.array(self._boundary_sweep["Y"]["start_target"], dtype=float)
             if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= float(self._boundary_sweep_config().get("move_timeout_s", 0.75)):
                 self._boundary_sweep["Y"]["return_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
-                self._set_state("BOUNDARY_SWEEP_Y_NEG", obs)
-                reason = "boundary_y_returned_start_negative"
-        elif self.state == "BOUNDARY_SWEEP_Y_NEG":
-            target, reason = self._boundary_axis_step(obs, "Y", "negative", "BOUNDARY_SWEEP_Y_CENTER")
-        elif self.state == "BOUNDARY_SWEEP_Y_CENTER":
+                self._refresh_boundary_direction_baseline(obs, "Y", "negative")
+                self._set_state("MOUTH_BOUNDARY_Y_NEG", obs)
+                reason = "mouth_boundary_y_returned_start_negative"
+        elif self.state == "MOUTH_BOUNDARY_Y_NEG":
+            target, reason = self._boundary_axis_step(obs, "Y", "negative", "MOUTH_BOUNDARY_Y_CENTER")
+        elif self.state == "MOUTH_BOUNDARY_Y_CENTER":
             target = self._finish_boundary_axis(obs, "Y")
-            reason = "boundary_y_center_commit_or_skip"
+            reason = "mouth_boundary_y_center_commit_or_skip"
             if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= 0.55:
                 self._prepare_boundary_axis(obs, "Z")
                 target = np.array(self._boundary_sweep["Z"]["pos_target"], dtype=float)
-                self._set_state("BOUNDARY_SWEEP_Z_POS", obs)
-                reason = "boundary_z_positive_sweep_start"
-        elif self.state == "BOUNDARY_SWEEP_Z_PREP":
+                self._set_state("MOUTH_BOUNDARY_Z_POS", obs)
+                reason = "mouth_boundary_z_positive_sweep_start"
+        elif self.state == "MOUTH_BOUNDARY_Z_PREP":
             self._prepare_boundary_axis(obs, "Z")
             target = np.array(self._boundary_sweep["Z"]["pos_target"], dtype=float)
-            self._set_state("BOUNDARY_SWEEP_Z_POS", obs)
-            reason = "boundary_z_positive_sweep_start"
-        elif self.state == "BOUNDARY_SWEEP_Z_POS":
-            target, reason = self._boundary_axis_step(obs, "Z", "positive", "BOUNDARY_SWEEP_Z_RETURN")
-        elif self.state == "BOUNDARY_SWEEP_Z_RETURN":
+            self._set_state("MOUTH_BOUNDARY_Z_POS", obs)
+            reason = "mouth_boundary_z_positive_sweep_start"
+        elif self.state == "MOUTH_BOUNDARY_Z_POS":
+            target, reason = self._boundary_axis_step(obs, "Z", "positive", "MOUTH_BOUNDARY_Z_RETURN")
+        elif self.state == "MOUTH_BOUNDARY_Z_RETURN":
             target = np.array(self._boundary_sweep["Z"]["start_target"], dtype=float)
             if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= float(self._boundary_sweep_config().get("move_timeout_s", 0.75)):
                 self._boundary_sweep["Z"]["return_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
-                self._set_state("BOUNDARY_SWEEP_Z_NEG", obs)
-                reason = "boundary_z_returned_start_negative"
-        elif self.state == "BOUNDARY_SWEEP_Z_NEG":
-            target, reason = self._boundary_axis_step(obs, "Z", "negative", "BOUNDARY_SWEEP_Z_CENTER")
-        elif self.state == "BOUNDARY_SWEEP_Z_CENTER":
+                self._refresh_boundary_direction_baseline(obs, "Z", "negative")
+                self._set_state("MOUTH_BOUNDARY_Z_NEG", obs)
+                reason = "mouth_boundary_z_returned_start_negative"
+        elif self.state == "MOUTH_BOUNDARY_Z_NEG":
+            target, reason = self._boundary_axis_step(obs, "Z", "negative", "MOUTH_BOUNDARY_Z_CENTER")
+        elif self.state == "MOUTH_BOUNDARY_Z_CENTER":
             target = self._finish_boundary_axis(obs, "Z")
-            reason = "boundary_z_center_commit_or_skip"
+            reason = "mouth_boundary_z_center_commit_or_skip"
             if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= 0.55:
                 self._finish_boundary_sweep(obs)
                 target = seat + self._policy_offset()
                 self._set_state("AXIAL_INSERT", obs)
-                reason = "boundary_sweep_retry_insert"
+                reason = "mouth_boundary_center_insert"
         elif self.state == "NEAR_SEAT_CAPTURE_PRELOAD":
             target = np.array(self._near_seat_capture["preload_target"], dtype=float)
             if (self._stage_converged(obs, target, tol=0.0010) and obs.time_s - self._state_enter_time >= float(self._near_seat_capture_config().get("grip_settle_s", 0.25))) or obs.time_s - self._state_enter_time >= 0.55:
@@ -1060,21 +1058,23 @@ class V40BaseController:
     def _boundary_sweep_config(self) -> dict[str, Any]:
         cfg = {
             "enabled": True,
-            "max_cycles": 2,
-            "min_progress_m": 0.003,
-            "max_progress_m": 0.014,
-            "stall_max_progress_m": 0.018,
+            "max_cycles": 1,
+            "mouth_preload_m": 0.003,
+            "max_start_progress_m": 0.006,
             "minimum_remaining_time_s": 4.5,
             "grip_settle_s": 0.25,
             "step_m": 0.00025,
             "max_sweep_m": 0.005,
             "move_timeout_s": 0.45,
             "step_timeout_s": 0.16,
-            "min_boundary_motion_m": 0.00045,
-            "contact_signal_threshold": 0.035,
-            "force_signal_threshold_n": 0.05,
+            "min_boundary_motion_m": 0.0015,
+            "min_valid_width_m": 0.003,
+            "nose_axis_threshold_n": 0.02,
+            "compliance_threshold_m": 0.00004,
             "torque_signal_threshold_nm": 0.006,
-            "one_sided_offset_m": 0.00125,
+            "fresh_baseline_max_force_delta_n": 0.05,
+            "center_clamp_m": 0.005,
+            "persistent_ticks": 2,
         }
         cfg.update(self.config.get("lead_in_boundary_sweep", {}))
         return cfg
@@ -1105,94 +1105,111 @@ class V40BaseController:
         cfg.update(self.config.get("leadin_recovery", {}))
         return cfg
 
-    def _boundary_contact_signal(self, obs: V40Observation, axis: str) -> dict[str, float | bool]:
-        sample = self._safe_sample(obs)
+    def _boundary_baseline_from_obs(self, obs: V40Observation) -> dict[str, Any]:
+        return {
+            "time_s": float(obs.time_s),
+            "wrist_force": np.array(obs.wrist_force, dtype=float),
+            "wrist_torque": np.array(obs.wrist_torque, dtype=float),
+            "compliance": np.array(obs.compliance_qpos[:6], dtype=float),
+            "nose": {key: float(obs.nose_touch.get(key, 0.0)) for key in v40_names.NOSE_CHANNELS},
+            "stage_qpos": np.array(obs.stage_qpos[:6], dtype=float),
+        }
+
+    def _boundary_contact_signal(self, obs: V40Observation, axis: str, baseline: dict[str, Any] | None = None) -> dict[str, float | bool]:
+        baseline = baseline or (self._boundary_sweep or {}).get("sweep_baseline")
+        if baseline is None:
+            baseline = self._boundary_baseline_from_obs(obs)
+        force = float(np.linalg.norm(np.array(obs.wrist_force, dtype=float) - np.array(baseline["wrist_force"], dtype=float)))
+        torque_delta = np.array(obs.wrist_torque, dtype=float) - np.array(baseline["wrist_torque"], dtype=float)
+        compliance_delta = np.array(obs.compliance_qpos[:6], dtype=float) - np.array(baseline["compliance"], dtype=float)
+        nose = {key: float(obs.nose_touch.get(key, 0.0)) for key in v40_names.NOSE_CHANNELS}
+        nose_base = baseline.get("nose", {})
+        delta_nose = {key: float(nose[key] - float(nose_base.get(key, 0.0))) for key in v40_names.NOSE_CHANNELS}
         if axis == "Y":
-            primary = abs(float(sample.get("signed_lr_touch_n", 0.0)))
-            torque = abs(float(sample.get("delta_torque_z_nm", 0.0)))
-            compliance = abs(float(sample.get("delta_compliance_y_m", 0.0)))
-            nose_primary = abs(float(sample.get("nose_touch", {}).get("left", 0.0)) - float(sample.get("nose_touch", {}).get("right", 0.0)))
+            nose_axis = abs(delta_nose["left"] - delta_nose["right"])
+            torque = abs(float(torque_delta[2]))
+            compliance = abs(float(compliance_delta[1]))
         else:
-            primary = abs(float(sample.get("signed_tb_touch_n", 0.0)))
-            torque = abs(float(sample.get("delta_torque_y_nm", 0.0)))
-            compliance = abs(float(sample.get("delta_compliance_z_m", 0.0)))
-            nose_primary = abs(float(sample.get("nose_touch", {}).get("top", 0.0)) - float(sample.get("nose_touch", {}).get("bottom", 0.0)))
-        force = float(sample.get("delta_force_n", 0.0))
-        nose_total = float(sample.get("nose_total_n", 0.0))
+            nose_axis = abs(delta_nose["top"] - delta_nose["bottom"])
+            torque = abs(float(torque_delta[1]))
+            compliance = abs(float(compliance_delta[2]))
         cfg = self._boundary_sweep_config()
-        score = primary + nose_primary + 0.35 * torque + 60.0 * compliance + 0.15 * max(0.0, force)
+        nose_hit = nose_axis >= float(cfg.get("nose_axis_threshold_n", 0.02))
+        compliance_hit = compliance >= float(cfg.get("compliance_threshold_m", 0.00004))
+        torque_hit = torque >= float(cfg.get("torque_signal_threshold_nm", 0.006))
+        contact = bool(nose_hit or compliance_hit or torque_hit)
+        nose_total = sum(nose.values())
+        score = nose_axis + 120.0 * compliance + 0.75 * torque
         contact = bool(
-            score >= float(cfg.get("contact_signal_threshold", 0.035))
-            or force >= float(cfg.get("force_signal_threshold_n", 0.05))
-            or torque >= float(cfg.get("torque_signal_threshold_nm", 0.006))
-            or nose_total >= 0.02
+            nose_hit
+            or compliance_hit
+            or torque_hit
         )
         return {
             "score": float(score),
-            "primary_touch_n": float(primary),
-            "nose_axis_signal_n": float(nose_primary),
+            "primary_touch_n": float(nose_axis),
+            "nose_axis_signal_n": float(nose_axis),
             "nose_total_n": float(nose_total),
             "force_n": float(force),
             "torque_nm": float(torque),
             "compliance_m": float(compliance),
+            "nose_hit": bool(nose_hit),
+            "compliance_hit": bool(compliance_hit),
+            "torque_hit": bool(torque_hit),
+            "uses_total_force_as_primary": False,
+            "baseline_age_s": round(float(obs.time_s) - float(baseline.get("time_s", obs.time_s)), 6),
             "contact": bool(contact),
             "grip_valid": bool(self._terminal_regrip_ok(obs)),
             "force_safe": bool(force <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))),
         }
 
-    def _lead_in_boundary_sweep_needed(self, obs: V40Observation) -> bool:
+    def _mouth_boundary_sweep_needed(self, obs: V40Observation) -> bool:
         cfg = self._boundary_sweep_config()
         if not bool(cfg.get("enabled", True)):
             return False
         if self.controller_name != v40_names.TACTILE_PROBE or self._contact_stage_qpos is None:
             return False
-        if self._boundary_sweep_count >= int(cfg.get("max_cycles", 2)):
+        if self._boundary_sweep_count >= int(cfg.get("max_cycles", 1)):
             return False
         if self._remaining_episode_time_s(obs) < float(cfg.get("minimum_remaining_time_s", 4.5)):
             return False
         if not self._terminal_regrip_ok(obs):
             return False
-        if self._centered_contact_ok(obs):
-            return False
-        sample = self._safe_sample(obs)
-        if sample.get("interlock_valid"):
-            return False
-        progress = float(sample.get("estimated_progress_m", 0.0))
-        summary = self._terminal_pin_summary(sample)
-        threshold = float(self.config.get("contact_cloud_pins", {}).get("min_seat_compression", 0.0))
-        pins_low = max(summary[key] for key in ("upper_left", "upper_right", "lower_left", "lower_right")) < max(0.08, 0.5 * threshold)
-        if not pins_low:
-            return False
-        stalled = self._leadin_progress_stalled(obs, progress)
-        in_shallow_window = float(cfg.get("min_progress_m", 0.003)) <= progress <= float(cfg.get("max_progress_m", 0.014)) and stalled
-        stalled_before_seat = progress < float(cfg.get("stall_max_progress_m", 0.018)) and stalled
-        if not (in_shallow_window or stalled_before_seat):
-            return False
-        signal_y = self._boundary_contact_signal(obs, "Y")
-        signal_z = self._boundary_contact_signal(obs, "Z")
-        contact_load = bool(signal_y["contact"] or signal_z["contact"] or float(summary.get("key_margin", -1.0)) >= 0.0)
-        force_safe = bool(signal_y["force_safe"] and signal_z["force_safe"])
-        return bool(contact_load and force_safe)
+        progress = self._estimated_progress_m(obs)
+        return bool(progress <= float(cfg.get("max_start_progress_m", 0.006)))
+
+    def _lead_in_boundary_sweep_needed(self, obs: V40Observation) -> bool:
+        return False
 
     def _start_boundary_sweep(self, obs: V40Observation, seat: np.ndarray, source_reason: str) -> None:
         self._boundary_sweep_count += 1
         current = np.array(obs.stage_qpos[:6], dtype=float)
         sample = self._safe_sample(obs)
+        cfg = self._boundary_sweep_config()
+        hold_target = current.copy()
+        if self._contact_stage_qpos is not None:
+            hold_target[0] = float(self._contact_stage_qpos[0]) + float(cfg.get("mouth_preload_m", 0.003))
+        retained_before = [float(v) for v in self._retained_center]
         self._boundary_sweep = {
             "cycle": self._boundary_sweep_count,
             "source_reason": source_reason,
             "start_time_s": round(float(obs.time_s), 6),
             "seat_target": [float(v) for v in (seat + self._policy_offset())],
-            "hold_target": [float(v) for v in current],
-            "retained_center_before": [float(v) for v in self._retained_center],
+            "hold_target": [float(v) for v in hold_target],
+            "retained_center_before": retained_before,
+            "retained_center_initial": retained_before,
+            "mouth_preload_progress_m": float(self._estimated_progress_m(obs)),
+            "fresh_baseline_captured": False,
             "start_sample": sample,
             "axes": [],
+            "corrections": {"Y": 0.0, "Z": 0.0},
+            "valid_widths": {},
         }
         self.boundary_grip_event_rows.append(
             {
                 "case_time_s": round(float(obs.time_s), 6),
                 "cycle": self._boundary_sweep_count,
-                "event": "boundary_sweep_start",
+                "event": "mouth_boundary_sweep_start",
                 "active_fingers": int(self._active_fingers(obs)),
                 "thumb_touch_n": float(obs.fingertip_touch.get("thumb", 0.0)),
                 "grip_valid": bool(self._terminal_regrip_ok(obs)),
@@ -1200,7 +1217,7 @@ class V40BaseController:
                 "accepted": bool(self._terminal_regrip_ok(obs)),
             }
         )
-        self._set_state("BOUNDARY_SWEEP_Y_PREP", obs)
+        self._set_state("MOUTH_BOUNDARY_PREP", obs)
 
     def _prepare_boundary_axis(self, obs: V40Observation, axis: str) -> None:
         rec = self._boundary_sweep
@@ -1221,18 +1238,35 @@ class V40BaseController:
                 "target": [float(v) for v in self._boundary_target(start, index, step)],
                 "limit": float(start[index] + max_sweep),
                 "started_s": float(obs.time_s),
+                "baseline": self._boundary_baseline_from_obs(obs),
+                "contact_ticks": 0,
             },
             "negative": {
                 "target": [float(v) for v in self._boundary_target(start, index, -step)],
                 "limit": float(start[index] - max_sweep),
                 "started_s": float(obs.time_s),
+                "baseline": None,
+                "contact_ticks": 0,
             },
         }
+        rec["sweep_baseline"] = axis_rec["positive"]["baseline"]
+        rec["fresh_baseline_captured"] = True
+        rec["fresh_baseline_time_s"] = round(float(obs.time_s), 6)
         axis_rec["pos_target"] = axis_rec["positive"]["target"]
         axis_rec["neg_target"] = axis_rec["negative"]["target"]
         rec[axis] = axis_rec
         if axis not in rec["axes"]:
             rec["axes"].append(axis)
+
+    def _refresh_boundary_direction_baseline(self, obs: V40Observation, axis: str, direction_name: str) -> None:
+        rec = self._boundary_sweep[axis][direction_name]
+        baseline = self._boundary_baseline_from_obs(obs)
+        rec["baseline"] = baseline
+        rec["started_s"] = float(obs.time_s)
+        rec["contact_ticks"] = 0
+        self._boundary_sweep["sweep_baseline"] = baseline
+        self._boundary_sweep["fresh_baseline_captured"] = True
+        self._boundary_sweep["fresh_baseline_time_s"] = round(float(obs.time_s), 6)
 
     def _boundary_target(self, base: np.ndarray, index: int, delta: float) -> np.ndarray:
         target = np.array(base, dtype=float)
@@ -1247,12 +1281,18 @@ class V40BaseController:
         sign = 1.0 if direction_name == "positive" else -1.0
         target = np.array(rec["target"], dtype=float)
         start_qpos = np.array(axis_rec["start_qpos"], dtype=float)
-        signal = self._boundary_contact_signal(obs, axis)
+        if rec.get("baseline") is None:
+            rec["baseline"] = self._boundary_baseline_from_obs(obs)
+        signal = self._boundary_contact_signal(obs, axis, rec.get("baseline"))
         motion = sign * (float(obs.stage_qpos[index]) - float(start_qpos[index]))
-        min_motion = float(cfg.get("min_boundary_motion_m", 0.00045))
+        min_motion = float(cfg.get("min_boundary_motion_m", 0.0015))
+        if bool(signal["contact"]) and bool(signal["grip_valid"]) and bool(signal["force_safe"]):
+            rec["contact_ticks"] = int(rec.get("contact_ticks", 0)) + 1
+        else:
+            rec["contact_ticks"] = 0
         at_target = self._stage_converged(obs, target, tol=0.0010) or obs.time_s - float(rec.get("last_step_s", rec.get("started_s", self._state_enter_time))) >= float(cfg.get("step_timeout_s", 0.16))
         reached_limit = sign * (float(target[index]) - float(start_qpos[index])) >= float(axis_rec["max_sweep_m"]) - 1e-9
-        if bool(signal["contact"]) and motion >= min_motion:
+        if int(rec.get("contact_ticks", 0)) >= int(cfg.get("persistent_ticks", 2)) and motion >= min_motion:
             rec.update(
                 {
                     "found": True,
@@ -1263,7 +1303,7 @@ class V40BaseController:
                 }
             )
             self._set_state(next_state, obs)
-            return np.array(axis_rec["start_target"], dtype=float), f"boundary_{axis.lower()}_{direction_name}_found"
+            return np.array(axis_rec["start_target"], dtype=float), f"mouth_boundary_{axis.lower()}_{direction_name}_found"
         if at_target:
             if reached_limit:
                 rec.update(
@@ -1276,7 +1316,7 @@ class V40BaseController:
                     }
                 )
                 self._set_state(next_state, obs)
-                return np.array(axis_rec["start_target"], dtype=float), f"boundary_{axis.lower()}_{direction_name}_limit_no_contact"
+                return np.array(axis_rec["start_target"], dtype=float), f"mouth_boundary_{axis.lower()}_{direction_name}_limit_no_contact"
             next_target = target.copy()
             next_target[index] += sign * float(axis_rec["step_m"])
             if sign > 0:
@@ -1286,7 +1326,7 @@ class V40BaseController:
             rec["target"] = [float(v) for v in next_target]
             rec["last_step_s"] = float(obs.time_s)
             target = next_target
-        return target, f"boundary_{axis.lower()}_{direction_name}_sweep"
+        return target, f"mouth_boundary_{axis.lower()}_{direction_name}_sweep"
 
     def _finish_boundary_axis(self, obs: V40Observation, axis: str) -> np.ndarray:
         axis_rec = self._boundary_sweep[axis]
@@ -1302,26 +1342,26 @@ class V40BaseController:
         correction = 0.0
         center = None
         accepted = False
+        width = None
+        measurement_valid = False
         if both:
             center = 0.5 * (float(pos["boundary"]) + float(neg["boundary"]))
-            correction = float(np.clip(center - float(start[index]), -float(cfg.get("max_sweep_m", 0.005)), float(cfg.get("max_sweep_m", 0.005))))
+            width = abs(float(pos["boundary"]) - float(neg["boundary"]))
+            measurement_valid = bool(width >= float(cfg.get("min_valid_width_m", 0.003)))
+            correction = float(np.clip(center - float(start[index]), -float(cfg.get("center_clamp_m", 0.005)), float(cfg.get("center_clamp_m", 0.005))))
             target[index] = float(start[index]) + correction
-            accepted = bool(self._terminal_regrip_ok(obs) and self._boundary_contact_signal(obs, axis)["force_safe"])
+            accepted = bool(measurement_valid and self._terminal_regrip_ok(obs) and self._boundary_contact_signal(obs, axis, self._boundary_sweep.get("sweep_baseline"))["force_safe"])
             if accepted:
-                self._retained_center[index] = float(np.clip(self._retained_center[index] + correction, -float(cfg.get("max_sweep_m", 0.005)), float(cfg.get("max_sweep_m", 0.005))))
-        else:
-            if pos.get("found") and not neg.get("found"):
-                correction = -float(cfg.get("one_sided_offset_m", 0.00125))
-                target[index] = float(start[index]) + correction
-            elif neg.get("found") and not pos.get("found"):
-                correction = float(cfg.get("one_sided_offset_m", 0.00125))
-                target[index] = float(start[index]) + correction
+                self._retained_center[index] = float(np.clip(self._retained_center[index] + correction, -float(cfg.get("center_clamp_m", 0.005)), float(cfg.get("center_clamp_m", 0.005))))
+                self._boundary_sweep["corrections"][axis] = float(correction)
+                self._boundary_sweep["valid_widths"][axis] = float(width)
         row = {
             "case_time_s": round(float(obs.time_s), 6),
             "cycle": int(self._boundary_sweep.get("cycle", 0)),
             f"{axis.lower()}_start": float(start[index]),
             f"{axis.lower()}_pos_boundary": pos.get("boundary"),
             f"{axis.lower()}_neg_boundary": neg.get("boundary"),
+            f"width_{axis.lower()}": float(width) if width is not None else None,
             f"{axis.lower()}_center": center,
             f"correction_{axis.lower()}": float(correction),
             "contact_signal_positive": pos.get("contact_signal"),
@@ -1329,47 +1369,60 @@ class V40BaseController:
             "force_peak": max(float((pos.get("contact_signal") or {}).get("force_n", 0.0)), float((neg.get("contact_signal") or {}).get("force_n", 0.0))),
             "grip_valid": bool(self._terminal_regrip_ok(obs)),
             "both_boundaries_found": both,
+            "measurement_valid": bool(measurement_valid),
+            "fresh_baseline": bool(self._boundary_sweep.get("fresh_baseline_captured", False)),
+            "min_boundary_motion_m": float(cfg.get("min_boundary_motion_m", 0.0015)),
             "accepted": accepted,
             "retained_center_before": self._boundary_sweep.get("retained_center_before"),
             "retained_center_after": [float(v) for v in self._retained_center],
-            "reason": "measured_midpoint_commit" if accepted else ("one_boundary_conservative_offset" if correction else "boundary_not_observed"),
+            "reason": "measured_mouth_midpoint_commit" if accepted else ("invalid_mouth_width" if both else "boundary_not_observed"),
         }
         if axis == "Y":
             self.boundary_y_sweep_rows.append(row)
         else:
             self.boundary_z_sweep_rows.append(row)
-        if accepted:
-            self.boundary_center_commit_rows.append(
-                {
-                    "case_time_s": row["case_time_s"],
-                    "cycle": row["cycle"],
-                    "axis": axis,
-                    "correction": float(correction),
-                    "center": center,
-                    "retained_center_before": row["retained_center_before"],
-                    "retained_center_after": row["retained_center_after"],
-                    "force_safe": True,
-                    "grip_valid": True,
-                    "accepted": True,
-                }
-            )
         axis_rec["center_target"] = [float(v) for v in target]
         axis_rec["finished"] = True
         return target
 
     def _finish_boundary_sweep(self, obs: V40Observation) -> None:
+        rec = self._boundary_sweep or {}
+        corrections = rec.get("corrections", {})
+        widths = rec.get("valid_widths", {})
+        accepted = bool(widths)
+        if accepted:
+            self.boundary_center_commit_rows.append(
+                {
+                    "case_time_s": round(float(obs.time_s), 6),
+                    "cycle": int(rec.get("cycle", 0)),
+                    "retained_center_before": rec.get("retained_center_initial", rec.get("retained_center_before")),
+                    "correction_y": float(corrections.get("Y", 0.0)),
+                    "correction_z": float(corrections.get("Z", 0.0)),
+                    "retained_center_after": [float(v) for v in self._retained_center],
+                    "width_y": widths.get("Y"),
+                    "width_z": widths.get("Z"),
+                    "fresh_baseline": bool(rec.get("fresh_baseline_captured", False)),
+                    "force_safe": bool(self._boundary_contact_signal(obs, "Y", rec.get("sweep_baseline"))["force_safe"]),
+                    "grip_valid": bool(self._terminal_regrip_ok(obs)),
+                    "accepted": True,
+                    "reason": "mouth_center_commit_from_valid_width",
+                }
+            )
         self.boundary_grip_event_rows.append(
             {
                 "case_time_s": round(float(obs.time_s), 6),
-                "cycle": int((self._boundary_sweep or {}).get("cycle", 0)),
-                "event": "boundary_sweep_finish",
+                "cycle": int(rec.get("cycle", 0)),
+                "event": "mouth_boundary_sweep_finish",
                 "active_fingers": int(self._active_fingers(obs)),
                 "thumb_touch_n": float(obs.fingertip_touch.get("thumb", 0.0)),
                 "grip_valid": bool(self._terminal_regrip_ok(obs)),
                 "force_n": float(self._safe_sample(obs).get("delta_force_n", 0.0)),
-                "accepted": True,
+                "accepted": accepted,
             }
         )
+
+    def _mouth_boundary_sweep_succeeded(self) -> bool:
+        return any(bool(row.get("accepted")) for row in self.boundary_center_commit_rows)
 
 
     def _final_seat_advance_config(self) -> dict[str, Any]:
@@ -3263,6 +3316,7 @@ class V40BaseController:
             "pin_velocity_low": max(abs(float(v)) for v in obs.seat_pin_vel.values()) <= float(self.config.get("contact_cloud_pins", {}).get("max_velocity_mps", 0.010)),
             "correction_center_stable": bool(self._pending_candidate is None),
             "accepted_center_or_centered_exit": bool(recent_correction or sample["interlock_valid"]),
+            "mouth_boundary_pose_safe": bool(not self._mouth_boundary_sweep_succeeded()),
             "not_jam": self.state != "JAM_BACKOFF",
         }
         interlock_predicates = sample["combined_interlock"].get("predicates", {})

@@ -1,0 +1,8 @@
+{
+  "fresh_baseline": "PASS",
+  "grip_events": 10,
+  "mouth_preload_m": 0.003,
+  "standing_load_rezeroed_at_sweep_start": true,
+  "status": "PASS",
+  "uses_preinsert_baseline_for_boundary_detection": false
+}

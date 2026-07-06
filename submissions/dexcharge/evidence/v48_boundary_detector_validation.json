@@ -1,0 +1,10 @@
+{
+  "min_boundary_motion_m": 0.0015,
+  "status": "PASS",
+  "uses_compliance": true,
+  "uses_side_specific_nose": true,
+  "uses_torque": true,
+  "uses_total_force_as_primary": false,
+  "valid_y_boundaries": 2,
+  "valid_z_boundaries": 5
+}

@@ -1,0 +1,8 @@
+{
+  "axis_tactile": "4/17",
+  "median_y_width_mm": 3.018132,
+  "median_z_width_mm": 3.210982,
+  "quick_grouped_tactile": "0/10",
+  "reason": "valid mouth boundary sweep did not convert any quick grouped case",
+  "recommended_next_step": "release_packaging"
+}

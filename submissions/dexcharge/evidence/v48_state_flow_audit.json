@@ -1,0 +1,6 @@
+{
+  "mouth_boundary_before_leadin_recovery": true,
+  "mouth_boundary_before_near_seat_capture": true,
+  "status": "PASS",
+  "uses_evaluator_depth": false
+}

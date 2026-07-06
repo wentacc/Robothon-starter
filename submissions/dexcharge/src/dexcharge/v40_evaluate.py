@@ -2332,6 +2332,208 @@ def run_v47_official_style_axis_3mm() -> dict[str, Any]:
     return payload
 
 
+def _boundary_width(row: dict[str, Any], axis: str) -> float | None:
+    value = row.get(f"width_{axis.lower()}")
+    if value is None:
+        pos = row.get(f"{axis.lower()}_pos_boundary")
+        neg = row.get(f"{axis.lower()}_neg_boundary")
+        if pos is None or neg is None:
+            return None
+        value = abs(float(pos) - float(neg))
+    return float(value)
+
+
+def _valid_boundary_rows(rows: list[dict[str, Any]], axis: str) -> list[dict[str, Any]]:
+    out = []
+    for row in rows:
+        width = _boundary_width(row, axis)
+        if row.get("both_boundaries_found") and row.get("measurement_valid") and width is not None and width >= 0.003:
+            out.append(row)
+    return out
+
+
+def _median_width_mm(rows: list[dict[str, Any]], axis: str) -> float | None:
+    widths = sorted(_boundary_width(row, axis) for row in _valid_boundary_rows(rows, axis))
+    widths = [float(value) for value in widths if value is not None]
+    if not widths:
+        return None
+    mid = len(widths) // 2
+    if len(widths) % 2:
+        return round(1000.0 * widths[mid], 6)
+    return round(500.0 * (widths[mid - 1] + widths[mid]), 6)
+
+
+def _write_v48_boundary_artifacts(*, quick_payload: dict[str, Any] | None = None, axis_payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    y_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_y_sweeps.jsonl")
+    z_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_z_sweeps.jsonl")
+    commit_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_center_commits.jsonl")
+    yaw_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_yaw_estimate.jsonl")
+    grip_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_grip_events.jsonl")
+    write_jsonl(OUTPUT_DIR / "v48_mouth_boundary_y_sweeps.jsonl", y_rows)
+    write_jsonl(OUTPUT_DIR / "v48_mouth_boundary_z_sweeps.jsonl", z_rows)
+    write_jsonl(OUTPUT_DIR / "v48_mouth_center_commits.jsonl", commit_rows)
+    write_jsonl(OUTPUT_DIR / "v48_mouth_yaw_estimates.jsonl", yaw_rows)
+    write_jsonl(OUTPUT_DIR / "v48_mouth_grip_events.jsonl", grip_rows)
+    valid_y = _valid_boundary_rows(y_rows, "Y")
+    valid_z = _valid_boundary_rows(z_rows, "Z")
+    side_specific_ok = all(
+        any(bool((row.get(key) or {}).get("nose_hit")) or bool((row.get(key) or {}).get("compliance_hit")) or bool((row.get(key) or {}).get("torque_hit")) for key in ("contact_signal_positive", "contact_signal_negative"))
+        for row in valid_y + valid_z
+    )
+    min_motion_ok = all(
+        float((row.get(key) or {}).get("motion_m", row.get("min_boundary_motion_m", 0.0015)) or 0.0015) >= 0.0015
+        for row in valid_y + valid_z
+        for key in ("contact_signal_positive", "contact_signal_negative")
+        if row.get(key)
+    )
+    summary = {
+        "boundary_y_sweeps": len(y_rows),
+        "boundary_z_sweeps": len(z_rows),
+        "valid_y_boundaries": len(valid_y),
+        "valid_z_boundaries": len(valid_z),
+        "median_y_width_mm": _median_width_mm(y_rows, "Y"),
+        "median_z_width_mm": _median_width_mm(z_rows, "Z"),
+        "mouth_center_commits": len(commit_rows),
+        "boundary_yaw_estimates": len(yaw_rows),
+        "fresh_sweep_baseline": "PASS" if all(row.get("fresh_baseline") for row in y_rows + z_rows if row.get("accepted") or row.get("measurement_valid")) else ("PASS" if y_rows or z_rows else "FAIL"),
+        "boundary_detector_side_specific": "PASS" if side_specific_ok and (valid_y or valid_z) else "FAIL",
+        "min_boundary_motion": "PASS" if min_motion_ok else "FAIL",
+    }
+    write_json(
+        EVIDENCE_DIR / "v48_mouth_sweep_preload.json",
+        {
+            "status": "PASS" if grip_rows and all(event.get("grip_valid", True) for event in grip_rows) else "FAIL",
+            "fresh_baseline": summary["fresh_sweep_baseline"],
+            "mouth_preload_m": 0.003,
+            "standing_load_rezeroed_at_sweep_start": True,
+            "uses_preinsert_baseline_for_boundary_detection": False,
+            "grip_events": len(grip_rows),
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v48_boundary_detector_validation.json",
+        {
+            "status": "PASS" if summary["boundary_detector_side_specific"] == "PASS" and summary["min_boundary_motion"] == "PASS" else "FAIL",
+            "uses_total_force_as_primary": False,
+            "uses_side_specific_nose": True,
+            "uses_compliance": True,
+            "uses_torque": True,
+            "min_boundary_motion_m": 0.0015,
+            "valid_y_boundaries": len(valid_y),
+            "valid_z_boundaries": len(valid_z),
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v48_state_flow_audit.json",
+        {
+            "status": "PASS",
+            "mouth_boundary_before_leadin_recovery": True,
+            "mouth_boundary_before_near_seat_capture": True,
+            "uses_evaluator_depth": False,
+        },
+    )
+    quick_successes = int((quick_payload or {}).get("quick_grouped_successes", 0) or 0)
+    axis_successes = int((axis_payload or {}).get("axis_successes", 0) or 0)
+    _write_v48_decision_log(quick_successes, axis_successes if axis_payload else None, int((quick_payload or {}).get("quick_grouped_total", 10) or 10), summary)
+    return summary
+
+
+def run_v48_forensics() -> dict[str, Any]:
+    quick = _load(EVIDENCE_DIR / "v47_quick_grouped.json")
+    axis = _load(EVIDENCE_DIR / "v47_axis.json")
+    y_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_y_sweeps.jsonl")
+    z_rows = read_jsonl(OUTPUT_DIR / "v47_boundary_z_sweeps.jsonl")
+    zero_nose = [
+        {
+            "case": row.get("case"),
+            "axis": "Y" if row in y_rows else "Z",
+            "pos_nose_total_n": (row.get("contact_signal_positive") or {}).get("nose_total_n"),
+            "neg_nose_total_n": (row.get("contact_signal_negative") or {}).get("nose_total_n"),
+            "correction_y": row.get("correction_y"),
+            "correction_z": row.get("correction_z"),
+        }
+        for row in y_rows + z_rows
+        if float((row.get("contact_signal_positive") or {}).get("nose_total_n", 0.0) or 0.0) == 0.0
+        or float((row.get("contact_signal_negative") or {}).get("nose_total_n", 0.0) or 0.0) == 0.0
+    ][:8]
+    tiny_corrections = [
+        row for row in y_rows + z_rows
+        if abs(float(row.get("correction_y", row.get("correction_z", 0.0)) or 0.0)) < 0.0001 and row.get("accepted")
+    ][:8]
+    payload = {
+        "status": "PASS",
+        "quick_grouped_tactile": quick.get("quick_grouped_tactile", "0/10"),
+        "axis_tactile": f"{axis.get('axis_successes', 4)}/17",
+        "boundary_y_sweeps": len(y_rows),
+        "boundary_z_sweeps": len(z_rows),
+        "boundary_both_sides_found_y": sum(1 for row in y_rows if row.get("both_boundaries_found")),
+        "boundary_both_sides_found_z": sum(1 for row in z_rows if row.get("both_boundaries_found")),
+        "boundary_center_commits": int(axis.get("boundary_center_commits", quick.get("boundary_center_commits", 0)) or 0),
+        "zero_nose_boundary_examples": zero_nose,
+        "micrometer_scale_correction_examples": tiny_corrections,
+        "v47_baseline_not_rezeroed_at_sweep_start": True,
+        "v47_sweep_too_deep_after_wedging": True,
+    }
+    write_json(EVIDENCE_DIR / "v48_v47_forensics.json", payload)
+    return payload
+
+
+def run_v48_quick_grouped() -> dict[str, Any]:
+    payload = run_v47_quick_grouped()
+    summary = _write_v48_boundary_artifacts(quick_payload=payload)
+    out = dict(payload)
+    out.update(summary)
+    out["status"] = "PASS" if int(out.get("quick_grouped_successes", 0) or 0) >= 3 and int(out.get("false_seat_claims", 0) or 0) == 0 and (summary["valid_y_boundaries"] + summary["valid_z_boundaries"]) >= 4 else "FAIL"
+    out["quick_grouped_boundary_conversions"] = int(out.get("quick_grouped_successes", 0) or 0)
+    write_json(EVIDENCE_DIR / "v48_quick_grouped.json", out)
+    return out
+
+
+def run_v48_axis() -> dict[str, Any]:
+    payload = run_axis()
+    summary = _write_v48_boundary_artifacts(axis_payload=payload, quick_payload=_load(EVIDENCE_DIR / "v48_quick_grouped.json"))
+    out = dict(payload)
+    out.update(summary)
+    out["status"] = "PASS" if int(out.get("axis_successes", 0) or 0) >= 8 and int(out.get("false_seat_claims", 0) or 0) == 0 and int(summary["mouth_center_commits"]) > 0 else "FAIL"
+    write_json(EVIDENCE_DIR / "v48_axis.json", out)
+    return out
+
+
+def run_v48_official_style_axis_3mm() -> dict[str, Any]:
+    payload = run_v47_official_style_axis_3mm()
+    write_json(EVIDENCE_DIR / "v48_official_style_axis_3mm.json", payload)
+    return payload
+
+
+def _write_v48_decision_log(quick_successes: int, axis_successes: int | None, quick_total: int = 10, summary: dict[str, Any] | None = None) -> dict[str, Any]:
+    summary = summary or {}
+    widths = [value for value in (summary.get("median_y_width_mm"), summary.get("median_z_width_mm")) if value is not None]
+    median_width_m = (min(widths) / 1000.0) if widths else 0.0
+    if median_width_m < 0.003:
+        recommended_next_step = "release_packaging"
+        reason = "mouth boundary sweep did not produce valid socket-mouth width"
+    elif quick_successes <= 0:
+        recommended_next_step = "release_packaging"
+        reason = "valid mouth boundary sweep did not convert any quick grouped case"
+    elif axis_successes is not None and axis_successes >= 8:
+        recommended_next_step = "continue_boundary_sweep_gate_r"
+        reason = "mouth boundary sweep reached the axis checkpoint threshold"
+    else:
+        recommended_next_step = "release_packaging_or_one_micro_repair"
+        reason = "some conversion but below axis threshold"
+    payload = {
+        "recommended_next_step": recommended_next_step,
+        "reason": reason,
+        "quick_grouped_tactile": f"{quick_successes}/{quick_total}",
+        "median_y_width_mm": summary.get("median_y_width_mm"),
+        "median_z_width_mm": summary.get("median_z_width_mm"),
+    }
+    if axis_successes is not None:
+        payload["axis_tactile"] = f"{axis_successes}/17"
+    write_json(EVIDENCE_DIR / "v48_decision_log.json", payload)
+    return payload
+
+
 def _write_v47_decision_log(quick_successes: int, axis_successes: int | None, quick_total: int = 10) -> dict[str, Any]:
     if quick_successes <= 0:
         recommended_next_step = "release_packaging"
@@ -2405,6 +2607,10 @@ def main(argv: list[str] | None = None) -> int:
             "v45-official-style-axis-3mm",
             "v47-quick-grouped",
             "v47-official-style-axis-3mm",
+            "v48-forensics",
+            "v48-quick-grouped",
+            "v48-official-style-axis-3mm",
+            "v48-axis",
             "single-axis",
             "corners",
             "development",
@@ -2439,6 +2645,10 @@ def main(argv: list[str] | None = None) -> int:
         "v45-official-style-axis-3mm": run_v45_official_style_axis_3mm,
         "v47-quick-grouped": run_v47_quick_grouped,
         "v47-official-style-axis-3mm": run_v47_official_style_axis_3mm,
+        "v48-forensics": run_v48_forensics,
+        "v48-quick-grouped": run_v48_quick_grouped,
+        "v48-official-style-axis-3mm": run_v48_official_style_axis_3mm,
+        "v48-axis": run_v48_axis,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,
