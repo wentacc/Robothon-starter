@@ -1,0 +1,15 @@
+{
+  "aligned_insertions": 8,
+  "conversion_evaluated": false,
+  "false_seat_claims": 0,
+  "measurement_gate": "FAIL",
+  "peck_samples": 260,
+  "quick_grouped_false_seat_claims": "not-run",
+  "quick_grouped_successes": 0,
+  "quick_grouped_tactile": "not-run",
+  "quick_grouped_total": 10,
+  "raw_rollout_successes_before_gate_stop": 0,
+  "status": "FAIL",
+  "valid_y_profiles": 9,
+  "valid_z_profiles": 9
+}

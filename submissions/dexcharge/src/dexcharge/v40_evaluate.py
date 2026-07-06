@@ -2505,6 +2505,371 @@ def run_v48_official_style_axis_3mm() -> dict[str, Any]:
     return payload
 
 
+V49_QUICK_CASES = {
+    "y_neg",
+    "z_neg",
+    "z_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "y_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+}
+
+
+def _v49_config() -> dict[str, Any]:
+    config = json.loads(json.dumps(load_v40_config()))
+    survey = dict(config.get("active_tactile_survey", {}))
+    survey.update({"enabled": True})
+    config["active_tactile_survey"] = survey
+    return config
+
+
+def _median(values: list[float]) -> float | None:
+    finite = sorted(float(v) for v in values if math.isfinite(float(v)))
+    if not finite:
+        return None
+    mid = len(finite) // 2
+    if len(finite) % 2:
+        return finite[mid]
+    return 0.5 * (finite[mid - 1] + finite[mid])
+
+
+def _v49_enrich_rows(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    pecks: list[dict[str, Any]] = []
+    y_profiles: list[dict[str, Any]] = []
+    z_profiles: list[dict[str, Any]] = []
+    two_depth: list[dict[str, Any]] = []
+    aligned: list[dict[str, Any]] = []
+    poses: list[dict[str, Any]] = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        common = {"case": row.get("case"), "seed": row.get("seed"), "controller": row.get("controller")}
+        for key, target in (
+            ("survey_peck_rows", pecks),
+            ("survey_y_profile_rows", y_profiles),
+            ("survey_z_profile_rows", z_profiles),
+            ("survey_two_depth_rows", two_depth),
+            ("aligned_insertion_rows", aligned),
+            ("survey_pose_rows", poses),
+        ):
+            for item in metrics.get(key, []):
+                enriched = dict(item)
+                enriched.update(common)
+                target.append(enriched)
+    return {
+        "pecks": pecks,
+        "y_profiles": y_profiles,
+        "z_profiles": z_profiles,
+        "two_depth": two_depth,
+        "aligned": aligned,
+        "poses": poses,
+    }
+
+
+def _v49_write_survey_outputs(groups: dict[str, list[dict[str, Any]]]) -> None:
+    write_jsonl(OUTPUT_DIR / "v49_peck_samples.jsonl", groups["pecks"])
+    write_jsonl(OUTPUT_DIR / "v49_survey_y_profile.jsonl", groups["y_profiles"])
+    write_jsonl(OUTPUT_DIR / "v49_survey_z_profile.jsonl", groups["z_profiles"])
+    write_jsonl(OUTPUT_DIR / "v49_two_depth_centers.jsonl", groups["two_depth"])
+    write_jsonl(OUTPUT_DIR / "v49_aligned_insertions.jsonl", groups["aligned"])
+
+
+def _v49_measurement_errors(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        pose = (metrics.get("survey_pose_rows") or [{}])[-1]
+        hidden = row.get("hidden_randomization", {})
+        measured_y = float(pose.get("measured_y0_m", 0.0) or 0.0)
+        measured_z = float(pose.get("measured_z0_m", 0.0) or 0.0)
+        measured_yaw = math.degrees(float(pose.get("measured_yaw_rad", 0.0) or 0.0))
+        measured_pitch = math.degrees(float(pose.get("measured_pitch_rad", 0.0) or 0.0))
+        true_y = float(hidden.get("socket_y_m", 0.0) or 0.0)
+        true_z = float(hidden.get("socket_z_m", 0.0) or 0.0)
+        true_yaw = float(hidden.get("socket_yaw_deg", 0.0) or 0.0)
+        true_pitch = float(hidden.get("socket_pitch_deg", 0.0) or 0.0)
+        survey_valid = bool(pose.get("survey_valid", False))
+        out.append(
+            {
+                "case": row.get("case"),
+                "seed": row.get("seed"),
+                "survey_valid": survey_valid,
+                "true_socket_y_m": true_y,
+                "true_socket_z_m": true_z,
+                "true_yaw_deg": true_yaw,
+                "true_pitch_deg": true_pitch,
+                "measured_y0_m": measured_y,
+                "measured_z0_m": measured_z,
+                "measured_yaw_deg": measured_yaw,
+                "measured_pitch_deg": measured_pitch,
+                "y_error_m": measured_y - true_y,
+                "z_error_m": measured_z - true_z,
+                "yaw_error_deg": measured_yaw - true_yaw,
+                "pitch_error_deg": measured_pitch - true_pitch,
+                "y_success": bool(survey_valid and abs(measured_y - true_y) <= 0.0012),
+                "z_success": bool(survey_valid and abs(measured_z - true_z) <= 0.0012),
+                "yaw_success": bool(survey_valid and abs(measured_yaw - true_yaw) <= 1.5),
+                "pitch_success": bool(survey_valid and abs(measured_pitch - true_pitch) <= 1.5),
+                "evaluator_success": bool(row.get("success")),
+                "controller_claimed_seat": bool(metrics.get("controller_claimed_seat")),
+            }
+        )
+    return out
+
+
+def _v49_measurement_summary(errors: list[dict[str, Any]]) -> dict[str, Any]:
+    total = len(errors)
+    y_success = sum(1 for row in errors if row.get("y_success"))
+    z_success = sum(1 for row in errors if row.get("z_success"))
+    yaw_success = sum(1 for row in errors if row.get("yaw_success"))
+    pitch_success = sum(1 for row in errors if row.get("pitch_success"))
+    all_success = sum(1 for row in errors if row.get("y_success") and row.get("z_success") and row.get("yaw_success") and row.get("pitch_success"))
+    med_y = _median([abs(float(row["y_error_m"])) * 1000.0 for row in errors])
+    med_z = _median([abs(float(row["z_error_m"])) * 1000.0 for row in errors])
+    med_yaw = _median([abs(float(row["yaw_error_deg"])) for row in errors])
+    med_pitch = _median([abs(float(row["pitch_error_deg"])) for row in errors])
+    return {
+        "measurement_y_successes": f"{y_success}/{total}",
+        "measurement_z_successes": f"{z_success}/{total}",
+        "measurement_yaw_successes": f"{yaw_success}/{total}",
+        "measurement_pitch_successes": f"{pitch_success}/{total}",
+        "measurement_all_successes": f"{all_success}/{total}",
+        "gate1_pass": bool(total == 10 and all_success >= 8),
+        "median_abs_y_error_mm": round(float(med_y), 6) if med_y is not None else "not-run",
+        "median_abs_z_error_mm": round(float(med_z), 6) if med_z is not None else "not-run",
+        "median_abs_yaw_error_deg": round(float(med_yaw), 6) if med_yaw is not None else "not-run",
+        "median_abs_pitch_error_deg": round(float(med_pitch), 6) if med_pitch is not None else "not-run",
+    }
+
+
+def run_v49_forensics() -> dict[str, Any]:
+    quick = _load(EVIDENCE_DIR / "v48_quick_grouped.json") or _load(EVIDENCE_DIR / "v47_quick_grouped.json")
+    axis = _load(EVIDENCE_DIR / "v48_axis.json") or _load(EVIDENCE_DIR / "v47_axis.json")
+    official = _load(EVIDENCE_DIR / "v48_official_style_axis_3mm.json") or _load(EVIDENCE_DIR / "v47_official_style_axis_3mm.json")
+    y_rows = read_jsonl(OUTPUT_DIR / "v48_mouth_boundary_y_sweeps.jsonl") or read_jsonl(OUTPUT_DIR / "v47_boundary_y_sweeps.jsonl")
+    z_rows = read_jsonl(OUTPUT_DIR / "v48_mouth_boundary_z_sweeps.jsonl") or read_jsonl(OUTPUT_DIR / "v47_boundary_z_sweeps.jsonl")
+    commits = read_jsonl(OUTPUT_DIR / "v48_mouth_center_commits.jsonl") or read_jsonl(OUTPUT_DIR / "v47_boundary_center_commits.jsonl")
+    corrections = [
+        abs(float(row.get("center_y", row.get("correction_y", 0.0)) or 0.0))
+        + abs(float(row.get("center_z", row.get("correction_z", 0.0)) or 0.0))
+        for row in commits
+    ]
+    payload = {
+        "status": "PASS",
+        "quick_grouped_tactile": quick.get("quick_grouped_tactile", "0/10"),
+        "axis_tactile": f"{axis.get('axis_successes', 4)}/17",
+        "official_style_axis_3mm": f"{official.get('successes', 4)}/{official.get('total', 17)}" if official else "4/17",
+        "false_seat_claims": int(axis.get("false_seat_claims", quick.get("false_seat_claims", 0)) or 0),
+        "valid_boundary_widths": {
+            "y": [row.get("width_y") for row in y_rows if row.get("measurement_valid")],
+            "z": [row.get("width_z") for row in z_rows if row.get("measurement_valid")],
+        },
+        "mouth_center_correction_magnitudes": corrections,
+        "conclusion": "V48 did not convert cases; V49 switches from boundary correction during insertion to active mouth-pose survey before insertion.",
+    }
+    write_json(EVIDENCE_DIR / "v49_v48_forensics.json", payload)
+    return payload
+
+
+def run_v49_nominal() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_combined_interlock_validation.json").get("status") != "PASS":
+        return _not_run("v49_nominal", "combined physical interlock did not pass")
+    config = _v49_config()
+    bridge = load_bridge_config()
+    rows = []
+    for seed in (3001, 3002, 3003):
+        perturbation = BridgeSocketPerturbation(seed=seed)
+        for controller in v40_names.CONTROLLERS:
+            rows.append(run_v40_episode(seed=seed, controller=controller, config=config, bridge_config=bridge, perturbation=perturbation, case=f"nominal_{seed}"))
+    write_jsonl(OUTPUT_DIR / "v49_nominal_rollouts.jsonl", rows)
+    groups = _v49_enrich_rows(rows)
+    write_jsonl(OUTPUT_DIR / "v49_nominal_peck_samples.jsonl", groups["pecks"])
+    write_jsonl(OUTPUT_DIR / "v49_nominal_survey_y_profile.jsonl", groups["y_profiles"])
+    write_jsonl(OUTPUT_DIR / "v49_nominal_survey_z_profile.jsonl", groups["z_profiles"])
+    write_jsonl(OUTPUT_DIR / "v49_nominal_two_depth_centers.jsonl", groups["two_depth"])
+    write_jsonl(OUTPUT_DIR / "v49_nominal_aligned_insertions.jsonl", groups["aligned"])
+    payload = {
+        "status": "PASS" if all(row["success"] for row in rows) else "FAIL",
+        "open_loop_successes": sum(1 for row in rows if row["controller"] == v40_names.OPEN_LOOP and row["success"]),
+        "ablation_successes": sum(1 for row in rows if row["controller"] == v40_names.SENSOR_BLIND_ABLATION and row["success"]),
+        "tactile_successes": sum(1 for row in rows if row["controller"] == v40_names.TACTILE_PROBE and row["success"]),
+        "false_seat_claims": sum(1 for row in rows if row["metrics"].get("controller_claimed_seat") and not row["success"]),
+    }
+    write_json(EVIDENCE_DIR / "v49_nominal.json", payload)
+    return payload
+
+
+def run_v49_quick_grouped() -> dict[str, Any]:
+    config = _v49_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+        if name in V49_QUICK_CASES
+    ]
+    write_jsonl(OUTPUT_DIR / "v49_quick_grouped_rollouts.jsonl", rows)
+    groups = _v49_enrich_rows(rows)
+    _v49_write_survey_outputs(groups)
+    errors = _v49_measurement_errors(rows)
+    summary = _v49_measurement_summary(errors)
+    write_json(EVIDENCE_DIR / "v49_measurement_error_quick.json", {"rows": errors, **summary})
+    write_json(
+        EVIDENCE_DIR / "v49_survey_fit_quality.json",
+        {
+            "status": "PASS" if groups["y_profiles"] and groups["z_profiles"] and all(row.get("measurement_valid") for row in groups["y_profiles"] + groups["z_profiles"]) else "FAIL",
+            "valid_y_profiles": sum(1 for row in groups["y_profiles"] if row.get("measurement_valid")),
+            "valid_z_profiles": sum(1 for row in groups["z_profiles"] if row.get("measurement_valid")),
+            "y_profiles": groups["y_profiles"],
+            "z_profiles": groups["z_profiles"],
+        },
+    )
+    write_json(
+        EVIDENCE_DIR / "v49_pose_fit.json",
+        {
+            "status": "PASS" if groups["two_depth"] and sum(1 for row in groups["two_depth"] if row.get("valid")) >= 8 else "FAIL",
+            "two_depth_rows": groups["two_depth"],
+        },
+    )
+    gate_payload = {
+        "status": "PASS" if summary["gate1_pass"] else "FAIL",
+        **summary,
+        "rows": errors,
+    }
+    write_json(EVIDENCE_DIR / "v49_quick_measurement_gate.json", gate_payload)
+    quick_successes = sum(1 for row in rows if row.get("success")) if summary["gate1_pass"] else 0
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if summary["gate1_pass"] and quick_successes >= 3 and false_claims == 0 else "FAIL",
+        "quick_grouped_successes": quick_successes,
+        "quick_grouped_total": len(rows),
+        "quick_grouped_tactile": f"{quick_successes}/{len(rows)}" if summary["gate1_pass"] else "not-run",
+        "quick_grouped_false_seat_claims": false_claims if summary["gate1_pass"] else "not-run",
+        "measurement_gate": "PASS" if summary["gate1_pass"] else "FAIL",
+        "conversion_evaluated": bool(summary["gate1_pass"]),
+        "raw_rollout_successes_before_gate_stop": sum(1 for row in rows if row.get("success")),
+        "false_seat_claims": false_claims,
+        "peck_samples": len(groups["pecks"]),
+        "valid_y_profiles": sum(1 for row in groups["y_profiles"] if row.get("measurement_valid")),
+        "valid_z_profiles": sum(1 for row in groups["z_profiles"] if row.get("measurement_valid")),
+        "aligned_insertions": len(groups["aligned"]),
+    }
+    write_json(EVIDENCE_DIR / "v49_quick_grouped.json", payload)
+    if not summary["gate1_pass"]:
+        decision = {
+            "recommended_next_step": "release_packaging",
+            "reason": "active tactile survey could not estimate socket pose accurately enough",
+        }
+    elif quick_successes <= 0:
+        decision = {
+            "recommended_next_step": "release_packaging",
+            "reason": "pose estimate did not convert any quick grouped case",
+        }
+    elif quick_successes < 3:
+        decision = {
+            "recommended_next_step": "release_packaging_or_one_micro_repair",
+            "reason": "some conversion but below quick grouped target",
+        }
+    else:
+        decision = {
+            "recommended_next_step": "continue_survey_gate_r",
+            "reason": "survey measurement and quick grouped conversion passed initial gates",
+        }
+    write_json(EVIDENCE_DIR / "v49_decision_log.json", decision)
+    return payload
+
+
+def run_v49_axis() -> dict[str, Any]:
+    quick = _load(EVIDENCE_DIR / "v49_quick_grouped.json")
+    if quick.get("measurement_gate") != "PASS" or int(quick.get("quick_grouped_successes", 0) or 0) <= 0:
+        payload = {
+            "status": "FAIL",
+            "not_run": True,
+            "not_run_reason": "V49 Gate 1 or quick conversion stop rule blocked axis",
+            "axis_successes": "not-run",
+            "single_axis_successes": "not-run",
+            "corner_successes": "not-run",
+            "false_seat_claims": quick.get("false_seat_claims", 0),
+            "failed_cases": [],
+        }
+        write_json(EVIDENCE_DIR / "v49_axis.json", payload)
+        write_json(EVIDENCE_DIR / "v49_measurement_error_axis.json", {"status": "not-run", "reason": payload["not_run_reason"]})
+        return payload
+    config = _v49_config()
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+    ]
+    write_jsonl(OUTPUT_DIR / "v49_axis_rollouts.jsonl", rows)
+    groups = _v49_enrich_rows(rows)
+    errors = _v49_measurement_errors(rows)
+    write_json(EVIDENCE_DIR / "v49_measurement_error_axis.json", {"rows": errors, **_v49_measurement_summary(errors)})
+    single_cases = [row for row in rows if not row["case"].startswith("corner_")]
+    corner_cases = [row for row in rows if row["case"].startswith("corner_")]
+    successes = sum(1 for row in rows if row.get("success"))
+    payload = {
+        "status": "PASS" if successes >= 8 and not any(row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success") for row in rows) else "FAIL",
+        "axis_successes": successes,
+        "single_axis_successes": sum(1 for row in single_cases if row.get("success")),
+        "corner_successes": sum(1 for row in corner_cases if row.get("success")),
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "drops": sum(1 for row in rows if row.get("metrics", {}).get("dropped")),
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "peck_samples": len(groups["pecks"]),
+        "aligned_insertions": len(groups["aligned"]),
+    }
+    write_json(EVIDENCE_DIR / "v49_axis.json", payload)
+    decision = _load(EVIDENCE_DIR / "v49_decision_log.json")
+    if successes >= 8:
+        decision = {"recommended_next_step": "continue_survey_gate_r", "reason": "axis checkpoint target reached"}
+    elif successes > 0:
+        decision = {"recommended_next_step": "release_packaging_or_one_micro_repair", "reason": "some conversion but below axis target"}
+    else:
+        decision = {"recommended_next_step": "release_packaging", "reason": "pose estimate did not convert axis cases"}
+    write_json(EVIDENCE_DIR / "v49_decision_log.json", decision)
+    return payload
+
+
+def run_v49_official_style_axis_3mm() -> dict[str, Any]:
+    quick = _load(EVIDENCE_DIR / "v49_quick_grouped.json")
+    if quick.get("measurement_gate") != "PASS" or int(quick.get("quick_grouped_successes", 0) or 0) <= 0:
+        payload = {
+            "status": "FAIL",
+            "not_run": True,
+            "not_run_reason": "V49 Gate 1 or quick conversion stop rule blocked official-style diagnostic",
+            "successes": "not-run",
+            "total": 17,
+            "false_seat_claims": quick.get("false_seat_claims", 0),
+        }
+        write_json(EVIDENCE_DIR / "v49_official_style_axis_3mm.json", payload)
+        return payload
+    config = _v49_config()
+    config["axis_cases"]["y_m"] = [-0.003, 0.003]
+    config["axis_cases"]["z_m"] = [-0.003, 0.003]
+    config["axis_cases"]["corner_yz_m"] = 0.003
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name)
+        for name, case in axis_cases(config)
+    ]
+    write_jsonl(OUTPUT_DIR / "v49_official_style_axis_3mm_rollouts.jsonl", rows)
+    payload = {
+        "status": "PASS" if sum(1 for row in rows if row.get("success")) >= 8 else "FAIL",
+        "successes": sum(1 for row in rows if row.get("success")),
+        "total": len(rows),
+        "false_seat_claims": sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success")),
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "diagnostic_only": True,
+        "axis_yz_m": 0.003,
+    }
+    write_json(EVIDENCE_DIR / "v49_official_style_axis_3mm.json", payload)
+    return payload
+
+
 def _write_v48_decision_log(quick_successes: int, axis_successes: int | None, quick_total: int = 10, summary: dict[str, Any] | None = None) -> dict[str, Any]:
     summary = summary or {}
     widths = [value for value in (summary.get("median_y_width_mm"), summary.get("median_z_width_mm")) if value is not None]
@@ -2611,6 +2976,11 @@ def main(argv: list[str] | None = None) -> int:
             "v48-quick-grouped",
             "v48-official-style-axis-3mm",
             "v48-axis",
+            "v49-forensics",
+            "v49-nominal",
+            "v49-quick-grouped",
+            "v49-official-style-axis-3mm",
+            "v49-axis",
             "single-axis",
             "corners",
             "development",
@@ -2649,6 +3019,11 @@ def main(argv: list[str] | None = None) -> int:
         "v48-quick-grouped": run_v48_quick_grouped,
         "v48-official-style-axis-3mm": run_v48_official_style_axis_3mm,
         "v48-axis": run_v48_axis,
+        "v49-forensics": run_v49_forensics,
+        "v49-nominal": run_v49_nominal,
+        "v49-quick-grouped": run_v49_quick_grouped,
+        "v49-official-style-axis-3mm": run_v49_official_style_axis_3mm,
+        "v49-axis": run_v49_axis,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

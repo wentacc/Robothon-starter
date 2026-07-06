@@ -1,0 +1,28 @@
+{
+  "axis_tactile": "4/17",
+  "conclusion": "V48 did not convert cases; V49 switches from boundary correction during insertion to active mouth-pose survey before insertion.",
+  "false_seat_claims": 0,
+  "mouth_center_correction_magnitudes": [
+    7.465656772454032e-05,
+    7.774402152140383e-05,
+    0.00012891407435348945,
+    2.0373157925038243e-05,
+    7.617484944923614e-05
+  ],
+  "official_style_axis_3mm": "4/17",
+  "quick_grouped_tactile": "0/10",
+  "status": "PASS",
+  "valid_boundary_widths": {
+    "y": [
+      0.0030199509691912416,
+      0.00301631261852854
+    ],
+    "z": [
+      0.0032109819617680627,
+      0.0031611550080568873,
+      0.0032593696089105173,
+      0.00329578577200431,
+      0.0031615592909750093
+    ]
+  }
+}

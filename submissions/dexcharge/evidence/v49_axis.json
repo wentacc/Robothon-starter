@@ -1,0 +1,10 @@
+{
+  "axis_successes": "not-run",
+  "corner_successes": "not-run",
+  "failed_cases": [],
+  "false_seat_claims": 0,
+  "not_run": true,
+  "not_run_reason": "V49 Gate 1 or quick conversion stop rule blocked axis",
+  "single_axis_successes": "not-run",
+  "status": "FAIL"
+}

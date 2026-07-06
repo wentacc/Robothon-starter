@@ -12,6 +12,7 @@ from .v40_observation import V40Observation
 from .v40_probe import candidate_eligible, probe_sequence, robust_aggregate, score_candidate, stage_delta, strict_probe_reach_report
 from .v23_policy import PolicyState
 from .v40_interlock import combined_interlock_decision
+from .v49_survey import combine_pose_estimates, fit_axis_from_two_depth_centers, fit_parabolic_center
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,12 @@ class V40BaseController:
         self.boundary_center_commit_rows: list[dict[str, Any]] = []
         self.boundary_yaw_estimate_rows: list[dict[str, Any]] = []
         self.boundary_grip_event_rows: list[dict[str, Any]] = []
+        self.survey_peck_rows: list[dict[str, Any]] = []
+        self.survey_y_profile_rows: list[dict[str, Any]] = []
+        self.survey_z_profile_rows: list[dict[str, Any]] = []
+        self.survey_two_depth_rows: list[dict[str, Any]] = []
+        self.survey_pose_rows: list[dict[str, Any]] = []
+        self.aligned_insertion_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
         self._near_seat_interlock_invalid_s = 0.0
         self._terminal_regrip_before: dict[str, Any] | None = None
@@ -120,6 +127,10 @@ class V40BaseController:
         self._near_seat_final_x_regressed = False
         self._boundary_sweep_count = 0
         self._boundary_sweep: dict[str, Any] | None = None
+        self._survey_count = 0
+        self._survey: dict[str, Any] | None = None
+        self._survey_attempted = False
+        self._survey_completed = False
         self._policy = PolicyState()
         self.policy_updates: list[dict[str, Any]] = []
 
@@ -523,7 +534,11 @@ class V40BaseController:
                 reason = "bounded_contact_raster_failed"
         elif self.state == "CONTACT_CONFIRM":
             target = contact
-            if self.controller_name == v40_names.TACTILE_PROBE and not self._centered_contact_ok(obs) and self._mouth_boundary_sweep_needed(obs):
+            if self.controller_name == v40_names.TACTILE_PROBE and self._survey_enabled() and not self._survey_attempted:
+                self._start_survey(obs, contact, seat, "contact_confirm_active_tactile_survey")
+                target = np.array(self._survey["start_target"], dtype=float)
+                reason = "start_active_tactile_survey"
+            elif self.controller_name == v40_names.TACTILE_PROBE and not self._centered_contact_ok(obs) and self._mouth_boundary_sweep_needed(obs):
                 self._start_boundary_sweep(obs, seat, "contact_confirm_mouth_boundary_sweep")
                 target = np.array(self._boundary_sweep["hold_target"], dtype=float)
                 reason = "start_mouth_boundary_sweep_before_insert"
@@ -537,6 +552,51 @@ class V40BaseController:
             else:
                 self._set_state("AXIAL_INSERT", obs)
                 reason = "open_loop_no_probe"
+        elif self.state == "SURVEY_PREP":
+            target = np.array(self._survey["start_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= float(self._survey_config().get("grip_settle_s", 0.20))) or obs.time_s - self._state_enter_time >= 0.65:
+                self._prepare_survey_line(obs, "Y", depth_name="mouth")
+                target = np.array(self._survey["peck"]["start_target"], dtype=float)
+                self._set_state("SURVEY_Y_LINE", obs)
+                reason = "survey_y_line_start"
+        elif self.state == "SURVEY_Y_LINE":
+            target, reason = self._survey_peck_line_step(obs, "Y", "SURVEY_Z_LINE")
+        elif self.state == "SURVEY_Z_LINE":
+            target, reason = self._survey_peck_line_step(obs, "Z", "SURVEY_FIT_MOUTH_CENTER")
+        elif self.state == "SURVEY_FIT_MOUTH_CENTER":
+            target = np.array(self._survey["start_target"], dtype=float)
+            self._finish_mouth_survey(obs)
+            if self._survey.get("mouth_valid"):
+                self._set_state("SURVEY_THROAT_REFINE_PREP", obs)
+                reason = "survey_mouth_center_valid"
+            else:
+                self._set_state("ATTEMPT_FINISHED", obs)
+                reason = "survey_mouth_center_invalid_neutral_exit"
+        elif self.state == "SURVEY_THROAT_REFINE_PREP":
+            target = np.array(self._survey["throat_start_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= 0.12) or obs.time_s - self._state_enter_time >= 0.75:
+                self._prepare_survey_line(obs, "Y", depth_name="throat")
+                target = np.array(self._survey["peck"]["start_target"], dtype=float)
+                self._set_state("SURVEY_THROAT_CENTER_MEASURE", obs)
+                reason = "survey_throat_center_measure_start"
+        elif self.state == "SURVEY_THROAT_CENTER_MEASURE":
+            target, reason = self._survey_throat_step(obs)
+        elif self.state == "SURVEY_FIT_AXIS":
+            target = np.array(self._survey.get("start_target", obs.stage_qpos[:6]), dtype=float)
+            self._finish_survey_axis_fit(obs)
+            self._set_state("SURVEY_APPLY_POSE", obs)
+            reason = "survey_axis_fit_complete"
+        elif self.state == "SURVEY_APPLY_POSE":
+            target = self._apply_survey_pose(obs)
+            self._set_state("SURVEY_ALIGNED_INSERT", obs)
+            reason = "survey_pose_applied"
+        elif self.state == "SURVEY_ALIGNED_INSERT":
+            target = self._survey_aligned_insert_target(obs, seat)
+            reason = "survey_aligned_insert"
+            if self._stage_converged(obs, target, tol=0.0020) or obs.time_s - self._state_enter_time >= float(self._survey_config().get("aligned_insert_timeout_s", 2.2)):
+                self._set_state("PHYSICAL_INTERLOCK_VERIFY", obs)
+                self._seat_persistence_s = 0.0
+                reason = "survey_aligned_insert_begin_interlock_verify"
         elif self.state == "AXIAL_DIAGNOSTIC_LOAD":
             target = self._axial_diagnostic_target.copy()
             if self._stage_converged(obs, target, tol=0.0015):
@@ -637,6 +697,12 @@ class V40BaseController:
             if self._seat_persistence_s >= float(self.config.get("contact_cloud_pins", {}).get("persistence_s", self.config["seat_monitor"]["continuous_s"])):
                 self._set_state("SEAT_CONFIRMED", obs)
                 reason = "continuous_physical_pin_interlock"
+            elif self._survey_completed:
+                if obs.time_s - self._state_enter_time >= 0.85:
+                    self._set_state("ATTEMPT_FINISHED", obs)
+                    reason = "survey_interlock_timeout_no_recovery"
+                else:
+                    reason = "survey_interlock_verify_wait_no_recovery"
             elif self._near_depth_grip_stabilization_ready(obs):
                 self._start_terminal_grip_stabilization(obs, "physical_interlock_verify_before_recovery")
                 target = np.array(obs.stage_qpos[:6], dtype=float)
@@ -1054,6 +1120,419 @@ class V40BaseController:
 
     def _terminal_recovery_config(self) -> dict[str, Any]:
         return dict(self.config.get("terminal_interlock_recovery", {}))
+
+    def _survey_config(self) -> dict[str, Any]:
+        cfg = {
+            "enabled": False,
+            "offsets_m": [-0.006, -0.0045, -0.003, -0.0015, 0.0, 0.0015, 0.003, 0.0045, 0.006],
+            "throat_offsets_m": [-0.003, -0.0015, 0.0, 0.0015, 0.003],
+            "start_retract_m": 0.002,
+            "peck_retract_m": 0.002,
+            "max_peck_x_m": 0.006,
+            "throat_dx_m": 0.008,
+            "throat_max_peck_x_m": 0.003,
+            "peck_timeout_s": 0.60,
+            "move_timeout_s": 0.50,
+            "grip_settle_s": 0.20,
+            "compliance_x_contact_m": 0.00004,
+            "axial_force_delta_n": 0.8,
+            "nose_touch_floor_n": 0.003,
+            "force_margin_n": 14.0,
+            "min_valid_pecks": 7,
+            "min_contrast_m": 0.001,
+            "min_fit_quality": 0.20,
+            "center_bound_m": 0.006,
+            "yaw_clamp_deg": 5.0,
+            "pitch_clamp_deg": 3.0,
+            "aligned_insert_timeout_s": 2.2,
+        }
+        cfg.update(self.config.get("active_tactile_survey", {}))
+        return cfg
+
+    def _survey_enabled(self) -> bool:
+        return bool(self._survey_config().get("enabled", False))
+
+    def _start_survey(self, obs: V40Observation, contact: np.ndarray, seat: np.ndarray, source_reason: str) -> None:
+        cfg = self._survey_config()
+        self._survey_count += 1
+        self._survey_attempted = True
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        start = current.copy()
+        if self._contact_stage_qpos is not None:
+            start[0] = float(self._contact_stage_qpos[0]) - float(cfg.get("start_retract_m", 0.002))
+        else:
+            start[0] = float(contact[0]) - float(cfg.get("start_retract_m", 0.002))
+        self._survey = {
+            "cycle": self._survey_count,
+            "source_reason": source_reason,
+            "start_time_s": round(float(obs.time_s), 6),
+            "start_target": [float(v) for v in start],
+            "base_y": float(current[1]),
+            "base_z": float(current[2]),
+            "base_roll": float(current[3]),
+            "base_pitch": float(current[4]),
+            "base_yaw": float(current[5]),
+            "seat_target": [float(v) for v in seat],
+            "mouth_contact_reference_x": float(self._contact_stage_qpos[0]) if self._contact_stage_qpos is not None else float(contact[0]),
+            "profiles": {},
+            "fits": {},
+            "line_done": False,
+        }
+        self._set_state("SURVEY_PREP", obs)
+
+    def _survey_baseline_from_obs(self, obs: V40Observation) -> dict[str, Any]:
+        return {
+            "time_s": float(obs.time_s),
+            "wrist_force": np.array(obs.wrist_force, dtype=float),
+            "wrist_torque": np.array(obs.wrist_torque, dtype=float),
+            "compliance": np.array(obs.compliance_qpos[:6], dtype=float),
+            "nose_total": float(sum(obs.nose_touch.values())),
+            "stage_qpos": np.array(obs.stage_qpos[:6], dtype=float),
+        }
+
+    def _survey_contact_signal(self, obs: V40Observation, baseline: dict[str, Any] | None) -> dict[str, Any]:
+        cfg = self._survey_config()
+        if baseline is None:
+            baseline = self._survey_baseline_from_obs(obs)
+        force_delta = abs(float(obs.wrist_force[0]) - float(baseline["wrist_force"][0]))
+        compliance_delta = abs(float(obs.compliance_qpos[0]) - float(baseline["compliance"][0]))
+        nose_total = float(sum(obs.nose_touch.values()))
+        nose_delta = max(0.0, nose_total - float(baseline.get("nose_total", 0.0)))
+        sample = self._safe_sample(obs)
+        reason = None
+        if compliance_delta >= float(cfg["compliance_x_contact_m"]):
+            reason = "delta_compliance_x"
+        elif force_delta >= float(cfg["axial_force_delta_n"]):
+            reason = "axial_force_delta"
+        elif nose_total >= float(cfg["nose_touch_floor_n"]) or nose_delta >= float(cfg["nose_touch_floor_n"]):
+            reason = "nose_touch_floor"
+        elif float(sample["delta_force_n"]) >= float(cfg["force_margin_n"]):
+            reason = "force_margin"
+        return {
+            "contact": reason is not None,
+            "reason": reason or "none",
+            "force_delta_n": force_delta,
+            "compliance_delta_m": compliance_delta,
+            "nose_total_n": nose_total,
+            "nose_delta_n": nose_delta,
+            "safe_sample": sample,
+        }
+
+    def _survey_line_offsets(self, depth_name: str) -> list[float]:
+        cfg = self._survey_config()
+        key = "throat_offsets_m" if depth_name == "throat" else "offsets_m"
+        return [float(v) for v in cfg.get(key, [])]
+
+    def _prepare_survey_line(self, obs: V40Observation, axis: str, depth_name: str) -> None:
+        rec = self._survey
+        cfg = self._survey_config()
+        offsets = self._survey_line_offsets(depth_name)
+        base = np.array(rec["start_target"], dtype=float)
+        if depth_name == "throat":
+            base[0] = float(rec["mouth_contact_reference_x"]) + float(cfg.get("throat_dx_m", 0.008))
+        y_center = float(rec.get("fits", {}).get("Y", {}).get("center_offset", 0.0) or 0.0)
+        z_center = float(rec.get("fits", {}).get("Z", {}).get("center_offset", 0.0) or 0.0)
+        if axis == "Z":
+            base[1] = float(rec["base_y"]) + y_center
+        if axis == "Y" and depth_name == "throat":
+            base[2] = float(rec["base_z"]) + z_center
+        line = {
+            "axis": axis,
+            "depth_name": depth_name,
+            "offsets": offsets,
+            "index": 0,
+            "substate": "move_start",
+            "base_target": [float(v) for v in base],
+            "rows": [],
+        }
+        rec["line"] = line
+        rec["line_done"] = False
+        self._prepare_current_survey_peck(obs)
+
+    def _prepare_current_survey_peck(self, obs: V40Observation) -> None:
+        rec = self._survey
+        line = rec["line"]
+        axis = line["axis"]
+        depth_name = line["depth_name"]
+        cfg = self._survey_config()
+        offsets = line["offsets"]
+        index = int(line["index"])
+        offset = float(offsets[index])
+        start = np.array(line["base_target"], dtype=float)
+        if axis == "Y":
+            start[1] = float(rec["base_y"]) + offset
+        else:
+            start[2] = float(rec["base_z"]) + offset
+        if axis == "Z":
+            start[1] = float(rec["base_y"]) + float(rec.get("fits", {}).get("Y", {}).get("center_offset", 0.0) or 0.0)
+        if axis == "Y" and depth_name == "throat":
+            start[2] = float(rec["base_z"]) + float(rec.get("fits", {}).get("Z", {}).get("center_offset", 0.0) or 0.0)
+        max_x = float(cfg.get("throat_max_peck_x_m" if depth_name == "throat" else "max_peck_x_m", 0.006))
+        load = start.copy()
+        load[0] += max_x
+        line["peck"] = {
+            "offset": offset,
+            "start_target": [float(v) for v in start],
+            "load_target": [float(v) for v in load],
+            "move_start_s": float(obs.time_s),
+            "advance_start_s": None,
+            "baseline": None,
+        }
+        rec["peck"] = line["peck"]
+        line["substate"] = "move_start"
+
+    def _record_survey_peck(self, obs: V40Observation, contact: dict[str, Any], timeout: bool) -> None:
+        rec = self._survey
+        line = rec["line"]
+        peck = line["peck"]
+        start = np.array(peck["start_target"], dtype=float)
+        x_stop = max(0.0, float(obs.stage_qpos[0]) - float(start[0]))
+        row = {
+            "cycle": int(rec["cycle"]),
+            "axis": line["axis"],
+            "depth_name": line["depth_name"],
+            "offset_m": float(peck["offset"]),
+            "offset_y_m": float(peck["offset"]) if line["axis"] == "Y" else float(obs.stage_qpos[1] - rec["base_y"]),
+            "offset_z_m": float(peck["offset"]) if line["axis"] == "Z" else float(obs.stage_qpos[2] - rec["base_z"]),
+            "x_stop_m": x_stop,
+            "contact_reason": contact.get("reason", "timeout_no_contact") if not timeout else "timeout_no_contact",
+            "contact_detected": bool(contact.get("contact", False)),
+            "timeout": bool(timeout),
+            "max_force_n": float(contact.get("safe_sample", {}).get("force_peak_n", 0.0)),
+            "force_delta_n": float(contact.get("force_delta_n", 0.0)),
+            "delta_compliance_x_m": float(contact.get("compliance_delta_m", 0.0)),
+            "nose_total_n": float(contact.get("nose_total_n", 0.0)),
+            "grip_valid": bool(self._terminal_regrip_ok(obs)),
+            "sample_count": max(1, int(round((float(obs.time_s) - float(peck.get("advance_start_s") or obs.time_s)) / float(self.config["simulation"]["control_dt_s"])))),
+            "stage_qpos": [float(v) for v in obs.stage_qpos[:6]],
+        }
+        # A timeout with safe force is a valid open-mouth sample; it means the
+        # probe was not blocked within the bounded mouth exploration travel.
+        row["profile_valid"] = bool(row["grip_valid"] and row["max_force_n"] < float(self._survey_config().get("force_margin_n", 14.0)) * 1.5)
+        line["rows"].append(row)
+        self.survey_peck_rows.append(row)
+
+    def _survey_peck_line_step(self, obs: V40Observation, axis: str, next_state: str) -> tuple[np.ndarray, str]:
+        rec = self._survey
+        line = rec.get("line")
+        if not line or line.get("axis") != axis:
+            self._prepare_survey_line(obs, axis, depth_name="mouth")
+            line = rec["line"]
+        peck = line["peck"]
+        substate = line["substate"]
+        cfg = self._survey_config()
+        if substate == "move_start":
+            target = np.array(peck["start_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - float(peck["move_start_s"]) >= 0.04) or obs.time_s - float(peck["move_start_s"]) >= float(cfg["move_timeout_s"]):
+                peck["baseline"] = self._survey_baseline_from_obs(obs)
+                peck["advance_start_s"] = float(obs.time_s)
+                line["substate"] = "advance"
+                target = np.array(peck["load_target"], dtype=float)
+                return target, f"survey_{axis.lower()}_peck_advance"
+            return target, f"survey_{axis.lower()}_peck_move_start"
+        if substate == "advance":
+            target = np.array(peck["load_target"], dtype=float)
+            contact = self._survey_contact_signal(obs, peck.get("baseline"))
+            timeout = bool(obs.time_s - float(peck["advance_start_s"]) >= float(cfg["peck_timeout_s"]))
+            if contact["contact"] or timeout or self._stage_converged(obs, target, tol=0.0010):
+                self._record_survey_peck(obs, contact, timeout or not contact["contact"])
+                line["substate"] = "retract"
+                line["retract_start_s"] = float(obs.time_s)
+                target = np.array(peck["start_target"], dtype=float)
+                target[0] -= float(cfg.get("peck_retract_m", 0.002))
+                line["retract_target"] = [float(v) for v in target]
+                return target, f"survey_{axis.lower()}_peck_retract"
+            return target, f"survey_{axis.lower()}_peck_advancing"
+        target = np.array(line.get("retract_target", peck["start_target"]), dtype=float)
+        if (self._stage_converged(obs, target, tol=0.0015) and obs.time_s - float(line.get("retract_start_s", obs.time_s)) >= 0.04) or obs.time_s - float(line.get("retract_start_s", obs.time_s)) >= float(cfg["move_timeout_s"]):
+            line["index"] = int(line["index"]) + 1
+            if int(line["index"]) >= len(line["offsets"]):
+                self._finish_survey_line(obs)
+                if next_state == "SURVEY_Z_LINE":
+                    self._prepare_survey_line(obs, "Z", depth_name="mouth")
+                    target = np.array(self._survey["peck"]["start_target"], dtype=float)
+                self._set_state(next_state, obs)
+                return target, f"survey_{axis.lower()}_line_complete"
+            self._prepare_current_survey_peck(obs)
+            target = np.array(self._survey["peck"]["start_target"], dtype=float)
+            return target, f"survey_{axis.lower()}_next_peck"
+        return target, f"survey_{axis.lower()}_peck_unload"
+
+    def _finish_survey_line(self, obs: V40Observation) -> None:
+        rec = self._survey
+        line = rec["line"]
+        rows = list(line.get("rows", []))
+        points = [(float(row["offset_m"]), float(row["x_stop_m"])) for row in rows if row.get("profile_valid")]
+        fit = fit_parabolic_center(points)
+        cfg = self._survey_config()
+        deepest_index = -1
+        if points:
+            deepest_index = int(np.argmax([point[1] for point in points]))
+        endpoint = bool(deepest_index in {0, len(points) - 1}) if points else True
+        contrast = (max([point[1] for point in points]) - min([point[1] for point in points])) if points else 0.0
+        valid = bool(
+            len(points) >= int(cfg["min_valid_pecks"])
+            and not endpoint
+            and abs(float(fit.get("center_offset", 0.0))) <= float(cfg["center_bound_m"])
+            and contrast >= float(cfg["min_contrast_m"])
+            and float(fit.get("fit_quality", 0.0)) >= float(cfg["min_fit_quality"])
+            and bool(fit.get("valid", False))
+        )
+        fit["valid"] = valid
+        fit["valid_pecks"] = len(points)
+        fit["contrast_m"] = float(contrast)
+        fit["endpoint_peak"] = endpoint
+        rec.setdefault("profiles", {})[(line["depth_name"], line["axis"])] = rows
+        rec.setdefault("fits", {})[line["axis"] if line["depth_name"] == "mouth" else f"throat_{line['axis']}"] = fit
+        profile_row = {
+            "cycle": int(rec["cycle"]),
+            "axis": line["axis"],
+            "depth_name": line["depth_name"],
+            "measurement_valid": valid,
+            "center_offset_m": float(fit.get("center_offset", 0.0)),
+            "fit_quality": float(fit.get("fit_quality", 0.0)),
+            "curvature": float(fit.get("curvature", 0.0)),
+            "peak_x_m": float(fit.get("peak_x", 0.0)),
+            "valid_pecks": len(points),
+            "total_pecks": len(rows),
+            "contrast_m": float(contrast),
+            "endpoint_peak": endpoint,
+            "points": points,
+        }
+        if line["axis"] == "Y":
+            self.survey_y_profile_rows.append(profile_row)
+        else:
+            self.survey_z_profile_rows.append(profile_row)
+        rec["line_done"] = True
+
+    def _finish_mouth_survey(self, obs: V40Observation) -> None:
+        rec = self._survey
+        yfit = rec.get("fits", {}).get("Y", {})
+        zfit = rec.get("fits", {}).get("Z", {})
+        mouth_valid = bool(yfit.get("valid") and zfit.get("valid"))
+        rec["mouth_valid"] = mouth_valid
+        y0 = float(yfit.get("center_offset", 0.0))
+        z0 = float(zfit.get("center_offset", 0.0))
+        throat = np.array(rec["start_target"], dtype=float)
+        throat[0] = float(rec["mouth_contact_reference_x"]) + float(self._survey_config().get("throat_dx_m", 0.008))
+        throat[1] = float(rec["base_y"]) + y0
+        throat[2] = float(rec["base_z"]) + z0
+        rec["throat_start_target"] = [float(v) for v in throat]
+        rec["mouth_center"] = [y0, z0]
+        rec["mouth_fit_quality"] = min(float(yfit.get("fit_quality", 0.0)), float(zfit.get("fit_quality", 0.0)))
+
+    def _survey_throat_step(self, obs: V40Observation) -> tuple[np.ndarray, str]:
+        rec = self._survey
+        line = rec.get("line", {})
+        if rec.get("line_done") and line.get("axis") == "Y":
+            self._prepare_survey_line(obs, "Z", depth_name="throat")
+            target = np.array(rec["peck"]["start_target"], dtype=float)
+            return target, "survey_throat_z_line_start"
+        if rec.get("line_done") and line.get("axis") == "Z":
+            self._set_state("SURVEY_FIT_AXIS", obs)
+            return np.array(rec.get("start_target", obs.stage_qpos[:6]), dtype=float), "survey_throat_lines_complete"
+        if not line or line.get("depth_name") != "throat":
+            self._prepare_survey_line(obs, "Y", depth_name="throat")
+        return self._survey_peck_line_step(obs, rec["line"]["axis"], "SURVEY_THROAT_CENTER_MEASURE")
+
+    def _finish_survey_axis_fit(self, obs: V40Observation) -> None:
+        rec = self._survey
+        y1, z1 = rec.get("mouth_center", [0.0, 0.0])
+        y2 = float(rec.get("fits", {}).get("throat_Y", {}).get("center_offset", y1))
+        z2 = float(rec.get("fits", {}).get("throat_Z", {}).get("center_offset", z1))
+        y_valid = bool(rec.get("fits", {}).get("throat_Y", {}).get("valid", False))
+        z_valid = bool(rec.get("fits", {}).get("throat_Z", {}).get("valid", False))
+        dx = float(self._survey_config().get("throat_dx_m", 0.008))
+        axis_fit = fit_axis_from_two_depth_centers((y1, z1), (y2, z2), dx) if y_valid and z_valid else {
+            "valid": False,
+            "yaw_estimate_rad": 0.0,
+            "pitch_estimate_rad": 0.0,
+            "fit_quality": 0.0,
+            "reason": "invalid_second_depth_center",
+        }
+        cfg = self._survey_config()
+        axis_fit["yaw_estimate_rad"] = float(np.clip(float(axis_fit.get("yaw_estimate_rad", 0.0)), -np.deg2rad(float(cfg["yaw_clamp_deg"])), np.deg2rad(float(cfg["yaw_clamp_deg"]))))
+        axis_fit["pitch_estimate_rad"] = float(np.clip(float(axis_fit.get("pitch_estimate_rad", 0.0)), -np.deg2rad(float(cfg["pitch_clamp_deg"])), np.deg2rad(float(cfg["pitch_clamp_deg"]))))
+        combined = combine_pose_estimates(
+            {
+                "valid": bool(rec.get("mouth_valid", False)),
+                "y_center": y1,
+                "z_center": z1,
+                "y_quality": float(rec.get("fits", {}).get("Y", {}).get("fit_quality", 0.0)),
+                "z_quality": float(rec.get("fits", {}).get("Z", {}).get("fit_quality", 0.0)),
+            },
+            axis_fit,
+        )
+        rec["axis_fit"] = axis_fit
+        rec["pose"] = combined
+        self.survey_two_depth_rows.append(
+            {
+                "cycle": int(rec["cycle"]),
+                "center1_m": [float(y1), float(z1)],
+                "center2_m": [float(y2), float(z2)],
+                "dx_m": dx,
+                "valid": bool(axis_fit.get("valid", False)),
+                "yaw_estimate_rad": float(axis_fit.get("yaw_estimate_rad", 0.0)),
+                "pitch_estimate_rad": float(axis_fit.get("pitch_estimate_rad", 0.0)),
+                "fit_quality": float(axis_fit.get("fit_quality", 0.0)),
+                "reason": axis_fit.get("reason"),
+            }
+        )
+
+    def _apply_survey_pose(self, obs: V40Observation) -> np.ndarray:
+        rec = self._survey
+        pose = rec.get("pose", {})
+        center = self._retained_center.copy()
+        center[1] = float(pose.get("y0_m", 0.0))
+        center[2] = float(pose.get("z0_m", 0.0))
+        center[4] = float(pose.get("pitch_rad", 0.0))
+        center[5] = float(pose.get("yaw_rad", 0.0))
+        self._retained_center = self._clamp_center(center)
+        self._survey_completed = bool(pose.get("valid", False))
+        row = {
+            "cycle": int(rec["cycle"]),
+            "time_s": round(float(obs.time_s), 6),
+            "measured_y0_m": float(self._retained_center[1]),
+            "measured_z0_m": float(self._retained_center[2]),
+            "measured_yaw_rad": float(self._retained_center[5]),
+            "measured_pitch_rad": float(self._retained_center[4]),
+            "survey_valid": bool(pose.get("valid", False)),
+            "two_depth_used": bool(pose.get("two_depth_used", False)),
+            "center_confidence": float(pose.get("center_confidence", 0.0)),
+        }
+        self.survey_pose_rows.append(row)
+        self.aligned_insertion_rows.append(
+            {
+                **row,
+                "commanded_path_samples": [],
+                "final_interlock_result": False,
+                "force_peak": None,
+                "grip_valid": bool(self._terminal_regrip_ok(obs)),
+            }
+        )
+        target = np.array(obs.stage_qpos[:6], dtype=float)
+        target[1] += 0.0
+        return target
+
+    def _survey_aligned_insert_target(self, obs: V40Observation, seat: np.ndarray) -> np.ndarray:
+        rec = self._survey or {}
+        cfg = self._survey_config()
+        target = seat + self._policy_offset()
+        if obs.time_s - self._state_enter_time >= float(cfg.get("aligned_insert_timeout_s", 2.2)):
+            return target
+        # Rate limiting already smooths the stage command; record the target path
+        # samples used for audit without changing the controller's safety checks.
+        if self.aligned_insertion_rows:
+            self.aligned_insertion_rows[-1].setdefault("commanded_path_samples", []).append(
+                {
+                    "time_s": round(float(obs.time_s), 6),
+                    "target": [float(v) for v in target],
+                    "estimated_pose": rec.get("pose", {}),
+                }
+            )
+            self.aligned_insertion_rows[-1]["force_peak"] = float(self._safe_sample(obs).get("force_peak_n", 0.0))
+            self.aligned_insertion_rows[-1]["grip_valid"] = bool(self._terminal_regrip_ok(obs))
+        return target
 
     def _boundary_sweep_config(self) -> dict[str, Any]:
         cfg = {

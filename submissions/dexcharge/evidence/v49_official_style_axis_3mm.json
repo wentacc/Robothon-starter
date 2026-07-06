@@ -1,0 +1,8 @@
+{
+  "false_seat_claims": 0,
+  "not_run": true,
+  "not_run_reason": "V49 Gate 1 or quick conversion stop rule blocked official-style diagnostic",
+  "status": "FAIL",
+  "successes": "not-run",
+  "total": 17
+}

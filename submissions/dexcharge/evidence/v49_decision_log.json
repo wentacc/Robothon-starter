@@ -1,0 +1,4 @@
+{
+  "reason": "active tactile survey could not estimate socket pose accurately enough",
+  "recommended_next_step": "release_packaging"
+}
