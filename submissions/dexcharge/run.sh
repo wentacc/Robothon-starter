@@ -1021,6 +1021,36 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v49-axis || true
     bash "$SCRIPT_DIR/run.sh" v49-validate || true
     ;;
+  v50-forensics)
+    "$PY" -m dexcharge.v40_evaluate v50-forensics
+    ;;
+  v50-combined-interlock)
+    "$PY" -m dexcharge.v40_evaluate combined-interlock
+    ;;
+  v50-nominal)
+    "$PY" -m dexcharge.v40_evaluate v50-nominal
+    ;;
+  v50-stage-a)
+    "$PY" -m dexcharge.v40_evaluate v50-stage-a
+    ;;
+  v50-stage-b)
+    "$PY" -m dexcharge.v40_evaluate v50-stage-b
+    ;;
+  v50-axis)
+    "$PY" -m dexcharge.v40_evaluate v50-axis
+    ;;
+  v50-validate)
+    "$PY" -m dexcharge.v50_validate
+    ;;
+  v50-all)
+    bash "$SCRIPT_DIR/run.sh" v50-forensics || true
+    bash "$SCRIPT_DIR/run.sh" v50-combined-interlock || true
+    bash "$SCRIPT_DIR/run.sh" v50-nominal || true
+    bash "$SCRIPT_DIR/run.sh" v50-stage-a || true
+    bash "$SCRIPT_DIR/run.sh" v50-stage-b || true
+    bash "$SCRIPT_DIR/run.sh" v50-axis || true
+    bash "$SCRIPT_DIR/run.sh" v50-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

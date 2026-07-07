@@ -104,6 +104,9 @@ class V40BaseController:
         self.survey_two_depth_rows: list[dict[str, Any]] = []
         self.survey_pose_rows: list[dict[str, Any]] = []
         self.aligned_insertion_rows: list[dict[str, Any]] = []
+        self.throat_sweep_rows: list[dict[str, Any]] = []
+        self.throat_center_commit_rows: list[dict[str, Any]] = []
+        self.throat_yaw_estimate_rows: list[dict[str, Any]] = []
         self._retained_center = np.zeros(6, dtype=float)
         self._near_seat_interlock_invalid_s = 0.0
         self._terminal_regrip_before: dict[str, Any] | None = None
@@ -131,6 +134,11 @@ class V40BaseController:
         self._survey: dict[str, Any] | None = None
         self._survey_attempted = False
         self._survey_completed = False
+        self._throat_sweep_count = 0
+        self._throat_sweep: dict[str, Any] | None = None
+        self._throat_sweep_attempted = False
+        self._throat_sweep_completed = False
+        self._throat_resume_target: np.ndarray | None = None
         self._policy = PolicyState()
         self.policy_updates: list[dict[str, Any]] = []
 
@@ -661,6 +669,10 @@ class V40BaseController:
             elif not self._grip_ok(obs):
                 self._set_state("SAFE_WITHDRAW", obs)
                 reason = "weak_grip_insert"
+            elif self._throat_sweep_needed(obs):
+                self._start_throat_sweep(obs, seat, "axial_insert_throat_bilateral_sweep")
+                target = np.array(self._throat_sweep["hold_target"], dtype=float)
+                reason = "start_throat_bilateral_sweep"
             elif self._shallow_leadin_jam_detected(obs) and not self._mouth_boundary_sweep_succeeded():
                 self._start_leadin_recovery(obs, seat, "axial_insert_shallow_leadin_jam")
                 target = np.array(self._leadin_recovery["unload_target"], dtype=float)
@@ -817,6 +829,38 @@ class V40BaseController:
                 target = seat + self._policy_offset()
                 self._set_state("AXIAL_INSERT", obs)
                 reason = "mouth_boundary_center_insert"
+        elif self.state == "THROAT_SWEEP_PREP":
+            target = np.array(self._throat_sweep["hold_target"], dtype=float)
+            if (self._stage_converged(obs, target, tol=0.0012) and obs.time_s - self._state_enter_time >= float(self._throat_sweep_config().get("grip_settle_s", 0.16))) or obs.time_s - self._state_enter_time >= 0.75:
+                self._prepare_throat_sweep_item(obs)
+                target = np.array(self._throat_sweep["current"]["positive"]["target"], dtype=float)
+                self._set_state("THROAT_SWEEP_POS", obs)
+                reason = "throat_sweep_positive_start"
+        elif self.state == "THROAT_SWEEP_POS":
+            target, reason = self._throat_sweep_step(obs, "positive", "THROAT_SWEEP_RETURN")
+        elif self.state == "THROAT_SWEEP_RETURN":
+            target = np.array(self._throat_sweep["current"]["start_target"], dtype=float)
+            if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= float(self._throat_sweep_config().get("move_timeout_s", 0.75)):
+                self._refresh_throat_direction_baseline(obs, "negative")
+                target = np.array(self._throat_sweep["current"]["negative"]["target"], dtype=float)
+                self._set_state("THROAT_SWEEP_NEG", obs)
+                reason = "throat_sweep_returned_start_negative"
+        elif self.state == "THROAT_SWEEP_NEG":
+            target, reason = self._throat_sweep_step(obs, "negative", "THROAT_SWEEP_CENTER")
+        elif self.state == "THROAT_SWEEP_CENTER":
+            target = self._finish_throat_sweep_item(obs)
+            reason = "throat_sweep_item_finished"
+            if self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= 0.55:
+                next_target = self._advance_or_finish_throat_sweep(obs, seat)
+                target = np.array(next_target, dtype=float)
+                reason = "throat_sweep_advance_or_finish"
+        elif self.state == "THROAT_SWEEP_RESUME_UNLOAD":
+            target = np.array(self._throat_resume_target if self._throat_resume_target is not None else obs.stage_qpos[:6], dtype=float)
+            if self._stage_converged(obs, target, tol=0.0015) or obs.time_s - self._state_enter_time >= 0.65:
+                self._throat_resume_target = None
+                target = seat + self._policy_offset()
+                self._set_state("AXIAL_INSERT", obs)
+                reason = "throat_measurement_resumed_nominal_insert"
         elif self.state == "NEAR_SEAT_CAPTURE_PRELOAD":
             target = np.array(self._near_seat_capture["preload_target"], dtype=float)
             if (self._stage_converged(obs, target, tol=0.0010) and obs.time_s - self._state_enter_time >= float(self._near_seat_capture_config().get("grip_settle_s", 0.25))) or obs.time_s - self._state_enter_time >= 0.55:
@@ -1903,6 +1947,432 @@ class V40BaseController:
     def _mouth_boundary_sweep_succeeded(self) -> bool:
         return any(bool(row.get("accepted")) for row in self.boundary_center_commit_rows)
 
+    def _throat_sweep_config(self) -> dict[str, Any]:
+        cfg = {
+            "enabled": False,
+            "mode": "measure",
+            "commit_enabled": False,
+            "depths_m": [0.027, 0.031],
+            "progress_trigger_m": 0.026,
+            "verification_forward_m": 0.004,
+            "verification_center_tolerance_m": 0.0006,
+            "step_m": 0.00025,
+            "max_sweep_m": 0.004,
+            "move_timeout_s": 0.50,
+            "step_timeout_s": 0.14,
+            "grip_settle_s": 0.16,
+            "min_boundary_motion_m": 0.0009,
+            "min_valid_width_m": 0.0018,
+            "max_valid_width_m": 0.0045,
+            "center_clamp_m": 0.005,
+            "angle_compensation_deg": 1.5,
+            "angle_clamp_deg": 5.0,
+            "nose_side_threshold_n": 0.012,
+            "nose_axis_threshold_n": 0.018,
+            "compliance_threshold_m": 0.000025,
+            "torque_signal_threshold_nm": 0.004,
+            "persistent_ticks": 1,
+            "minimum_remaining_time_s": 5.5,
+            "measure_resume_progress_m": 0.030,
+            "nominal_window_centers_m": {},
+        }
+        cfg.update(self.config.get("throat_bilateral_sweep", {}))
+        return cfg
+
+    def _throat_nominal_center(self, depth_index: int, axis: str) -> list[float] | None:
+        centers = self._throat_sweep_config().get("nominal_window_centers_m", {}) or {}
+        for key in (str(depth_index), f"depth_{depth_index}"):
+            rec = centers.get(key, {}) if isinstance(centers, dict) else {}
+            value = rec.get(axis) if isinstance(rec, dict) else None
+            if isinstance(value, (list, tuple)) and len(value) >= 2:
+                return [float(value[0]), float(value[1])]
+        flat_key = f"{depth_index}:{axis}"
+        value = centers.get(flat_key) if isinstance(centers, dict) else None
+        if isinstance(value, (list, tuple)) and len(value) >= 2:
+            return [float(value[0]), float(value[1])]
+        return None
+
+    def _throat_sweep_needed(self, obs: V40Observation) -> bool:
+        cfg = self._throat_sweep_config()
+        if not bool(cfg.get("enabled", False)):
+            return False
+        if self.controller_name != v40_names.TACTILE_PROBE or self._contact_stage_qpos is None:
+            return False
+        if self._throat_sweep_attempted or self._throat_sweep is not None:
+            return False
+        if self._remaining_episode_time_s(obs) < float(cfg.get("minimum_remaining_time_s", 5.5)):
+            return False
+        if not self._terminal_regrip_ok(obs):
+            return False
+        return bool(self._estimated_progress_m(obs) >= float(cfg.get("progress_trigger_m", 0.026)))
+
+    def _start_throat_sweep(
+        self,
+        obs: V40Observation,
+        seat: np.ndarray,
+        source_reason: str,
+        *,
+        verification: bool = False,
+        rollback_center: list[float] | None = None,
+        reference_centers: dict[str, list[float]] | None = None,
+    ) -> None:
+        self._throat_sweep_count += 1
+        self._throat_sweep_attempted = True
+        cfg = self._throat_sweep_config()
+        current = np.array(obs.stage_qpos[:6], dtype=float)
+        depths = [float(v) for v in cfg.get("depths_m", [0.027, 0.031])]
+        if verification:
+            depths = [depth + float(cfg.get("verification_forward_m", 0.004)) for depth in depths]
+        first_depth = depths[0]
+        hold = current.copy()
+        hold[0] = float(self._contact_stage_qpos[0]) + first_depth
+        sequence = []
+        for depth_index, depth in enumerate(depths):
+            for axis in ("Y", "Z"):
+                sequence.append({"depth_index": depth_index, "depth_m": float(depth), "axis": axis})
+        self._throat_sweep = {
+            "cycle": self._throat_sweep_count,
+            "source_reason": source_reason,
+            "mode": str(cfg.get("mode", "measure")),
+            "verification": bool(verification),
+            "start_time_s": round(float(obs.time_s), 6),
+            "seat_target": [float(v) for v in (seat + self._policy_offset())],
+            "hold_target": [float(v) for v in hold],
+            "sequence": sequence,
+            "sequence_index": 0,
+            "items": [],
+            "retained_center_before": [float(v) for v in self._retained_center],
+            "rollback_center": rollback_center,
+            "reference_centers": reference_centers or {},
+        }
+        self._set_state("THROAT_SWEEP_PREP", obs)
+
+    def _throat_contact_signal(self, obs: V40Observation, axis: str, direction_name: str, baseline: dict[str, Any] | None = None) -> dict[str, Any]:
+        baseline = baseline or self._boundary_baseline_from_obs(obs)
+        force = float(np.linalg.norm(np.array(obs.wrist_force, dtype=float) - np.array(baseline["wrist_force"], dtype=float)))
+        torque_delta = np.array(obs.wrist_torque, dtype=float) - np.array(baseline["wrist_torque"], dtype=float)
+        compliance_delta = np.array(obs.compliance_qpos[:6], dtype=float) - np.array(baseline["compliance"], dtype=float)
+        nose = {key: float(obs.nose_touch.get(key, 0.0)) for key in v40_names.NOSE_CHANNELS}
+        nose_base = baseline.get("nose", {})
+        delta_nose = {key: float(nose[key] - float(nose_base.get(key, 0.0))) for key in v40_names.NOSE_CHANNELS}
+        if axis == "Y":
+            primary = "right" if direction_name == "positive" else "left"
+            opposite = "left" if primary == "right" else "right"
+            axis_signal = abs(delta_nose["left"] - delta_nose["right"])
+            torque = abs(float(torque_delta[2]))
+            compliance = abs(float(compliance_delta[1]))
+        else:
+            primary = "top" if direction_name == "positive" else "bottom"
+            opposite = "bottom" if primary == "top" else "top"
+            axis_signal = abs(delta_nose["top"] - delta_nose["bottom"])
+            torque = abs(float(torque_delta[1]))
+            compliance = abs(float(compliance_delta[2]))
+        cfg = self._throat_sweep_config()
+        primary_delta = float(delta_nose.get(primary, 0.0))
+        opposite_delta = float(delta_nose.get(opposite, 0.0))
+        side_hit = primary_delta >= float(cfg.get("nose_side_threshold_n", 0.012))
+        axis_hit = axis_signal >= float(cfg.get("nose_axis_threshold_n", 0.018))
+        compliance_hit = compliance >= float(cfg.get("compliance_threshold_m", 0.000025))
+        torque_hit = torque >= float(cfg.get("torque_signal_threshold_nm", 0.004))
+        contact = bool(side_hit or axis_hit or compliance_hit or torque_hit)
+        return {
+            "contact": contact,
+            "side_specific_channel": primary,
+            "primary_side_delta_n": primary_delta,
+            "opposite_side_delta_n": opposite_delta,
+            "nose_axis_signal_n": float(axis_signal),
+            "torque_nm": float(torque),
+            "compliance_m": float(compliance),
+            "force_n": float(force),
+            "side_hit": bool(side_hit),
+            "axis_hit": bool(axis_hit),
+            "compliance_hit": bool(compliance_hit),
+            "torque_hit": bool(torque_hit),
+            "grip_valid": bool(self._terminal_regrip_ok(obs)),
+            "force_safe": bool(force <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0))),
+        }
+
+    def _prepare_throat_sweep_item(self, obs: V40Observation) -> None:
+        rec = self._throat_sweep
+        cfg = self._throat_sweep_config()
+        item = rec["sequence"][int(rec.get("sequence_index", 0))]
+        axis = str(item["axis"])
+        index = 1 if axis == "Y" else 2
+        base = np.array(obs.stage_qpos[:6], dtype=float)
+        base[0] = float(self._contact_stage_qpos[0]) + float(item["depth_m"])
+        step = float(cfg.get("step_m", 0.00025))
+        max_sweep = float(cfg.get("max_sweep_m", 0.004))
+        axis_rec = {
+            **item,
+            "index": index,
+            "start_target": [float(v) for v in base],
+            "start_qpos": [float(v) for v in obs.stage_qpos[:6]],
+            "step_m": step,
+            "max_sweep_m": max_sweep,
+            "positive": {
+                "target": [float(v) for v in self._boundary_target(base, index, step)],
+                "limit": float(base[index] + max_sweep),
+                "started_s": float(obs.time_s),
+                "baseline": self._boundary_baseline_from_obs(obs),
+                "contact_ticks": 0,
+            },
+            "negative": {
+                "target": [float(v) for v in self._boundary_target(base, index, -step)],
+                "limit": float(base[index] - max_sweep),
+                "started_s": float(obs.time_s),
+                "baseline": None,
+                "contact_ticks": 0,
+            },
+        }
+        rec["current"] = axis_rec
+        rec["hold_target"] = [float(v) for v in base]
+
+    def _refresh_throat_direction_baseline(self, obs: V40Observation, direction_name: str) -> None:
+        rec = self._throat_sweep["current"][direction_name]
+        rec["baseline"] = self._boundary_baseline_from_obs(obs)
+        rec["started_s"] = float(obs.time_s)
+        rec["contact_ticks"] = 0
+
+    def _throat_sweep_step(self, obs: V40Observation, direction_name: str, next_state: str) -> tuple[np.ndarray, str]:
+        axis_rec = self._throat_sweep["current"]
+        rec = axis_rec[direction_name]
+        cfg = self._throat_sweep_config()
+        axis = str(axis_rec["axis"])
+        index = int(axis_rec["index"])
+        sign = 1.0 if direction_name == "positive" else -1.0
+        target = np.array(rec["target"], dtype=float)
+        start_qpos = np.array(axis_rec["start_target"], dtype=float)
+        if rec.get("baseline") is None:
+            rec["baseline"] = self._boundary_baseline_from_obs(obs)
+        signal = self._throat_contact_signal(obs, axis, direction_name, rec.get("baseline"))
+        motion = sign * (float(obs.stage_qpos[index]) - float(start_qpos[index]))
+        if bool(signal["contact"]) and bool(signal["grip_valid"]) and bool(signal["force_safe"]):
+            rec["contact_ticks"] = int(rec.get("contact_ticks", 0)) + 1
+        else:
+            rec["contact_ticks"] = 0
+        at_target = self._stage_converged(obs, target, tol=0.0010) or obs.time_s - float(rec.get("last_step_s", rec.get("started_s", self._state_enter_time))) >= float(cfg.get("step_timeout_s", 0.14))
+        reached_limit = sign * (float(target[index]) - float(start_qpos[index])) >= float(axis_rec["max_sweep_m"]) - 1e-9
+        if int(rec.get("contact_ticks", 0)) >= int(cfg.get("persistent_ticks", 1)) and motion >= float(cfg.get("min_boundary_motion_m", 0.0005)):
+            rec.update(
+                {
+                    "found": True,
+                    "boundary": float(obs.stage_qpos[index]),
+                    "boundary_qpos": [float(v) for v in obs.stage_qpos[:6]],
+                    "contact_signal": {key: (bool(value) if isinstance(value, bool) else float(value) if isinstance(value, (int, float, np.floating)) else value) for key, value in signal.items()},
+                    "motion_m": float(motion),
+                }
+            )
+            self._set_state(next_state, obs)
+            return np.array(axis_rec["start_target"], dtype=float), f"throat_{axis.lower()}_{direction_name}_boundary_found"
+        if at_target:
+            if reached_limit:
+                rec.update(
+                    {
+                        "found": False,
+                        "boundary": None,
+                        "boundary_qpos": [float(v) for v in obs.stage_qpos[:6]],
+                        "contact_signal": {key: (bool(value) if isinstance(value, bool) else float(value) if isinstance(value, (int, float, np.floating)) else value) for key, value in signal.items()},
+                        "motion_m": float(motion),
+                    }
+                )
+                self._set_state(next_state, obs)
+                return np.array(axis_rec["start_target"], dtype=float), f"throat_{axis.lower()}_{direction_name}_limit_no_contact"
+            next_target = target.copy()
+            next_target[index] += sign * float(axis_rec["step_m"])
+            if sign > 0:
+                next_target[index] = min(float(next_target[index]), float(rec["limit"]))
+            else:
+                next_target[index] = max(float(next_target[index]), float(rec["limit"]))
+            rec["target"] = [float(v) for v in next_target]
+            rec["last_step_s"] = float(obs.time_s)
+            target = next_target
+        return target, f"throat_{axis.lower()}_{direction_name}_sweep"
+
+    def _finish_throat_sweep_item(self, obs: V40Observation) -> np.ndarray:
+        rec = self._throat_sweep
+        axis_rec = rec["current"]
+        if axis_rec.get("finished"):
+            return np.array(axis_rec["start_target"], dtype=float)
+        cfg = self._throat_sweep_config()
+        axis = str(axis_rec["axis"])
+        index = int(axis_rec["index"])
+        start = np.array(axis_rec["start_target"], dtype=float)
+        pos = axis_rec["positive"]
+        neg = axis_rec["negative"]
+        both = bool(pos.get("found") and neg.get("found"))
+        width = None
+        center = None
+        center_abs = [float(start[1]), float(start[2])]
+        valid = False
+        reason = "missing_bilateral_boundary"
+        if both:
+            width = abs(float(pos["boundary"]) - float(neg["boundary"]))
+            center = 0.5 * (float(pos["boundary"]) + float(neg["boundary"]))
+            center_abs[0 if axis == "Y" else 1] = float(center)
+            if width < float(cfg.get("min_valid_width_m", 0.0018)) or width > float(cfg.get("max_valid_width_m", 0.0045)):
+                reason = "width_outside_throat_window"
+            else:
+                valid = True
+                reason = "valid_throat_window"
+        c_nom = self._throat_nominal_center(int(axis_rec["depth_index"]), axis)
+        submitted = [0.0, 0.0]
+        if bool(cfg.get("commit_enabled", False)) and c_nom is not None and valid and not bool(rec.get("verification", False)):
+            component = float(center_abs[0 if axis == "Y" else 1]) - float(c_nom[0 if axis == "Y" else 1])
+            submitted[0 if axis == "Y" else 1] = float(np.clip(component, -float(cfg.get("center_clamp_m", 0.005)), float(cfg.get("center_clamp_m", 0.005))))
+        row = {
+            "case_time_s": round(float(obs.time_s), 6),
+            "cycle": int(rec.get("cycle", 0)),
+            "mode": rec.get("mode"),
+            "verification": bool(rec.get("verification", False)),
+            "depth_index": int(axis_rec["depth_index"]),
+            "depth_m": float(axis_rec["depth_m"]),
+            "axis": axis,
+            "scan_base_stage_yz": [float(start[1]), float(start[2])],
+            "positive_boundary_abs_stage": pos.get("boundary"),
+            "negative_boundary_abs_stage": neg.get("boundary"),
+            "left_or_lower_boundary_abs_stage": neg.get("boundary"),
+            "right_or_upper_boundary_abs_stage": pos.get("boundary"),
+            "window_width_mm": round(float(width) * 1000.0, 6) if width is not None else None,
+            "window_center_abs_stage_yz": [float(center_abs[0]), float(center_abs[1])],
+            "nominal_window_center_abs_stage_yz": c_nom,
+            "submitted_retained_delta_yz": submitted,
+            "valid": bool(valid),
+            "valid_reason": reason,
+            "contact_signal_positive": pos.get("contact_signal"),
+            "contact_signal_negative": neg.get("contact_signal"),
+            "force_peak_n": max(float((pos.get("contact_signal") or {}).get("force_n", 0.0)), float((neg.get("contact_signal") or {}).get("force_n", 0.0))),
+            "grip_valid": bool(self._terminal_regrip_ok(obs)),
+        }
+        self.throat_sweep_rows.append(row)
+        rec.setdefault("items", []).append(row)
+        axis_rec["finished"] = True
+        return np.array(axis_rec["start_target"], dtype=float)
+
+    def _advance_or_finish_throat_sweep(self, obs: V40Observation, seat: np.ndarray) -> np.ndarray:
+        rec = self._throat_sweep or {}
+        next_index = int(rec.get("sequence_index", 0)) + 1
+        if next_index < len(rec.get("sequence", [])):
+            rec["sequence_index"] = next_index
+            item = rec["sequence"][next_index]
+            target = np.array(obs.stage_qpos[:6], dtype=float)
+            target[0] = float(self._contact_stage_qpos[0]) + float(item["depth_m"])
+            rec["hold_target"] = [float(v) for v in target]
+            self._set_state("THROAT_SWEEP_PREP", obs)
+            return target
+        return self._finish_throat_sweep(obs, seat)
+
+    def _finish_throat_sweep(self, obs: V40Observation, seat: np.ndarray) -> np.ndarray:
+        rec = self._throat_sweep or {}
+        cfg = self._throat_sweep_config()
+        valid_rows = [row for row in rec.get("items", []) if row.get("valid")]
+        center_by_key = {f"{row.get('depth_index')}:{row.get('axis')}": row.get("window_center_abs_stage_yz") for row in valid_rows}
+        commit_enabled = bool(cfg.get("commit_enabled", False)) and not bool(rec.get("verification", False))
+        delta_y_values: list[float] = []
+        delta_z_values: list[float] = []
+        for row in valid_rows:
+            c_nom = row.get("nominal_window_center_abs_stage_yz")
+            center = row.get("window_center_abs_stage_yz")
+            if not isinstance(c_nom, list) or not isinstance(center, list):
+                continue
+            if row.get("axis") == "Y":
+                delta_y_values.append(float(center[0]) - float(c_nom[0]))
+            elif row.get("axis") == "Z":
+                delta_z_values.append(float(center[1]) - float(c_nom[1]))
+        delta_y = float(np.median(delta_y_values)) if delta_y_values else 0.0
+        delta_z = float(np.median(delta_z_values)) if delta_z_values else 0.0
+        clamp = float(cfg.get("center_clamp_m", 0.005))
+        delta_y = float(np.clip(delta_y, -clamp, clamp))
+        delta_z = float(np.clip(delta_z, -clamp, clamp))
+        commit_active = bool(commit_enabled and valid_rows)
+        rollback_center = [float(v) for v in self._retained_center]
+        yaw_rad = 0.0
+        pitch_rad = 0.0
+        if "0:Y" in center_by_key and "1:Y" in center_by_key:
+            y0 = float(center_by_key["0:Y"][0])
+            y1 = float(center_by_key["1:Y"][0])
+            dx = float(cfg.get("depths_m", [0.027, 0.031])[1]) - float(cfg.get("depths_m", [0.027, 0.031])[0])
+            if abs(dx) > 1e-9:
+                yaw_rad = float(np.arctan2(y1 - y0, dx))
+        if "0:Z" in center_by_key and "1:Z" in center_by_key:
+            z0 = float(center_by_key["0:Z"][1])
+            z1 = float(center_by_key["1:Z"][1])
+            dx = float(cfg.get("depths_m", [0.027, 0.031])[1]) - float(cfg.get("depths_m", [0.027, 0.031])[0])
+            if abs(dx) > 1e-9:
+                pitch_rad = -float(np.arctan2(z1 - z0, dx))
+        angle_threshold = np.deg2rad(float(cfg.get("angle_compensation_deg", 1.5)))
+        angle_clamp = np.deg2rad(float(cfg.get("angle_clamp_deg", 5.0)))
+        applied_yaw = float(np.clip(yaw_rad, -angle_clamp, angle_clamp)) if abs(yaw_rad) > angle_threshold else 0.0
+        applied_pitch = float(np.clip(pitch_rad, -angle_clamp, angle_clamp)) if abs(pitch_rad) > angle_threshold else 0.0
+        verification_pass = None
+        if bool(rec.get("verification", False)):
+            tol = float(cfg.get("verification_center_tolerance_m", 0.0006))
+            drifts = []
+            for row in valid_rows:
+                c_nom = row.get("nominal_window_center_abs_stage_yz")
+                center = row.get("window_center_abs_stage_yz")
+                if isinstance(c_nom, list) and isinstance(center, list):
+                    idx = 0 if row.get("axis") == "Y" else 1
+                    drifts.append(abs(float(center[idx]) - float(c_nom[idx])))
+            verification_pass = bool(drifts and max(drifts) <= tol)
+            if not verification_pass and isinstance(rec.get("rollback_center"), list):
+                self._retained_center[:] = np.array(rec["rollback_center"], dtype=float)
+        elif commit_active:
+            self._retained_center[1] = float(np.clip(self._retained_center[1] + delta_y, -clamp, clamp))
+            self._retained_center[2] = float(np.clip(self._retained_center[2] + delta_z, -clamp, clamp))
+            self._retained_center[4] = float(np.clip(self._retained_center[4] + applied_pitch, -angle_clamp, angle_clamp))
+            self._retained_center[5] = float(np.clip(self._retained_center[5] + applied_yaw, -angle_clamp, angle_clamp))
+        self.throat_center_commit_rows.append(
+            {
+                "case_time_s": round(float(obs.time_s), 6),
+                "cycle": int(rec.get("cycle", 0)),
+                "verification": bool(rec.get("verification", False)),
+                "retained_center_before": rec.get("retained_center_before"),
+                "submitted_retained_delta_yz": [float(delta_y), float(delta_z)] if commit_active else [0.0, 0.0],
+                "applied_pitch_deg": round(float(np.rad2deg(applied_pitch)), 6),
+                "applied_yaw_deg": round(float(np.rad2deg(applied_yaw)), 6),
+                "retained_center_after": [float(v) for v in self._retained_center],
+                "valid_rows": len(valid_rows),
+                "verification_pass": verification_pass,
+                "accepted": bool(commit_active or verification_pass),
+                "reason": "verification_resweep_pass" if verification_pass else ("verification_resweep_failed_rollback" if verification_pass is False else ("stage_b_commit" if commit_active else "stage_a_measure_only")),
+            }
+        )
+        if abs(yaw_rad) > 0.0 or abs(pitch_rad) > 0.0:
+            self.throat_yaw_estimate_rows.append(
+                {
+                    "case_time_s": round(float(obs.time_s), 6),
+                    "cycle": int(rec.get("cycle", 0)),
+                    "raw_yaw_deg": round(float(np.rad2deg(yaw_rad)), 6),
+                    "raw_pitch_deg": round(float(np.rad2deg(pitch_rad)), 6),
+                    "applied_yaw_deg": round(float(np.rad2deg(applied_yaw)), 6),
+                    "applied_pitch_deg": round(float(np.rad2deg(applied_pitch)), 6),
+                }
+            )
+        self._throat_sweep_completed = True
+        self._throat_sweep = None
+        if commit_active:
+            reference = center_by_key
+            self._start_throat_sweep(
+                obs,
+                seat,
+                "stage_b_commit_verification_resweep",
+                verification=True,
+                rollback_center=rollback_center,
+                reference_centers=reference,
+            )
+            return np.array(self._throat_sweep["hold_target"], dtype=float)
+        if verification_pass is False:
+            self._set_state("ATTEMPT_FINISHED", obs)
+            return np.array(obs.stage_qpos[:6], dtype=float)
+        if not bool(rec.get("verification", False)) and not commit_active:
+            resume = np.array(obs.stage_qpos[:6], dtype=float)
+            if self._contact_stage_qpos is not None:
+                resume[0] = float(self._contact_stage_qpos[0]) + float(cfg.get("measure_resume_progress_m", 0.026))
+            self._throat_resume_target = resume
+            self._set_state("THROAT_SWEEP_RESUME_UNLOAD", obs)
+            return resume
+        self._set_state("AXIAL_INSERT", obs)
+        return seat + self._policy_offset()
 
     def _final_seat_advance_config(self) -> dict[str, Any]:
         cfg = {

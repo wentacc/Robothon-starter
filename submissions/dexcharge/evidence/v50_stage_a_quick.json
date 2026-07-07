@@ -1,0 +1,17 @@
+{
+  "false_seat_claims": 0,
+  "measurement_accuracy_fraction": 0.666667,
+  "measurement_accurate_cases": 4,
+  "measurement_gate": "FAIL",
+  "quick_grouped_successes": 0,
+  "quick_grouped_tactile": "not-run",
+  "quick_grouped_total": 10,
+  "stage": "A_measure_only",
+  "status": "FAIL",
+  "submitted_retained_delta_yz_stage_a": [
+    0.0,
+    0.0
+  ],
+  "throat_sweep_rows": 31,
+  "window_self_check_pass_cases": 6
+}

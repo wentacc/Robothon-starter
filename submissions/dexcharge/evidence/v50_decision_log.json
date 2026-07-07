@@ -1,0 +1,4 @@
+{
+  "reason": "throat measurement gate failed; stop without parameter retry",
+  "recommended_next_step": "release_packaging"
+}

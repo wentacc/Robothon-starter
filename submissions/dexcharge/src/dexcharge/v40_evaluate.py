@@ -2870,6 +2870,388 @@ def run_v49_official_style_axis_3mm() -> dict[str, Any]:
     return payload
 
 
+V50_QUICK_CASES = set(V49_QUICK_CASES)
+V50_CONFIG_PATH = PROJECT_ROOT / "configs" / "v50_throat_bilateral_sweep.json"
+
+
+def _v50_config(stage: str = "measure", nominal_centers: dict[str, Any] | None = None) -> dict[str, Any]:
+    config = json.loads(json.dumps(load_v40_config()))
+    survey = dict(config.get("active_tactile_survey", {}))
+    survey["enabled"] = False
+    config["active_tactile_survey"] = survey
+    boundary = dict(config.get("lead_in_boundary_sweep", {}))
+    boundary["enabled"] = False
+    config["lead_in_boundary_sweep"] = boundary
+    throat = dict(config.get("throat_bilateral_sweep", {}))
+    throat.update(
+        {
+            "enabled": True,
+            "mode": stage,
+            "commit_enabled": stage == "commit",
+            "depths_m": [0.027, 0.031],
+            "progress_trigger_m": 0.026,
+            "step_m": 0.00025,
+            "max_sweep_m": 0.004,
+            "min_valid_width_m": 0.0018,
+            "max_valid_width_m": 0.0045,
+            "min_boundary_motion_m": 0.0009,
+            "center_clamp_m": 0.005,
+            "verification_forward_m": 0.004,
+            "verification_center_tolerance_m": 0.0006,
+            "measure_resume_progress_m": 0.030,
+            "nominal_window_centers_m": nominal_centers or {},
+        }
+    )
+    config["throat_bilateral_sweep"] = throat
+    return config
+
+
+def _v50_metric_rows(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        common = {
+            "case": row.get("case"),
+            "seed": row.get("seed"),
+            "controller": row.get("controller"),
+            "true_socket_y_m": float((row.get("hidden_randomization") or {}).get("socket_y_m", 0.0) or 0.0),
+            "true_socket_z_m": float((row.get("hidden_randomization") or {}).get("socket_z_m", 0.0) or 0.0),
+            "success": bool(row.get("success")),
+            "failure_reason": row.get("failure_reason"),
+        }
+        for item in metrics.get(key, []):
+            enriched = dict(item)
+            enriched.update(common)
+            out.append(enriched)
+    return out
+
+
+def _v50_contact_geometry(rows: list[dict[str, Any]], sweep_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_case = {(row.get("case"), row.get("seed"), row.get("controller")): row for row in rows}
+    out: list[dict[str, Any]] = []
+    for sweep in sweep_rows:
+        source = by_case.get((sweep.get("case"), sweep.get("seed"), sweep.get("controller")))
+        telemetry = list((source or {}).get("telemetry", []))
+        t = float(sweep.get("case_time_s", 0.0) or 0.0)
+        nearest = min(telemetry, key=lambda item: abs(float(item.get("time_s", 0.0)) - t), default={})
+        contacts = nearest.get("connector_socket_contacts", {}) if isinstance(nearest, dict) else {}
+        hidden = (source or {}).get("hidden_randomization", {})
+        out.append(
+            {
+                "case": sweep.get("case"),
+                "seed": sweep.get("seed"),
+                "controller": sweep.get("controller"),
+                "time_s": sweep.get("case_time_s"),
+                "depth_index": sweep.get("depth_index"),
+                "axis": sweep.get("axis"),
+                "true_socket_y_m": float(hidden.get("socket_y_m", 0.0) or 0.0),
+                "true_socket_z_m": float(hidden.get("socket_z_m", 0.0) or 0.0),
+                "pose_metrics": nearest.get("pose_metrics") if isinstance(nearest, dict) else {},
+                "contact_count": contacts.get("contact_count") if isinstance(contacts, dict) else 0,
+                "total_force_n": contacts.get("total_force_n") if isinstance(contacts, dict) else 0.0,
+                "peak_force_n": contacts.get("peak_force_n") if isinstance(contacts, dict) else 0.0,
+                "pairs": contacts.get("pairs", []) if isinstance(contacts, dict) else [],
+            }
+        )
+    return out
+
+
+def _v50_nominal_centers(rows: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+    tactile = [row for row in rows if row.get("controller") == v40_names.TACTILE_PROBE]
+    sweep_rows = _v50_metric_rows(tactile, "throat_sweep_rows")
+    centers: dict[str, Any] = {}
+    detail: dict[str, Any] = {"rows": sweep_rows, "groups": {}}
+    for depth_index in (0, 1):
+        centers[str(depth_index)] = {}
+        for axis in ("Y", "Z"):
+            group = [row for row in sweep_rows if int(row.get("depth_index", -1)) == depth_index and row.get("axis") == axis and row.get("valid")]
+            detail["groups"][f"{depth_index}:{axis}"] = {"valid_count": len(group)}
+            if not group:
+                continue
+            if axis == "Y":
+                center_y = _median([float(row["window_center_abs_stage_yz"][0]) for row in group])
+                base_z = _median([float(row["scan_base_stage_yz"][1]) for row in group])
+                if center_y is not None and base_z is not None:
+                    centers[str(depth_index)][axis] = [float(center_y), float(base_z)]
+            else:
+                base_y = _median([float(row["scan_base_stage_yz"][0]) for row in group])
+                center_z = _median([float(row["window_center_abs_stage_yz"][1]) for row in group])
+                if base_y is not None and center_z is not None:
+                    centers[str(depth_index)][axis] = [float(base_y), float(center_z)]
+    complete = all(str(i) in centers and "Y" in centers[str(i)] and "Z" in centers[str(i)] for i in (0, 1))
+    detail["status"] = "PASS" if complete else "FAIL"
+    detail["nominal_window_centers_m"] = centers
+    return centers, detail
+
+
+def _v50_measurement_errors(rows: list[dict[str, Any]], centers: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        sweep_rows = [dict(item) for item in (row.get("metrics", {}).get("throat_sweep_rows", []) or [])]
+        valid = [item for item in sweep_rows if item.get("valid")]
+        y_values: list[float] = []
+        z_values: list[float] = []
+        valid_width_rows = 0
+        for item in valid:
+            depth = str(int(item.get("depth_index", -1)))
+            axis = str(item.get("axis"))
+            c_nom = (centers.get(depth, {}) if isinstance(centers, dict) else {}).get(axis)
+            center = item.get("window_center_abs_stage_yz")
+            if not isinstance(c_nom, list) or not isinstance(center, list):
+                continue
+            valid_width_rows += 1
+            if axis == "Y":
+                y_values.append(float(center[0]) - float(c_nom[0]))
+            elif axis == "Z":
+                z_values.append(float(center[1]) - float(c_nom[1]))
+        measured_y = _median(y_values)
+        measured_z = _median(z_values)
+        hidden = row.get("hidden_randomization", {})
+        true_y = float(hidden.get("socket_y_m", 0.0) or 0.0)
+        true_z = float(hidden.get("socket_z_m", 0.0) or 0.0)
+        width_self_check = bool(valid_width_rows >= 4 and measured_y is not None and measured_z is not None)
+        y_error = (float(measured_y) - true_y) if measured_y is not None else None
+        z_error = (float(measured_z) - true_z) if measured_z is not None else None
+        accurate = bool(width_self_check and abs(float(y_error)) <= 0.0012 and abs(float(z_error)) <= 0.0012)
+        out.append(
+            {
+                "case": row.get("case"),
+                "seed": row.get("seed"),
+                "valid_width_rows": valid_width_rows,
+                "width_self_check": width_self_check,
+                "true_socket_y_m": true_y,
+                "true_socket_z_m": true_z,
+                "measured_delta_y_m": measured_y,
+                "measured_delta_z_m": measured_z,
+                "y_error_m": y_error,
+                "z_error_m": z_error,
+                "accurate_within_1p2mm": accurate,
+                "evaluator_success": bool(row.get("success")),
+                "controller_claimed_seat": bool(row.get("metrics", {}).get("controller_claimed_seat")),
+            }
+        )
+    return out
+
+
+def _v50_measurement_gate(errors: list[dict[str, Any]]) -> dict[str, Any]:
+    width_pass = sum(1 for row in errors if row.get("width_self_check"))
+    accurate = sum(1 for row in errors if row.get("accurate_within_1p2mm"))
+    denom = max(1, width_pass)
+    accuracy_fraction = accurate / denom
+    return {
+        "window_self_check_pass_cases": width_pass,
+        "measurement_accurate_cases": accurate,
+        "measurement_accuracy_fraction": round(float(accuracy_fraction), 6),
+        "measurement_gate": "PASS" if width_pass >= 6 and accuracy_fraction >= 0.7 else "FAIL",
+        "rows": errors,
+    }
+
+
+def _v50_write_common_outputs(prefix: str, rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    sweep_rows = _v50_metric_rows(rows, "throat_sweep_rows")
+    commit_rows = _v50_metric_rows(rows, "throat_center_commit_rows")
+    yaw_rows = _v50_metric_rows(rows, "throat_yaw_estimate_rows")
+    contacts = _v50_contact_geometry(rows, sweep_rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_rollouts.jsonl", rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_throat_sweep_rows.jsonl", sweep_rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_throat_center_commits.jsonl", commit_rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_throat_yaw_estimates.jsonl", yaw_rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_throat_contact_geometry.jsonl", contacts)
+    return {"sweep": sweep_rows, "commits": commit_rows, "yaw": yaw_rows, "contacts": contacts}
+
+
+def run_v50_forensics() -> dict[str, Any]:
+    v49_quick = _load(EVIDENCE_DIR / "v49_quick_grouped.json")
+    v49_errors = _load(EVIDENCE_DIR / "v49_measurement_error_quick.json")
+    source = (PROJECT_ROOT / "src" / "dexcharge" / "v40_controller.py").read_text(encoding="utf-8")
+    payload = {
+        "status": "PASS",
+        "v49_quick_grouped_tactile": v49_quick.get("quick_grouped_tactile", "not-run"),
+        "v49_measurement_gate": v49_quick.get("measurement_gate", "unknown"),
+        "v49_rows_available": len(v49_errors.get("rows", [])) if isinstance(v49_errors, dict) else 0,
+        "v49_survey_trigger_present": "contact_confirm_active_tactile_survey" in source,
+        "v50_closes_v49_survey_in_config": True,
+        "v50_uses_throat_bilateral_sweep": "THROAT_SWEEP_POS" in source,
+        "conclusion": "V50 replaces V49 mouth survey with measure-first throat bilateral sweeps and treats c_measured-c_nom as the socket-offset observable.",
+    }
+    write_json(EVIDENCE_DIR / "v50_v49_forensics.json", payload)
+    return payload
+
+
+def run_v50_nominal() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_combined_interlock_validation.json").get("status") != "PASS":
+        return _not_run("v50_nominal", "combined physical interlock did not pass")
+    config = _v50_config("measure")
+    bridge = load_bridge_config()
+    rows = []
+    for seed in (3001, 3002, 3003):
+        perturbation = BridgeSocketPerturbation(seed=seed)
+        for controller in v40_names.CONTROLLERS:
+            rows.append(
+                run_v40_episode(
+                    seed=seed,
+                    controller=controller,
+                    config=config,
+                    bridge_config=bridge,
+                    perturbation=perturbation,
+                    case=f"nominal_{seed}",
+                    record_telemetry=controller == v40_names.TACTILE_PROBE,
+                )
+            )
+    groups = _v50_write_common_outputs("v50_nominal", rows)
+    centers, center_detail = _v50_nominal_centers(rows)
+    config_with_centers = _v50_config("measure", centers)
+    write_json(V50_CONFIG_PATH, config_with_centers)
+    write_json(EVIDENCE_DIR / "v50_nominal_c_nom.json", center_detail)
+    payload = {
+        "status": "PASS" if all(row["success"] for row in rows) and center_detail.get("status") == "PASS" else "FAIL",
+        "open_loop_successes": sum(1 for row in rows if row["controller"] == v40_names.OPEN_LOOP and row["success"]),
+        "ablation_successes": sum(1 for row in rows if row["controller"] == v40_names.SENSOR_BLIND_ABLATION and row["success"]),
+        "tactile_successes": sum(1 for row in rows if row["controller"] == v40_names.TACTILE_PROBE and row["success"]),
+        "false_seat_claims": sum(1 for row in rows if row["metrics"].get("controller_claimed_seat") and not row["success"]),
+        "c_nom_status": center_detail.get("status"),
+        "nominal_window_centers_m": centers,
+        "throat_sweep_rows": len(groups["sweep"]),
+    }
+    write_json(EVIDENCE_DIR / "v50_nominal.json", payload)
+    return payload
+
+
+def _v50_load_nominal_centers() -> dict[str, Any]:
+    config = _load(V50_CONFIG_PATH)
+    centers = (config.get("throat_bilateral_sweep", {}) if isinstance(config, dict) else {}).get("nominal_window_centers_m")
+    if centers:
+        return centers
+    return _load(EVIDENCE_DIR / "v50_nominal_c_nom.json").get("nominal_window_centers_m", {})
+
+
+def run_v50_stage_a() -> dict[str, Any]:
+    nominal = _load(EVIDENCE_DIR / "v50_nominal.json")
+    centers = _v50_load_nominal_centers()
+    if not centers:
+        return _not_run("v50_stage_a", "nominal c_nom calibration missing")
+    config = _v50_config("measure", centers)
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name, record_telemetry=True)
+        for name, case in axis_cases(config)
+        if name in V50_QUICK_CASES
+    ]
+    groups = _v50_write_common_outputs("v50_stage_a", rows)
+    errors = _v50_measurement_errors(rows, centers)
+    gate = _v50_measurement_gate(errors)
+    nominal_ok = bool(nominal.get("open_loop_successes") == 3 and nominal.get("ablation_successes") == 3 and nominal.get("tactile_successes") == 3 and nominal.get("false_seat_claims") == 0)
+    gate["nominal_gate"] = "PASS" if nominal_ok else "FAIL"
+    gate["status"] = "PASS" if gate["measurement_gate"] == "PASS" and nominal_ok else "FAIL"
+    write_json(EVIDENCE_DIR / "v50_stage_a_measurement_gate.json", gate)
+    quick_successes = sum(1 for row in rows if row.get("success")) if gate["status"] == "PASS" else 0
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if gate["status"] == "PASS" and false_claims == 0 else "FAIL",
+        "stage": "A_measure_only",
+        "quick_grouped_successes": quick_successes,
+        "quick_grouped_total": len(rows),
+        "quick_grouped_tactile": f"{quick_successes}/{len(rows)}" if gate["status"] == "PASS" else "not-run",
+        "measurement_gate": gate["measurement_gate"],
+        "window_self_check_pass_cases": gate["window_self_check_pass_cases"],
+        "measurement_accurate_cases": gate["measurement_accurate_cases"],
+        "measurement_accuracy_fraction": gate["measurement_accuracy_fraction"],
+        "false_seat_claims": false_claims,
+        "submitted_retained_delta_yz_stage_a": [0.0, 0.0],
+        "throat_sweep_rows": len(groups["sweep"]),
+    }
+    write_json(EVIDENCE_DIR / "v50_stage_a_quick.json", payload)
+    decision = (
+        {"recommended_next_step": "continue_to_stage_b", "reason": "throat measurement gate passed"}
+        if payload["status"] == "PASS"
+        else {"recommended_next_step": "release_packaging", "reason": "throat measurement gate failed; stop without parameter retry"}
+    )
+    write_json(EVIDENCE_DIR / "v50_decision_log.json", decision)
+    return payload
+
+
+def run_v50_stage_b() -> dict[str, Any]:
+    stage_a = _load(EVIDENCE_DIR / "v50_stage_a_quick.json")
+    if stage_a.get("measurement_gate") != "PASS":
+        payload = {
+            "status": "FAIL",
+            "not_run": True,
+            "not_run_reason": "V50 Stage A measurement gate failed; Stage B commit forbidden",
+            "conversions": 0,
+            "false_seat_claims": stage_a.get("false_seat_claims", 0),
+        }
+        write_json(EVIDENCE_DIR / "v50_stage_b_quick.json", payload)
+        return payload
+    centers = _v50_load_nominal_centers()
+    config = _v50_config("commit", centers)
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name, record_telemetry=True)
+        for name, case in axis_cases(config)
+        if name in V50_QUICK_CASES
+    ]
+    groups = _v50_write_common_outputs("v50_stage_b", rows)
+    conversions = sum(1 for row in rows if row.get("success"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if conversions > 0 and false_claims == 0 else "FAIL",
+        "stage": "B_commit",
+        "quick_grouped_successes": conversions,
+        "quick_grouped_total": len(rows),
+        "quick_grouped_tactile": f"{conversions}/{len(rows)}",
+        "conversions": conversions,
+        "conversion_gate": "PASS" if conversions > 0 else "FAIL",
+        "false_seat_claims": false_claims,
+        "throat_sweep_rows": len(groups["sweep"]),
+        "commit_rows": len(groups["commits"]),
+    }
+    write_json(EVIDENCE_DIR / "v50_stage_b_quick.json", payload)
+    if conversions <= 0:
+        write_json(EVIDENCE_DIR / "v50_decision_log.json", {"recommended_next_step": "release_packaging", "reason": "Stage B full correction produced zero conversions"})
+    return payload
+
+
+def run_v50_axis() -> dict[str, Any]:
+    stage_b = _load(EVIDENCE_DIR / "v50_stage_b_quick.json")
+    if int(stage_b.get("conversions", 0) or 0) <= 0:
+        payload = {
+            "status": "FAIL",
+            "not_run": True,
+            "not_run_reason": "V50 conversion gate blocked axis",
+            "axis_successes": "not-run",
+            "single_axis_successes": "not-run",
+            "corner_successes": "not-run",
+            "false_seat_claims": stage_b.get("false_seat_claims", 0),
+            "failed_cases": [],
+        }
+        write_json(EVIDENCE_DIR / "v50_axis.json", payload)
+        return payload
+    centers = _v50_load_nominal_centers()
+    config = _v50_config("commit", centers)
+    bridge = load_bridge_config()
+    rows = [
+        run_v40_episode(seed=case.seed, controller=v40_names.TACTILE_PROBE, config=config, bridge_config=bridge, perturbation=case, case=name, record_telemetry=True)
+        for name, case in axis_cases(config)
+    ]
+    _v50_write_common_outputs("v50_axis", rows)
+    single_cases = [row for row in rows if not row["case"].startswith("corner_")]
+    corner_cases = [row for row in rows if row["case"].startswith("corner_")]
+    successes = sum(1 for row in rows if row.get("success"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if successes >= 8 and false_claims == 0 else "FAIL",
+        "axis_successes": successes,
+        "single_axis_successes": sum(1 for row in single_cases if row.get("success")),
+        "corner_successes": sum(1 for row in corner_cases if row.get("success")),
+        "false_seat_claims": false_claims,
+        "drops": sum(1 for row in rows if row.get("metrics", {}).get("dropped")),
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+    }
+    write_json(EVIDENCE_DIR / "v50_axis.json", payload)
+    return payload
+
+
 def _write_v48_decision_log(quick_successes: int, axis_successes: int | None, quick_total: int = 10, summary: dict[str, Any] | None = None) -> dict[str, Any]:
     summary = summary or {}
     widths = [value for value in (summary.get("median_y_width_mm"), summary.get("median_z_width_mm")) if value is not None]
@@ -2981,6 +3363,11 @@ def main(argv: list[str] | None = None) -> int:
             "v49-quick-grouped",
             "v49-official-style-axis-3mm",
             "v49-axis",
+            "v50-forensics",
+            "v50-nominal",
+            "v50-stage-a",
+            "v50-stage-b",
+            "v50-axis",
             "single-axis",
             "corners",
             "development",
@@ -3024,6 +3411,11 @@ def main(argv: list[str] | None = None) -> int:
         "v49-quick-grouped": run_v49_quick_grouped,
         "v49-official-style-axis-3mm": run_v49_official_style_axis_3mm,
         "v49-axis": run_v49_axis,
+        "v50-forensics": run_v50_forensics,
+        "v50-nominal": run_v50_nominal,
+        "v50-stage-a": run_v50_stage_a,
+        "v50-stage-b": run_v50_stage_b,
+        "v50-axis": run_v50_axis,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

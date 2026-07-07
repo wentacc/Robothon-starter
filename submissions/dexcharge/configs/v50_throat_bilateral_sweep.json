@@ -1,0 +1,329 @@
+{
+  "active_seat_verification": {
+    "hold_s": 0.12,
+    "max_force_n": 18.0,
+    "max_roll_force_asym_n": 2.0,
+    "max_yaw_force_asym_n": 2.0,
+    "min_return_seat_touch_n": 0.03,
+    "min_seat_touch_total_n": 0.5,
+    "minimum_samples": 5,
+    "roll_excitation_deg": 0.35,
+    "seat_touch_noise_n": 0.02,
+    "yaw_excitation_deg": 0.35
+  },
+  "active_tactile_survey": {
+    "enabled": false
+  },
+  "axial_diagnostic": {
+    "hold_s": 0.12,
+    "max_force_n": 12.0,
+    "unload_m": 0.001,
+    "x_dither_m": 0.0005
+  },
+  "axis_cases": {
+    "corner_yz_m": 0.0035,
+    "pitch_deg": [
+      -2.0,
+      2.0
+    ],
+    "roll_deg": [
+      -2.0,
+      2.0
+    ],
+    "y_m": [
+      -0.0035,
+      0.0035
+    ],
+    "yaw_deg": [
+      -4.0,
+      4.0
+    ],
+    "z_m": [
+      -0.0035,
+      0.0035
+    ]
+  },
+  "axis_gate": {
+    "min_physical_triplets": 48,
+    "tactile_successes": 17
+  },
+  "base_wip_commit": "2ef21e7ba93746ffd58f4fbb52010e36cfce3078",
+  "candidate_acceptance": {
+    "beta": 0.75,
+    "retention_margin": 0.005,
+    "verification_hold_s": 0.12
+  },
+  "contact": {
+    "delta_compliance_x_m": 3e-05,
+    "delta_compliance_yz_m": 4e-05,
+    "delta_force_n": 0.1,
+    "delta_torque_nm": 0.008,
+    "nose_noise_n": 0.003,
+    "persistence_s": 0.05,
+    "raster_radii_m": [
+      0.0005,
+      0.001,
+      0.002,
+      0.0035
+    ]
+  },
+  "contact_cloud_pins": {
+    "key_pin_range_m": 0.0025,
+    "max_force_n": 18.0,
+    "max_left_right_diff": 0.014954679712722128,
+    "max_spread": 0.020260169972091097,
+    "max_upper_lower_diff": 0.005322564085060265,
+    "max_velocity_mps": 0.02,
+    "min_key_compression": 0.009710807224354086,
+    "min_key_compression_without_touch": 0.033,
+    "min_seat_compression": 0.3181578280167442,
+    "min_touch_n": 0.002,
+    "persistence_s": 0.25,
+    "pin_range_m": 0.003
+  },
+  "development_gate": {
+    "net_advantage_vs_ablation": 6,
+    "net_advantage_vs_open_loop": 8,
+    "tactile_min_successes": 30,
+    "tactile_only_wins_vs_ablation": 6,
+    "tactile_only_wins_vs_open_loop": 8
+  },
+  "development_seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432
+  ],
+  "holdout_gate": {
+    "tactile_min_successes": 14
+  },
+  "holdout_seeds": [
+    1401,
+    1402,
+    1403,
+    1404,
+    1405,
+    1406,
+    1407,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416
+  ],
+  "jam_backoff": {
+    "enabled": true,
+    "min_compliance_x_m": 0.0015,
+    "min_force_n": 25.0,
+    "score_epsilon": 0.005
+  },
+  "lead_in_boundary_sweep": {
+    "enabled": false
+  },
+  "nominal_safe": {
+    "allow_centered_early_exit": true,
+    "max_centered_force_n": 20.0,
+    "max_lr_touch_diff_n": 0.06,
+    "max_tb_touch_diff_n": 0.06,
+    "max_torque_nm": 0.08
+  },
+  "nominal_seeds": [
+    3001,
+    3002,
+    3003
+  ],
+  "official_fallback_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "pickup_randomization": {
+    "connector_x_m": [
+      -0.001,
+      0.001
+    ],
+    "connector_y_m": [
+      -0.0015,
+      0.0015
+    ],
+    "connector_yaw_deg": [
+      -2.0,
+      2.0
+    ]
+  },
+  "policy_state": {
+    "alpha_rotation_deg": 0.55,
+    "alpha_translation_m": 0.00055,
+    "confidence_ema": 0.25,
+    "contact_exploration_decay": 0.92,
+    "jam_axis_weight_decay": 0.45,
+    "jam_exploration_boost": 0.35,
+    "max_exploration_variance": 3.0,
+    "no_contact_exploration_step": 0.15,
+    "score_delta_clip": 1.0,
+    "trajectory_scale": 1.0
+  },
+  "probe_search": {
+    "hold_time_s": 0.12,
+    "max_initial_triplets": 10,
+    "max_roll_pitch_correction_deg": 3.0,
+    "max_yaw_correction_deg": 5.0,
+    "max_yz_correction_m": 0.005,
+    "minimum_hold_samples": 5,
+    "minimum_improvement_margin": 0.005,
+    "move_timeout_s": 1.5,
+    "nominal_max_triplets": 1,
+    "rotation_scales_deg": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "translation_scales_m": [
+      0.0005,
+      0.001,
+      0.002
+    ]
+  },
+  "program": "DexCharge V40 Progressive X Seat Advance",
+  "progress_estimator": {
+    "contact_depth_offset_m": 0.0
+  },
+  "seat_monitor": {
+    "continuous_s": 0.3,
+    "estimated_progress_threshold_m": 0.03,
+    "max_nose_asymmetry": 0.95,
+    "max_stage_velocity": 0.035,
+    "plateau_window_m": 0.0003,
+    "progress_derivative_m": 2e-05,
+    "recent_correction_steps": 600,
+    "stable_wrench_n": 45.0
+  },
+  "simulation": {
+    "control_dt_s": 0.02,
+    "max_time_s": 34.0,
+    "timestep_s": 0.002
+  },
+  "socket_randomization": {
+    "pitch_deg": [
+      -2.0,
+      2.0
+    ],
+    "roll_deg": [
+      -2.0,
+      2.0
+    ],
+    "y_m": [
+      -0.0035,
+      0.0035
+    ],
+    "yaw_deg": [
+      -4.0,
+      4.0
+    ],
+    "z_m": [
+      -0.0035,
+      0.0035
+    ]
+  },
+  "terminal_interlock_recovery": {
+    "all_low_fraction": 0.5,
+    "apply_beta": 0.85,
+    "early_invalid_s": 0.2,
+    "enabled": true,
+    "force_penalty_n": 18.0,
+    "hold_s": 0.12,
+    "low_side_dominance_fraction": 0.1,
+    "low_spread_fraction": 0.12,
+    "max_cycles": 4,
+    "max_x_reseat_command_m": 0.003,
+    "max_x_reseat_cycles": 2,
+    "min_achieved_x_reseat_m": 0.0005,
+    "minimum_remaining_time_s": 4.0,
+    "minimum_samples": 5,
+    "move_timeout_s": 1.2,
+    "progressive_x_increment_m": 0.0006,
+    "progressive_x_max_cumulative_m": 0.0024,
+    "progressive_x_max_increments": 4,
+    "progressive_x_min_improvement": 0.015,
+    "progressive_x_no_improve_limit": 2,
+    "score_margin": 0.01,
+    "strong_negative_margin_fraction": 0.05,
+    "terminal_regrip_min_non_thumb_fingers": 3,
+    "terminal_regrip_require_thumb": false,
+    "terminal_regrip_s": 0.4,
+    "unload_x_m": 0.001,
+    "x_depth_spatial_probe_fraction": 0.8,
+    "x_depth_terminate_fraction": 0.5,
+    "x_dither_m": 0.0005,
+    "x_reseat_dither_m": 0.0009
+  },
+  "throat_bilateral_sweep": {
+    "center_clamp_m": 0.005,
+    "commit_enabled": false,
+    "depths_m": [
+      0.027,
+      0.031
+    ],
+    "enabled": true,
+    "max_sweep_m": 0.004,
+    "max_valid_width_m": 0.0045,
+    "measure_resume_progress_m": 0.03,
+    "min_boundary_motion_m": 0.0009,
+    "min_valid_width_m": 0.0018,
+    "mode": "measure",
+    "nominal_window_centers_m": {
+      "0": {
+        "Y": [
+          -0.0047457809284388135,
+          0.05536231697388191
+        ],
+        "Z": [
+          -0.00507908013296277,
+          0.052686583643772565
+        ]
+      },
+      "1": {
+        "Y": [
+          -0.005267448370237246,
+          0.050396372440717443
+        ],
+        "Z": [
+          -0.005483206791946442,
+          0.048229318742329386
+        ]
+      }
+    },
+    "progress_trigger_m": 0.026,
+    "step_m": 0.00025,
+    "verification_center_tolerance_m": 0.0006,
+    "verification_forward_m": 0.004
+  }
+}

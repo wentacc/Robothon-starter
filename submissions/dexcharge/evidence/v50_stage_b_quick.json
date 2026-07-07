@@ -1,0 +1,7 @@
+{
+  "conversions": 0,
+  "false_seat_claims": 0,
+  "not_run": true,
+  "not_run_reason": "V50 Stage A measurement gate failed; Stage B commit forbidden",
+  "status": "FAIL"
+}
