@@ -1904,6 +1904,176 @@ def run_v44_quick_grouped() -> dict[str, Any]:
     return payload
 
 
+V51_STAGE_A_CASES = {"nominal_0", "nominal_1", "nominal_2", "y_pos", "z_neg", "yaw_neg", "pitch_neg"}
+V51_QUICK_CASES = {
+    "y_neg",
+    "z_neg",
+    "z_pos",
+    "yaw_neg",
+    "yaw_pos",
+    "corner_yneg_zneg",
+    "y_pos",
+    "roll_pos",
+    "pitch_neg",
+    "pitch_pos",
+}
+
+
+def _v51_config() -> dict[str, Any]:
+    config = load_v40_config()
+    cage = config.setdefault("cage_push", {})
+    cage.setdefault("enabled", True)
+    cage.setdefault("progress_trigger_m", 0.026)
+    cage.setdefault("open_levels_m", [0.002, 0.004])
+    cage.setdefault("force_limit_n", 18.0)
+    return config
+
+
+def _v51_case_rows(case_names: set[str]) -> list[dict[str, Any]]:
+    config = _v51_config()
+    bridge = load_bridge_config()
+    return [
+        run_v40_episode(
+            seed=case.seed,
+            controller=v40_names.TACTILE_PROBE,
+            config=config,
+            bridge_config=bridge,
+            perturbation=case,
+            case=name,
+        )
+        for name, case in axis_cases(config)
+        if name in case_names
+    ]
+
+
+def _v51_extract(rows: list[dict[str, Any]], prefix: str) -> dict[str, Any]:
+    cage_rows: list[dict[str, Any]] = []
+    cage_trace: list[dict[str, Any]] = []
+    evaluator_trace: list[dict[str, Any]] = []
+    drop_rows: list[dict[str, Any]] = []
+    for row in rows:
+        metrics = row.get("metrics", {})
+        case = row.get("case")
+        seed = row.get("seed")
+        for source_name, sink in (
+            ("cage_push_rows", cage_rows),
+            ("cage_push_trace_rows", cage_trace),
+            ("cage_push_evaluator_trace", evaluator_trace),
+            ("cage_push_drop_risk_rows", drop_rows),
+        ):
+            for item in metrics.get(source_name, []):
+                enriched = dict(item)
+                enriched.update({"case": case, "seed": seed, "controller": row.get("controller")})
+                sink.append(enriched)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_rows.jsonl", cage_rows)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_trace.jsonl", cage_trace)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_evaluator_trace.jsonl", evaluator_trace)
+    write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_drop_risk.jsonl", drop_rows)
+    return {
+        "cage_push_cycles": len(cage_rows),
+        "cage_push_trace_rows": len(cage_trace),
+        "cage_push_evaluator_trace_rows": len(evaluator_trace),
+        "cage_push_drop_risk_events": len(drop_rows),
+        "cage_push_interlock_successes": sum(1 for item in cage_rows if item.get("status") == "INTERLOCK_VALID"),
+    }
+
+
+def run_v51_stage_a() -> dict[str, Any]:
+    if _load(EVIDENCE_DIR / "v40_combined_interlock_validation.json").get("status") != "PASS":
+        return _not_run("v51_stage_a", "combined physical interlock did not pass")
+    rows = _v51_case_rows(V51_STAGE_A_CASES)
+    write_jsonl(OUTPUT_DIR / "v51_stage_a_rollouts.jsonl", rows)
+    cage = _v51_extract(rows, "v51_stage_a")
+    nominal_rows = [row for row in rows if str(row.get("case", "")).startswith("nominal_")]
+    perturb_rows = [row for row in rows if row.get("case") in {"y_pos", "z_neg", "yaw_neg", "pitch_neg"}]
+    nominal_tactile = sum(1 for row in nominal_rows if row.get("success"))
+    perturb_interlock_successes = sum(1 for row in perturb_rows if row.get("success") and row.get("metrics", {}).get("controller_claimed_seat"))
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    drop_risk_events = int(cage["cage_push_drop_risk_events"])
+    stop = bool(drop_risk_events > 0 or nominal_tactile < 3 or perturb_interlock_successes == 0)
+    payload = {
+        "status": "PASS" if not stop and false_claims == 0 else "FAIL",
+        "stage": "A_measure_cage_push",
+        "nominal_tactile": f"{nominal_tactile}/3",
+        "perturbation_interlock_successes": perturb_interlock_successes,
+        "perturbation_total": len(perturb_rows),
+        "false_seat_claims": false_claims,
+        "drop_risk_events": drop_risk_events,
+        "stop_rule_triggered": stop,
+        "stop_reason": (
+            "drop_risk_event"
+            if drop_risk_events > 0
+            else "nominal_regression"
+            if nominal_tactile < 3
+            else "zero_perturbation_interlock_successes"
+            if perturb_interlock_successes == 0
+            else "none"
+        ),
+        **cage,
+        "rows": [
+            {
+                "case": row.get("case"),
+                "success": bool(row.get("success")),
+                "failure_reason": row.get("failure_reason"),
+                "claimed_seat": bool(row.get("metrics", {}).get("controller_claimed_seat")),
+                "depth_m": row.get("metrics", {}).get("insertion_depth_m"),
+                "min_seat": row.get("metrics", {}).get("current_pin_features", {}).get("min_seat_compression"),
+                "key_margin": row.get("metrics", {}).get("current_pin_features", {}).get("key_interlock_margin"),
+                "cage_push_rows": len(row.get("metrics", {}).get("cage_push_rows", [])),
+                "cage_trace_rows": len(row.get("metrics", {}).get("cage_push_trace_rows", [])),
+            }
+            for row in rows
+        ],
+    }
+    write_json(EVIDENCE_DIR / "v51_stage_a.json", payload)
+    return payload
+
+
+def run_v51_quick_grouped() -> dict[str, Any]:
+    stage_a = _load(EVIDENCE_DIR / "v51_stage_a.json")
+    if stage_a.get("status") != "PASS":
+        return _not_run("v51_quick_grouped", "V51 Stage A stop rule blocked Stage B")
+    rows = _v51_case_rows(V51_QUICK_CASES)
+    write_jsonl(OUTPUT_DIR / "v51_quick_grouped_rollouts.jsonl", rows)
+    cage = _v51_extract(rows, "v51_quick_grouped")
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if false_claims == 0 else "FAIL",
+        "quick_grouped_tactile": f"{sum(1 for row in rows if row.get('success'))}/{len(rows)}",
+        "false_seat_claims": false_claims,
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        **cage,
+    }
+    write_json(EVIDENCE_DIR / "v51_quick_grouped.json", payload)
+    return payload
+
+
+def run_v51_axis() -> dict[str, Any]:
+    stage_a = _load(EVIDENCE_DIR / "v51_stage_a.json")
+    if stage_a.get("status") != "PASS":
+        return _not_run("v51_axis", "V51 Stage A stop rule blocked Stage B")
+    rows = _v51_case_rows({name for name, _case in axis_cases(_v51_config())})
+    write_jsonl(OUTPUT_DIR / "v51_axis_rollouts.jsonl", rows)
+    cage = _v51_extract(rows, "v51_axis")
+    single_cases = [row for row in rows if not str(row.get("case", "")).startswith("corner_")]
+    corner_cases = [row for row in rows if str(row.get("case", "")).startswith("corner_")]
+    false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
+    payload = {
+        "status": "PASS" if sum(1 for row in rows if row.get("success")) == 17 and false_claims == 0 else "FAIL",
+        "axis_tactile": f"{sum(1 for row in rows if row.get('success'))}/{len(rows)}",
+        "single_axis_tactile": f"{sum(1 for row in single_cases if row.get('success'))}/{len(single_cases)}",
+        "corner_tactile": f"{sum(1 for row in corner_cases if row.get('success'))}/{len(corner_cases)}",
+        "false_seat_claims": false_claims,
+        "failed_cases": [row.get("case") for row in rows if not row.get("success")],
+        "axis_drops": sum(1 for row in rows if row.get("metrics", {}).get("dropped")),
+        "axis_force_violations": sum(1 for row in rows if "force_violation" in str(row.get("failure_reason", ""))),
+        **cage,
+    }
+    write_json(EVIDENCE_DIR / "v51_axis.json", payload)
+    return payload
+
+
 def run_development() -> dict[str, Any]:
     return _not_run("development", "axis 17/17 gate did not pass")
 
@@ -1951,6 +2121,9 @@ def main(argv: list[str] | None = None) -> int:
             "v42-quick-grouped",
             "v43-quick-grouped",
             "v44-quick-grouped",
+            "v51-stage-a",
+            "v51-quick-grouped",
+            "v51-axis",
             "single-axis",
             "corners",
             "development",
@@ -1980,6 +2153,9 @@ def main(argv: list[str] | None = None) -> int:
         "v42-quick-grouped": run_v42_quick_grouped,
         "v43-quick-grouped": run_v43_quick_grouped,
         "v44-quick-grouped": run_v44_quick_grouped,
+        "v51-stage-a": run_v51_stage_a,
+        "v51-quick-grouped": run_v51_quick_grouped,
+        "v51-axis": run_v51_axis,
         "single-axis": lambda: _load(EVIDENCE_DIR / "v40_single_axis.json") or _not_run("single_axis", "axis gate not run"),
         "corners": lambda: _load(EVIDENCE_DIR / "v40_corners.json") or _not_run("corners", "axis gate not run"),
         "development": run_development,

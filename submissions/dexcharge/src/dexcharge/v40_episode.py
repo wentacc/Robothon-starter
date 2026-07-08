@@ -337,6 +337,7 @@ def run_v40_episode(
     state_timeline: list[dict[str, Any]] = [{"time_s": 0.0, "state": "GRASP_ACQUIRE", "reason": "episode_start"}]
     commands: list[list[float]] = []
     telemetry: list[dict[str, Any]] = []
+    cage_push_evaluator_trace: list[dict[str, Any]] = []
     controller_obj: Any | None = None
     handoff_snapshot: dict[str, Any] | None = None
     grasp_acquired = False
@@ -446,6 +447,39 @@ def run_v40_episode(
                     "swept_volume": connector_swept_volume_sample(model, data),
                 }
             )
+        if grasp_acquired and last_state.startswith("CAGE_PUSH") and step % control_steps == 0:
+            pins = pin_sensors(model, data)
+            pin_features = interlock_features(pins)
+            cage_push_evaluator_trace.append(
+                {
+                    "time_s": round(float(data.time), 6),
+                    "state": last_state,
+                    "stage_qpos": [round(float(v), 8) for v in stage_positions(model, data)[:6]],
+                    "stage_qvel": [round(float(v), 8) for v in stage_velocities(model, data)[:6]],
+                    "pose_metrics": pose_metrics,
+                    "estimated_progress_m": round(
+                        float(
+                            0.0
+                            if contact_reference_x is None
+                            else max(
+                                0.0,
+                                float(stage_positions(model, data)[0])
+                                - float(contact_reference_x[0])
+                                + float(compliance_positions(model, data)[0])
+                                - float(contact_reference_x[1]),
+                            )
+                        ),
+                        8,
+                    ),
+                    "active_fingers": active,
+                    "fingertip_touch": fingertip_touches(model, data),
+                    "wrist_wrench": wrist_wrench(model, data),
+                    "pin_sample": pins,
+                    "pin_features": pin_features,
+                    "contact_audit": v40_audit,
+                    "connector_socket_contacts": connector_local_contact_cloud(model, data),
+                }
+            )
         if last_state in v40_names.TERMINAL_STATES and float(data.time) > 4.2:
             min_hold_s = float(bridge_config["success"]["min_seated_hold_s"])
             if seat_ok and seated_hold < min_hold_s:
@@ -543,6 +577,10 @@ def run_v40_episode(
         "near_seat_capture_rows": list(getattr(controller_obj, "near_seat_capture_rows", [])) if controller_obj is not None else [],
         "near_seat_candidate_acceptance_rows": list(getattr(controller_obj, "near_seat_candidate_acceptance_rows", [])) if controller_obj is not None else [],
         "pin_residual_rows": list(getattr(controller_obj, "pin_residual_rows", [])) if controller_obj is not None else [],
+        "cage_push_rows": list(getattr(controller_obj, "cage_push_rows", [])) if controller_obj is not None else [],
+        "cage_push_trace_rows": list(getattr(controller_obj, "cage_push_trace_rows", [])) if controller_obj is not None else [],
+        "cage_push_drop_risk_rows": list(getattr(controller_obj, "cage_push_drop_risk_rows", [])) if controller_obj is not None else [],
+        "cage_push_evaluator_trace": cage_push_evaluator_trace,
         "axis_decision_rows": list(getattr(controller_obj, "axis_decision_rows", [])) if controller_obj is not None else [],
         "axial_diagnostic_events": list(getattr(controller_obj, "axial_diagnostic_events", [])) if controller_obj is not None else [],
         "axial_diagnostic_used": bool(getattr(controller_obj, "_axial_diagnostic_used", False)) if controller_obj is not None else False,

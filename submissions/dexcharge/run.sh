@@ -882,6 +882,29 @@ case "$cmd" in
     bash "$SCRIPT_DIR/run.sh" v44-axis || true
     bash "$SCRIPT_DIR/run.sh" v44-validate || true
     ;;
+  v51-combined-interlock)
+    "$PY" -m dexcharge.v40_evaluate combined-interlock
+    ;;
+  v51-stage-a)
+    "$PY" -m dexcharge.v40_evaluate v51-stage-a
+    ;;
+  v51-quick-grouped)
+    "$PY" -m dexcharge.v40_evaluate v51-quick-grouped
+    ;;
+  v51-axis)
+    "$PY" -m dexcharge.v40_evaluate v51-axis
+    ;;
+  v51-validate)
+    "$PY" -m dexcharge.v51_validate
+    ;;
+  v51-all)
+    bash "$SCRIPT_DIR/run.sh" v51-combined-interlock || true
+    if bash "$SCRIPT_DIR/run.sh" v51-stage-a; then
+      bash "$SCRIPT_DIR/run.sh" v51-quick-grouped || true
+      bash "$SCRIPT_DIR/run.sh" v51-axis || true
+    fi
+    bash "$SCRIPT_DIR/run.sh" v51-validate || true
+    ;;
   v19-all)
     bash "$SCRIPT_DIR/run.sh" v19-quick
     bash "$SCRIPT_DIR/run.sh" v19-evaluate || true

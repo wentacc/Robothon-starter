@@ -1,0 +1,95 @@
+{
+  "cage_push_cycles": 14,
+  "cage_push_drop_risk_events": 0,
+  "cage_push_evaluator_trace_rows": 1651,
+  "cage_push_interlock_successes": 0,
+  "cage_push_trace_rows": 1560,
+  "drop_risk_events": 0,
+  "false_seat_claims": 0,
+  "nominal_tactile": "0/3",
+  "perturbation_interlock_successes": 0,
+  "perturbation_total": 4,
+  "rows": [
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 222,
+      "case": "nominal_0",
+      "claimed_seat": false,
+      "depth_m": 0.02869777,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.09434510990804526,
+      "min_seat": 0.0,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 222,
+      "case": "nominal_1",
+      "claimed_seat": false,
+      "depth_m": 0.02869777,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.09434510990804526,
+      "min_seat": 0.0,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 222,
+      "case": "nominal_2",
+      "claimed_seat": false,
+      "depth_m": 0.02869777,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.09434510990804526,
+      "min_seat": 0.0,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 222,
+      "case": "y_pos",
+      "claimed_seat": false,
+      "depth_m": 0.02864979,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.0786958212701494,
+      "min_seat": 0.0,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 224,
+      "case": "z_neg",
+      "claimed_seat": false,
+      "depth_m": 0.02812426,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.030656446907087454,
+      "min_seat": 2.265437112213574e-112,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 222,
+      "case": "pitch_neg",
+      "claimed_seat": false,
+      "depth_m": 0.02961378,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.04870700780026342,
+      "min_seat": 0.016784991904317755,
+      "success": false
+    },
+    {
+      "cage_push_rows": 2,
+      "cage_trace_rows": 226,
+      "case": "yaw_neg",
+      "claimed_seat": false,
+      "depth_m": 0.02812829,
+      "failure_reason": "tactile_controller_did_not_claim_seat",
+      "key_margin": 0.035764597775431575,
+      "min_seat": 0.0,
+      "success": false
+    }
+  ],
+  "stage": "A_measure_cage_push",
+  "status": "FAIL",
+  "stop_reason": "nominal_regression",
+  "stop_rule_triggered": true
+}
