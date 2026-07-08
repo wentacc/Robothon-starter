@@ -1,0 +1,54 @@
+{
+  "cases_captured": [
+    "nominal_0",
+    "y_pos",
+    "yaw_neg",
+    "z_neg"
+  ],
+  "cases_requested": [
+    "nominal_0",
+    "y_pos",
+    "yaw_neg",
+    "z_neg"
+  ],
+  "controller_cage_disabled_for_snapshot": true,
+  "diagnostic_only": true,
+  "missing_cases": [],
+  "rows": [
+    {
+      "case": "nominal_0",
+      "estimated_progress_m": 0.02797374,
+      "source_failure_reason": "success",
+      "source_success": true,
+      "state": "AXIAL_INSERT",
+      "time_s": 9.082
+    },
+    {
+      "case": "y_pos",
+      "estimated_progress_m": 0.02672501,
+      "source_failure_reason": "tactile_controller_did_not_claim_seat",
+      "source_success": false,
+      "state": "AXIAL_INSERT",
+      "time_s": 9.982
+    },
+    {
+      "case": "z_neg",
+      "estimated_progress_m": 0.02681861,
+      "source_failure_reason": "controller_did_not_reach_terminal_state",
+      "source_success": false,
+      "state": "AXIAL_INSERT",
+      "time_s": 14.102
+    },
+    {
+      "case": "yaw_neg",
+      "estimated_progress_m": 0.02657523,
+      "source_failure_reason": "tactile_controller_did_not_claim_seat",
+      "source_success": false,
+      "state": "AXIAL_INSERT",
+      "time_s": 18.242
+    }
+  ],
+  "snapshot_target_progress_m": 0.026,
+  "snapshots_captured": 4,
+  "status": "PASS"
+}

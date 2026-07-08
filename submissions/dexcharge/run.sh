@@ -888,6 +888,15 @@ case "$cmd" in
   v51-stage-a)
     "$PY" -m dexcharge.v40_evaluate v51-stage-a
     ;;
+  v51c-snapshots)
+    "$PY" -m dexcharge.v51c_thrust_bench snapshots
+    ;;
+  v51c-thrust-bench)
+    "$PY" -m dexcharge.v51c_thrust_bench bench
+    ;;
+  v51c-stage-a)
+    "$PY" -m dexcharge.v51c_thrust_bench stage-a
+    ;;
   v51-quick-grouped)
     "$PY" -m dexcharge.v40_evaluate v51-quick-grouped
     ;;

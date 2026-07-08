@@ -318,6 +318,7 @@ def run_v40_episode(
     record_telemetry: bool = False,
     model_xml_override: str | None = None,
     candidate_id: str | None = None,
+    diagnostic_progress_snapshots: tuple[float, ...] | None = None,
 ) -> dict[str, Any]:
     config = json.loads(json.dumps(config or load_v40_config()))
     bridge_config = bridge_config or load_bridge_config()
@@ -338,6 +339,8 @@ def run_v40_episode(
     commands: list[list[float]] = []
     telemetry: list[dict[str, Any]] = []
     cage_push_evaluator_trace: list[dict[str, Any]] = []
+    progress_snapshots: list[dict[str, Any]] = []
+    captured_progress_targets: set[float] = set()
     controller_obj: Any | None = None
     handoff_snapshot: dict[str, Any] | None = None
     grasp_acquired = False
@@ -447,6 +450,45 @@ def run_v40_episode(
                     "swept_volume": connector_swept_volume_sample(model, data),
                 }
             )
+        if diagnostic_progress_snapshots and grasp_acquired and contact_reference_x is not None and step % control_steps == 0:
+            contact_stage_x, contact_compliance_x = contact_reference_x
+            estimated_progress = max(
+                0.0,
+                float(stage_positions(model, data)[0])
+                - float(contact_stage_x)
+                + float(compliance_positions(model, data)[0])
+                - float(contact_compliance_x),
+            )
+            for target_progress in diagnostic_progress_snapshots:
+                target = float(target_progress)
+                if target in captured_progress_targets or estimated_progress < target:
+                    continue
+                pins = pin_sensors(model, data)
+                progress_snapshots.append(
+                    {
+                        "case": case,
+                        "seed": int(seed),
+                        "controller": controller,
+                        "target_progress_m": target,
+                        "estimated_progress_m": round(float(estimated_progress), 8),
+                        "time_s": round(float(data.time), 8),
+                        "state": last_state,
+                        "hidden_randomization": perturbation.to_record(),
+                        "qpos": [float(v) for v in data.qpos],
+                        "qvel": [float(v) for v in data.qvel],
+                        "ctrl": [float(v) for v in data.ctrl],
+                        "stage_qpos": [float(v) for v in stage_positions(model, data)[:6]],
+                        "stage_qvel": [float(v) for v in stage_velocities(model, data)[:6]],
+                        "compliance_qpos": [float(v) for v in compliance_positions(model, data)[:6]],
+                        "compliance_qvel": [float(v) for v in compliance_velocities(model, data)[:6]],
+                        "contact_reference_x": [float(contact_stage_x), float(contact_compliance_x)],
+                        "pose_metrics": pose_metrics,
+                        "pin_sample": pins,
+                        "pin_features": interlock_features(pins),
+                        "hand_contact_audit": asdict(audit),
+                    }
+                )
+                captured_progress_targets.add(target)
         if grasp_acquired and last_state.startswith("CAGE_PUSH") and step % control_steps == 0:
             pins = pin_sensors(model, data)
             pin_features = interlock_features(pins)
@@ -582,6 +624,7 @@ def run_v40_episode(
         "cage_push_trace_rows": list(getattr(controller_obj, "cage_push_trace_rows", [])) if controller_obj is not None else [],
         "cage_push_drop_risk_rows": list(getattr(controller_obj, "cage_push_drop_risk_rows", [])) if controller_obj is not None else [],
         "cage_push_evaluator_trace": cage_push_evaluator_trace,
+        "diagnostic_progress_snapshots": progress_snapshots,
         "axis_decision_rows": list(getattr(controller_obj, "axis_decision_rows", [])) if controller_obj is not None else [],
         "axial_diagnostic_events": list(getattr(controller_obj, "axial_diagnostic_events", [])) if controller_obj is not None else [],
         "axial_diagnostic_used": bool(getattr(controller_obj, "_axial_diagnostic_used", False)) if controller_obj is not None else False,
