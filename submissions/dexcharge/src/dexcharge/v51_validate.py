@@ -47,7 +47,7 @@ def main() -> int:
     axis_ran = bool(axis)
     checks = {
         "combined_interlock_calibration": combined.get("status") == "PASS",
-        "cage_push_state_machine_present": all(token in controller_text for token in ("CAGE_PUSH_OPEN", "CAGE_PUSH_ADVANCE", "CAGE_PUSH_REGRIP")),
+        "cage_push_state_machine_present": all(token in controller_text for token in ("CAGE_PUSH_RIB_RETRACT", "CAGE_PUSH_TAIL_RETRACT", "CAGE_PUSH_ADVANCE", "CAGE_PUSH_REGRIP")),
         "controller_writes_ctrl_only": "data.ctrl" not in controller_text,
         "stage_a_exists": bool(stage_a),
         "stage_a_nominal_not_regressed": stage_a.get("nominal_tactile") == "3/3",

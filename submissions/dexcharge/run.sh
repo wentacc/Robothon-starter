@@ -898,7 +898,6 @@ case "$cmd" in
     "$PY" -m dexcharge.v51_validate
     ;;
   v51-all)
-    bash "$SCRIPT_DIR/run.sh" v51-combined-interlock || true
     if bash "$SCRIPT_DIR/run.sh" v51-stage-a; then
       bash "$SCRIPT_DIR/run.sh" v51-quick-grouped || true
       bash "$SCRIPT_DIR/run.sh" v51-axis || true

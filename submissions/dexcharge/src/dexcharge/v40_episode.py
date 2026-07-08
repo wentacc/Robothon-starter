@@ -477,6 +477,7 @@ def run_v40_episode(
                     "pin_sample": pins,
                     "pin_features": pin_features,
                     "contact_audit": v40_audit,
+                    "hand_contact_audit": asdict(audit),
                     "connector_socket_contacts": connector_local_contact_cloud(model, data),
                 }
             )

@@ -216,7 +216,13 @@ class V40BaseController:
     def _apply_grip(self, ctrl: np.ndarray, obs: V40Observation) -> None:
         if self.state in v40_names.TERMINAL_STATES:
             return
-        if self.state in {"CAGE_PUSH_OPEN", "CAGE_PUSH_ADVANCE", "CAGE_PUSH_VERIFY"}:
+        if self.state in {
+            "CAGE_PUSH_RIB_RETRACT",
+            "CAGE_PUSH_RIB_HOOK_SET",
+            "CAGE_PUSH_TAIL_RETRACT",
+            "CAGE_PUSH_ADVANCE",
+            "CAGE_PUSH_VERIFY",
+        }:
             ctrl[6:] = self._cage_push_finger_ctrl(obs)
             return
         result = self._grip.apply(obs)
@@ -672,29 +678,69 @@ class V40BaseController:
                 else:
                     self._set_state("ATTEMPT_FINISHED", obs)
                     reason = "physical_interlock_timeout_recovery_budget_exhausted"
-        elif self.state == "CAGE_PUSH_OPEN":
-            target = np.array(obs.stage_qpos[:6], dtype=float)
-            self._record_cage_push_trace(obs, "open_settle")
+        elif self.state == "CAGE_PUSH_RIB_RETRACT":
+            target = np.array((self._cage_push or {}).get("rib_retract_target", obs.stage_qpos[:6]), dtype=float)
+            self._record_cage_push_trace(obs, "rib_retract")
             if self._cage_push_drop_risk(obs):
                 self.cage_push_drop_risk_rows.append({"time_s": round(float(obs.time_s), 6), "cycle": int((self._cage_push or {}).get("cycle", 0)), "state": self.state, "reason": "all_fingertips_zero_progress_retreat"})
                 self._finish_cage_push_level(obs, "DROP_RISK", "all_fingertips_zero_progress_retreat")
                 self._set_state("CAGE_PUSH_ABORT_REGRIP", obs)
                 reason = "cage_push_drop_risk_start_regrip"
-            elif obs.time_s - self._state_enter_time >= float(self._cage_push_config().get("open_settle_s", 0.22)):
+            elif self._stage_converged(obs, target, tol=0.0012) or obs.time_s - self._state_enter_time >= float(self._cage_push_config().get("retract_timeout_s", 0.75)):
+                self._set_state("CAGE_PUSH_RIB_HOOK_SET", obs)
+                reason = "cage_push_rib_retract_reached_set_hook"
+        elif self.state == "CAGE_PUSH_RIB_HOOK_SET":
+            target = np.array((self._cage_push or {}).get("rib_retract_target", obs.stage_qpos[:6]), dtype=float)
+            self._record_cage_push_trace(obs, "rib_hook_set")
+            if self._cage_push_drop_risk(obs):
+                self.cage_push_drop_risk_rows.append({"time_s": round(float(obs.time_s), 6), "cycle": int((self._cage_push or {}).get("cycle", 0)), "state": self.state, "reason": "all_fingertips_zero_progress_retreat"})
+                self._finish_cage_push_level(obs, "DROP_RISK", "all_fingertips_zero_progress_retreat")
+                self._set_state("CAGE_PUSH_ABORT_REGRIP", obs)
+                reason = "cage_push_drop_risk_start_regrip"
+            elif obs.time_s - self._state_enter_time >= float(self._cage_push_config().get("hook_settle_s", 0.25)):
+                rec = self._cage_push or {}
+                if self._cage_rib_hook_proxy_established(obs):
+                    rec["mode"] = "rib_hook"
+                    rec["push_start_time_s"] = float(obs.time_s)
+                    rec["push_start_stage_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                    rec["last_check_x"] = float(obs.stage_qpos[0])
+                    self._set_state("CAGE_PUSH_ADVANCE", obs)
+                    reason = "cage_push_rib_hook_proxy_established_begin_push"
+                else:
+                    self._finish_cage_push_level(obs, "RIB_HOOK_PROXY_FAILED", "index_middle_touch_proxy_missing")
+                    target = np.array(rec.get("tail_retract_target", obs.stage_qpos[:6]), dtype=float)
+                    rec["mode"] = "tail_push"
+                    self._set_state("CAGE_PUSH_TAIL_RETRACT", obs)
+                    reason = "cage_push_rib_hook_proxy_failed_start_tail_push"
+        elif self.state == "CAGE_PUSH_TAIL_RETRACT":
+            target = np.array((self._cage_push or {}).get("tail_retract_target", obs.stage_qpos[:6]), dtype=float)
+            self._record_cage_push_trace(obs, "tail_retract")
+            if self._cage_push_drop_risk(obs):
+                self.cage_push_drop_risk_rows.append({"time_s": round(float(obs.time_s), 6), "cycle": int((self._cage_push or {}).get("cycle", 0)), "state": self.state, "reason": "all_fingertips_zero_progress_retreat"})
+                self._finish_cage_push_level(obs, "DROP_RISK", "all_fingertips_zero_progress_retreat")
+                self._set_state("CAGE_PUSH_ABORT_REGRIP", obs)
+                reason = "cage_push_drop_risk_start_regrip"
+            elif self._stage_converged(obs, target, tol=0.0018) or obs.time_s - self._state_enter_time >= float(self._cage_push_config().get("tail_retract_timeout_s", 2.2)):
                 rec = self._cage_push or {}
                 rec["push_start_time_s"] = float(obs.time_s)
                 rec["push_start_stage_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
+                rec["last_check_x"] = float(obs.stage_qpos[0])
                 self._set_state("CAGE_PUSH_ADVANCE", obs)
-                reason = "cage_opened_begin_axial_push"
+                reason = "cage_push_tail_retract_reached_begin_push"
         elif self.state == "CAGE_PUSH_ADVANCE":
             rec = self._cage_push or {}
             cfg = self._cage_push_config()
             start = np.array(rec.get("push_start_stage_qpos", obs.stage_qpos[:6]), dtype=float)
             elapsed = max(0.0, float(obs.time_s) - float(rec.get("push_start_time_s", obs.time_s)))
             target = start.copy()
-            target[0] = float(start[0]) + min(float(cfg.get("max_push_m", 0.005)), float(cfg.get("push_speed_mps", 0.0030)) * elapsed)
+            target[0] = float(start[0]) + min(float(cfg.get("max_push_m", 0.012)), float(cfg.get("push_speed_mps", 0.0050)) * elapsed)
             self._record_cage_push_trace(obs, "push")
             sample = self._safe_sample(obs)
+            achieved = float(obs.stage_qpos[0]) - float(start[0])
+            check_interval = float(cfg.get("interlock_check_interval_m", 0.002))
+            if achieved - float(rec.get("last_check_achieved_m", 0.0)) >= check_interval:
+                self._finish_cage_push_level(obs, "CHECKPOINT", "periodic_interlock_check")
+                rec["last_check_achieved_m"] = achieved
             if self._cage_push_drop_risk(obs):
                 self.cage_push_drop_risk_rows.append({"time_s": round(float(obs.time_s), 6), "cycle": int(rec.get("cycle", 0)), "state": self.state, "reason": "all_fingertips_zero_progress_retreat"})
                 self._finish_cage_push_level(obs, "DROP_RISK", "all_fingertips_zero_progress_retreat")
@@ -702,20 +748,26 @@ class V40BaseController:
                 reason = "cage_push_drop_risk_start_regrip"
             elif float(sample.get("force_peak_n", 0.0)) > float(cfg.get("force_limit_n", 18.0)):
                 self._finish_cage_push_level(obs, "FORCE_ABORT", "force_limit")
-                self._advance_cage_push_level_or_exit(obs, "cage_push_force_limit")
+                self._set_state("CAGE_PUSH_ABORT_REGRIP", obs, "cage_push_force_limit")
                 reason = "cage_push_force_limit"
-            elif self._seat_evidence_ok(obs):
+            elif self._cage_physical_interlock_ok(obs):
                 self._seat_persistence_s = float(self.config["simulation"]["control_dt_s"])
                 self._set_state("CAGE_PUSH_VERIFY", obs)
                 reason = "cage_push_interlock_seen_verify"
-            elif elapsed >= float(cfg.get("max_push_s", 2.0)) or (float(obs.stage_qpos[0]) - float(start[0])) >= float(cfg.get("max_push_m", 0.005)) - 1e-6:
+            elif elapsed >= float(cfg.get("max_push_s", 2.6)) or achieved >= float(cfg.get("max_push_m", 0.012)) - 1e-6:
                 self._finish_cage_push_level(obs, "NO_INTERLOCK", "push_limit_without_interlock")
-                self._advance_cage_push_level_or_exit(obs, "cage_push_no_interlock")
-                reason = "cage_push_no_interlock_try_next_level_or_exit"
+                if rec.get("mode") == "rib_hook":
+                    rec["mode"] = "tail_push"
+                    target = np.array(rec.get("tail_retract_target", obs.stage_qpos[:6]), dtype=float)
+                    self._set_state("CAGE_PUSH_TAIL_RETRACT", obs)
+                    reason = "cage_push_rib_no_interlock_start_tail_push"
+                else:
+                    self._set_state("CAGE_PUSH_ABORT_REGRIP", obs, "cage_push_no_interlock")
+                    reason = "cage_push_no_interlock_exit"
         elif self.state == "CAGE_PUSH_VERIFY":
             target = np.array(obs.stage_qpos[:6], dtype=float)
             self._record_cage_push_trace(obs, "verify")
-            if self._seat_evidence_ok(obs):
+            if self._cage_physical_interlock_ok(obs):
                 self._seat_persistence_s += float(self.config["simulation"]["control_dt_s"])
             else:
                 self._seat_persistence_s = 0.0
@@ -725,8 +777,8 @@ class V40BaseController:
                 reason = "cage_push_interlock_valid_start_light_regrip"
             elif obs.time_s - self._state_enter_time >= float(self._cage_push_config().get("verify_timeout_s", 0.40)):
                 self._finish_cage_push_level(obs, "VERIFY_TIMEOUT", "interlock_not_persistent")
-                self._advance_cage_push_level_or_exit(obs, "cage_push_verify_timeout")
-                reason = "cage_push_verify_timeout_try_next_level_or_exit"
+                self._set_state("CAGE_PUSH_ABORT_REGRIP", obs, "cage_push_verify_timeout")
+                reason = "cage_push_verify_timeout_exit"
         elif self.state == "CAGE_PUSH_REGRIP":
             target = np.array(obs.stage_qpos[:6], dtype=float)
             self._record_cage_push_trace(obs, "regrip")
@@ -1168,19 +1220,26 @@ class V40BaseController:
         cfg = {
             "enabled": True,
             "progress_trigger_m": 0.026,
-            "open_levels_m": [0.002, 0.004],
-            "open_settle_s": 0.22,
-            "push_speed_mps": 0.0030,
-            "max_push_m": 0.0050,
-            "max_push_s": 2.0,
+            "cage_open_m": 0.003,
+            "rib_retract_m": 0.003,
+            "tail_retract_m": 0.030,
+            "hook_settle_s": 0.25,
+            "retract_timeout_s": 0.75,
+            "tail_retract_timeout_s": 2.2,
+            "hook_flex_m": 0.0015,
+            "hook_touch_n": 0.02,
+            "push_speed_mps": 0.0050,
+            "max_push_m": 0.0120,
+            "max_push_s": 2.6,
+            "interlock_check_interval_m": 0.002,
             "verify_timeout_s": 0.40,
             "regrip_s": 0.35,
             "force_limit_n": 18.0,
             "drop_progress_retreat_m": 0.005,
             "minimum_remaining_time_s": 1.2,
             "max_cycles": 1,
-            "stall_window_s": 0.25,
-            "stall_progress_m": 0.00020,
+            "stall_window_s": 0.60,
+            "stall_progress_m": 0.00025,
         }
         cfg.update(self.config.get("cage_push", {}))
         return cfg
@@ -1209,10 +1268,47 @@ class V40BaseController:
 
     def _cage_push_finger_ctrl(self, obs: V40Observation) -> np.ndarray:
         rec = self._cage_push or {}
-        opening_m = float(rec.get("opening_m", 0.0))
+        cfg = self._cage_push_config()
+        opening_m = float(rec.get("opening_m", cfg.get("cage_open_m", 0.003)))
         base = np.array(rec.get("base_finger_ctrl", self._last_ctrl[6:]), dtype=float)
-        ctrl = base + self._cage_open_delta(opening_m)
+        ctrl = base.copy()
+        mode = str(rec.get("mode", "rib_hook"))
+        if mode == "rib_hook":
+            for digit_index, digit in enumerate(hand_names.DIGITS):
+                start = digit_index * len(hand_names.FINGER_JOINT_SUFFIXES)
+                if digit in {"index", "middle"}:
+                    close = np.array([0.0, 1.0, 0.0, 1.0], dtype=float)
+                    ctrl[start:start + len(hand_names.FINGER_JOINT_SUFFIXES)] += float(cfg.get("hook_flex_m", 0.0015)) * close
+                else:
+                    ctrl[start:start + len(hand_names.FINGER_JOINT_SUFFIXES)] += self._cage_open_delta(opening_m)[start:start + len(hand_names.FINGER_JOINT_SUFFIXES)]
+        else:
+            ctrl = base + self._cage_open_delta(opening_m)
         return np.clip(ctrl, -0.03, 0.03)
+
+    def _cage_rib_hook_proxy_established(self, obs: V40Observation) -> bool:
+        cfg = self._cage_push_config()
+        touch_min = float(cfg.get("hook_touch_n", 0.02))
+        index_touch = float(obs.fingertip_touch.get("index", 0.0))
+        middle_touch = float(obs.fingertip_touch.get("middle", 0.0))
+        return bool(index_touch >= touch_min or middle_touch >= touch_min)
+
+    def _cage_physical_interlock_ok(self, obs: V40Observation) -> bool:
+        progress = self._estimated_progress_m(obs)
+        force_delta = 0.0
+        if self._contact_baseline is not None:
+            force_delta = float(np.linalg.norm(np.array(obs.wrist_force, dtype=float) - self._contact_baseline["wrist_force"]))
+        decision = combined_interlock_decision(
+            {
+                "pos": {key: float(obs.seat_pin_pos.get(key, 0.0)) for key in v40_names.PIN_CHANNELS},
+                "vel": {key: float(obs.seat_pin_vel.get(key, 0.0)) for key in v40_names.PIN_CHANNELS},
+                "touch": {key: float(obs.seat_pin_touch.get(key, 0.0)) for key in v40_names.PIN_CHANNELS},
+            },
+            depth_estimate_m=progress,
+            grip_valid=True,
+            force_safe=force_delta <= float(self.config.get("contact_cloud_pins", {}).get("max_force_n", 18.0)),
+            config=self.config,
+        )
+        return bool(decision.get("valid"))
 
     def _cage_push_needed(self, obs: V40Observation) -> bool:
         cfg = self._cage_push_config()
@@ -1232,31 +1328,30 @@ class V40BaseController:
         if float(sample.get("force_peak_n", 0.0)) > float(cfg.get("force_limit_n", 18.0)):
             return False
         progress = float(sample.get("estimated_progress_m", 0.0))
-        recovery_context = bool(
-            self._leadin_recovery_count > 0
-            or self._terminal_interlock_recovery_count > 0
-            or self._final_seat_advance_count > 0
-            or self._near_seat_capture_count > 0
-        )
-        if not recovery_context and not self._cage_progress_stalled(obs, progress):
+        if not self._cage_progress_stalled(obs, progress):
             return False
         return bool(self._terminal_regrip_ok(obs))
 
     def _start_cage_push(self, obs: V40Observation, seat: np.ndarray, source_reason: str) -> None:
         cfg = self._cage_push_config()
-        levels = [float(v) for v in cfg.get("open_levels_m", [0.002, 0.004])]
         self._cage_push_count += 1
         self._cage_push_level_index = 0
         current = np.array(obs.stage_qpos[:6], dtype=float)
         sample = self._safe_sample(obs)
+        rib_retract = current.copy()
+        rib_retract[0] -= float(cfg.get("rib_retract_m", 0.003))
+        tail_retract = current.copy()
+        tail_retract[0] -= float(cfg.get("tail_retract_m", 0.030))
         self._cage_push = {
             "cycle": self._cage_push_count,
             "source_reason": source_reason,
-            "levels_m": levels,
-            "opening_m": levels[0] if levels else 0.002,
+            "mode": "rib_hook",
+            "opening_m": float(cfg.get("cage_open_m", 0.003)),
             "seat_target": [float(v) for v in (seat + self._policy_offset())],
             "start_stage_qpos": [float(v) for v in current],
             "push_start_stage_qpos": [float(v) for v in current],
+            "rib_retract_target": [float(v) for v in rib_retract],
+            "tail_retract_target": [float(v) for v in tail_retract],
             "base_finger_ctrl": [float(v) for v in self._last_ctrl[6:]],
             "start_progress_m": float(sample.get("estimated_progress_m", 0.0)),
             "max_progress_m": float(sample.get("estimated_progress_m", 0.0)),
@@ -1265,7 +1360,7 @@ class V40BaseController:
             "drop_risk": False,
         }
         self._cage_push_level_failed = False
-        self._set_state("CAGE_PUSH_OPEN", obs)
+        self._set_state("CAGE_PUSH_RIB_RETRACT", obs)
 
     def _record_cage_push_trace(self, obs: V40Observation, event: str) -> None:
         rec = self._cage_push or {}
@@ -1278,6 +1373,7 @@ class V40BaseController:
             "cycle": int(rec.get("cycle", 0)),
             "state": self.state,
             "event": event,
+            "mode": rec.get("mode"),
             "opening_m": float(rec.get("opening_m", 0.0)),
             "estimated_progress_m": progress,
             "stage_qpos": [float(v) for v in obs.stage_qpos[:6]],
@@ -1310,6 +1406,7 @@ class V40BaseController:
             "time_s": round(float(obs.time_s), 6),
             "cycle": int(rec.get("cycle", 0)),
             "level_index": int(self._cage_push_level_index),
+            "mode": rec.get("mode"),
             "opening_m": float(rec.get("opening_m", 0.0)),
             "status": status,
             "reason": reason,
@@ -1324,18 +1421,6 @@ class V40BaseController:
         }
         rec.setdefault("level_rows", []).append(row)
         self.cage_push_rows.append(row)
-
-    def _advance_cage_push_level_or_exit(self, obs: V40Observation, reason: str) -> None:
-        rec = self._cage_push or {}
-        levels = [float(v) for v in rec.get("levels_m", [])]
-        if self._cage_push_level_index + 1 < len(levels):
-            self._cage_push_level_index += 1
-            rec["opening_m"] = levels[self._cage_push_level_index]
-            rec["push_start_stage_qpos"] = [float(v) for v in obs.stage_qpos[:6]]
-            rec["base_finger_ctrl"] = [float(v) for v in self._last_ctrl[6:]]
-            self._set_state("CAGE_PUSH_OPEN", obs)
-        else:
-            self._set_state("CAGE_PUSH_ABORT_REGRIP", obs, reason)
 
     def _lead_in_recovered_near_seat(self, obs: V40Observation) -> bool:
         cfg = self._final_seat_advance_config()

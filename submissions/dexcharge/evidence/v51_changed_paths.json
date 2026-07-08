@@ -1,13 +1,11 @@
 {
   "outside_scope": [],
   "paths": [
+    "submissions/dexcharge/evidence/v51_stage_a.json",
     "submissions/dexcharge/run.sh",
     "submissions/dexcharge/src/dexcharge/v40_controller.py",
     "submissions/dexcharge/src/dexcharge/v40_episode.py",
     "submissions/dexcharge/src/dexcharge/v40_evaluate.py",
-    "submissions/dexcharge/evidence/v51_changed_paths.json",
-    "submissions/dexcharge/evidence/v51_stage_a.json",
-    "submissions/dexcharge/evidence/v51_validation.json",
     "submissions/dexcharge/src/dexcharge/v51_validate.py"
   ],
   "status": "PASS"

@@ -1924,7 +1924,13 @@ def _v51_config() -> dict[str, Any]:
     cage = config.setdefault("cage_push", {})
     cage.setdefault("enabled", True)
     cage.setdefault("progress_trigger_m", 0.026)
-    cage.setdefault("open_levels_m", [0.002, 0.004])
+    cage.setdefault("stall_window_s", 0.60)
+    cage.setdefault("stall_progress_m", 0.00025)
+    cage.setdefault("cage_open_m", 0.003)
+    cage.setdefault("rib_retract_m", 0.003)
+    cage.setdefault("tail_retract_m", 0.030)
+    cage.setdefault("push_speed_mps", 0.005)
+    cage.setdefault("max_push_m", 0.012)
     cage.setdefault("force_limit_n", 18.0)
     return config
 
@@ -1944,6 +1950,73 @@ def _v51_case_rows(case_names: set[str]) -> list[dict[str, Any]]:
         for name, case in axis_cases(config)
         if name in case_names
     ]
+
+
+def _v51_pair_axial_force(pair: dict[str, Any]) -> float:
+    normal = pair.get("normal", [0.0, 0.0, 0.0])
+    normal_x = abs(float(normal[0])) if isinstance(normal, list) and normal else 0.0
+    return abs(float(pair.get("normal_force_n", 0.0) or 0.0)) * normal_x
+
+
+def _v51_trace_validity(evaluator_trace: list[dict[str, Any]]) -> dict[str, Any]:
+    by_case: dict[str, list[dict[str, Any]]] = {}
+    for row in evaluator_trace:
+        by_case.setdefault(str(row.get("case")), []).append(row)
+    case_rows: dict[str, dict[str, Any]] = {}
+    valid_cases = 0
+    rib_force_cases = 0
+    tail_force_cases = 0
+    displacement_cases = 0
+    for case, rows in by_case.items():
+        depths = [float((row.get("pose_metrics") or {}).get("insertion_depth_m", 0.0) or 0.0) for row in rows]
+        actual_x_disp = max(depths) - min(depths) if depths else 0.0
+        max_rib_axial = 0.0
+        max_tail_axial = 0.0
+        rib_pairs: list[dict[str, Any]] = []
+        tail_pairs: list[dict[str, Any]] = []
+        for row in rows:
+            audit = row.get("hand_contact_audit") or {}
+            for pair in audit.get("pairs", []):
+                g1 = str(pair.get("geom1", ""))
+                g2 = str(pair.get("geom2", ""))
+                names = {g1, g2}
+                axial = _v51_pair_axial_force(pair)
+                rib_contact = any(name.startswith(("index_", "middle_")) for name in names) and "connector_handle_rib_c" in names
+                tail_contact = any(name.startswith("palm_") for name in names) and any(name.startswith("connector_handle") for name in names)
+                if rib_contact:
+                    max_rib_axial = max(max_rib_axial, axial)
+                    if len(rib_pairs) < 5:
+                        rib_pairs.append(pair)
+                if tail_contact:
+                    max_tail_axial = max(max_tail_axial, axial)
+                    if len(tail_pairs) < 5:
+                        tail_pairs.append(pair)
+        thrust_ok = max(max_rib_axial, max_tail_axial) >= 0.3
+        displacement_ok = actual_x_disp >= 0.003
+        valid = bool(thrust_ok and displacement_ok)
+        valid_cases += int(valid)
+        rib_force_cases += int(max_rib_axial >= 0.3)
+        tail_force_cases += int(max_tail_axial >= 0.3)
+        displacement_cases += int(displacement_ok)
+        case_rows[case] = {
+            "valid": valid,
+            "actual_connector_x_displacement_m": actual_x_disp,
+            "actual_connector_x_displacement_mm": actual_x_disp * 1000.0,
+            "max_rib_axial_force_n": max_rib_axial,
+            "max_tail_axial_force_n": max_tail_axial,
+            "thrust_contact_ok": thrust_ok,
+            "connector_x_displacement_ok": displacement_ok,
+            "rib_contact_examples": rib_pairs,
+            "tail_contact_examples": tail_pairs,
+        }
+    return {
+        "valid_cases": valid_cases,
+        "rib_force_cases": rib_force_cases,
+        "tail_force_cases": tail_force_cases,
+        "connector_displacement_cases": displacement_cases,
+        "case_validity": case_rows,
+        "all_cases_valid": bool(case_rows and valid_cases == len(case_rows)),
+    }
 
 
 def _v51_extract(rows: list[dict[str, Any]], prefix: str) -> dict[str, Any]:
@@ -1969,12 +2042,19 @@ def _v51_extract(rows: list[dict[str, Any]], prefix: str) -> dict[str, Any]:
     write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_trace.jsonl", cage_trace)
     write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_evaluator_trace.jsonl", evaluator_trace)
     write_jsonl(OUTPUT_DIR / f"{prefix}_cage_push_drop_risk.jsonl", drop_rows)
+    validity = _v51_trace_validity(evaluator_trace)
     return {
         "cage_push_cycles": len(cage_rows),
         "cage_push_trace_rows": len(cage_trace),
         "cage_push_evaluator_trace_rows": len(evaluator_trace),
         "cage_push_drop_risk_events": len(drop_rows),
         "cage_push_interlock_successes": sum(1 for item in cage_rows if item.get("status") == "INTERLOCK_VALID"),
+        "valid_thrust_experiment_cases": validity["valid_cases"],
+        "rib_axial_force_cases": validity["rib_force_cases"],
+        "tail_axial_force_cases": validity["tail_force_cases"],
+        "connector_displacement_cases": validity["connector_displacement_cases"],
+        "valid_thrust_experiment": "PASS" if validity["all_cases_valid"] else "FAIL",
+        "thrust_validity": validity["case_validity"],
     }
 
 
@@ -1990,13 +2070,20 @@ def run_v51_stage_a() -> dict[str, Any]:
     perturb_interlock_successes = sum(1 for row in perturb_rows if row.get("success") and row.get("metrics", {}).get("controller_claimed_seat"))
     false_claims = sum(1 for row in rows if row.get("metrics", {}).get("controller_claimed_seat") and not row.get("success"))
     drop_risk_events = int(cage["cage_push_drop_risk_events"])
-    stop = bool(drop_risk_events > 0 or nominal_tactile < 3 or perturb_interlock_successes == 0)
+    valid_experiment = bool(cage.get("valid_thrust_experiment") == "PASS" and int(cage.get("valid_thrust_experiment_cases", 0)) > 0)
+    hypothesis_dead = bool(valid_experiment and perturb_interlock_successes == 0)
+    implementation_failed = bool(not valid_experiment)
+    stop = bool(drop_risk_events > 0 or nominal_tactile < 3 or implementation_failed or hypothesis_dead)
     payload = {
         "status": "PASS" if not stop and false_claims == 0 else "FAIL",
         "stage": "A_measure_cage_push",
         "nominal_tactile": f"{nominal_tactile}/3",
         "perturbation_interlock_successes": perturb_interlock_successes,
         "perturbation_total": len(perturb_rows),
+        "valid_thrust_experiment": cage.get("valid_thrust_experiment"),
+        "valid_thrust_experiment_cases": cage.get("valid_thrust_experiment_cases", 0),
+        "hypothesis_dead": hypothesis_dead,
+        "implementation_failed": implementation_failed,
         "false_seat_claims": false_claims,
         "drop_risk_events": drop_risk_events,
         "stop_rule_triggered": stop,
@@ -2005,8 +2092,10 @@ def run_v51_stage_a() -> dict[str, Any]:
             if drop_risk_events > 0
             else "nominal_regression"
             if nominal_tactile < 3
-            else "zero_perturbation_interlock_successes"
-            if perturb_interlock_successes == 0
+            else "implementation_failed_invalid_thrust_channel"
+            if implementation_failed
+            else "valid_thrust_but_zero_perturbation_interlock_successes"
+            if hypothesis_dead
             else "none"
         ),
         **cage,
