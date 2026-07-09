@@ -17,6 +17,19 @@ Canonical public evidence lives in `submissions/dexcharge/evidence/`.
 | `demo_manifest.json` | Video hash, frame provenance, MuJoCo-frame fraction, cameras, and linkage summary |
 | `manifest.json` | Release command runtimes and artifact hashes |
 | `validation.json` | Concise release validator result |
+| `v46_final_interlock_summary.json` | Compact physical interlock verifier summary |
+| `v46_final_interlock_controls.csv` | Frozen transparent interlock thresholds |
+| `v46_final_limitations_evidence.json` | Evidence-backed observation, thrust, and safety limitation record |
+| `v46_final_gate_r_stop_rule.json` | Stop-rule record for full Gate-R recovery tuning |
+| `v46_final_release_decision.json` | Conservative release decision and recommended action |
+
+Additive verifier files:
+
+| File | Purpose |
+| --- | --- |
+| `configs/interlock.json` | Frozen V36 interlock thresholds |
+| `models/dexcharge_v46_interlock_verifier.xml` | Passive four-seat-pin plus key-strip verifier scene |
+| `src/dexcharge/interlock.py` | Transparent combined interlock decision rule |
 
 Media:
 

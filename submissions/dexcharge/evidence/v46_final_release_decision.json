@@ -1,0 +1,11 @@
+{
+  "evidence_chain_archived": "PASS",
+  "fresh_export": "PASS",
+  "limitations_have_raw_paths": "PASS",
+  "parity_gate": "PASS",
+  "public_scan": "PASS",
+  "reason": "Parity is preserved only by keeping the official default behavior frozen; interlock verifier artifacts are additive and not wired as the default seat-claim gate in this release branch.",
+  "recommended_action": "do_not_submit",
+  "release_decision": "DO_NOT_SUBMIT",
+  "status": "PASS"
+}

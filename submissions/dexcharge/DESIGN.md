@@ -19,6 +19,17 @@ The insertion bridge has two variants:
 
 The recovery logic is deliberately bounded. It is a sensor-conditioned hypothesis library, not a learned policy and not a general coordinate optimizer.
 
+## Physical Interlock Verifier Package
+
+The release branch includes an additive verifier scene and decision module:
+
+- four passive seat pins with slide joints and touch/position/velocity sensors
+- one passive key-rail contact strip
+- V36 frozen compression, balance, key, touch, velocity, and persistence thresholds
+- a transparent combined interlock rule with no learned classifier and no evaluator pose
+
+The verifier is intentionally separated from the official first-score default controller path. This keeps the released behavior-critical files comparable to the official fallback while making the interlock geometry and rule available for human engineering review.
+
 ## Evidence Pipeline
 
 `run.sh evaluate` regenerates canonical evidence from submitted code:
@@ -48,4 +59,4 @@ The validator checks:
 
 ## Known Limits
 
-The hand-held insertion pilot is intentionally described as an eight-seed pilot. It is not a full insertion holdout suite. The extreme diagnostic axis stress result is 9/17. The pilot fails seed 307. The nominal common depth is about 33.2 mm, which is above the 32 mm success threshold but below the abandoned 35-36.5 mm engineering target. There is no latch, unplug test, or post-insertion proof load.
+The hand-held insertion pilot is intentionally described as an eight-seed pilot. It is not a full insertion holdout suite. The extreme diagnostic axis stress result is 9/17. The pilot fails seed 307. The nominal common depth is about 33.2 mm, which is above the 32 mm success threshold but below the abandoned 35-36.5 mm engineering target. The physical interlock verifies seating, but the current free-hand controller does not reliably drive perturbed connectors into that verifier basin. There is no latch, unplug test, or post-insertion proof load.

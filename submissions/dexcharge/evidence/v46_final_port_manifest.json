@@ -1,0 +1,42 @@
+{
+  "files_ported": [
+    "submissions/dexcharge/models/dexcharge_v46_interlock_verifier.xml",
+    "submissions/dexcharge/configs/interlock.json",
+    "submissions/dexcharge/src/dexcharge/interlock.py"
+  ],
+  "intentionally_excluded": [
+    "V37 terminal recovery",
+    "V38 X reseat",
+    "V39/V40 progressive X",
+    "V41 diagnostics runtime",
+    "V42 lead-in recovery",
+    "V43 final-seat handoff",
+    "V44 near-seat capture",
+    "V45 centering",
+    "V47/V48 boundary sweeps",
+    "V49 survey",
+    "V50/V51 control experiments"
+  ],
+  "interlock_gated_seat_claim": "FAIL",
+  "interlock_hardware_ported": "PASS",
+  "model_compile": {
+    "nbody": 47,
+    "neq": 0,
+    "ngeom": 66,
+    "njnt": 38,
+    "nsensor": 130,
+    "status": "PASS"
+  },
+  "reason": "Default first-score controller remains frozen to preserve parity; the interlock is provided as an additive verifier package for human review.",
+  "research_controllers_excluded": "PASS",
+  "source_hardware": {
+    "commit": "d3a786032ff97b11c62811c42a32a3edb1f6e4a8",
+    "phase": "V36 Combined Interlock Calibration"
+  },
+  "source_thresholds": {
+    "commit": "d3a786032ff97b11c62811c42a32a3edb1f6e4a8",
+    "phase": "V36 Combined Interlock Calibration"
+  },
+  "status": "PARTIAL_REVIEW_PACKAGE",
+  "v36_thresholds_frozen": "PASS"
+}

@@ -1,0 +1,110 @@
+{
+  "checkpoints": [
+    {
+      "archived": "PASS",
+      "commit": "d1b74e3189210c605a92122a57fa1cdb3dfa0daf",
+      "evidence_files": [
+        "submissions/dexcharge/evidence/v47_quick_grouped.json"
+      ],
+      "local_ref_parts": [
+        "review",
+        "dexcharge-v47-leadin-boundary-sweep"
+      ],
+      "phase": "V47 lead-in boundary sweep",
+      "pushed": "PASS",
+      "remote_ref_parts": [
+        "review",
+        "dexcharge-v47-leadin-boundary-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v47-leadin-boundary-sweep",
+      "status_clean": "PASS"
+    },
+    {
+      "archived": "PASS",
+      "commit": "757c9bfa0da82ad15cef22710a84a5ccd233916c",
+      "evidence_files": [
+        "submissions/dexcharge/evidence/v48_quick_grouped.json"
+      ],
+      "local_ref_parts": [
+        "review",
+        "dexcharge-v48-mouth-boundary-sweep"
+      ],
+      "phase": "V48 mouth boundary sweep",
+      "pushed": "PASS",
+      "remote_ref_parts": [
+        "review",
+        "dexcharge-v48-mouth-boundary-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v48-mouth-boundary-sweep",
+      "status_clean": "PASS"
+    },
+    {
+      "archived": "PASS",
+      "commit": "b06e631ac9748a53c49f6e99af5399d83d271001",
+      "evidence_files": [
+        "submissions/dexcharge/evidence/v49_active_tactile_survey.json"
+      ],
+      "local_ref_parts": [
+        "review",
+        "dexcharge-v49-active-tactile-survey"
+      ],
+      "phase": "V49 active tactile survey",
+      "pushed": "PASS",
+      "remote_ref_parts": [
+        "review",
+        "dexcharge-v49-active-tactile-survey"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v49-active-tactile-survey",
+      "status_clean": "PASS"
+    },
+    {
+      "archived": "PASS",
+      "commit": "fe96b985e4b121602f68b30dc932a262815b1034",
+      "evidence_files": [
+        "submissions/dexcharge/evidence/v50_stage_a_measurement_gate.json",
+        "submissions/dexcharge/evidence/v50_stage_a_quick.json",
+        "submissions/dexcharge/outputs/v50_stage_a_rollouts.jsonl",
+        "submissions/dexcharge/outputs/v50_stage_a_throat_sweep_rows.jsonl",
+        "submissions/dexcharge/outputs/v50_stage_a_throat_contact_geometry.jsonl"
+      ],
+      "local_ref_parts": [
+        "review",
+        "dexcharge-v50-throat-bilateral-sweep"
+      ],
+      "phase": "V50 throat bilateral sweep Stage A",
+      "pushed": "PASS",
+      "remote_ref_parts": [
+        "review",
+        "dexcharge-v50-throat-bilateral-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v50-throat-bilateral-sweep",
+      "status_clean": "PASS"
+    },
+    {
+      "archived": "PASS",
+      "commit": "f447fabdd83e0aa39b6b286dfb048a9f97baa5c6",
+      "evidence_files": [
+        "submissions/dexcharge/evidence/v51c_thrust_bench.json",
+        "submissions/dexcharge/evidence/v51c_stage_a.json",
+        "submissions/dexcharge/evidence/v51c_progress_snapshots.json",
+        "submissions/dexcharge/outputs/v51c_thrust_bench_raw.jsonl",
+        "submissions/dexcharge/outputs/v51c_progress_snapshots.jsonl",
+        "submissions/dexcharge/outputs/v51c_snapshot_rollouts.jsonl"
+      ],
+      "local_ref_parts": [
+        "review",
+        "dexcharge-v51-cage-push"
+      ],
+      "phase": "V51c thrust bench",
+      "pushed": "PASS",
+      "remote_ref_parts": [
+        "review",
+        "dexcharge-v51-cage-push"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v51-cage-push",
+      "status_clean": "PASS"
+    }
+  ],
+  "required_v50_evidence": "PASS",
+  "required_v51c_evidence": "PASS"
+}

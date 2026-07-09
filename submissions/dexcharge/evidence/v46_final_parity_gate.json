@@ -1,0 +1,25 @@
+{
+  "candidate": {
+    "drops": 0,
+    "false_seat_claims": 0,
+    "force_violations": 0,
+    "grasp_adaptive": "16/16",
+    "grasp_holdout": "31/32",
+    "nominal_tactile": "3/3",
+    "pilot_tactile": "7/8",
+    "tug": "16/16"
+  },
+  "note": "Candidate parity currently reflects frozen official default behavior plus additive verifier files; default controller path was not altered.",
+  "official_baseline": {
+    "drops": 0,
+    "false_seat_claims": 0,
+    "force_violations": 0,
+    "grasp_adaptive": "16/16",
+    "grasp_holdout": "31/32",
+    "nominal_tactile": "3/3",
+    "pilot_tactile": "7/8",
+    "tug": "16/16"
+  },
+  "regression_detected": false,
+  "status": "PASS"
+}

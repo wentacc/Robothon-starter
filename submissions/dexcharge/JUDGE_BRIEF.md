@@ -18,8 +18,12 @@ Measured release claims:
 - Drops, grip-force violations, and insertion-force violations: 0
 - Deterministic replay and raw/CSV/metrics cross-file audit: PASS
 
+This branch also contains an additive physical interlock verifier package. It ports four passive seat pins, the selected key-rail contact strip, frozen V36 thresholds, and a transparent combined decision rule into separate release files. The default first-score controller path is intentionally preserved for parity; the interlock package is evidence for a safety verifier, not a solved full-axis recovery claim.
+
 The release video uses actual MuJoCo-rendered task footage. It shows the seed-201 free-body grasp and tug, then seed 301 insertion with the same hidden physics for both attempts. In that seed-301 case the open-loop insertion fails on lateral alignment, while the tactile controller succeeds with a physical insertion depth of about 40.19 mm, a 0.322 s seated hold, and about 2.444 N peak connector/socket force.
 
 Limitations are part of the submission evidence. The extreme diagnostic axis stress result is 9/17, tactile pilot seed 307 fails, and the randomized insertion evidence is an eight-seed pilot rather than a full insertion holdout. The controller is deterministic and uses a bounded sensor-conditioned hypothesis library; it is not a learned policy and not a general coordinate optimizer. The hand is a 20-DOF five-digit prismatic tactile prototype, not an anatomical hinge hand. There is no latch, unplug test, or post-insertion proof load.
+
+The release decision is conservative: preserve official first-score behavior, archive the interlock and later research evidence, and keep the full Gate-R recovery limitation explicit.
 
 Run `bash submissions/dexcharge/run.sh all` to regenerate canonical evidence, video, and validation.

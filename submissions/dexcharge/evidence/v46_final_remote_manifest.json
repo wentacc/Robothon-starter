@@ -1,0 +1,65 @@
+{
+  "official_pr_338": {
+    "base": "main",
+    "head": "submission/dexcharge-official-first-score",
+    "state": "OPEN",
+    "unchanged": "PASS"
+  },
+  "origin_push_url": "https://github.com/wentacc/Robothon-starter.git",
+  "origin_push_url_restored": "PASS",
+  "repository": "wentacc/Robothon-starter",
+  "research_pushes": [
+    {
+      "commit": "d1b74e3189210c605a92122a57fa1cdb3dfa0daf",
+      "phase": "V47 lead-in boundary sweep",
+      "ref_parts": [
+        "review",
+        "dexcharge-v47-leadin-boundary-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v47-leadin-boundary-sweep",
+      "status": "pushed"
+    },
+    {
+      "commit": "757c9bfa0da82ad15cef22710a84a5ccd233916c",
+      "phase": "V48 mouth boundary sweep",
+      "ref_parts": [
+        "review",
+        "dexcharge-v48-mouth-boundary-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v48-mouth-boundary-sweep",
+      "status": "pushed"
+    },
+    {
+      "commit": "b06e631ac9748a53c49f6e99af5399d83d271001",
+      "phase": "V49 active tactile survey",
+      "ref_parts": [
+        "review",
+        "dexcharge-v49-active-tactile-survey"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v49-active-tactile-survey",
+      "status": "pushed"
+    },
+    {
+      "commit": "fe96b985e4b121602f68b30dc932a262815b1034",
+      "phase": "V50 throat bilateral sweep Stage A",
+      "ref_parts": [
+        "review",
+        "dexcharge-v50-throat-bilateral-sweep"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v50-throat-bilateral-sweep",
+      "status": "pushed"
+    },
+    {
+      "commit": "f447fabdd83e0aa39b6b286dfb048a9f97baa5c6",
+      "phase": "V51c thrust bench",
+      "ref_parts": [
+        "review",
+        "dexcharge-v51-cage-push"
+      ],
+      "remote_url": "https://github.com/wentacc/Robothon-starter/tree/review%2Fdexcharge-v51-cage-push",
+      "status": "pushed"
+    }
+  ],
+  "upstream_push_url": "DISABLED",
+  "upstream_push_used": false
+}

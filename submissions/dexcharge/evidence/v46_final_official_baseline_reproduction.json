@@ -1,0 +1,46 @@
+{
+  "all": "PASS",
+  "commands": {
+    "demo": {
+      "runtime_s": 31.895,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "evaluate": {
+      "runtime_s": 434.291,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "quick": {
+      "runtime_s": 3.65,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "setup": {
+      "runtime_s": 0.0,
+      "status": "PASS",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    },
+    "validate": {
+      "runtime_s": 0.37,
+      "status": "FIRST_SCORE_READY_REGISTERED",
+      "timestamp_utc_note": "runtime recorded by release wrapper"
+    }
+  },
+  "drops": 0,
+  "false_seat_claims": 0,
+  "grasp_adaptive": "16/16",
+  "grasp_holdout": "31/32",
+  "grip_force_violations": 0,
+  "insertion_force_violations": 0,
+  "nominal_open_loop": "3/3",
+  "nominal_tactile": "3/3",
+  "pilot_open_loop": "3/8",
+  "pilot_tactile": "7/8",
+  "quick": "PASS",
+  "setup": "PASS",
+  "status": "PASS",
+  "tug": "16/16",
+  "validate": "FIRST_SCORE_READY_REGISTERED",
+  "video_validation": "PASS"
+}

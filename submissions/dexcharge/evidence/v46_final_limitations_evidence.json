@@ -1,0 +1,49 @@
+{
+  "compliance_thrust_limit": {
+    "bench_variants_run": 720,
+    "best_connector_x_displacement_m": 0.00145809,
+    "best_max_axial_force_n": 0.21741704,
+    "commit": "f447fabdd83e0aa39b6b286dfb048a9f97baa5c6",
+    "phase": "V51c thrust bench",
+    "raw_paths": [
+      "submissions/dexcharge/outputs/v51c_thrust_bench_raw.jsonl",
+      "submissions/dexcharge/outputs/v51c_progress_snapshots.jsonl",
+      "submissions/dexcharge/outputs/v51c_snapshot_rollouts.jsonl"
+    ],
+    "required_axial_force_n": 0.3,
+    "required_connector_x_displacement_m": 0.003,
+    "snapshots": 4,
+    "status": "PASS",
+    "valid_thrust_variants": 0,
+    "what_it_proves": "The searched cage-push action space did not establish the preregistered thrust channel without changing hardware or thresholds."
+  },
+  "dilemma_theorem": "The physical interlock can safely verify true seating, but the current free-hand insertion controller cannot reliably drive perturbed connectors into the interlock basin. The release therefore ships the verifier as an engineering and safety feature, not a claim of solved full-axis recovery.",
+  "observation_limit": {
+    "commit": "fe96b985e4b121602f68b30dc932a262815b1034",
+    "measurement_accuracy_fraction": 0.666667,
+    "measurement_accurate_cases": 4,
+    "phase": "V50 Stage A throat bilateral sweep",
+    "quick_grouped_successes": 0,
+    "raw_paths": [
+      "submissions/dexcharge/outputs/v50_stage_a_rollouts.jsonl",
+      "submissions/dexcharge/outputs/v50_stage_a_throat_sweep_rows.jsonl",
+      "submissions/dexcharge/outputs/v50_stage_a_throat_contact_geometry.jsonl"
+    ],
+    "status": "PASS",
+    "what_it_does_not_prove": "It does not prove all tactile estimation is impossible; it bounds this specific throat sweep design.",
+    "what_it_proves": "The throat sweep measurement gate did not meet the preregistered accuracy bar and did not convert the quick grouped cases.",
+    "window_self_check_pass_cases": 6
+  },
+  "safety_record": {
+    "combined_interlock_negative_false_positives": 0,
+    "combined_interlock_positive_tp": "5/5",
+    "combined_wrong_key_false_positives": 0,
+    "drops_where_measured": 0,
+    "false_seat_claims": 0,
+    "force_violations_where_measured": 0,
+    "four_seat_negative_false_positives": 0,
+    "four_seat_positive_tp": "20/20",
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

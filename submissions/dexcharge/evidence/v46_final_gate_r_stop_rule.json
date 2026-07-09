@@ -1,0 +1,10 @@
+{
+  "decision": "Gate-R deep tuning stopped",
+  "status": "PASS",
+  "v45_quick_grouped": "0/10",
+  "v47_quick_grouped": "0/10",
+  "v48_quick_grouped": "0/10",
+  "v48_valid_mouth_boundary_measurement_conversions": 0,
+  "v50_measurement_gate": "FAIL",
+  "v51c_valid_thrust_variants": 0
+}

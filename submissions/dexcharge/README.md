@@ -31,6 +31,7 @@ The canonical evidence is written under `submissions/dexcharge/evidence/`. The v
 - Transport: the hand carries the same free connector to a keyed socket.
 - Insertion: an open-loop controller follows the common nominal trajectory; the tactile controller adds blind bounded corrections from fingertip touch, palm touch, four genuine connector-nose touch sensors, wrist wrench, and compliance history.
 - Integrity: the wrong-key connector is physically rejected by the permanent anti-rotation rib in the keyed socket.
+- Physical interlock verifier package: additive release artifacts include four passive seat pins, a passive key-rail contact strip, frozen transparent thresholds, and a standalone combined-interlock decision rule. These artifacts are shipped for engineering review and are not used to claim a solved full-axis recovery controller.
 
 ## Measured Results
 
@@ -61,6 +62,7 @@ Hand-held insertion:
 
 - The extreme diagnostic axis stress result is 9/17, not 17/17.
 - Controller-side seat confidence is not calibrated across every failed extreme-axis diagnostic.
+- The physical interlock can safely verify true seating, but the current free-hand insertion controller cannot reliably drive perturbed connectors into the interlock basin. The verifier is therefore an engineering and safety feature, not a claim that full-axis recovery is solved.
 - The hand-held insertion evidence is an eight-seed randomized pilot, not a full insertion holdout suite.
 - Tactile pilot seed 307 fails.
 - Recovery uses a bounded sensor-conditioned hypothesis library, not learned control and not a general coordinate optimizer.
@@ -68,4 +70,4 @@ Hand-held insertion:
 - There is no latch, physical latch completion, unplug test, or post-insertion proof load.
 - The nominal common physical depth is approximately 33.2 mm, above the 32 mm success threshold and below the abandoned 35-36.5 mm engineering target.
 
-See `evidence/limitations.json` for the machine-readable limitation record.
+See `evidence/limitations.json` and `LIMITATIONS.md` for the limitation record.

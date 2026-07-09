@@ -1,0 +1,9 @@
+{
+  "export_without_git": "PASS",
+  "missing_files": [],
+  "no_uuid_printed": "PASS",
+  "quick": "PASS",
+  "setup": "PASS",
+  "status": "PASS",
+  "validate": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "branch": "release/dexcharge-interlock-v46",
+  "core_behavior_frozen_before_additive_interlock": "PASS",
+  "head_before_release_edits": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "no_research_controller_in_default_path": "PASS",
+  "official_base_commit": "bc9bb63138a7b37e3152a94b2cd1d9dbc751f73b",
+  "official_pr_338_unchanged": "PASS",
+  "release_branch_from_official_fallback": "PASS"
+}

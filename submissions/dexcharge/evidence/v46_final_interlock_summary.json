@@ -1,0 +1,14 @@
+{
+  "combined_interlock_negative_false_positives": 0,
+  "combined_interlock_positive_tp": "5/5",
+  "combined_wrong_key_false_positives": 0,
+  "false_seat_claims": 0,
+  "four_seat_negative_false_positives": 0,
+  "four_seat_positive_tp": "20/20",
+  "future_score_prediction": null,
+  "key_positive_tp": "5/5",
+  "nominal_tactile": "3/3",
+  "official_fallback_scoreboard_fact": 82.7,
+  "selected_key_strip": "key_strip_44_top_z_max",
+  "status": "PASS"
+}

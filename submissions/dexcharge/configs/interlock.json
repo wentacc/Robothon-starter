@@ -1,0 +1,20 @@
+{
+  "contact_cloud_pins": {
+    "min_seat_compression": 0.3181578280167442,
+    "max_spread": 0.020260169972091097,
+    "max_left_right_diff": 0.014954679712722128,
+    "max_upper_lower_diff": 0.005322564085060265,
+    "min_key_compression": 0.009710807224354086,
+    "min_touch_n": 0.002,
+    "max_velocity_mps": 0.02,
+    "max_force_n": 18.0,
+    "persistence_s": 0.25,
+    "pin_range_m": 0.003,
+    "key_pin_range_m": 0.0025
+  },
+  "source": {
+    "phase": "V36 Combined Interlock Calibration",
+    "commit": "d3a786032ff97b11c62811c42a32a3edb1f6e4a8",
+    "selected_key_strip": "key_strip_44_top_z_max"
+  }
+}

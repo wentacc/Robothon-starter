@@ -1,0 +1,8 @@
+{
+  "claims_future_score": false,
+  "decision": "do_not_submit_without_human_review",
+  "official_fallback_scoreboard_fact": 82.7,
+  "release_risk": "The additive verifier package is human-reviewable, but the default first-score controller remains the only parity-preserved submission path.",
+  "score_projection": null,
+  "status": "PASS"
+}

@@ -1,0 +1,8 @@
+control,value,source
+min_seat_compression,0.3181578280167442,V36 frozen threshold
+max_spread,0.020260169972091097,V36 frozen threshold
+max_left_right_diff,0.014954679712722128,V36 frozen threshold
+max_upper_lower_diff,0.005322564085060265,V36 frozen threshold
+min_key_compression,0.009710807224354086,V36 frozen threshold
+min_touch_n,0.002,V36 frozen threshold
+persistence_s,0.25,V36 frozen threshold
